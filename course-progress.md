@@ -25,3 +25,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: không.
 - Vấn đề / việc cần giảng viên quyết: (1) chạy `setup_auth` ở phiên tương tác + `add_notebook` (URL trong course.json), hoặc chạy thủ công prompt trong sources/notebooklm/_CAN-CHAY-THU-CONG.md rồi `python scripts/sources.py add` các N..; hoặc chấp nhận bỏ phần N → đặt `blocked`; (2) Perplexity 401: sửa khoá hay chấp nhận WebSearch làm nguồn W; (3) các quyết định ở Khoảng trống 9 trong research-brief.md.
 - Gợi ý cho phiên sau: có N.. thì chạy lại `/course-next RES-01` (maker đối chiếu phần Đề xuất, rồi reviewer).
+
+## 2026-12-15 — RES-01 → needs_revision (chờ giảng viên, lần kiểm tra thứ 3)
+- Đã làm: kiểm tra lại get_health NotebookLM: vẫn authenticated=false, thư viện trống. Không chạy maker/reviewer (blocking cần con người).
+- Nguồn mới: không.
+- Vấn đề / việc cần giảng viên quyết: như khối trước — setup_auth + add_notebook, hoặc chạy thủ công prompt ở sources/notebooklm/_CAN-CHAY-THU-CONG.md rồi `sources.py add` N..; hoặc chấp nhận bỏ phần N → blocked.
+- Gợi ý cho phiên sau: có N.. thì chạy lại `/course-next RES-01`.
