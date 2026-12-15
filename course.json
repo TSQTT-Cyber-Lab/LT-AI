@@ -1,0 +1,57 @@
+{
+  "course_name": "Lập trình AI",
+  "course_code": "AI401",
+  "slug": "lap-trinh-ai",
+  "language": "vi",
+  "credits": 3,
+  "weeks": 15,
+  "hours": {
+    "theory": 30,
+    "practice": 30
+  },
+  "level": "Đại học",
+  "has_code": true,
+  "code_language": "python",
+  "refs_dir": "G:\\Tailieu\\All of TBDU\\CTDT\\BG LT AI",
+  "institution": "",
+  "author": "",
+  "notebooklm": {
+    "enabled": true,
+    "notebook_url": "https://notebook.google.com/notebook/f07a3608-9011-463c-acfb-8dd2a0897f32"
+  },
+  "perplexity": {
+    "enabled": true
+  },
+  "canva": {
+    "enabled": true,
+    "brand_kit": "",
+    "slides_per_lecture": true
+  },
+  "assessments": {
+    "A1": {
+      "name": "Đánh giá quá trình",
+      "weight": 20.0,
+      "forms": [
+        "chuyên cần",
+        "bài thực hành",
+        "quiz"
+      ]
+    },
+    "A2": {
+      "name": "Đánh giá giữa kỳ",
+      "weight": 30.0,
+      "week": 8,
+      "forms": [
+        "Bài kiểm tra/thực hành giữa kỳ"
+      ]
+    },
+    "A3": {
+      "name": "Đánh giá cuối kỳ",
+      "weight": 50.0,
+      "forms": [
+        "Thi kết thúc học phần (tự luận/thực hành) hoặc đồ án"
+      ]
+    }
+  },
+  "created": "2026-12-15T14:04:35"
+}

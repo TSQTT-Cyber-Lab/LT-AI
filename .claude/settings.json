@@ -1,0 +1,31 @@
+{
+  "enableAllProjectMcpServers": true,
+  "permissions": {
+    "allow": [
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "WebSearch",
+      "WebFetch",
+      "Bash(python scripts/*)",
+      "Bash(python -m pytest*)",
+      "Bash(python -I *)",
+      "Bash(markitdown *)",
+      "Bash(git add*)",
+      "Bash(git commit*)",
+      "Bash(git status*)",
+      "mcp__perplexity",
+      "mcp__notebooklm",
+      "mcp__canva",
+      "mcp__claude_ai_Perplexity",
+      "mcp__claude_ai_Canva"
+    ],
+    "deny": [
+      "Bash(git push*)",
+      "Bash(rm -rf*)",
+      "Bash(Remove-Item*)"
+    ]
+  }
+}

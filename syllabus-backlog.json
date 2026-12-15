@@ -1,0 +1,48 @@
+[
+  {
+    "id": "SRC-01",
+    "category": "source",
+    "title": "Kiểm kê, chuyển đổi và phân tích tài liệu tham khảo",
+    "week": null,
+    "clos": [],
+    "depends_on": [],
+    "output": "sources/source-analysis.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "RES-01",
+    "category": "research",
+    "title": "Nghiên cứu bổ sung: NotebookLM (trích xuất) + Perplexity (cập nhật, đối sánh)",
+    "week": null,
+    "clos": [],
+    "depends_on": [
+      "SRC-01"
+    ],
+    "output": "sources/research/research-brief.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "SYL-01",
+    "category": "syllabus",
+    "title": "Đề cương chi tiết học phần, CLO, kế hoạch tuần, phương án đánh giá A1/A2/A3",
+    "week": null,
+    "clos": [],
+    "depends_on": [
+      "RES-01"
+    ],
+    "output": "curriculum/00-syllabus/de-cuong-chi-tiet.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  }
+]
