@@ -90,6 +90,8 @@ Các quyết định có thẩm quyền ngày 2026-12-15 (thay thế "Khoảng t
 5. Đưa MCP và DPO vào nội dung.
 6. A3 là đồ án (không phải thi).
 7. `institution` và `author` trong `course.json`: để trống, giảng viên tự điền sau.
+8. (Bổ sung 2026-12-15, thay thế điều 3 về tuần đầu) Python cơ bản do sinh viên tự học trước khi vào môn; trên lớp tuần 1–3 chỉ giới thiệu các thư viện làm việc với AI (NumPy, Pandas, ... theo S01), không dạy cú pháp Python cơ bản. Đề cương phải nêu rõ yêu cầu tự học này (kèm tài liệu/bài kiểm tra đầu vào gợi ý) và dồn thời lượng tuần 1–3 cho thư viện AI.
+9. Giảng viên sẽ duyệt đề cương (SYL-01) và yêu cầu chạy tiếp toàn bộ các hạng mục còn lại.
 
 ## Đề xuất
 

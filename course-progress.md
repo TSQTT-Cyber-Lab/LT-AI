@@ -37,3 +37,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: không.
 - Vấn đề / việc cần giảng viên quyết: (1) Python cơ bản tuần 1–3 học trên lớp hay tự học trước; (2) điền institution, author trong course.json; (3) W14 (Luật AI) cần đối chiếu công báo trước khi dùng ở tuần 15; W01 chưa mở lại được lần cuối.
 - Gợi ý cho phiên sau: SYL-01 cần kiểm tra khả thi 30+30 giờ (tuần 1–5 đang nặng); chỉ trích các dữ kiện W có nhãn "đã mở trang gốc"; registry còn URL cũ của W09, W16.
+
+## 2026-12-15 — SYL-01 → needs_approval
+- Đã làm: maker viết de-cuong-chi-tiet.md + clo.json (6 CLO, 15 tuần, A1 20/A2 30/A3 50); lần 1 reviewer REVISE (CLO3 gán nhầm cho RAG; A2 không vừa 2 giờ TH) → maker sửa (tách T1a/T1b, A2 90 phút dùng mock_llm ngoại tuyến); reviewer lần 2 PASS; verify --review PASS.
+- Nguồn mới: không.
+- Vấn đề / việc cần giảng viên quyết: (1) danh sách PLO thật, loại học phần, quy ước giờ tự học; (2) 1 giờ = 50 hay 60 phút (A2 phụ thuộc); (3) khoá API cho lab tuần 6, 11–14 và cấu hình phòng máy chạy ngoại tuyến; (4) hình thức/sĩ số A3 (nhóm 2–3, vấn đáp cá nhân); (5) chấp nhận cắt giảm tuần 4–5, 13, 14; (6) văn bản pháp luật AI VN (W14) chưa đối chiếu; (7) institution/author.
+- Gợi ý cho phiên sau: sau khi giảng viên chạy `python course.py approve lap-trinh-ai` (thư mục cha) sẽ sinh các hạng mục còn lại. File C:/Users/Public/syl_fix.py do maker tạo có thể xoá.

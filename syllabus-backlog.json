@@ -39,10 +39,10 @@
       "RES-01"
     ],
     "output": "curriculum/00-syllabus/de-cuong-chi-tiet.md",
-    "status": "todo",
-    "verified": false,
-    "attempts": 0,
+    "status": "needs_approval",
+    "verified": true,
+    "attempts": 2,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-15 15:16] CLO3 gán nhầm cho RAG (A3-T1, tuần 11); A2 150 phút không khớp 2 giờ TH tuần 8, cần API key mà cấm trợ lý AI\n[2026-12-15 15:19] Reviewer PASS lần 2; chờ giảng viên duyệt"
   }
 ]
