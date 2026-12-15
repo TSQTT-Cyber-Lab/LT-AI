@@ -7,11 +7,11 @@
     "clos": [],
     "depends_on": [],
     "output": "sources/source-analysis.md",
-    "status": "todo",
-    "verified": false,
-    "attempts": 0,
+    "status": "done",
+    "verified": true,
+    "attempts": 1,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-15 14:40] Review PASS lần 1"
   },
   {
     "id": "RES-01",
