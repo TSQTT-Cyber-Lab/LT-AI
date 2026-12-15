@@ -7,3 +7,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: không (registry chỉ có S01).
 - Vấn đề / việc cần giảng viên quyết: (1) có đưa tài liệu từ `G:\Tailieu\All of TBDU\CTDT\BG LT AI` và `sources/_ngoai-pham-vi` (có MCP, API cho AI, đề cương, ngân hàng đề) vào refs-focus không; (2) chốt trọng tâm 15 tuần và mức tiên quyết Python; (3) xác nhận notebook trong course.json đã nạp S01.
 - Gợi ý cho phiên sau: góp ý không bắt buộc của reviewer — nêu các nhóm tài liệu đáng chú ý ở _ngoai-pham-vi, ghi rõ năm S01 chưa kiểm chứng, thêm cột "Cần bổ sung gì" vào bảng Độ phủ. Tiếp theo: RES-01.
+
+## 2026-12-15 — RES-01 → needs_revision
+- Đã làm: maker viết sources/research/research-brief.md (đối sánh môn tham chiếu, cập nhật LangChain v1/google-genai/MCP/OWASP 2026/Luật AI) bằng WebSearch; verify PASS (2 cảnh báo); reviewer: REVISE (reviews/RES-01.md).
+- Nguồn mới: W01–W17 (không có N..).
+- Vấn đề / việc cần giảng viên quyết: (1) NotebookLM chưa xác thực (authenticated=false, thư viện trống) — chạy `setup_auth`/`re_auth` hoặc chạy thủ công prompt trong sources/notebooklm/_CAN-CHAY-THU-CONG.md rồi lưu N..; (2) khoá API Perplexity lỗi 401 — sửa hoặc chấp nhận WebSearch làm nguồn W; (3) mức tiên quyết Python/ML, fine-tuning thật hay demo, có đưa MCP/DPO không, A3 đồ án hay thi, điền institution/author trong course.json.
+- Gợi ý cho phiên sau: sau khi có N.., maker đối chiếu lại phần Đề xuất; mở trang gốc xác minh W01, W06, W09, W11, W14, W15, W16 hoặc gắn nhãn "cần xác minh" tại câu.
