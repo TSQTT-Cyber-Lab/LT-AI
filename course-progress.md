@@ -13,3 +13,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: W01–W17 (không có N..).
 - Vấn đề / việc cần giảng viên quyết: (1) NotebookLM chưa xác thực (authenticated=false, thư viện trống) — chạy `setup_auth`/`re_auth` hoặc chạy thủ công prompt trong sources/notebooklm/_CAN-CHAY-THU-CONG.md rồi lưu N..; (2) khoá API Perplexity lỗi 401 — sửa hoặc chấp nhận WebSearch làm nguồn W; (3) mức tiên quyết Python/ML, fine-tuning thật hay demo, có đưa MCP/DPO không, A3 đồ án hay thi, điền institution/author trong course.json.
 - Gợi ý cho phiên sau: sau khi có N.., maker đối chiếu lại phần Đề xuất; mở trang gốc xác minh W01, W06, W09, W11, W14, W15, W16 hoặc gắn nhãn "cần xác minh" tại câu.
+
+## 2026-12-15 — RES-01 → needs_revision (lần 2)
+- Đã làm: thử lại NotebookLM (vẫn authenticated=false); maker mở trang gốc W01/W03/W06/W09/W11/W15/W16, gắn nhãn kiểm chứng đồng nhất cho mọi dữ kiện W, sửa nội dung W09/W11, điền bảng đối sánh; verify PASS (2 cảnh báo); reviewer lần 2: REVISE — chỉ còn blocking thiếu N.. (reviews/RES-01.md).
+- Nguồn mới: không.
+- Vấn đề / việc cần giảng viên quyết: (1) chạy `setup_auth` hoặc chạy thủ công prompt trong sources/notebooklm/_CAN-CHAY-THU-CONG.md rồi `sources.py add` các N.., hoặc chấp nhận bỏ phần N → đặt blocked; (2) sửa khoá Perplexity (401) hay chấp nhận WebSearch/WebFetch làm nguồn W; (3) các quyết định ở Khoảng trống 9 (tiên quyết, fine-tuning thật/demo, MCP/DPO, A3, institution/author); (4) W14 (Luật AI) chưa mở được (403), W02/04/05/08/13/17 chưa mở trang gốc; ghi chú W09 trong registry còn chữ "deprecated".
+- Gợi ý cho phiên sau: sau khi có N.., maker đối chiếu lại phần Đề xuất rồi chạy lại reviewer.

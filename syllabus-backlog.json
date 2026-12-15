@@ -25,9 +25,9 @@
     "output": "sources/research/research-brief.md",
     "status": "needs_revision",
     "verified": false,
-    "attempts": 1,
+    "attempts": 2,
     "artifact_url": null,
-    "notes": "[2026-12-15 14:44] Thiếu phần NotebookLM (MCP chưa xác thực; cần giảng viên chạy setup_auth hoặc prompts thủ công trong sources/notebooklm/_CAN-CHAY-THU-CONG.md); nhãn kiểm chứng nguồn W chưa đồng nhất. Xem reviews/RES-01.md"
+    "notes": "[2026-12-15 14:44] Thiếu phần NotebookLM (MCP chưa xác thực; cần giảng viên chạy setup_auth hoặc prompts thủ công trong sources/notebooklm/_CAN-CHAY-THU-CONG.md); nhãn kiểm chứng nguồn W chưa đồng nhất. Xem reviews/RES-01.md\n[2026-12-15 14:48] Vẫn thiếu nguồn N.. (NotebookLM chưa xác thực; cần giảng viên chạy thủ công hoặc chấp nhận bỏ -> blocked). Nhãn W đã đồng nhất. Xem reviews/RES-01.md"
   },
   {
     "id": "SYL-01",
