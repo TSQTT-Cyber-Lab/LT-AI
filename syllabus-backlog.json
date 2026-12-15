@@ -39,10 +39,940 @@
       "RES-01"
     ],
     "output": "curriculum/00-syllabus/de-cuong-chi-tiet.md",
-    "status": "needs_approval",
+    "status": "done",
     "verified": true,
     "attempts": 2,
     "artifact_url": null,
-    "notes": "[2026-12-15 15:16] CLO3 gán nhầm cho RAG (A3-T1, tuần 11); A2 150 phút không khớp 2 giờ TH tuần 8, cần API key mà cấm trợ lý AI\n[2026-12-15 15:19] Reviewer PASS lần 2; chờ giảng viên duyệt"
+    "notes": "[2026-12-15 15:16] CLO3 gán nhầm cho RAG (A3-T1, tuần 11); A2 150 phút không khớp 2 giờ TH tuần 8, cần API key mà cấm trợ lý AI\n[2026-12-15 15:19] Reviewer PASS lần 2; chờ giảng viên duyệt\n[2026-12-15 15:20] Giảng viên duyệt."
+  },
+  {
+    "id": "LEC-01",
+    "category": "lecture",
+    "title": "Bài giảng tuần 1: Bức tranh AI và hệ sinh thái thư viện Python cho AI (NumPy)",
+    "week": 1,
+    "clos": [
+      "CLO1",
+      "CLO2"
+    ],
+    "depends_on": [
+      "SYL-01"
+    ],
+    "output": "curriculum/01-lectures/tuan-01.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LAB-01",
+    "category": "lab",
+    "title": "Bài thực hành tuần 1: Bức tranh AI và hệ sinh thái thư viện Python cho AI (NumPy)",
+    "week": 1,
+    "clos": [
+      "CLO1",
+      "CLO2"
+    ],
+    "depends_on": [
+      "LEC-01"
+    ],
+    "output": "curriculum/02-labs/lab-01/",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "SLD-01",
+    "category": "slides",
+    "title": "Slide Canva tuần 1: Bức tranh AI và hệ sinh thái thư viện Python cho AI (NumPy)",
+    "week": 1,
+    "clos": [
+      "CLO1",
+      "CLO2"
+    ],
+    "depends_on": [
+      "LEC-01"
+    ],
+    "output": "curriculum/01-lectures/slides/tuan-01.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LEC-02",
+    "category": "lecture",
+    "title": "Bài giảng tuần 2: Pandas, trực quan hoá và Data Pipeline",
+    "week": 2,
+    "clos": [
+      "CLO2"
+    ],
+    "depends_on": [
+      "SYL-01"
+    ],
+    "output": "curriculum/01-lectures/tuan-02.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LAB-02",
+    "category": "lab",
+    "title": "Bài thực hành tuần 2: Pandas, trực quan hoá và Data Pipeline",
+    "week": 2,
+    "clos": [
+      "CLO2"
+    ],
+    "depends_on": [
+      "LEC-02"
+    ],
+    "output": "curriculum/02-labs/lab-02/",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "SLD-02",
+    "category": "slides",
+    "title": "Slide Canva tuần 2: Pandas, trực quan hoá và Data Pipeline",
+    "week": 2,
+    "clos": [
+      "CLO2"
+    ],
+    "depends_on": [
+      "LEC-02"
+    ],
+    "output": "curriculum/01-lectures/slides/tuan-02.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LEC-03",
+    "category": "lecture",
+    "title": "Bài giảng tuần 3: Machine Learning với scikit-learn và đánh giá mô hình",
+    "week": 3,
+    "clos": [
+      "CLO1",
+      "CLO2"
+    ],
+    "depends_on": [
+      "SYL-01"
+    ],
+    "output": "curriculum/01-lectures/tuan-03.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LAB-03",
+    "category": "lab",
+    "title": "Bài thực hành tuần 3: Machine Learning với scikit-learn và đánh giá mô hình",
+    "week": 3,
+    "clos": [
+      "CLO1",
+      "CLO2"
+    ],
+    "depends_on": [
+      "LEC-03"
+    ],
+    "output": "curriculum/02-labs/lab-03/",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "SLD-03",
+    "category": "slides",
+    "title": "Slide Canva tuần 3: Machine Learning với scikit-learn và đánh giá mô hình",
+    "week": 3,
+    "clos": [
+      "CLO1",
+      "CLO2"
+    ],
+    "depends_on": [
+      "LEC-03"
+    ],
+    "output": "curriculum/01-lectures/slides/tuan-03.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LEC-04",
+    "category": "lecture",
+    "title": "Bài giảng tuần 4: Mạng nơ-ron và PyTorch: tensor, autograd, CNN",
+    "week": 4,
+    "clos": [
+      "CLO1",
+      "CLO2"
+    ],
+    "depends_on": [
+      "SYL-01"
+    ],
+    "output": "curriculum/01-lectures/tuan-04.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LAB-04",
+    "category": "lab",
+    "title": "Bài thực hành tuần 4: Mạng nơ-ron và PyTorch: tensor, autograd, CNN",
+    "week": 4,
+    "clos": [
+      "CLO1",
+      "CLO2"
+    ],
+    "depends_on": [
+      "LEC-04"
+    ],
+    "output": "curriculum/02-labs/lab-04/",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "SLD-04",
+    "category": "slides",
+    "title": "Slide Canva tuần 4: Mạng nơ-ron và PyTorch: tensor, autograd, CNN",
+    "week": 4,
+    "clos": [
+      "CLO1",
+      "CLO2"
+    ],
+    "depends_on": [
+      "LEC-04"
+    ],
+    "output": "curriculum/01-lectures/slides/tuan-04.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LEC-05",
+    "category": "lecture",
+    "title": "Bài giảng tuần 5: Transformer, tokenization và embedding",
+    "week": 5,
+    "clos": [
+      "CLO1"
+    ],
+    "depends_on": [
+      "SYL-01"
+    ],
+    "output": "curriculum/01-lectures/tuan-05.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LAB-05",
+    "category": "lab",
+    "title": "Bài thực hành tuần 5: Transformer, tokenization và embedding",
+    "week": 5,
+    "clos": [
+      "CLO1"
+    ],
+    "depends_on": [
+      "LEC-05"
+    ],
+    "output": "curriculum/02-labs/lab-05/",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "SLD-05",
+    "category": "slides",
+    "title": "Slide Canva tuần 5: Transformer, tokenization và embedding",
+    "week": 5,
+    "clos": [
+      "CLO1"
+    ],
+    "depends_on": [
+      "LEC-05"
+    ],
+    "output": "curriculum/01-lectures/slides/tuan-05.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LEC-06",
+    "category": "lecture",
+    "title": "Bài giảng tuần 6: Prompt Engineering và đầu ra có cấu trúc",
+    "week": 6,
+    "clos": [
+      "CLO3"
+    ],
+    "depends_on": [
+      "SYL-01"
+    ],
+    "output": "curriculum/01-lectures/tuan-06.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LAB-06",
+    "category": "lab",
+    "title": "Bài thực hành tuần 6: Prompt Engineering và đầu ra có cấu trúc",
+    "week": 6,
+    "clos": [
+      "CLO3"
+    ],
+    "depends_on": [
+      "LEC-06"
+    ],
+    "output": "curriculum/02-labs/lab-06/",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "SLD-06",
+    "category": "slides",
+    "title": "Slide Canva tuần 6: Prompt Engineering và đầu ra có cấu trúc",
+    "week": 6,
+    "clos": [
+      "CLO3"
+    ],
+    "depends_on": [
+      "LEC-06"
+    ],
+    "output": "curriculum/01-lectures/slides/tuan-06.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LEC-07",
+    "category": "lecture",
+    "title": "Bài giảng tuần 7: Điều khiển sinh văn bản: generate() và chiến lược giải mã",
+    "week": 7,
+    "clos": [
+      "CLO3"
+    ],
+    "depends_on": [
+      "SYL-01"
+    ],
+    "output": "curriculum/01-lectures/tuan-07.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LAB-07",
+    "category": "lab",
+    "title": "Bài thực hành tuần 7: Điều khiển sinh văn bản: generate() và chiến lược giải mã",
+    "week": 7,
+    "clos": [
+      "CLO3"
+    ],
+    "depends_on": [
+      "LEC-07"
+    ],
+    "output": "curriculum/02-labs/lab-07/",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "SLD-07",
+    "category": "slides",
+    "title": "Slide Canva tuần 7: Điều khiển sinh văn bản: generate() và chiến lược giải mã",
+    "week": 7,
+    "clos": [
+      "CLO3"
+    ],
+    "depends_on": [
+      "LEC-07"
+    ],
+    "output": "curriculum/01-lectures/slides/tuan-07.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LEC-08",
+    "category": "lecture",
+    "title": "Bài giảng tuần 8: Đánh giá giữa kỳ A2 (CLO1–CLO3)",
+    "week": 8,
+    "clos": [
+      "CLO1",
+      "CLO2",
+      "CLO3"
+    ],
+    "depends_on": [
+      "SYL-01"
+    ],
+    "output": "curriculum/01-lectures/tuan-08.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "SLD-08",
+    "category": "slides",
+    "title": "Slide Canva tuần 8: Đánh giá giữa kỳ A2 (CLO1–CLO3)",
+    "week": 8,
+    "clos": [
+      "CLO1",
+      "CLO2",
+      "CLO3"
+    ],
+    "depends_on": [
+      "LEC-08"
+    ],
+    "output": "curriculum/01-lectures/slides/tuan-08.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LEC-09",
+    "category": "lecture",
+    "title": "Bài giảng tuần 9: Tinh chỉnh LLM: LoRA/QLoRA, DPO (demo) và dữ liệu chỉ dẫn",
+    "week": 9,
+    "clos": [
+      "CLO4"
+    ],
+    "depends_on": [
+      "SYL-01"
+    ],
+    "output": "curriculum/01-lectures/tuan-09.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LAB-09",
+    "category": "lab",
+    "title": "Bài thực hành tuần 9: Tinh chỉnh LLM: LoRA/QLoRA, DPO (demo) và dữ liệu chỉ dẫn",
+    "week": 9,
+    "clos": [
+      "CLO4"
+    ],
+    "depends_on": [
+      "LEC-09"
+    ],
+    "output": "curriculum/02-labs/lab-09/",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "SLD-09",
+    "category": "slides",
+    "title": "Slide Canva tuần 9: Tinh chỉnh LLM: LoRA/QLoRA, DPO (demo) và dữ liệu chỉ dẫn",
+    "week": 9,
+    "clos": [
+      "CLO4"
+    ],
+    "depends_on": [
+      "LEC-09"
+    ],
+    "output": "curriculum/01-lectures/slides/tuan-09.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LEC-10",
+    "category": "lecture",
+    "title": "Bài giảng tuần 10: LLM cục bộ, đánh đổi API - local - fine-tune và dịch vụ FastAPI",
+    "week": 10,
+    "clos": [
+      "CLO4",
+      "CLO6"
+    ],
+    "depends_on": [
+      "SYL-01"
+    ],
+    "output": "curriculum/01-lectures/tuan-10.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LAB-10",
+    "category": "lab",
+    "title": "Bài thực hành tuần 10: LLM cục bộ, đánh đổi API - local - fine-tune và dịch vụ FastAPI",
+    "week": 10,
+    "clos": [
+      "CLO4",
+      "CLO6"
+    ],
+    "depends_on": [
+      "LEC-10"
+    ],
+    "output": "curriculum/02-labs/lab-10/",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "SLD-10",
+    "category": "slides",
+    "title": "Slide Canva tuần 10: LLM cục bộ, đánh đổi API - local - fine-tune và dịch vụ FastAPI",
+    "week": 10,
+    "clos": [
+      "CLO4",
+      "CLO6"
+    ],
+    "depends_on": [
+      "LEC-10"
+    ],
+    "output": "curriculum/01-lectures/slides/tuan-10.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LEC-11",
+    "category": "lecture",
+    "title": "Bài giảng tuần 11: RAG: nạp tài liệu, chia đoạn, embedding và vector store (LangChain v1)",
+    "week": 11,
+    "clos": [
+      "CLO6"
+    ],
+    "depends_on": [
+      "SYL-01"
+    ],
+    "output": "curriculum/01-lectures/tuan-11.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LAB-11",
+    "category": "lab",
+    "title": "Bài thực hành tuần 11: RAG: nạp tài liệu, chia đoạn, embedding và vector store (LangChain v1)",
+    "week": 11,
+    "clos": [
+      "CLO6"
+    ],
+    "depends_on": [
+      "LEC-11"
+    ],
+    "output": "curriculum/02-labs/lab-11/",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "SLD-11",
+    "category": "slides",
+    "title": "Slide Canva tuần 11: RAG: nạp tài liệu, chia đoạn, embedding và vector store (LangChain v1)",
+    "week": 11,
+    "clos": [
+      "CLO6"
+    ],
+    "depends_on": [
+      "LEC-11"
+    ],
+    "output": "curriculum/01-lectures/slides/tuan-11.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LEC-12",
+    "category": "lecture",
+    "title": "Bài giảng tuần 12: Đánh giá RAG, chat memory và Gemini đa phương thức",
+    "week": 12,
+    "clos": [
+      "CLO5",
+      "CLO6"
+    ],
+    "depends_on": [
+      "SYL-01"
+    ],
+    "output": "curriculum/01-lectures/tuan-12.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LAB-12",
+    "category": "lab",
+    "title": "Bài thực hành tuần 12: Đánh giá RAG, chat memory và Gemini đa phương thức",
+    "week": 12,
+    "clos": [
+      "CLO5",
+      "CLO6"
+    ],
+    "depends_on": [
+      "LEC-12"
+    ],
+    "output": "curriculum/02-labs/lab-12/",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "SLD-12",
+    "category": "slides",
+    "title": "Slide Canva tuần 12: Đánh giá RAG, chat memory và Gemini đa phương thức",
+    "week": 12,
+    "clos": [
+      "CLO5",
+      "CLO6"
+    ],
+    "depends_on": [
+      "LEC-12"
+    ],
+    "output": "curriculum/01-lectures/slides/tuan-12.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LEC-13",
+    "category": "lecture",
+    "title": "Bài giảng tuần 13: AI Agent: Function Calling, MCP, Orchestration và Handoff",
+    "week": 13,
+    "clos": [
+      "CLO5",
+      "CLO6"
+    ],
+    "depends_on": [
+      "SYL-01"
+    ],
+    "output": "curriculum/01-lectures/tuan-13.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LAB-13",
+    "category": "lab",
+    "title": "Bài thực hành tuần 13: AI Agent: Function Calling, MCP, Orchestration và Handoff",
+    "week": 13,
+    "clos": [
+      "CLO5",
+      "CLO6"
+    ],
+    "depends_on": [
+      "LEC-13"
+    ],
+    "output": "curriculum/02-labs/lab-13/",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "SLD-13",
+    "category": "slides",
+    "title": "Slide Canva tuần 13: AI Agent: Function Calling, MCP, Orchestration và Handoff",
+    "week": 13,
+    "clos": [
+      "CLO5",
+      "CLO6"
+    ],
+    "depends_on": [
+      "LEC-13"
+    ],
+    "output": "curriculum/01-lectures/slides/tuan-13.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LEC-14",
+    "category": "lecture",
+    "title": "Bài giảng tuần 14: Guardrails, bảo mật OWASP, Docker, Evals và giám sát",
+    "week": 14,
+    "clos": [
+      "CLO5",
+      "CLO6"
+    ],
+    "depends_on": [
+      "SYL-01"
+    ],
+    "output": "curriculum/01-lectures/tuan-14.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LAB-14",
+    "category": "lab",
+    "title": "Bài thực hành tuần 14: Guardrails, bảo mật OWASP, Docker, Evals và giám sát",
+    "week": 14,
+    "clos": [
+      "CLO5",
+      "CLO6"
+    ],
+    "depends_on": [
+      "LEC-14"
+    ],
+    "output": "curriculum/02-labs/lab-14/",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "SLD-14",
+    "category": "slides",
+    "title": "Slide Canva tuần 14: Guardrails, bảo mật OWASP, Docker, Evals và giám sát",
+    "week": 14,
+    "clos": [
+      "CLO5",
+      "CLO6"
+    ],
+    "depends_on": [
+      "LEC-14"
+    ],
+    "output": "curriculum/01-lectures/slides/tuan-14.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "LEC-15",
+    "category": "lecture",
+    "title": "Bài giảng tuần 15: Đạo đức, quản trị AI, khung pháp lý và bảo vệ đồ án",
+    "week": 15,
+    "clos": [
+      "CLO5",
+      "CLO6"
+    ],
+    "depends_on": [
+      "SYL-01"
+    ],
+    "output": "curriculum/01-lectures/tuan-15.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "SLD-15",
+    "category": "slides",
+    "title": "Slide Canva tuần 15: Đạo đức, quản trị AI, khung pháp lý và bảo vệ đồ án",
+    "week": 15,
+    "clos": [
+      "CLO5",
+      "CLO6"
+    ],
+    "depends_on": [
+      "LEC-15"
+    ],
+    "output": "curriculum/01-lectures/slides/tuan-15.md",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "ASM-A1",
+    "category": "assessment",
+    "title": "Bài đánh giá A1: Đánh giá quá trình",
+    "week": null,
+    "clos": [
+      "CLO1",
+      "CLO2",
+      "CLO3",
+      "CLO4",
+      "CLO5",
+      "CLO6"
+    ],
+    "depends_on": [
+      "LEC-01",
+      "LEC-02",
+      "LEC-03",
+      "LEC-04",
+      "LEC-05",
+      "LEC-06",
+      "LEC-07",
+      "LEC-09",
+      "LEC-10",
+      "LEC-11",
+      "LEC-12",
+      "LEC-13",
+      "LEC-14"
+    ],
+    "output": "curriculum/03-assessments/A1/",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "ASM-A2",
+    "category": "assessment",
+    "title": "Bài đánh giá A2: Đánh giá giữa kỳ",
+    "week": null,
+    "clos": [
+      "CLO1",
+      "CLO2",
+      "CLO3"
+    ],
+    "depends_on": [
+      "LEC-01",
+      "LEC-02",
+      "LEC-03",
+      "LEC-04",
+      "LEC-05",
+      "LEC-06",
+      "LEC-07"
+    ],
+    "output": "curriculum/03-assessments/A2/",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "ASM-A3",
+    "category": "assessment",
+    "title": "Bài đánh giá A3: Đánh giá cuối kỳ",
+    "week": null,
+    "clos": [
+      "CLO3",
+      "CLO4",
+      "CLO5",
+      "CLO6"
+    ],
+    "depends_on": [
+      "LEC-01",
+      "LEC-02",
+      "LEC-03",
+      "LEC-04",
+      "LEC-05",
+      "LEC-06",
+      "LEC-07",
+      "LEC-08",
+      "LEC-09",
+      "LEC-10",
+      "LEC-11",
+      "LEC-12",
+      "LEC-13",
+      "LEC-14",
+      "LEC-15"
+    ],
+    "output": "curriculum/03-assessments/A3/",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
+  },
+  {
+    "id": "FIN-01",
+    "category": "final",
+    "title": "Rà soát tổng thể, ma trận đồng bộ CLO, xuất DOCX/PDF theo chuẩn trường",
+    "week": null,
+    "clos": [],
+    "depends_on": [
+      "LEC-01",
+      "LEC-02",
+      "LEC-03",
+      "LEC-04",
+      "LEC-05",
+      "LEC-06",
+      "LEC-07",
+      "LEC-08",
+      "LEC-09",
+      "LEC-10",
+      "LEC-11",
+      "LEC-12",
+      "LEC-13",
+      "LEC-14",
+      "LEC-15",
+      "ASM-A1",
+      "ASM-A2",
+      "ASM-A3"
+    ],
+    "output": "exports/",
+    "status": "todo",
+    "verified": false,
+    "attempts": 0,
+    "artifact_url": null,
+    "notes": ""
   }
 ]

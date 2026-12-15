@@ -43,3 +43,6 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: không.
 - Vấn đề / việc cần giảng viên quyết: (1) danh sách PLO thật, loại học phần, quy ước giờ tự học; (2) 1 giờ = 50 hay 60 phút (A2 phụ thuộc); (3) khoá API cho lab tuần 6, 11–14 và cấu hình phòng máy chạy ngoại tuyến; (4) hình thức/sĩ số A3 (nhóm 2–3, vấn đáp cá nhân); (5) chấp nhận cắt giảm tuần 4–5, 13, 14; (6) văn bản pháp luật AI VN (W14) chưa đối chiếu; (7) institution/author.
 - Gợi ý cho phiên sau: sau khi giảng viên chạy `python course.py approve lap-trinh-ai` (thư mục cha) sẽ sinh các hạng mục còn lại. File C:/Users/Public/syl_fix.py do maker tạo có thể xoá.
+
+## 2026-12-15 15:20 — SYL-01 → done (giảng viên duyệt)
+- 
