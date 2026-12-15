@@ -90,7 +90,7 @@
     "url": "https://ai.google.dev/gemini-api/docs/migrate",
     "md": null,
     "accessed": "2026-12-15",
-    "note": "google-generativeai deprecated; dùng google-genai với client"
+    "note": "Trang di trú khuyến nghị mạnh chuyển từ google-generativeai sang google-genai (trang không dùng từ deprecated); URL hiện chuyển sang aistudio.google.com/docs/migrate"
   },
   {
     "id": "W10",

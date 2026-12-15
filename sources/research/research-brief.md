@@ -1,8 +1,8 @@
 # Research brief — Lập trình AI (AI401)
 
 Ghi chú phương pháp:
-1. Phần NotebookLM chưa thực hiện được: MCP `notebooklm` vẫn `authenticated=false` (đã kiểm tra lại ở phiên không tương tác, không thể đăng nhập trình duyệt). Xem `sources/notebooklm/_CAN-CHAY-THU-CONG.md`. Không có mã N nào. [Cần bổ sung tài liệu: kết quả NotebookLM]
-2. Mọi nguồn W (W01–W17) được lấy qua WebSearch/WebFetch, KHÔNG phải qua Perplexity (MCP Perplexity báo lỗi 401, khoá API không hợp lệ).
+1. NotebookLM: theo quyết định của giảng viên (2026-12-15), phần NotebookLM được bỏ qua và nguồn N.. được miễn; không có mã N nào và không bịa N... Các nội dung đáng lẽ lấy từ N được trích trực tiếp từ giáo trình [S01] hoặc gắn [Cần bổ sung tài liệu: ...]. Xem mục "Quyết định của giảng viên".
+2. Mọi nguồn W (W01–W17) được lấy qua WebSearch/WebFetch, KHÔNG phải qua Perplexity; giảng viên đã chấp nhận WebSearch/WebFetch làm nguồn W (2026-12-15), giữ nguyên nhãn kiểm chứng.
 3. Quy ước nhãn tại từng dữ kiện W: **[đã mở trang gốc]** = đã dùng WebFetch đọc trang nguồn (hoặc được người phản biện xác nhận) và dữ kiện khớp; **[cần xác minh — chưa mở trang gốc]** = chỉ có đoạn trích tìm kiếm hoặc trang gốc không xác nhận được. Bài giảng không trích lại dữ kiện mang nhãn "cần xác minh" khi chưa mở trang gốc.
 4. Truy vấn không chứa thông tin cá nhân. Ngày truy cập: 2026-12-15.
 
@@ -71,27 +71,37 @@ Nên bỏ hoặc cảnh báo là lỗi thời:
 
 ## Khoảng trống
 
-1. NotebookLM chưa chạy (MCP chưa xác thực, phiên không tương tác): thiếu khung đề cương, rà soát logic và trích xuất theo chủ đề từ S01. Phần "Đề xuất" bên dưới là suy luận của maker từ S01 và W, chưa có căn cứ N. [Cần bổ sung tài liệu: kết quả NotebookLM]
-2. Perplexity MCP lỗi khoá API; nguồn W lấy qua WebSearch/WebFetch. Đã mở trang gốc cho W01, W03, W06, W09, W11, W15, W16 (cùng W07, W10, W12 do người phản biện). Chưa mở được: W14 (403), W02, W04, W05, W08, W13, W17 [cần xác minh — chưa mở trang gốc].
+1. Không có nguồn N..: giảng viên đã miễn (xem "Quyết định của giảng viên"). Khung đề cương, rà soát logic và trích xuất theo chủ đề lấy trực tiếp từ S01; phần "Đề xuất" là suy luận của maker từ S01 và W.
+2. Nguồn W lấy qua WebSearch/WebFetch (đã được giảng viên chấp nhận). Đã mở trang gốc cho W01, W03, W06, W09, W11, W15, W16 (cùng W07, W10, W12 do người phản biện). Chưa mở được: W14 (403), W02, W04, W05, W08, W13, W17 [cần xác minh — chưa mở trang gốc].
 3. Trọng số điểm chi tiết của CS329T và Berkeley chưa có; CS224N đã có (W01). [Cần bổ sung tài liệu: syllabus đầy đủ]
 4. Số giờ chính thức của khối AI trong CS2023 và việc đổi tên từ "Intelligent Systems" chưa xác nhận được; trang W06 chỉ liệt kê khối AI [W06] [cần xác minh — chưa mở trang gốc].
 5. Chưa kiểm chứng phiên bản ổn định hiện tại của bitsandbytes, FastAPI, LM Studio; ngưỡng tối thiểu transformers/trl/peft chỉ từ hướng dẫn Gemma, và trang TRL/PEFT nêu ví dụ dùng bản 1.20.0 [W15][W16] [đã mở trang gốc]. [Cần bổ sung tài liệu: bảng phiên bản]
 6. Chưa tìm được bộ dữ liệu RAG/Evals mở cụ thể và danh sách mô hình nhỏ cho 16 GB VRAM. (TRL dùng `trl-lib/Capybara` và `trl-lib/ultrafeedback_binarized` làm dữ liệu ví dụ SFT/DPO [W15] [đã mở trang gốc].) [Cần bổ sung tài liệu]
 7. Ngày hiệu lực Luật AI chỉ lấy từ đoạn trích/báo chí; trang gốc W14 trả 403; cần đối chiếu công báo [W14] [cần xác minh — chưa mở trang gốc].
 8. Mâu thuẫn: bản OWASP "2025" (đăng 11/2024) và "2026" cùng tồn tại; dùng bản 2026 nhưng ghi chú [W12] [đã mở trang gốc]. Mâu thuẫn khác: W16 từng ở `ai.google.dev`, nay chuyển sang `gemma.ai`; W09 chuyển sang `aistudio.google.com`; registry vẫn giữ URL cũ (không đổi ở hạng mục này).
-9. Giảng viên cần quyết: (a) mức tiên quyết Python và ML; (b) fine-tuning thật trên GPU hay chỉ demo; (c) có đưa MCP và DPO vào không; (d) A3 là đồ án hay thi; (e) tên đơn vị và tác giả trong `course.json` còn trống; (f) chạy NotebookLM thủ công hay chấp nhận bỏ phần N; (g) sửa khoá Perplexity hay chấp nhận WebSearch/WebFetch làm nguồn W.
+
+## Quyết định của giảng viên
+
+Các quyết định có thẩm quyền ngày 2026-12-15 (thay thế "Khoảng trống 9" trước đây):
+1. Bỏ qua NotebookLM: miễn nguồn N..; không đặt `blocked`, không tạo mã N. Nội dung cần thì trích [S01, ...] hoặc gắn [Cần bổ sung tài liệu: ...].
+2. Bỏ qua Perplexity: chấp nhận WebSearch/WebFetch làm nguồn W (có URL, ngày truy cập, giữ nhãn kiểm chứng).
+3. Không quy định mức tiên quyết Python/ML; đề cương xuất phát từ S01 (tuần đầu phải tự đủ nền tảng).
+4. Fine-tuning (LoRA/QLoRA): chỉ demo, không yêu cầu sinh viên huấn luyện thật trên GPU.
+5. Đưa MCP và DPO vào nội dung.
+6. A3 là đồ án (không phải thi).
+7. `institution` và `author` trong `course.json`: để trống, giảng viên tự điền sau.
 
 ## Đề xuất
 
-Thứ tự chủ đề 15 tuần (đề xuất để SYL-01 cân nhắc; suy luận của maker từ S01, chưa có khung NotebookLM; tuần 1–5 khá nặng, SYL-01 cần kiểm tra khả thi 30 giờ LT + 30 giờ TH):
-- Tuần 1–3: Bức tranh AI, Python/NumPy/Pandas, pipeline dữ liệu, ML có giám sát và không giám sát, đánh giá mô hình (Chương 1 của S01, nén lại) [S01].
+Thứ tự chủ đề 15 tuần (đề xuất để SYL-01 cân nhắc, nhất quán với các quyết định của giảng viên; suy luận của maker từ S01 và W; tuần 1–5 khá nặng, SYL-01 cần kiểm tra khả thi 30 giờ LT + 30 giờ TH):
+- Tuần 1–3: (không giả định tiên quyết Python/ML) Bức tranh AI, Python/NumPy/Pandas, pipeline dữ liệu, ML có giám sát và không giám sát, đánh giá mô hình (Chương 1 của S01, nén lại) [S01].
 - Tuần 4–5: Mạng nơ-ron, PyTorch cơ bản, CNN; Transformer, tokenization, embedding [S01].
 - Tuần 6: Prompt Engineering, prompt chaining, đầu ra JSON có cấu trúc [S01].
 - Tuần 7: `generate()`, decoding, temperature, top-k, top-p; ôn tập [S01].
 - Tuần 8: A2 giữa kỳ (theo `course.json`).
-- Tuần 9–10: LoRA/QLoRA với TRL/PEFT trên mẫu nhỏ; LLM cục bộ (GGUF, LM Studio) [S01][W15] [đã mở trang gốc][W16] [đã mở trang gốc].
+- Tuần 9–10: LoRA/QLoRA và DPO ở mức demo (giảng viên chạy hoặc notebook chạy sẵn, không bắt buộc GPU); LLM cục bộ (GGUF, LM Studio) [S01][W15] [đã mở trang gốc][W16] [đã mở trang gốc].
 - Tuần 11–12: RAG với LangChain v1 và Gemini `google-genai`; đánh giá RAG [S01][W07] [đã mở trang gốc][W09] [đã mở trang gốc].
-- Tuần 13: Agent, Function Calling, MCP, Handoff [S01][W10] [đã mở trang gốc].
+- Tuần 13: Agent, Function Calling, MCP (bắt buộc), Handoff [S01][W10] [đã mở trang gốc].
 - Tuần 14: Guardrails và bảo mật theo OWASP; FastAPI, Docker, Evals [S01][W12] [đã mở trang gốc].
 - Tuần 15: Đạo đức, Luật AI Việt Nam, trình bày đồ án [S01][W14] [cần xác minh — chưa mở trang gốc].
 
@@ -106,6 +116,6 @@ CLO gợi ý (động từ Bloom, mức 1–6; SYL-01 sẽ chuẩn hoá):
 Ý tưởng bài đánh giá:
 - A1 (20%): quiz cải biên từ trắc nghiệm của S01 (xáo vị trí đáp án), lab hằng tuần có test tự động, chuyên cần [S01].
 - A2 (30%, tuần 8): bài thực hành giữa kỳ gồm pipeline ML với cross-validation trên số liệu mới cộng một chuỗi prompt trích xuất JSON; cải biên từ bài thực hành và tự luận Chương 1–2 của S01 (số liệu overfitting khác 99%/62%) [S01]. A2 chỉ phủ CLO1–3 (CLO4–6 dạy sau tuần 8, đo ở A3).
-- A3 (50%): đồ án trợ lý AI doanh nghiệp (RAG + Agent + Guardrails + FastAPI/Docker + bộ Evals ít nhất 20 câu) dựa trên đồ án Chương 4 của S01, bổ sung báo cáo đánh giá và đối chiếu OWASP; phủ CLO4–6 (và CLO1–3 ở mức tích hợp) [S01][W03] [đã mở trang gốc][W12] [đã mở trang gốc]. Phương án dự phòng: thi viết kết hợp thực hành ngắn.
+- A3 (50%): đồ án trợ lý AI doanh nghiệp (RAG + Agent + Guardrails + FastAPI/Docker + bộ Evals ít nhất 20 câu) dựa trên đồ án Chương 4 của S01, bổ sung báo cáo đánh giá và đối chiếu OWASP; phủ CLO4–6 (và CLO1–3 ở mức tích hợp) [S01][W03] [đã mở trang gốc][W12] [đã mở trang gốc]. A3 là đồ án theo quyết định của giảng viên (bỏ phương án thi).
 
-Ý tưởng lab: (1) Fashion-MNIST/CIFAR-10 với CNN nhỏ [S01]; (2) so sánh ba chiến lược decoding [S01]; (3) LoRA/QLoRA 100–200 mẫu trên Colab, có phương án chạy CPU/API khi không có GPU [S01][W17] [cần xác minh — chưa mở trang gốc]; (4) RAG có trích dẫn, so sánh chunk size/overlap [S01]; (5) tấn công và phòng thủ prompt injection trên agent mẫu [W13] [cần xác minh — chưa mở trang gốc]; (6) dựng một MCP server nhỏ gọi từ agent [W10] [đã mở trang gốc].
+Ý tưởng lab: (1) Fashion-MNIST/CIFAR-10 với CNN nhỏ [S01]; (2) so sánh ba chiến lược decoding [S01]; (3) demo LoRA/QLoRA và DPO 100–200 mẫu bằng notebook chạy sẵn (sinh viên đọc, chạy lại tuỳ chọn, không đánh giá bằng huấn luyện thật) [S01][W17] [cần xác minh — chưa mở trang gốc]; (4) RAG có trích dẫn, so sánh chunk size/overlap [S01]; (5) tấn công và phòng thủ prompt injection trên agent mẫu [W13] [cần xác minh — chưa mở trang gốc]; (6) dựng một MCP server nhỏ gọi từ agent [W10] [đã mở trang gốc].

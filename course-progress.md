@@ -31,3 +31,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: không.
 - Vấn đề / việc cần giảng viên quyết: như khối trước — setup_auth + add_notebook, hoặc chạy thủ công prompt ở sources/notebooklm/_CAN-CHAY-THU-CONG.md rồi `sources.py add` N..; hoặc chấp nhận bỏ phần N → blocked.
 - Gợi ý cho phiên sau: có N.. thì chạy lại `/course-next RES-01`.
+
+## 2026-12-15 — RES-01 → done
+- Đã làm: cập nhật research-brief.md theo 7 quyết định của giảng viên (miễn N.., chấp nhận WebSearch làm nguồn W, không quy định tiên quyết, fine-tuning chỉ demo, đưa MCP và DPO vào, A3 là đồ án, institution/author điền sau); sửa ghi chú W09 trong registry; verify PASS; reviewer PASS lần 3 (reviews/RES-01.md).
+- Nguồn mới: không.
+- Vấn đề / việc cần giảng viên quyết: (1) Python cơ bản tuần 1–3 học trên lớp hay tự học trước; (2) điền institution, author trong course.json; (3) W14 (Luật AI) cần đối chiếu công báo trước khi dùng ở tuần 15; W01 chưa mở lại được lần cuối.
+- Gợi ý cho phiên sau: SYL-01 cần kiểm tra khả thi 30+30 giờ (tuần 1–5 đang nặng); chỉ trích các dữ kiện W có nhãn "đã mở trang gốc"; registry còn URL cũ của W09, W16.
