@@ -1,4 +1,5 @@
 logs/
 __pycache__/
+.pytest_cache/
 *.tmp
 .claude/settings.local.json
