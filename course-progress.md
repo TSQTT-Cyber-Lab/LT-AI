@@ -214,3 +214,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: không.
 - Vấn đề / việc cần giảng viên quyết: W17 (Colab FAQ) — (a) giữ kèm ghi "đã mở trang gốc, 2026-12-15" hoặc (b) bỏ, thay bằng [Cần bổ sung tài liệu]; W18 (NumPy absolute beginners) — (a) bổ sung vào đề cương mục 8.3 và bảng tuần 1, hoặc (b) bỏ. Chi tiết xem khối 14:15 và reviews/LEC-01.md.
 - Gợi ý cho phiên sau: giảng viên trả lời W17/W18 → sửa đề cương/bài giảng theo lựa chọn → chạy /course-next LEC-01. Nếu chọn (b) cho W17 hoặc W18, lượt sửa còn 1 lần thử trước khi blocked.
+
+## 2026-12-16 14:26 — LEC-01 → needs_revision (không đổi, chờ giảng viên)
+- Đã làm: /course-next LEC-01. Đọc backlog, course.json, 30 dòng cuối progress, reviews/LEC-01.md (VERDICT REVISE vòng 3). Git sạch trước phiên (commit d5812e6); không có quyết định mới của giảng viên về W17/W18. Không chuyển in_progress, không chạy maker/reviewer. Lượt thử giữ 2/3.
+- Nguồn mới: không.
+- Vấn đề / việc cần giảng viên quyết: (1) W17 (Colab FAQ): (a) giữ trong đề cương mục 8.3 kèm ghi đã mở trang gốc 2026-12-15, hoặc (b) bỏ các khẳng định dựa trên W17, thay bằng [Cần bổ sung tài liệu]; (2) W18 (NumPy absolute beginners): (a) bổ sung vào đề cương mục 8.3 và bảng tuần 1, hoặc (b) bỏ các khẳng định dựa trên W18. Câu hỏi phụ (3)-(5) xem khối 14:15 và reviews/LEC-01.md.
+- Gợi ý cho phiên sau: chỉ chạy lại /course-next LEC-01 sau khi giảng viên trả lời (1)-(2). Gọi lặp lại khi chưa có quyết định không tạo tiến triển.
