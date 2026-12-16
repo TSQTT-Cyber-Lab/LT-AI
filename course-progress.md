@@ -324,3 +324,10 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: không.
 - Vấn đề / việc cần giảng viên quyết: (1) Kết nối connector Canva (claude.ai) rồi chạy lại /course-next SLD-01. (2) Brand kit của trường (course.json → canva.brand_kit đang trống).
 - Gợi ý cho phiên sau: khi Canva kết nối được, chạy /course-next SLD-01 (slide-designer). Nếu muốn soạn tạm dàn ý slide dạng Markdown làm phương án dự phòng, yêu cầu riêng.
+
+## 2026-12-16 — LEC-02 → needs_revision
+- Đã làm: /course-next LEC-02. Maker (lecture-writer) viết curriculum/01-lectures/tuan-02.md; đăng ký W19, W20 (pandas chính thức). Verify PASS (0 lỗi, cảnh báo 9 mục [Cần bổ sung…]). Checker (academic-reviewer) VERDICT: REVISE, 5 blocking (reviews/LEC-02.md). Không quay lại maker trong phiên vì 2/5 blocking chờ quyết định phạm vi. Lượt thử: 1 (checker REVISE).
+- Nguồn mới: W19 (pandas 10 minutes), W20 (pandas missing data).
+- Vấn đề / việc cần giảng viên quyết: (1) Phạm vi tuần 2: đưa đủ đọc/ghi CSV, ngoại lai và chuẩn hoá vào tuần 2 (cần thêm nguồn), hay dời sang tuần 3 và sửa clo.json cùng đề cương? (2) Cho phép maker đăng ký nguồn mới (Matplotlib, Seaborn, pandas tạo cột, IQR/z-score) qua sources.py? (3) Câu hỏi 7 (rò rỉ dữ liệu) giữ tuần 2 hay chuyển tuần 3? (4) W18 (NumPy) có đưa vào đề cương và trích ở tuần 1 và 2 không? (5) Bộ dữ liệu cho LAB-02 là gì, có khớp ví dụ giả lập không?
+- Blocking còn lại (3, 4, 5 là lỗi nội dung maker có thể sửa ngay): thiếu hàm vẽ/ví dụ mục 3.4; thiếu biểu thức tạo cột mục 3.5; câu hỏi 6 dùng cột tong_khieu_nai_moi_thang không có trong Ví dụ 3.
+- Gợi ý cho phiên sau: giảng viên trả lời (1)–(5) → chạy /course-next LEC-02 (maker sửa theo reviews/LEC-02.md). Không chạy lại maker khi chưa có quyết định về (1), vì phạm vi quyết định nội dung còn lại.

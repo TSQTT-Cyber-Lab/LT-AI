@@ -172,5 +172,23 @@
     "md": null,
     "accessed": "2026-12-15",
     "note": "Đã mở trang gốc 2026-12-15 qua WebFetch; ndarray, shape/ndim/size/dtype, arange/zeros/ones/reshape, phép toán theo phần tử, aggregation theo axis, broadcasting, indexing/boolean indexing"
+  },
+  {
+    "id": "W19",
+    "type": "web",
+    "title": "pandas User Guide - 10 minutes to pandas",
+    "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
+    "md": null,
+    "accessed": "2026-12-16",
+    "note": "Đã mở trang gốc 2026-12-15 qua WebFetch; DataFrame/Series, head/tail/describe, loc/iloc, dropna/fillna/isna"
+  },
+  {
+    "id": "W20",
+    "type": "web",
+    "title": "pandas User Guide - Working with missing data",
+    "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html",
+    "md": null,
+    "accessed": "2026-12-16",
+    "note": "Đã mở trang gốc 2026-12-15 qua WebFetch; NaN/None/NaT, isna/notna, dropna, fillna, tính toán với NaN. Đếm NaN theo cột df.isna().sum() không có trong trang"
   }
 ]
