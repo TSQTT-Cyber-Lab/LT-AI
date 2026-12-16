@@ -318,3 +318,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Vấn đề / việc cần giảng viên quyết: (1) `verify.py LAB-01 --review` đang FAIL vì yêu cầu đúng dòng "VERDICT: PASS", còn checker ghi kèm chú thích. Chọn: (a) chạy lại academic-reviewer để có dòng VERDICT: PASS thuần, hoặc (b) giảng viên chấp nhận PASS có điều kiện và cho phép sửa dòng verdict. Không tự sửa verdict của checker. (2) Nhiệm vụ 3 có tính điểm không (đề cương mục 5.1 đang là tuỳ chọn). (3) Hạn nộp; làm tại lớp hay ở nhà. (4) W18 có đưa vào đề cương mục 8.3 và bài giảng tuần 1 không (LEC-01 và LAB-01 đang khác nhau). (5) Bloom của câu báo cáo 3 (đã hạ xuống Bloom 2 cho khớp CLO1). (6) Phiên bản NumPy/pytest để công bố.
 - Việc kỹ thuật còn lại: đường dẫn trong báo cáo của maker có tiền tố "/Users/D:/..." (sai, đã kiểm tra thực tế ở D:\...). Thư mục __pycache__/.pytest_cache không còn trong lab-01 khi kiểm tra.
 - Gợi ý cho phiên sau: nếu chọn (a) ở mục (1) thì chạy lại academic-reviewer cho LAB-01 rồi verify --review; nếu chọn (b) thì giảng viên sửa dòng verdict hoặc cập nhật verify.py để chấp nhận PASS có điều kiện, rồi set done.
+
+## 2026-12-16 15:00 — SLD-01 → blocked
+- Đã làm: /course-next SLD-01. Đọc backlog, course.json, 30 dòng cuối progress. LEC-01 đã done nên phụ thuộc thoả. Tìm công cụ Canva (ToolSearch, 2 lần): không có công cụ nào; Canva không nằm trong danh sách MCP lỗi nên chưa rõ là chưa cấu hình hay chưa kết nối. Theo CLAUDE.md §3, bỏ qua hạng mục slides, đặt blocked. Chưa tạo curriculum/01-lectures/slides/tuan-01.md. Không chạy maker/reviewer.
+- Nguồn mới: không.
+- Vấn đề / việc cần giảng viên quyết: (1) Kết nối connector Canva (claude.ai) rồi chạy lại /course-next SLD-01. (2) Brand kit của trường (course.json → canva.brand_kit đang trống).
+- Gợi ý cho phiên sau: khi Canva kết nối được, chạy /course-next SLD-01 (slide-designer). Nếu muốn soạn tạm dàn ý slide dạng Markdown làm phương án dự phòng, yêu cầu riêng.
