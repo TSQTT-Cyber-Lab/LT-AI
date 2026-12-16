@@ -58,3 +58,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: không.
 - Vấn đề / việc cần giảng viên quyết: (1) W17 (Colab FAQ): đưa vào đề cương mục 8.3 là "đã mở trang gốc, 2026-12-15" rồi giữ, hay bỏ các khẳng định dựa trên W17 (tuan-01.md dòng 77, 156); (2) W18 (NumPy): bổ sung vào đề cương mục 8.3 và bảng tuần 1 không; (3) thời lượng kiểm tra đầu vào Python 15 phút (bài giảng) hay 15–20 phút (đề cương); (4) công thức tích vô hướng và trung bình (mục 3.5) giữ kèm nguồn toán hay bỏ; (5) thời điểm lập LAB-01 (bài giảng đang tham chiếu LAB-01).
 - Gợi ý cho phiên sau: sau khi giảng viên trả lời (1)–(2), sửa đề cương mục 8.3 hoặc bài giảng, rồi chạy /course-next LEC-01. Reviewer không chạy được Bash trong phiên phản biện nên verify phải chạy ở phiên chính.
+
+## 2026-12-16 — LEC-01 → needs_revision (chưa đổi, chờ giảng viên)
+- Đã làm: kiểm tra lại trạng thái; verify.py LEC-01 PASS (0 lỗi, 0 cảnh báo). Không chạy maker vì 2 blocking (W17, W18) cần quyết định của giảng viên, chưa có trả lời trong phiên này.
+- Nguồn mới: không.
+- Vấn đề / việc cần giảng viên quyết: như khối trên và reviews/LEC-01.md (blocking 1: giữ hay bỏ W17; blocking 2: đưa W18 vào đề cương mục 8.3 và bảng tuần 1 hay bỏ; góp ý: thời lượng kiểm tra đầu vào 15 hay 15–20 phút; công thức mục 3.5 có nguồn toán hay bỏ; thời điểm lập LAB-01).
+- Gợi ý cho phiên sau: khi giảng viên trả lời, sửa đề cương hoặc bài giảng theo lựa chọn, rồi chạy /course-next LEC-01.
