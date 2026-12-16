@@ -116,9 +116,9 @@
     "output": "curriculum/01-lectures/tuan-02.md",
     "status": "needs_revision",
     "verified": false,
-    "attempts": 1,
+    "attempts": 2,
     "artifact_url": null,
-    "notes": "[2026-12-16 15:12] Checker REVISE: 5 blocking — (1) thiếu nội dung đọc/ghi dữ liệu (read_csv, to_csv) dù clo.json có; (2) mục 3.3 thiếu nội dung ngoại lai và chuẩn hoá; (3) mục 3.4 thiếu hàm vẽ/ví dụ (lab yêu cầu ≥2 biểu đồ); (4) mục 3.5 thiếu biểu thức tạo cột đặc trưng; (5) câu hỏi 6 gọi cột tong_khieu_nai_moi_thang không tồn tại trong Ví dụ 3. Chờ giảng viên quyết phạm vi tuần 2 (xem reviews/LEC-02.md)"
+    "notes": "[2026-12-16 15:12] Checker REVISE: 5 blocking — (1) thiếu nội dung đọc/ghi dữ liệu (read_csv, to_csv) dù clo.json có; (2) mục 3.3 thiếu nội dung ngoại lai và chuẩn hoá; (3) mục 3.4 thiếu hàm vẽ/ví dụ (lab yêu cầu ≥2 biểu đồ); (4) mục 3.5 thiếu biểu thức tạo cột đặc trưng; (5) câu hỏi 6 gọi cột tong_khieu_nai_moi_thang không tồn tại trong Ví dụ 3. Chờ giảng viên quyết phạm vi tuần 2 (xem reviews/LEC-02.md)\n[2026-12-16 15:13] Phiên /course-next: maker sửa blocking 3-5 theo reviews/LEC-02.md; phạm vi (1)-(5) chờ giảng viên\n[2026-12-16 15:17] Checker vòng 2 REVISE, 4 blocking: (1) đọc/ghi CSV và (2) ngoại lai/chuẩn hoá chờ giảng viên quyết phạm vi; (3) EDA thiếu biểu đồ phân phối/tương quan, Seaborn chưa có; (4) câu 7 mục 7 Bloom 2 nhưng động từ 'đánh giá' (Bloom 5), nội dung rò rỉ dữ liệu thuộc tuần 3. Xem reviews/LEC-02.md"
   },
   {
     "id": "LAB-02",

@@ -82,14 +82,37 @@ flowchart LR
 ```
 
 ### 3.4 EDA và trực quan hoá
-EDA (phân tích dữ liệu khám phá) khảo sát phân phối từng biến, tương quan giữa các thuộc tính và rút ra nhận định qua biểu đồ [S01, Module 1.2]. Giáo trình nêu Matplotlib và Seaborn cho việc này [S01, Module 1.2]. Các hàm vẽ cụ thể và ví dụ biểu đồ cần tài liệu chính thức.
+EDA (phân tích dữ liệu khám phá) khảo sát phân phối từng biến, tương quan giữa các thuộc tính và rút ra nhận định qua biểu đồ [S01, Module 1.2]. Giáo trình nêu Matplotlib và Seaborn cho việc này [S01, Module 1.2].
 
-[Cần bổ sung tài liệu: trang chính thức Matplotlib và Seaborn cho biểu đồ phân phối, biểu đồ tương quan]
+Trang "Plotting" của pandas minh hoạ cách vẽ trực tiếp từ `DataFrame` bằng `df.plot()`, và dùng `plt.legend(loc='best')` để đặt chú giải [W19, mục "Plotting"]. Mỗi cột của bảng thành một đường, trục hoành là chỉ số dòng:
+
+```python
+import matplotlib.pyplot as plt
+
+df[["diem_toan", "gio_hoc"]].plot()   # mỗi cột là một đường, trục hoành là chỉ số dòng
+plt.legend(loc="best")                 # đặt chú giải ở vị trí tốt nhất
+plt.show()                             # hiển thị hình
+```
+
+Ví dụ: với bảng `df` ở mục 3.1, đoạn trên vẽ hai đường (điểm toán và giờ học) theo các dòng 0 đến 5. Biểu đồ này cho thấy vị trí các ô thiếu trước khi làm sạch; so sánh phân phối sau khi làm sạch là bước tiếp theo của EDA.
+
+Biểu đồ phân phối một biến (histogram) và boxplot không có trong trang đã mở, nên chưa có ví dụ có nguồn:
+
+[Cần bổ sung tài liệu: trang chính thức Matplotlib hoặc pandas cho histogram và boxplot của một cột, và heatmap tương quan giữa các cột số]
 
 ### 3.5 Feature Engineering
-Feature Engineering là biến đổi dữ liệu thô thành đặc trưng đầu vào giàu thông tin hơn, và giáo trình nhấn mạnh việc này cải thiện trực tiếp chất lượng học của mô hình [S01, Module 1.2]. Với bảng pandas, đặc trưng mới thường là cột được tính từ các cột có sẵn, ví dụ tỉ lệ hoặc tích của hai cột. Cú pháp tạo cột mới bằng biểu thức giữa các cột cần trích từ tài liệu chính thức của pandas.
+Feature Engineering là biến đổi dữ liệu thô thành đặc trưng đầu vào giàu thông tin hơn, và giáo trình nhấn mạnh việc này cải thiện trực tiếp chất lượng học của mô hình [S01, Module 1.2]. Với bảng pandas, đặc trưng mới thường là cột được tính từ các cột có sẵn, ví dụ tỉ lệ hoặc tích của hai cột.
 
-[Cần bổ sung tài liệu: trang chính thức pandas về tạo cột mới bằng biểu thức giữa các cột]
+Trang "Setting" của pandas minh hoạ việc gán cột mới bằng `df["F"] = s1`: vế trái là tên cột mới đặt trong dấu ngoặc vuông, vế phải là một `Series` có cùng số dòng với bảng [W19, mục "Setting"]. Ghép hai ý này cho cột đặc trưng tính từ cột có sẵn, với `df["ten_cot"]` là `Series` của cột, và `/`, `*` là phép toán theo từng dòng:
+
+```python
+df["khieu_nai_moi_thang"] = df["so_khieu_nai"] / df["so_thang"]   # tỉ lệ: cột tử chia cột mẫu, theo từng dòng
+df["tong_chi_tieu"] = df["phi_thang"] * df["so_thang"]            # tích: hai cột nhân theo từng dòng
+```
+
+Trong đó: `df["so_khieu_nai"]` là `Series` chứa số khiếu nại của mọi dòng; dấu `/` chia từng phần tử của hai `Series` cùng chỉ số dòng; vế trái tạo cột mới `khieu_nai_moi_thang`. Ý tưởng phép toán theo phần tử đã học ở Tuần 1 trên NumPy. Trang "Operations" của pandas cũng minh hoạ phép toán giữa `DataFrame` và `Series` bằng `df.sub(s, axis="index")` [W19, mục "Operations"], nhưng ví dụ chia hoặc nhân giữa hai cột cụ thể chưa có trong trang đã mở:
+
+[Cần bổ sung tài liệu: trang chính thức pandas về phép chia và nhân theo phần tử giữa hai cột Series]
 
 Yêu cầu của lab là mỗi đặc trưng phải có cơ sở nghiệp vụ và phải chứng minh được tác động đến mô hình, phần này ở Tuần 3 [S01, Chương 1, Bài thực hành].
 
@@ -141,7 +164,7 @@ Yêu cầu của lab là mỗi đặc trưng phải có cơ sở nghiệp vụ v
 - Giá trị thiếu là `NaN` (kiểu NumPy), `NaT` (ngày giờ) hoặc `NA`; đếm bằng `isna().sum()`; xử lý bằng `dropna()` hoặc `fillna()`, và phải chọn theo lý do [W20].
 - Thống kê của pandas bỏ qua NaN mặc định, khác NumPy; cần ghi nhớ khi chuyển đổi giữa hai thư viện [W20].
 - Data pipeline gồm làm sạch, EDA, và tạo đặc trưng; mỗi bước phải có lý do và kết quả kiểm tra được [S01, Module 1.2].
-- Quy tắc ngoại lai, công thức chuẩn hoá và cú pháp vẽ biểu đồ cần nguồn bổ sung trước khi đưa vào đánh giá.
+- Quy tắc ngoại lai, công thức chuẩn hoá, biểu đồ phân phối và boxplot, và phép chia/nhân theo phần tử giữa hai cột cần nguồn bổ sung trước khi đưa vào đánh giá. Gán cột mới và vẽ `df.plot()` đã có nguồn [W19].
 
 ## 7. Câu hỏi ôn tập
 1. Cho `df` có cột `x = [1, NaN, 3]`. Viết lệnh đếm số giá trị thiếu, và giải thích vì sao `df["x"].mean()` cho kết quả 2,0 chứ không phải 4/3. *(CLO2 · Bloom 2)*
@@ -149,7 +172,7 @@ Yêu cầu của lab là mỗi đặc trưng phải có cơ sở nghiệp vụ v
 3. Với bảng `df` ở Ví dụ 1, viết lệnh điền `gio_hoc` bằng giá trị trung bình của cột đó và kiểm tra bằng `isna().sum()`. *(CLO2 · Bloom 3)*
 4. Trong Ví dụ 2, hãy viết `fillna` theo dict để điền đồng thời `diem_toan` bằng 6,5 và `gio_hoc` bằng trung bình của cột. Kết quả có còn giá trị thiếu không? *(CLO2 · Bloom 3)*
 5. Một cột có 10 000 dòng, trong đó 3 000 dòng là `NaN`. Bạn sẽ chọn `dropna()` hay `fillna()`? Nêu hai lý do dựa trên tỉ lệ dữ liệu bị mất và ý nghĩa của cột. *(CLO2 · Bloom 3)*
-6. Viết đoạn code tạo đặc trưng `tong_khieu_nai_moi_thang` cho bảng churn ở Ví dụ 3, xử lý trường hợp `so_thang = 0` bằng cách thay thế bằng 0 hoặc loại dòng. Giải thích lựa chọn của bạn. *(CLO2 · Bloom 3)*
+6. Viết đoạn code tạo đặc trưng `khieu_nai_moi_thang` cho bảng churn ở Ví dụ 3, xử lý trường hợp `so_thang = 0` bằng cách thay thế bằng 0 hoặc loại dòng. Giải thích lựa chọn của bạn. *(CLO2 · Bloom 3)*
 7. Một nhóm lập luận: "Điền trung bình trên toàn bộ dữ liệu trước khi chia tập train/test là an toàn vì trung bình không lộ nhãn." Hãy đánh giá lập luận này. *(CLO2 · Bloom 2)* [Cần bổ sung tài liệu: nguồn về rò rỉ dữ liệu khi điền khuyết trước khi chia tập]
 
 ## 8. Tài liệu tham khảo
