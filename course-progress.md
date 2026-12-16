@@ -64,3 +64,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: không.
 - Vấn đề / việc cần giảng viên quyết: như khối trên và reviews/LEC-01.md (blocking 1: giữ hay bỏ W17; blocking 2: đưa W18 vào đề cương mục 8.3 và bảng tuần 1 hay bỏ; góp ý: thời lượng kiểm tra đầu vào 15 hay 15–20 phút; công thức mục 3.5 có nguồn toán hay bỏ; thời điểm lập LAB-01).
 - Gợi ý cho phiên sau: khi giảng viên trả lời, sửa đề cương hoặc bài giảng theo lựa chọn, rồi chạy /course-next LEC-01.
+
+## 2026-12-16 13:52 — LEC-01 → needs_revision (chưa đổi, vẫn chờ giảng viên)
+- Đã làm: /course-next LEC-01 (lần 5). Kiểm tra lại: verify.py LEC-01 PASS (0 lỗi, 0 cảnh báo, 53 trích dẫn). Reviewer vòng 3 (reviews/LEC-01.md) vẫn REVISE với 2 blocking đều cần quyết định của giảng viên. Không chạy maker, không đặt lại trạng thái (lượt thử vẫn là 2/3), vì chưa có quyết định nào mới.
+- Nguồn mới: không.
+- Vấn đề / việc cần giảng viên quyết: (1) W17 (Colab FAQ): đưa vào đề cương mục 8.3 là "đã mở trang gốc, 2026-12-15" rồi giữ các khẳng định, hay bỏ và thay bằng [Cần bổ sung tài liệu]; (2) W18 (NumPy): bổ sung vào đề cương mục 8.3 và bảng tuần 1 không, hay bỏ; (3) thời lượng kiểm tra đầu vào Python: 15 phút hay 15–20 phút; (4) công thức tích vô hướng/trung bình (mục 3.5): giữ kèm nguồn toán hay bỏ; (5) LAB-01 lập trước buổi học nào (buổi TH tuần 1 phụ thuộc lab này).
+- Gợi ý cho phiên sau: khi giảng viên trả lời (1)–(2), sửa đề cương mục 8.3 (hoặc bài giảng) theo lựa chọn, rồi chạy /course-next LEC-01 để maker sửa và reviewer chạy lại. Nếu giảng viên chọn (1)(b) hoặc (2)(b), lượt sửa cuối còn 1 lần thử trước khi bị blocked.
