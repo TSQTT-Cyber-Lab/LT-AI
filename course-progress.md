@@ -2,6 +2,12 @@
 
 Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG LT AI`
 
+## 2026-12-16 14:19 — LEC-01 → needs_revision (không đổi, chờ giảng viên)
+- Đã làm: /course-next LEC-01. Đọc backlog, course.json, 30 dòng cuối progress, reviews/LEC-01.md (VERDICT REVISE vòng 3). Git sạch trước phiên; commit cuối 895d6b2 (14:17), không có quyết định mới của giảng viên về W17/W18. Không chạy maker/reviewer vì 2 blocking (W17, W18) cần giảng viên quyết. Trạng thái và số lần thử (2/3) giữ nguyên.
+- Nguồn mới: không.
+- Vấn đề / việc cần giảng viên quyết: (1) W17 (Colab FAQ) là căn cứ trái quy định đề cương mục 8.3: (a) đưa W17 vào đề cương là "đã mở trang gốc, 2026-12-15" rồi giữ, hoặc (b) bỏ các khẳng định dựa trên W17, thay bằng [Cần bổ sung tài liệu]; (2) W18 (NumPy absolute beginners) chưa có trong đề cương mục 8.3 và bảng tuần 1: (a) bổ sung, hoặc (b) bỏ các khẳng định dựa trên W18. Câu hỏi phụ: (3) thời lượng kiểm tra đầu vào Python 15 phút hay 15–20 phút; (4) công thức mục 3.5 giữ kèm nguồn toán hay bỏ; (5) LAB-01 lập trước buổi học nào.
+- Gợi ý cho phiên sau: giảng viên trả lời (1)–(2) → sửa đề cương mục 8.3 / bài giảng theo lựa chọn → chạy /course-next LEC-01. Chạy lại khi chưa có quyết định chỉ tạo thêm commit trùng lặp.
+
 ## 2026-12-15 — SRC-01 → done
 - Đã làm: kiểm kê refs-focus (1 nguồn S01), viết sources/source-analysis.md; verify PASS; reviewer PASS (reviews/SRC-01.md).
 - Nguồn mới: không (registry chỉ có S01).
