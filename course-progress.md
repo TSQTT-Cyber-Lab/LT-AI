@@ -360,3 +360,10 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Lý do dừng: blocking 1 (đọc/ghi CSV) và blocking 2 (ngoại lai/chuẩn hoá, mục 3.3) cần quyết định phạm vi. Nếu chạy lượt thử cuối khi chưa có quyết định, checker gần như chắc chắn REVISE và hạng mục sẽ chuyển sang blocked (CLAUDE.md §2).
 - Vấn đề / việc cần giảng viên quyết: vẫn là câu 1–6 trong reviews/LEC-02.md (phạm vi tuần 2; cho phép đăng ký nguồn EDA/ngoại lai/chuẩn hoá; câu 7 rò rỉ dữ liệu chuyển tuần 3 hay giữ Bloom 5; bộ dữ liệu cho LAB-02; xác nhận bỏ NumPy khỏi tuần 2; cho phép sửa đề cương mục 5 và thống nhất ngày truy cập W19/W20).
 - Gợi ý cho phiên sau: giảng viên trả lời 1–6, rồi chạy /course-next LEC-02. Lượt thử còn lại: 1 (attempts=2/3). Nếu chọn dời phạm vi sang tuần 3, sửa clo.json và đề cương trước khi maker chạy.
+
+## 2026-12-16 15:23 — LEC-02 → needs_revision (chờ giảng viên, không chạy maker)
+- Đã làm: /course-next LEC-02. Đọc backlog (needs_revision, attempts=2), course.json, 30 dòng cuối progress. Chưa có trả lời mới của giảng viên trong progress. Không set in_progress, không gọi maker, không tăng lượt thử.
+- Nguồn mới: không.
+- Lý do dừng: blocking (1) phạm vi đọc/ghi CSV và (2) ngoại lai/chuẩn hoá cần quyết định phạm vi; nếu chạy lượt cuối khi chưa có quyết định, checker gần như chắc chắn REVISE và hạng mục chuyển sang blocked (CLAUDE.md §2).
+- Vấn đề / việc cần giảng viên quyết: câu 1–6 trong reviews/LEC-02.md (phạm vi tuần 2; cho phép đăng ký nguồn EDA/ngoại lai/chuẩn hoá; câu 7 rò rỉ dữ liệu chuyển tuần 3 hay giữ Bloom 5; bộ dữ liệu LAB-02; xác nhận bỏ NumPy khỏi tuần 2; cho phép sửa đề cương mục 5 và thống nhất ngày truy cập W19/W20).
+- Gợi ý cho phiên sau: giảng viên trả lời 1–6, rồi chạy /course-next LEC-02. Lượt thử còn lại: 1 (attempts=2/3). Nếu chọn dời phạm vi sang tuần 3, sửa clo.json và đề cương trước khi maker chạy.
