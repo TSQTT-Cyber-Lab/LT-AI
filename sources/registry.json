@@ -163,5 +163,14 @@
     "md": null,
     "accessed": "2026-12-15",
     "note": "Google không công bố hạn mức GPU miễn phí; loại GPU thay đổi theo thời gian"
+  },
+  {
+    "id": "W18",
+    "type": "web",
+    "title": "NumPy: the absolute basics for beginners (NumPy Manual)",
+    "url": "https://numpy.org/doc/stable/user/absolute_beginners.html",
+    "md": null,
+    "accessed": "2026-12-15",
+    "note": "Đã mở trang gốc 2026-12-15 qua WebFetch; ndarray, shape/ndim/size/dtype, arange/zeros/ones/reshape, phép toán theo phần tử, aggregation theo axis, broadcasting, indexing/boolean indexing"
   }
 ]

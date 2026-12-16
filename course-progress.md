@@ -46,3 +46,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 
 ## 2026-12-15 15:20 — SYL-01 → done (giảng viên duyệt)
 - 
+
+## 2026-12-16 13:50 — LEC-01 → needs_revision
+- Đã làm: maker viết curriculum/01-lectures/tuan-01.md (verify PASS). Reviewer vòng 1 REVISE (5 blocking) → maker sửa lần 1 (verify PASS, 0 lỗi, 0 cảnh báo) → reviewer vòng 2 REVISE (3 blocking). Đã dùng hết lượt sửa trong phiên này.
+- Nguồn mới: không. W17 (Colab FAQ) và W18 (NumPy) đã có trong registry; bài giảng đang dựa vào cả hai.
+- Vấn đề / việc cần giảng viên quyết: (1) W17: đề cương mục 8.3 ghi "chưa xác minh, không dùng làm căn cứ" nhưng bài giảng vẫn dựa vào W17 (mục 3.4, 6): giữ và cập nhật đề cương, hay bỏ? (2) W18: đưa vào đề cương mục 8.3 và bảng tuần 1 không? (3) Thời lượng kiểm tra đầu vào Python: 15 phút (bài giảng) hay 15–20 phút (đề cương)? (4) Công thức tích vô hướng và trung bình cộng (mục 3.5): giữ kèm nguồn toán hay bỏ? Reviewer vòng 2 không chạy được verify (bị từ chối quyền trong phiên reviewer); verify đã chạy lại trong phiên chính: PASS.
+- Gợi ý cho phiên sau: giảng viên trả lời 4 câu trên → nếu giữ W17/W18 thì sửa đề cương mục 8.3 trước, rồi chạy `/course-next LEC-01` (maker sửa mục 3.4, 3.5, 6; sau đó reviewer).

@@ -58,11 +58,11 @@
       "SYL-01"
     ],
     "output": "curriculum/01-lectures/tuan-01.md",
-    "status": "todo",
+    "status": "needs_revision",
     "verified": false,
-    "attempts": 0,
+    "attempts": 1,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-16 13:35] Bắt đầu phiên /course-next LEC-01\n[2026-12-16 13:37] Maker xong, chờ academic-reviewer\n[2026-12-16 13:40] Reviewer REVISE lần 1: 5 blocking (xem reviews/LEC-01.md)\n[2026-12-16 13:42] Maker sửa lần 2 xong, reviewer chạy lại\n[2026-12-16 13:45] Reviewer vòng 2 REVISE: 3 blocking (W17 chưa được đề cương chấp nhận; sửa nhãn mục 'The Basics'/'Using Colab'; W18 chưa có trong đề cương 8.3). Chờ giảng viên quyết W17/W18."
   },
   {
     "id": "LAB-01",
