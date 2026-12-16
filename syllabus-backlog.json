@@ -58,11 +58,11 @@
       "SYL-01"
     ],
     "output": "curriculum/01-lectures/tuan-01.md",
-    "status": "needs_revision",
-    "verified": false,
-    "attempts": 2,
+    "status": "done",
+    "verified": true,
+    "attempts": 3,
     "artifact_url": null,
-    "notes": "[2026-12-16 13:35] Bắt đầu phiên /course-next LEC-01\n[2026-12-16 13:37] Maker xong, chờ academic-reviewer\n[2026-12-16 13:40] Reviewer REVISE lần 1: 5 blocking (xem reviews/LEC-01.md)\n[2026-12-16 13:42] Maker sửa lần 2 xong, reviewer chạy lại\n[2026-12-16 13:45] Reviewer vòng 2 REVISE: 3 blocking (W17 chưa được đề cương chấp nhận; sửa nhãn mục 'The Basics'/'Using Colab'; W18 chưa có trong đề cương 8.3). Chờ giảng viên quyết W17/W18.\n[2026-12-16 13:46] [2026-12-16 13:46] Phiên /course-next LEC-01 (lần 3): maker sửa phần không cần quyết định (B2 + góp ý 1,2,3,6,7); B1/B3 chờ giảng viên\n[2026-12-16 13:47] Maker sửa xong (B2 + góp ý 1,2,3,6,7); verify PASS; chờ reviewer vòng 3\n[2026-12-16 13:49] Reviewer vòng 3 REVISE: 2 blocking chờ giảng viên (W17 là căn cứ vs đề cương 8.3; W18 chưa có trong đề cương). verify PASS.\n[2026-12-16 13:50] Phien /course-next LEC-01 lan 4: chua co quyet dinh cua giang vien ve W17/W18, khong chay maker; dung cho giang vien\n[2026-12-16 14:38] Phiên không đổi: chưa có quyết định giảng viên về W17/W18\n[2026-12-16 14:40] Phiên /course-next LEC-01: chưa có quyết định giảng viên W17/W18, không chạy maker"
+    "notes": "[2026-12-16 13:35] Bắt đầu phiên /course-next LEC-01\n[2026-12-16 13:37] Maker xong, chờ academic-reviewer\n[2026-12-16 13:40] Reviewer REVISE lần 1: 5 blocking (xem reviews/LEC-01.md)\n[2026-12-16 13:42] Maker sửa lần 2 xong, reviewer chạy lại\n[2026-12-16 13:45] Reviewer vòng 2 REVISE: 3 blocking (W17 chưa được đề cương chấp nhận; sửa nhãn mục 'The Basics'/'Using Colab'; W18 chưa có trong đề cương 8.3). Chờ giảng viên quyết W17/W18.\n[2026-12-16 13:46] [2026-12-16 13:46] Phiên /course-next LEC-01 (lần 3): maker sửa phần không cần quyết định (B2 + góp ý 1,2,3,6,7); B1/B3 chờ giảng viên\n[2026-12-16 13:47] Maker sửa xong (B2 + góp ý 1,2,3,6,7); verify PASS; chờ reviewer vòng 3\n[2026-12-16 13:49] Reviewer vòng 3 REVISE: 2 blocking chờ giảng viên (W17 là căn cứ vs đề cương 8.3; W18 chưa có trong đề cương). verify PASS.\n[2026-12-16 13:50] Phien /course-next LEC-01 lan 4: chua co quyet dinh cua giang vien ve W17/W18, khong chay maker; dung cho giang vien\n[2026-12-16 14:38] Phiên không đổi: chưa có quyết định giảng viên về W17/W18\n[2026-12-16 14:40] Phiên /course-next LEC-01: chưa có quyết định giảng viên W17/W18, không chạy maker\n[2026-12-16 14:51] [2026-12-16 14:51] Phiên /course-next LEC-01: giảng viên đã sửa W17 (đề cương 8.3 chấp nhận) và bỏ W18 khỏi bài giảng (chưa commit). Gọi maker sửa nốt góp ý không-blocking.\n[2026-12-16 14:52] Maker sửa góp ý không-blocking xong; verify PASS; chờ academic-reviewer vòng 4\n[2026-12-16 14:54] Reviewer vòng 4 PASS; verify --review exit 0 (còn 12 [Cần bổ sung] theo quyết định giảng viên)"
   },
   {
     "id": "LAB-01",

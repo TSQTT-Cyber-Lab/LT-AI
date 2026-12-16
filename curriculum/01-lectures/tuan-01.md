@@ -4,7 +4,7 @@ week: 1
 title: "Bài giảng tuần 1: Bức tranh AI và hệ sinh thái thư viện Python cho AI (NumPy)"
 clos: [CLO1, CLO2]
 duration: "LT 2 giờ (100 phút) + TH 2 giờ (100 phút), quy ước 1 giờ = 1 tiết 50 phút"
-sources: [S01, W17, W18]
+sources: [S01, W17]
 ---
 
 # Tuần 1 — Bức tranh AI và hệ sinh thái thư viện Python cho AI (NumPy)
@@ -20,7 +20,7 @@ Sau buổi học, sinh viên có thể:
 - Thực hiện aggregation (tổng hợp theo trục, `axis`) và lọc dữ liệu bằng điều kiện trên mảng hai chiều — *CLO2, Bloom 3*
 
 ## 2. Kiến thức tiên quyết
-- Python cơ bản: biến, kiểu dữ liệu, list, vòng lặp `for`, hàm. Tuần 1 không dạy lại Python từ đầu (theo đề cương học phần, tuần 1); sinh viên chưa đạt bài kiểm tra đầu vào cần tự học Python bổ sung, quy định ở mục 9.
+- Python cơ bản: biến, kiểu dữ liệu, list, vòng lặp `for`, hàm. Tuần 1 không dạy lại Python từ đầu (theo đề cương học phần, tuần 1); sinh viên chưa đạt bài kiểm tra đầu vào cần tự học Python bổ sung, xem buổi thực hành, mục 9.
 - Vector và ma trận ở mức trực giác: vector là dãy số, ma trận là bảng số hai chiều [S01, Module 1.2]. Chứng minh toán không nằm trong tuần này.
 
 ## 3. Nội dung
@@ -77,9 +77,9 @@ Phần lớn ứng dụng hiện nay thuộc nhóm **AI hẹp (Narrow AI)**: đ�
 Notebook Jupyter (`.ipynb`) là định dạng nộp bài của học phần [S01, Chương 1 — Bài thực hành]. Google Colab là dịch vụ Jupyter Notebook chạy trên đám mây, không cần cài đặt [W17, mục "The Basics"]; mã chạy trên máy ảo riêng của tài khoản [W17, mục "Using Colab"]. Về giới hạn, FAQ nêu notebook thường chạy tối đa 12 giờ và sẽ hết thời gian chờ khi không hoạt động [W17, mục "Resource Limits"]; Google không công bố hạn mức GPU, và loại GPU có sẵn thay đổi theo thời gian [W17, mục "Resource Limits"]. Tuần này chỉ dùng CPU.
 
 ### 3.5 NumPy: mảng, vector và ma trận
-NumPy cung cấp kiểu mảng nhiều chiều `ndarray`, tính toán hiệu năng cao trên mảng [S01, Module 1.2]. Đặc điểm: các phần tử cùng kiểu, kích thước cố định, hình dạng dạng chữ nhật [W18, mục "What is an “array”?"].
+NumPy cung cấp kiểu mảng nhiều chiều `ndarray`, tính toán hiệu năng cao trên mảng [S01, Module 1.2]. Đặc điểm: các phần tử cùng kiểu, kích thước cố định, hình dạng dạng chữ nhật [Cần bổ sung tài liệu: nguồn cho khẳng định này].
 
-Thuộc tính cần nhớ [W18, mục "Array attributes"]:
+Thuộc tính cần nhớ [Cần bổ sung tài liệu: nguồn cho khẳng định này]:
 - `ndim`: số chiều (trục).
 - `shape`: tuple số phần tử theo từng chiều.
 - `size`: tổng số phần tử.
@@ -101,7 +101,7 @@ $$
 
 Trong đó: $\bar{x}$ là trung bình; $n$ là số phần tử; $x_i$ là phần tử thứ $i$. Trong NumPy, hàm `mean()` thực hiện đúng công thức này.
 
-**Vectorization (phép toán theo phần tử):** các phép `+`, `-`, `*`, `/` áp dụng cho từng phần tử [W18, mục "Basic array operations"]. Nhận định sư phạm của giảng viên (không phải khẳng định từ W18): với biểu thức như `2*x+1`, người học nên viết trực tiếp trên mảng thay vì lặp qua từng phần tử. **Broadcasting:** NumPy tự mở rộng mảng nhỏ hơn khi các chiều tương thích (bằng nhau hoặc bằng 1); nếu không, báo `ValueError` [W18, mục "Broadcasting"]. **Aggregation theo axis:** `axis=0` tính theo cột, `axis=1` tính theo hàng; không truyền `axis` thì tính trên toàn mảng [W18, mục "Basic array operations"]. **Boolean indexing:** chọn phần tử theo điều kiện, ví dụ `a[a < 5]` [W18, mục "Indexing and slicing"].
+**Vectorization (phép toán theo phần tử):** các phép `+`, `-`, `*`, `/` áp dụng cho từng phần tử [Cần bổ sung tài liệu: nguồn cho khẳng định này]. Nhận định sư phạm của giảng viên: với biểu thức như `2*x+1`, người học nên viết trực tiếp trên mảng thay vì lặp qua từng phần tử. **Broadcasting:** NumPy tự mở rộng mảng nhỏ hơn khi các chiều tương thích (bằng nhau hoặc bằng 1); nếu không, báo `ValueError` [Cần bổ sung tài liệu: nguồn cho khẳng định này]. **Aggregation theo axis:** `axis=0` tính theo cột, `axis=1` tính theo hàng; không truyền `axis` thì tính trên toàn mảng [Cần bổ sung tài liệu: nguồn cho khẳng định này]. **Boolean indexing:** chọn phần tử theo điều kiện, ví dụ `a[a < 5]` [Cần bổ sung tài liệu: nguồn cho khẳng định này].
 
 ## 4. Ví dụ minh hoạ
 
@@ -123,7 +123,7 @@ Trong đó: $\bar{x}$ là trung bình; $n$ là số phần tử; $x_i$ là phầ
 - Bước 2: `+ 1` cộng 1 vào từng phần tử: `[3, 5, 7, 9]`.
 - Bước 3: kết quả là `array([3, 5, 7, 9])`.
 
-**Mở rộng:** cộng một vector độ dài 3 vào ma trận `M = np.array([[1, 2, 3], [4, 5, 6]])` (shape (2, 3)): `M + np.array([10, 20, 30])` cho `[[11, 22, 33], [14, 25, 36]]`. Vector (3,) được mở rộng theo hàng, khớp chiều cuối [W18, mục "Broadcasting"].
+**Mở rộng:** cộng một vector độ dài 3 vào ma trận `M = np.array([[1, 2, 3], [4, 5, 6]])` (shape (2, 3)): `M + np.array([10, 20, 30])` cho `[[11, 22, 33], [14, 25, 36]]`. Vector (3,) được mở rộng theo hàng, khớp chiều cuối [Cần bổ sung tài liệu: nguồn cho khẳng định này].
 
 **Nhận xét:** viết `2*x + 1` ngắn hơn và nhanh hơn vòng lặp; đây là lý do NumPy là nền cho các thư viện sau này.
 
@@ -132,30 +132,30 @@ Trong đó: $\bar{x}$ là trung bình; $n$ là số phần tử; $x_i$ là phầ
 
 **Lời giải:**
 - Bước 1 — trung bình: tổng $7.5+4.0+8.5+6.0+9.0+3.5 = 38.5$; $n = 6$; $\bar{x} = 38.5/6 \approx 6.42$. Lệnh `scores.mean()` cho cùng kết quả.
-- Bước 2 — lọc bằng boolean indexing: `mask = scores >= 5` cho `[True, False, True, True, True, False]`; `scores[mask]` trả về `[7.5, 8.5, 6.0, 9.0]` [W18, mục "Indexing and slicing"].
+- Bước 2 — lọc bằng boolean indexing: `mask = scores >= 5` cho `[True, False, True, True, True, False]`; `scores[mask]` trả về `[7.5, 8.5, 6.0, 9.0]` [Cần bổ sung tài liệu: nguồn cho khẳng định này].
 - Bước 3 — đếm: `(scores >= 5).sum()` = 4, vì `True` được tính là 1 (4 số `True`).
 - Bước 4 — tỉ lệ đạt: $4/6 \approx 66.7\%$.
 
-**Nhận xét:** ví dụ này gom ba thao tác của tuần 1 (aggregation, điều kiện, đếm) trên một mảng. Khi mở rộng ra điểm của cả lớp, chỉ cần thay mảng, không đổi logic.
+**Nhận xét:** ví dụ này gom ba thao tác của tuần 1 (aggregation, điều kiện, đếm) trên một mảng. Khi mở rộng ra điểm của cả lớp, chỉ cần thay mảng, không đổi logic. Ví dụ này là nền của lab LAB-01: lab phải được lập trước buổi thực hành (xem mục 9).
 
-Ví dụ bổ sung về `axis`: với `b = np.array([[1, 1], [2, 2]])`, `b.sum(axis=0)` cho `[3, 3]` (cộng theo cột) và `b.sum(axis=1)` cho `[2, 4]` (cộng theo hàng) [W18, mục "Basic array operations"].
+Ví dụ bổ sung về `axis`: với `b = np.array([[1, 1], [2, 2]])`, `b.sum(axis=0)` cho `[3, 3]` (cộng theo cột) và `b.sum(axis=1)` cho `[2, 4]` (cộng theo hàng) [Cần bổ sung tài liệu: nguồn cho khẳng định này].
 
 ## 5. Lỗi thường gặp và hiểu lầm
 
 | Hiểu lầm | Thực tế | Cách nhận biết |
 |---|---|---|
 | AI, ML, DL là ba thứ ngang hàng | AI bao trùm; ML là nhánh cốt lõi của AI; DL là kỹ thuật nâng cao của ML [S01, Module 1.1] | Hỏi: "DL có phải là một loại ML không?" |
-| ML chỉ chạy được khi có IoT | IoT chỉ là một nguồn thu thập dữ liệu; ML không phụ thuộc vào cảm biến [S01, Module 1.1] | đáp án gây nhầm ở câu 1 trắc nghiệm, Chương 1 của S01 (phương án A, D) |
-| Lập trình AI không cần ngôn ngữ lập trình bậc cao | AI được xây dựng bằng lập trình (Python trong học phần này); khác biệt nằm ở nguồn quy luật [S01, Module 1.1] | đáp án gây nhầm ở câu 1 trắc nghiệm, Chương 1 của S01 (phương án A, D) |
-| Dùng vòng lặp `for` trên từng phần tử là đủ, không cần mảng | NumPy thực hiện phép toán theo phần tử và tính toán mảng hiệu năng cao [S01, Module 1.2; W18] | So sánh kết quả `2*x+1` với vòng lặp và đo thời gian |
-| Nghĩ `*` giữa hai mảng là phép nhân ma trận | Với mảng NumPy, `*` nhân từng phần tử; ví dụ `data * data` cho kết quả theo phần tử [W18, mục "Basic array operations"] | Đối chiếu kết quả `a * b` với tích từng cặp phần tử tương ứng |
+| ML chỉ chạy được khi có IoT | IoT chỉ là một nguồn thu thập dữ liệu; ML không phụ thuộc vào cảm biến [S01, Module 1.1] | đáp án gây nhầm ở câu 1 trắc nghiệm, Chương 1 của S01 (phương án D) |
+| Lập trình AI không cần ngôn ngữ lập trình bậc cao | AI được xây dựng bằng lập trình (Python trong học phần này); khác biệt nằm ở nguồn quy luật [S01, Module 1.1] | đáp án gây nhầm ở câu 1 trắc nghiệm, Chương 1 của S01 (phương án A) |
+| Dùng vòng lặp `for` trên từng phần tử là đủ, không cần mảng | NumPy thực hiện phép toán theo phần tử và tính toán mảng hiệu năng cao [S01, Module 1.2; Cần bổ sung tài liệu] | So sánh kết quả `2*x+1` với vòng lặp và đo thời gian |
+| Nghĩ `*` giữa hai mảng là phép nhân ma trận | Với mảng NumPy, `*` nhân từng phần tử; ví dụ `data * data` cho kết quả theo phần tử [Cần bổ sung tài liệu: nguồn cho khẳng định này] | Đối chiếu kết quả `a * b` với tích từng cặp phần tử tương ứng |
 
 ## 6. Tóm tắt
 - Lập trình AI học quy luật từ dữ liệu thay vì viết quy tắc tay [S01, Module 1.1].
 - AI bao trùm ML; DL là mạng nơ-ron nhiều lớp trong ML; Big Data và IoT cung cấp dữ liệu [S01, Module 1.1].
 - Jupyter/Colab là môi trường thực hành; Colab chạy trên đám mây, hạn mức thay đổi theo thời gian [W17].
-- NumPy `ndarray` có `shape`, `ndim`, `size`, `dtype`; vector là mảng 1 chiều, ma trận là mảng 2 chiều [W18].
-- Vectorization, broadcasting, aggregation theo `axis` và boolean indexing thay thế vòng lặp trong nhiều tác vụ [W18].
+- NumPy `ndarray` có `shape`, `ndim`, `size`, `dtype`; vector là mảng 1 chiều, ma trận là mảng 2 chiều [Cần bổ sung tài liệu: nguồn cho khẳng định này].
+- Vectorization, broadcasting, aggregation theo `axis` và boolean indexing thay thế vòng lặp trong nhiều tác vụ [Cần bổ sung tài liệu: nguồn cho khẳng định này].
 
 ## 7. Câu hỏi ôn tập
 1. Nêu khác biệt cốt lõi giữa lập trình truyền thống và học máy ở cách hình thành quy luật. *(CLO1 · Bloom 2)*
@@ -171,7 +171,6 @@ Ví dụ bổ sung về `axis`: với `b = np.array([[1, 1], [2, 2]])`, `b.sum(a
 ## 8. Tài liệu tham khảo
 - [S01] Giáo trình *Làm chủ AI: Từ cơ bản đến nâng cao*, Chương 1, Module 1.1 (Bức tranh toàn cảnh về AI), Module 1.2 (Toán học, Python và xử lý dữ liệu), Module 1.3 (Học máy), Module 4.4 (đạo đức, dùng cho câu hỏi 7). Bản Markdown không có số trang.
 - [W17] Google Colaboratory — Frequently Asked Questions, truy cập 2026-12-15. URL: https://research.google.com/colaboratory/faq.html
-- [W18] NumPy Manual — "NumPy: the absolute basics for beginners", truy cập 2026-12-15. URL: https://numpy.org/doc/stable/user/absolute_beginners.html
 
 ## 9. Kế hoạch lên lớp
 Tổng: LT 100 phút + TH 100 phút = 200 phút (khớp 2 giờ LT + 2 giờ TH).
@@ -194,8 +193,8 @@ Tổng: LT 100 phút + TH 100 phút = 200 phút (khớp 2 giờ LT + 2 giờ TH)
 | 0–10 | Hướng dẫn Jupyter/Colab: tạo notebook, chạy ô, chọn runtime CPU (mục 3.4) | Tạo notebook cá nhân, chạy ô thử | CLO2 |
 | 10–25 | Bài kiểm tra đầu vào Python, 15 phút, không tính điểm; sinh viên chưa đạt được hướng dẫn tự học bổ sung Python (theo đề cương học phần, tuần 1) | Làm bài kiểm tra; sinh viên chưa đạt ghi nhận nội dung cần tự học | CLO2 |
 | 25–50 | Demo vectorization và broadcasting (Ví dụ 2), aggregation theo `axis` | Gõ lại và sửa kết quả theo mẫu | CLO2 |
-| 50–80 | Hướng dẫn lab NumPy bắt buộc: aggregation và boolean indexing (Ví dụ 3, bộ điểm thi); phát đề lab | Làm lab; hỏi đáp khi gặp lỗi `shape` | CLO2 |
+| 50–80 | Hướng dẫn lab NumPy bắt buộc LAB-01: aggregation và boolean indexing (Ví dụ 3, bộ điểm thi); phát đề lab (điều kiện: LAB-01 đã lập và công bố trước buổi TH) | Làm lab; hỏi đáp khi gặp lỗi `shape` | CLO2 |
 | 80–95 | Chữa nhanh lỗi thường gặp (mục 5); gợi ý phần mở rộng tuỳ chọn | Hoàn thiện lab, thử phần mở rộng | CLO2 |
 | 95–100 | Hướng dẫn nộp notebook (.ipynb) qua hệ thống của lớp | Nộp bài đúng hạn | CLO2 |
 
-Nội dung bài thực hành chi tiết nằm ở bài thực hành tuần 1 (LAB-01, hạng mục lab chưa lập), không lặp lại ở đây.
+Điều kiện: LAB-01 (bài thực hành tuần 1) phải được lập và công bố trước buổi thực hành; hiện LAB-01 ở trạng thái chưa lập. Nội dung chi tiết nằm ở LAB-01, không lặp lại ở đây.

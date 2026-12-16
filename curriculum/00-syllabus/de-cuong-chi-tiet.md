@@ -155,8 +155,8 @@ Phần trăm trong cột A2 và A3 là phần đóng góp vào tổng 100% đi�
 
 ### 8.3 Tài nguyên trực tuyến
 Tình trạng kiểm chứng (ngày truy cập 2026-12-15, qua WebSearch/WebFetch theo quyết định của giảng viên):
-- Đã mở trang gốc, dùng được làm căn cứ: [W01], [W03], [W06] (một phần), [W07], [W09] (một phần; URL chuyển sang `aistudio.google.com`), [W10], [W11] (một phần, bản release candidate), [W12], [W15], [W16] (một phần; URL chuyển sang `gemma.ai`). Riêng W10: spec 2026-07-28; W11 nêu đây là release candidate nên bài giảng phải ghi rõ và chốt lại phiên bản spec khi biên soạn.
-- Chưa xác minh, chỉ gợi ý tham khảo, không dùng làm căn cứ kiến thức: [W02], [W04], [W05], [W08], [W13], [W14], [W17]. Riêng W14 (Luật Trí tuệ nhân tạo): trang trả lỗi truy cập, ngày thông qua/hiệu lực chỉ từ đoạn trích; không đưa vào bài giảng trước khi đối chiếu công báo.
+- Đã mở trang gốc, dùng được làm căn cứ: [W01], [W03], [W06] (một phần), [W07], [W09] (một phần; URL chuyển sang `aistudio.google.com`), [W10], [W11] (một phần, bản release candidate), [W12], [W15], [W16] (một phần; URL chuyển sang `gemma.ai`), [W17] (Google Colab FAQ). Riêng W10: spec 2026-07-28; W11 nêu đây là release candidate nên bài giảng phải ghi rõ và chốt lại phiên bản spec khi biên soạn.
+- Chưa xác minh, chỉ gợi ý tham khảo, không dùng làm căn cứ kiến thức: [W02], [W04], [W05], [W08], [W13], [W14]. Riêng W14 (Luật Trí tuệ nhân tạo): trang trả lỗi truy cập, ngày thông qua/hiệu lực chỉ từ đoạn trích; không đưa vào bài giảng trước khi đối chiếu công báo.
 
 ### 8.4 Nguồn đối sánh đề cương (không phải tài liệu học tập của sinh viên)
 - [W01] Stanford CS224N, NLP with Deep Learning; [W03] Stanford CS329T, Building and evaluating agentic systems; [W06] ACM/IEEE-CS/AAAI CS2023, khối kiến thức Artificial Intelligence. Chỉ dùng để đối sánh cấu trúc môn và đồ án, không dùng làm căn cứ nội dung bài giảng.

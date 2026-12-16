@@ -304,3 +304,10 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: không.
 - Vấn đề / việc cần giảng viên quyết: (1) W17 (Colab FAQ) là căn cứ trái quy định đề cương mục 8.3 (de-cuong-chi-tiet.md:159): (a) đưa vào đề cương là "đã mở trang gốc, 2026-12-15" rồi giữ nội dung, hoặc (b) bỏ các khẳng định dựa trên W17, thay bằng [Cần bổ sung tài liệu]. (2) W18 (NumPy absolute beginners) chưa có trong đề cương mục 8.3 và bảng tuần 1: (a) bổ sung, hoặc (b) bỏ các khẳng định dựa trên W18. Câu hỏi phụ (3)–(5) xem reviews/LEC-01.md.
 - Gợi ý cho phiên sau: giảng viên trả lời (1)–(2) → sửa đề cương mục 8.3 (và bảng tuần 1 nếu chọn (a)) và tuan-01.md theo lựa chọn → chạy /course-next LEC-01. Chưa có quyết định thì không chạy lại maker (sẽ lặp lại REVISE).
+
+## 2026-12-16 — LEC-01 → done
+- Đã làm: Giảng viên đã sửa sẵn (chưa commit): W17 đưa vào đề cương mục 8.3 làm căn cứ; W18 bỏ khỏi bài giảng, thay bằng [Cần bổ sung tài liệu]. Maker (lecture-writer) sửa 3 góp ý không-blocking: phương án trắc nghiệm mục 5, điều kiện LAB-01 cho buổi TH, câu "quy định ở mục 9". Verify PASS. Reviewer vòng 4 PASS (reviews/LEC-01.md). verify.py LEC-01 --review exit 0.
+- Nguồn mới: không.
+- Vấn đề / việc cần giảng viên quyết: (1) Lõi NumPy có 12 chỗ [Cần bổ sung tài liệu]: chấp nhận tạm, hoặc đưa W18 vào đề cương mục 8.3 và bảng tuần 1 (W18 đã có trong registry, "đã mở trang gốc"). (2) Thời lượng kiểm tra đầu vào: 15 phút (bài giảng) hay 15–20 phút (đề cương mục 1). (3) Công thức tích vô hướng và trung bình ở mục 3.5: giữ kèm nguồn toán hay bỏ. (4) Lịch LAB-01: trước buổi TH nào. (5) Đáp án gợi ý ở mục 7 có nằm trong bản phát cho sinh viên không.
+- Góp ý reviewer (chưa sửa, non-blocking): mục 3.4 thêm "bản miễn phí" cho giới hạn 12 giờ; mục 3.1 trích [S01, Module 1.3] cho định nghĩa ở Module 1.1; mục 3.5 "ndarray" trích [S01, Module 1.2] nhưng S01 không có từ này; đề cương mục 5 bảng tuần 1 thêm [W17] (cần giảng viên duyệt).
+- Gợi ý cho phiên sau: chạy /course-next để lấy hạng mục kế tiếp sau khi giảng viên trả lời (1)–(5); nếu chọn đưa W18 vào đề cương thì sửa đề cương mục 8.3 trước khi mở lại bài giảng.
