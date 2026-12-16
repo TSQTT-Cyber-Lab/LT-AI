@@ -100,3 +100,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: không.
 - Vấn đề / việc cần giảng viên quyết: (1) W17 (Colab FAQ): đưa vào đề cương mục 8.3 là "đã mở trang gốc, 2026-12-15" rồi giữ, hay bỏ các khẳng định dựa trên W17 và thay bằng [Cần bổ sung tài liệu]; (2) W18 (NumPy): bổ sung vào đề cương mục 8.3 và bảng tuần 1, hay bỏ; (3) thời lượng kiểm tra đầu vào Python: 15 phút hay 15–20 phút; (4) công thức mục 3.5: giữ kèm nguồn toán hay bỏ; (5) LAB-01 lập trước buổi học nào.
 - Gợi ý cho phiên sau: giảng viên trả lời (1)–(5) → sửa đề cương mục 8.3 / bài giảng theo lựa chọn → /course-next LEC-01. Nếu chọn (1)(b) hoặc (2)(b), lượt sửa cuối còn 1 lần thử trước khi blocked.
+
+## 2026-12-16 — LEC-01 → needs_revision (chưa đổi, chờ giảng viên)
+- Đã làm: /course-next LEC-01. verify.py LEC-01 PASS (0 lỗi, 0 cảnh báo, 53 trích dẫn). reviews/LEC-01.md vẫn VERDICT REVISE (vòng 3) với 2 blocking: W17 (đề cương mục 8.3 ghi "không dùng làm căn cứ") và W18 (chưa có trong đề cương mục 8.3 và bảng tuần 1). Đây là quyết định của giảng viên, maker không tự quyết nên không chạy maker/reviewer; lượt thử giữ 2/3.
+- Nguồn mới: không.
+- Vấn đề / việc cần giảng viên quyết: (1) W17: đưa vào đề cương mục 8.3 là "đã mở trang gốc, 2026-12-15" rồi giữ, hay bỏ các khẳng định dựa trên W17 và thay bằng [Cần bổ sung tài liệu]; (2) W18: bổ sung vào đề cương mục 8.3 và bảng tuần 1, hay bỏ các khẳng định dựa trên W18; (3) thời lượng kiểm tra đầu vào Python: 15 phút hay 15–20 phút; (4) công thức mục 3.5: giữ kèm nguồn toán hay bỏ; (5) LAB-01 lập trước buổi học nào.
+- Gợi ý cho phiên sau: giảng viên trả lời (1)–(5) → sửa đề cương mục 8.3 / bài giảng theo lựa chọn → /course-next LEC-01. Nếu chọn (1)(b) hoặc (2)(b), lượt sửa cuối còn 1 lần thử trước khi blocked.
