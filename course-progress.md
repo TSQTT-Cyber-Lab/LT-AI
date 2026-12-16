@@ -286,3 +286,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: không.
 - Vấn đề / việc cần giảng viên quyết: (1) W17 (Colab FAQ): (a) đưa vào đề cương mục 8.3 là "đã mở trang gốc, 2026-12-15" rồi giữ nội dung, hoặc (b) bỏ các khẳng định dựa trên W17, thay bằng [Cần bổ sung tài liệu]. (2) W18 (NumPy absolute beginners): (a) bổ sung vào đề cương mục 8.3 và bảng tuần 1, hoặc (b) bỏ các khẳng định dựa trên W18. Câu hỏi phụ (3)–(5) xem reviews/LEC-01.md.
 - Gợi ý cho phiên sau: giảng viên trả lời (1)–(2) → sửa đề cương mục 8.3 và bài giảng theo lựa chọn → chạy /course-next LEC-01. Chưa có quyết định thì không chạy lại maker.
+
+## 2026-12-16 14:40 — LEC-01 → needs_revision (không đổi, chờ giảng viên)
+- Đã làm: /course-next LEC-01. Kiểm tra: đề cương mục 8.3 (de-cuong-chi-tiet.md:159) vẫn ghi W17 "chưa xác minh", W18 chưa có; reviews/LEC-01.md VERDICT REVISE; verify.py LEC-01 PASS (0 lỗi). Git sạch. Không có quyết định mới của giảng viên nên không chạy maker/reviewer. Lượt thử giữ 2/3.
+- Nguồn mới: không.
+- Vấn đề / việc cần giảng viên quyết: (1) W17 (Colab FAQ): (a) đưa vào đề cương mục 8.3 là "đã mở trang gốc, 2026-12-15" rồi giữ nội dung, hoặc (b) bỏ các khẳng định dựa trên W17, thay bằng [Cần bổ sung tài liệu]. (2) W18 (NumPy absolute beginners): (a) bổ sung vào đề cương mục 8.3 và bảng tuần 1, hoặc (b) bỏ các khẳng định dựa trên W18. Câu hỏi phụ (3)–(5) xem reviews/LEC-01.md.
+- Gợi ý cho phiên sau: giảng viên trả lời (1)–(2) → sửa đề cương mục 8.3 và bài giảng theo lựa chọn → chạy /course-next LEC-01.
