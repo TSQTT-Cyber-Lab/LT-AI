@@ -17,7 +17,7 @@ Sau buổi học, sinh viên có thể:
 - Mô tả quan hệ bao trùm giữa AI, Machine Learning, Deep Learning, Big Data và IoT, và nêu một ví dụ ứng dụng cho từng nhóm — *CLO1, Bloom 2*
 - Sử dụng môi trường Jupyter/Colab để tạo notebook, chạy ô lệnh Python và đọc kết quả — *CLO2, Bloom 3*
 - Tạo mảng NumPy, đọc các thuộc tính `shape`, `ndim`, `size`, `dtype`, và thay vòng lặp bằng phép toán theo phần tử — *CLO2, Bloom 3*
-- Thực hiện aggregation theo trục (`axis`) và lọc dữ liệu bằng điều kiện trên mảng hai chiều — *CLO2, Bloom 3*
+- Thực hiện aggregation (tổng hợp theo trục, `axis`) và lọc dữ liệu bằng điều kiện trên mảng hai chiều — *CLO2, Bloom 3*
 
 ## 2. Kiến thức tiên quyết
 - Python cơ bản: biến, kiểu dữ liệu, list, vòng lặp `for`, hàm. Tuần 1 không dạy lại Python từ đầu (theo đề cương học phần, tuần 1); sinh viên chưa đạt bài kiểm tra đầu vào cần tự học Python bổ sung, quy định ở mục 9.
@@ -47,7 +47,7 @@ flowchart LR
 |---|---|---|
 | Nguồn quy luật | Lập trình viên viết tay | Thuật toán tự rút ra từ dữ liệu [S01, Module 1.1] |
 | Khi quy luật phức tạp | Quy tắc logic cố định, được lập trình sẵn từng bước [S01, Module 1.1] | Thuật toán tự tìm quy luật từ dữ liệu, ví dụ nhận diện hình ảnh, giọng nói [S01, Module 1.1] |
-| Đầu ra | Đúng theo quy tắc đã viết | Có thể sai số; cần đánh giá bằng Accuracy, Precision, Recall, F1-score [S01, Module 1.3] |
+| Đầu ra | Đúng theo quy tắc đã viết | Có thể sai số (nhận định sư phạm của giảng viên); các chỉ số đánh giá gồm Accuracy, Precision, Recall, F1-score [S01, Module 1.3] |
 
 ### 3.2 Hệ sinh thái AI – ML – DL – Big Data – IoT
 - **AI (Trí tuệ nhân tạo):** lĩnh vực bao trùm, hướng tới máy móc thông minh [S01, Module 1.1].
@@ -74,7 +74,7 @@ Phần lớn ứng dụng hiện nay thuộc nhóm **AI hẹp (Narrow AI)**: đ�
 - Đời sống: Face ID, gợi ý thương mại điện tử [S01, Module 1.1].
 
 ### 3.4 Môi trường làm việc: Jupyter và Google Colab
-Notebook Jupyter (`.ipynb`) là định dạng nộp bài của học phần [S01, Chương 1 — Bài thực hành]. Google Colab là dịch vụ Jupyter Notebook chạy trên đám mây, không cần cài đặt; mã chạy trên máy ảo riêng của tài khoản [W17, mục "Using Colab"]. Về giới hạn, FAQ nêu notebook thường chạy tối đa 12 giờ và sẽ hết thời gian chờ khi không hoạt động [W17, mục "Resource Limits"]; Google không công bố hạn mức GPU, và loại GPU có sẵn thay đổi theo thời gian [W17, mục "Resource Limits"]. Tuần này chỉ dùng CPU.
+Notebook Jupyter (`.ipynb`) là định dạng nộp bài của học phần [S01, Chương 1 — Bài thực hành]. Google Colab là dịch vụ Jupyter Notebook chạy trên đám mây, không cần cài đặt [W17, mục "The Basics"]; mã chạy trên máy ảo riêng của tài khoản [W17, mục "Using Colab"]. Về giới hạn, FAQ nêu notebook thường chạy tối đa 12 giờ và sẽ hết thời gian chờ khi không hoạt động [W17, mục "Resource Limits"]; Google không công bố hạn mức GPU, và loại GPU có sẵn thay đổi theo thời gian [W17, mục "Resource Limits"]. Tuần này chỉ dùng CPU.
 
 ### 3.5 NumPy: mảng, vector và ma trận
 NumPy cung cấp kiểu mảng nhiều chiều `ndarray`, tính toán hiệu năng cao trên mảng [S01, Module 1.2]. Đặc điểm: các phần tử cùng kiểu, kích thước cố định, hình dạng dạng chữ nhật [W18, mục "What is an “array”?"].
@@ -101,7 +101,7 @@ $$
 
 Trong đó: $\bar{x}$ là trung bình; $n$ là số phần tử; $x_i$ là phần tử thứ $i$. Trong NumPy, hàm `mean()` thực hiện đúng công thức này.
 
-**Vectorization (phép toán theo phần tử):** các phép `+`, `-`, `*`, `/` áp dụng cho từng phần tử, không cần viết vòng lặp [W18, mục "Basic array operations"]. **Broadcasting:** NumPy tự mở rộng mảng nhỏ hơn khi các chiều tương thích (bằng nhau hoặc bằng 1); nếu không, báo `ValueError` [W18, mục "Broadcasting"]. **Aggregation theo axis:** `axis=0` tính theo cột, `axis=1` tính theo hàng; không truyền `axis` thì tính trên toàn mảng [W18, mục "Basic array operations"]. **Boolean indexing:** chọn phần tử theo điều kiện, ví dụ `a[a < 5]` [W18, mục "Indexing and slicing"].
+**Vectorization (phép toán theo phần tử):** các phép `+`, `-`, `*`, `/` áp dụng cho từng phần tử [W18, mục "Basic array operations"]. Nhận định sư phạm của giảng viên (không phải khẳng định từ W18): với biểu thức như `2*x+1`, người học nên viết trực tiếp trên mảng thay vì lặp qua từng phần tử. **Broadcasting:** NumPy tự mở rộng mảng nhỏ hơn khi các chiều tương thích (bằng nhau hoặc bằng 1); nếu không, báo `ValueError` [W18, mục "Broadcasting"]. **Aggregation theo axis:** `axis=0` tính theo cột, `axis=1` tính theo hàng; không truyền `axis` thì tính trên toàn mảng [W18, mục "Basic array operations"]. **Boolean indexing:** chọn phần tử theo điều kiện, ví dụ `a[a < 5]` [W18, mục "Indexing and slicing"].
 
 ## 4. Ví dụ minh hoạ
 
@@ -111,7 +111,7 @@ Trong đó: $\bar{x}$ là trung bình; $n$ là số phần tử; $x_i$ là phầ
 **Lời giải:**
 - Bước 1 (truyền thống): người viết liệt kê quy tắc, ví dụ "đơn trên 10 triệu và giao sang tỉnh khác trong 1 giờ là nghi ngờ". Mỗi quy tắc do người viết tay.
 - Bước 2 (học máy): lấy lịch sử đơn đã được kiểm tra, mỗi đơn có nhãn "gian lận" hoặc "bình thường". Thuật toán tự tìm tổ hợp đặc điểm phân biệt hai nhóm, đúng theo tinh thần "máy tự tìm ra quy luật từ dữ liệu" [S01, Module 1.1].
-- Bước 3 (so sánh): mô hình học được quy luật ẩn từ dữ liệu đã gán nhãn [S01, Module 1.3] và cần đánh giá sai số bằng các chỉ số như Accuracy, Precision, Recall, F1-score trước khi triển khai [S01, Module 1.3]. Nhận định sư phạm của giảng viên (không phải khẳng định từ giáo trình): quy tắc viết tay dễ giải thích hơn nhưng khó bao quát hết các trường hợp.
+- Bước 3 (so sánh): mô hình học được quy luật ẩn từ dữ liệu đã gán nhãn [S01, Module 1.3]; sai số của mô hình cần được đo bằng các chỉ số như Accuracy, Precision, Recall, F1-score [S01, Module 1.3]. Nhận định sư phạm của giảng viên (không phải khẳng định từ giáo trình): quy tắc viết tay dễ giải thích hơn nhưng khó bao quát hết các trường hợp.
 
 **Nhận xét:** đây là phân biệt cốt lõi của tuần 1 (CLO1). Mục đích không phải chọn "cái nào tốt hơn", mà là nhận ra khi nào quy luật đủ rõ để viết tay.
 
@@ -145,8 +145,8 @@ Ví dụ bổ sung về `axis`: với `b = np.array([[1, 1], [2, 2]])`, `b.sum(a
 | Hiểu lầm | Thực tế | Cách nhận biết |
 |---|---|---|
 | AI, ML, DL là ba thứ ngang hàng | AI bao trùm; ML là nhánh cốt lõi của AI; DL là kỹ thuật nâng cao của ML [S01, Module 1.1] | Hỏi: "DL có phải là một loại ML không?" |
-| ML chỉ chạy được khi có IoT | IoT chỉ là một nguồn thu thập dữ liệu; ML không phụ thuộc vào cảm biến [S01, Module 1.1] | Phương án nhiễu trong câu hỏi ôn tập S01 Chương 1 |
-| Lập trình AI không cần ngôn ngữ lập trình bậc cao | AI được xây dựng bằng lập trình (Python trong học phần này); khác biệt nằm ở nguồn quy luật [S01, Module 1.1] | Phương án nhiễu trong câu hỏi ôn tập S01 Chương 1 |
+| ML chỉ chạy được khi có IoT | IoT chỉ là một nguồn thu thập dữ liệu; ML không phụ thuộc vào cảm biến [S01, Module 1.1] | đáp án gây nhầm ở câu 1 trắc nghiệm, Chương 1 của S01 (phương án A, D) |
+| Lập trình AI không cần ngôn ngữ lập trình bậc cao | AI được xây dựng bằng lập trình (Python trong học phần này); khác biệt nằm ở nguồn quy luật [S01, Module 1.1] | đáp án gây nhầm ở câu 1 trắc nghiệm, Chương 1 của S01 (phương án A, D) |
 | Dùng vòng lặp `for` trên từng phần tử là đủ, không cần mảng | NumPy thực hiện phép toán theo phần tử và tính toán mảng hiệu năng cao [S01, Module 1.2; W18] | So sánh kết quả `2*x+1` với vòng lặp và đo thời gian |
 | Nghĩ `*` giữa hai mảng là phép nhân ma trận | Với mảng NumPy, `*` nhân từng phần tử; ví dụ `data * data` cho kết quả theo phần tử [W18, mục "Basic array operations"] | Đối chiếu kết quả `a * b` với tích từng cặp phần tử tương ứng |
 
@@ -198,4 +198,4 @@ Tổng: LT 100 phút + TH 100 phút = 200 phút (khớp 2 giờ LT + 2 giờ TH)
 | 80–95 | Chữa nhanh lỗi thường gặp (mục 5); gợi ý phần mở rộng tuỳ chọn | Hoàn thiện lab, thử phần mở rộng | CLO2 |
 | 95–100 | Hướng dẫn nộp notebook (.ipynb) qua hệ thống của lớp | Nộp bài đúng hạn | CLO2 |
 
-Nội dung bài thực hành chi tiết nằm ở bài thực hành tuần 1 (LAB-01), không lặp lại ở đây.
+Nội dung bài thực hành chi tiết nằm ở bài thực hành tuần 1 (LAB-01, hạng mục lab chưa lập), không lặp lại ở đây.
