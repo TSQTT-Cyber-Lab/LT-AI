@@ -300,11 +300,11 @@
       "LEC-05"
     ],
     "output": "curriculum/02-labs/lab-05/",
-    "status": "in_progress",
+    "status": "needs_revision",
     "verified": false,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-17 10:04] course-next: maker lab-designer lượt 1"
+    "notes": "[2026-12-17 10:04] course-next: maker lab-designer lượt 1\n[2026-12-17 10:08] verify PASS (39 passed, 1 cảnh báo); chuyển checker lượt 1\n[2026-12-17 10:11] REVISE lượt 1: B1 Bloom 3 vs CLO1 Bloom 2; B2 thời lượng và lệch LEC-05 mục 9 (tự viết BPE/cosine); B3 starter có 13 stub, README 9; B4 thiếu nguồn cosine [Cần bổ sung]\n[2026-12-17 10:12] [2026-12-17 10:12] maker lab-designer xong; verify PASS (solution 50 passed; 1 cảnh báo placeholder). Chuyển checker.\n[2026-12-17 10:14] verify PASS sau sửa lượt 2 (50 passed); checker lượt 2\n[2026-12-17 10:15] Checker lượt 1: REVISE, 5 blocking. B1 Bloom nhiệm vụ 2 (3) vượt CLO1 (2) — cần GV quyết; B2 lịch trên lớp lệch LEC-05 mục 9 (LEC-05 đã done) — cần GV quyết; B3 tokenizer/embedding HF theo đề cương dòng 63 chưa thực hiện — cần GV quyết; B4 nguồn cosine [Cần bổ sung]; B5 đếm hàm sai (starter 10 bắt buộc + 3 tuỳ chọn). Chi tiết reviews/LAB-05.md"
   },
   {
     "id": "SLD-05",
