@@ -210,7 +210,7 @@ print("F1       :", f1_score(y_test, y_pred))
 3. Cho ma trận nhầm lẫn: TP = 10, FP = 5, FN = 10, TN = 75. Tính Accuracy, Precision, Recall và F1; giải thích vì sao Accuracy 85% không đủ để đánh giá. *(CLO2 · Bloom 3)* [W26]
 4. Giải thích vì sao không nên dùng tập test để chọn siêu tham số, và cross-validation giúp gì trong việc này. *(CLO1 · Bloom 2)* [W27]
 5. Một nhóm viết: `X_scaled = StandardScaler().fit_transform(X)` trên toàn bộ dữ liệu, rồi mới gọi `cross_val_score`. Hãy chỉ ra rò rỉ dữ liệu và viết lại đoạn mã đúng bằng `Pipeline`. *(CLO2 · Bloom 3)* [W24][W27]
-6. Với $f(w)=(w-3)^2$, $w_0=0$, hãy tính $w_1$ khi $\eta=0{,}5$ và khi $\eta=1{,}1$ theo quy tắc $w \leftarrow w-\eta f'(w)$. Nêu nhận xét về tốc độ học. *(CLO1 · Bloom 3)* [W28]
+6. Với $f(w)=(w-3)^2$, $w_0=0$ và quy tắc $w \leftarrow w-\eta f'(w)$, bước cập nhật cho $\eta=0{,}5$ cho $w_1=3$ và cho $\eta=1{,}1$ cho $w_1=6{,}6$. Hãy giải thích vì sao $\eta=1{,}1$ làm $w_1$ vượt xa nghiệm $w=3$. *(CLO1 · Bloom 2)* [W28]
 7. Hệ thống cảnh báo sinh viên nguy cơ rớt học phần được kiểm trên 100 sinh viên của tập test, ma trận nhầm lẫn: TP = 6, FP = 2, FN = 9, TN = 83. Hãy tính Precision và Recall từ ma trận, rồi cho biết chỉ số nào cao hơn. *(CLO2 · Bloom 3)* [W26]; Ví dụ 2
 
 **Đáp án tham khảo** (giảng viên dùng để chấm; sinh viên không xem trước):
@@ -224,7 +224,7 @@ print("F1       :", f1_score(y_test, y_pred))
    scores = cross_val_score(model, X, y, cv=5, scoring="f1")
    ```
    (Khi có tập test, áp dụng trên `X_train`, `y_train` như mục 3.6.) [W24][W27, mục 3.1.1]
-6. $\eta=0{,}5$: $w_1 = 0 - 0{,}5\cdot 2(0-3) = 3$. $\eta=1{,}1$: $w_1 = 0 - 1{,}1\cdot 2(0-3) = 6{,}6$. Nhận xét: $\eta=0{,}5$ đưa $w_1$ đúng nghiệm 3 chỉ vì hàm bậc hai một biến rất đơn giản, không suy ra "0,5 là tốc độ học tốt nhất" cho mô hình thật. $\eta=1{,}1$ làm $w_1$ vượt xa nghiệm (6,6), phù hợp với hiện tượng phân kỳ ở mục 3.2 [W28, mục 1.5.8.1].
+6. $\eta=0{,}5$: $w_1 = 0 - 0{,}5\cdot 2(0-3) = 3$. $\eta=1{,}1$: $w_1 = 0 - 1{,}1\cdot 2(0-3) = 6{,}6$ (hai bước tính này đã cho sẵn trong đề; sinh viên giải thích). Nhận xét: $\eta=0{,}5$ đưa $w_1$ đúng nghiệm 3 chỉ vì hàm bậc hai một biến rất đơn giản, không suy ra "0,5 là tốc độ học tốt nhất" cho mô hình thật. $\eta=1{,}1$ làm $w_1$ vượt xa nghiệm (6,6), phù hợp với hiện tượng phân kỳ ở mục 3.2 [W28, mục 1.5.8.1].
 7. Precision $= 6/(6+2) = 0{,}75$; Recall $= 6/(6+9) = 0{,}40$. Precision cao hơn Recall: trong 8 lần dự đoán rớt có 6 lần đúng, nhưng chỉ tìm được 6 trong 15 sinh viên thật sự rớt. Việc chọn chỉ số làm tiêu chí chính cho hệ thống sẽ được học ở tuần sau.
 
 ## 8. Tài liệu tham khảo
@@ -244,7 +244,7 @@ Buổi lý thuyết (100 phút):
 |---|---|---|---|
 | 0–10 | Nối mạch tuần 2; hỏi nhanh 2 câu: vì sao phải làm sạch dữ liệu trước khi huấn luyện, và vì sao chuẩn hoá thang đo | Trả lời miệng, ghi lại ý chính | CLO1 |
 | 10–30 | Trình bày học có giám sát và không giám sát; phân loại ví dụ nghiệp vụ theo nhóm thuật toán | Phân loại 4 bài toán trên bảng, thảo luận cặp | CLO1 |
-| 30–50 | Gradient Descent trực quan (ví dụ $f(w)=(w-3)^2$ với $\eta=0{,}1$ và $1{,}1$); train/dev/test (mục 3.3); overfitting và underfitting; Ví dụ 1 | Tính tay 2 bước cập nhật; chẩn đoán số liệu 99%/62% | CLO1 |
+| 30–50 | Gradient Descent trực quan (ví dụ $f(w)=(w-3)^2$ với $\eta=0{,}1$ và $1{,}1$); train/dev/test (mục 3.3); overfitting và underfitting; Ví dụ 1 | Đọc và giải thích 2 bước cập nhật đã cho; chẩn đoán số liệu 99%/62% | CLO1 |
 | 50–70 | Ma trận nhầm lẫn, Accuracy, Precision, Recall, F1; Ví dụ 2 | Tính lại Ví dụ 2 bằng tay trên giấy, so với kết quả GV | CLO2 |
 | 70–90 | Kiểm định chéo k-fold; rò rỉ dữ liệu khi tiền xử lý; `Pipeline`; đoạn mã mục 3.6 | Đọc đoạn mã, chỉ ra dòng gây rò rỉ trong bản "sai" do GV đưa | CLO2 |
 | 90–100 | Tóm tắt mục 6; phát đề thực hành và tiêu chí chấm | Ghi câu hỏi cần hỏi khi làm lab | CLO1, CLO2 |

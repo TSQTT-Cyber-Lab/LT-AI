@@ -40,7 +40,7 @@ df_doc.head()                              # kiểm tra 5 dòng đầu sau khi �
 df_doc.to_csv("ban_sao.csv", index=False)  # ghi ra file; index=False: không ghi cột chỉ số
 ```
 
-Bộ dữ liệu của buổi thực hành là UCI Student Performance, gồm 649 dòng, giấy phép CC BY 4.0. Trang gốc ghi file `student-mat.csv` nằm trong `student.zip` và bộ này không có giá trị khuyết [W25]. Vì vậy, khi luyện làm sạch trên bộ này, sinh viên cần kiểm tra và ghi nhận kết quả `isna().sum()`; nếu cần luyện xử lý khuyết, giảng viên tạo khuyết nhân tạo và ghi rõ trong đề.
+Bộ dữ liệu của buổi thực hành là UCI Student Performance, giấy phép CC BY 4.0. Trang gốc ghi bộ dữ liệu có 649 instance và file `student-mat.csv` nằm trong `student.zip` [W25]. Trang gốc không ghi số dòng riêng của `student-mat.csv`, nên sinh viên tự đo bằng `len(df)` và không dùng con số cố định trong bài. Trang gốc cũng ghi bộ này không có giá trị khuyết [W25]. Vì vậy, khi luyện làm sạch trên bộ này, sinh viên cần kiểm tra và ghi nhận kết quả `isna().sum()`; nếu cần luyện xử lý khuyết, giảng viên tạo khuyết nhân tạo và ghi rõ trong đề.
 
 ### 3.2 DataFrame: bảng dữ liệu có tên cột
 Pandas cung cấp hai cấu trúc chính: `Series` (một cột có chỉ số) và `DataFrame` (bảng gồm nhiều cột). Một `DataFrame` có thể tạo từ một dict mà khoá là tên cột và giá trị là danh sách các giá trị của cột đó [W19, mục "Object creation"].
@@ -86,7 +86,7 @@ Trong đó: $\bar{x}$ là trung bình; $m$ là số giá trị không thiếu; $
 ### 3.4 Làm sạch dữ liệu: ngoại lai và chuẩn hoá thang đo
 Làm sạch dữ liệu gồm xử lý giá trị khuyết, điều chỉnh hoặc loại bỏ điểm ngoại lai (outliers), và chuẩn hoá thang đo [S01, Module 1.2]. Giáo trình chỉ nêu tên các việc này; quy tắc cụ thể dưới đây lấy từ tài liệu pandas và scikit-learn.
 
-**Ngoại lai theo khoảng IQR.** Gọi $Q_1$ và $Q_3$ là phân vị 25% và 75% của cột. Pandas tính phân vị bằng `Series.quantile(q)` hoặc `DataFrame.quantile(q)`, với $0 \le q \le 1$ và mặc định $q=0{,}5$; khi `q` là số thực, kết quả là một `Series` các phân vị theo cột [W23]. Phép nội suy mặc định là tuyến tính (`interpolation='linear'`) [W23]. Khoảng tứ phân vị là $\text{IQR}=Q_3-Q_1$. Quy ước thường dùng: giá trị nhỏ hơn $Q_1-1{,}5\cdot\text{IQR}$ hoặc lớn hơn $Q_3+1{,}5\cdot\text{IQR}$ được coi là ngoại lai [Cần bổ sung tài liệu: nguồn cho hệ số 1,5 của quy tắc IQR].
+**Ngoại lai theo khoảng IQR.** Gọi $Q_1$ và $Q_3$ là phân vị 25% và 75% của cột. Pandas tính phân vị với $0 \le q \le 1$ và mặc định $q=0{,}5$. Với `DataFrame.quantile(q)`, khi `q` là số thực, kết quả là một `Series` các phân vị theo cột [W23]. Với `Series.quantile(q)`, kết quả là một số vô hướng [Cần bổ sung tài liệu: trang gốc pandas của `Series.quantile`]. Phép nội suy mặc định là tuyến tính (`interpolation='linear'`) [W23]. Khoảng tứ phân vị là $\text{IQR}=Q_3-Q_1$. Quy ước thường dùng: giá trị nhỏ hơn $Q_1-1{,}5\cdot\text{IQR}$ hoặc lớn hơn $Q_3+1{,}5\cdot\text{IQR}$ được coi là ngoại lai [Cần bổ sung tài liệu: nguồn cho hệ số 1,5 của quy tắc IQR].
 
 $$
 x \text{ là ngoại lai} \iff x < Q_1-1{,}5\cdot\text{IQR} \quad \text{hoặc} \quad x > Q_3+1{,}5\cdot\text{IQR}
@@ -136,9 +136,7 @@ plt.legend(loc="best")                 # đặt chú giải ở vị trí tốt 
 plt.show()                             # hiển thị hình
 ```
 
-Biểu đồ tương quan giữa các cột số (ví dụ ma trận hệ số tương quan hoặc heatmap) chưa có nguồn đã mở trang gốc trong hồ sơ tuần này:
-
-[Cần bổ sung tài liệu: trang chính thức pandas hoặc Seaborn/Matplotlib về hệ số tương quan (`corr`) và heatmap giữa các cột số]
+Tuần này không dạy biểu đồ tương quan (ma trận hệ số tương quan, heatmap). Phần này để sang tuần sau khi có nguồn đã mở trang gốc.
 
 ### 3.6 Feature Engineering
 Feature Engineering là biến đổi dữ liệu thô thành đặc trưng đầu vào giàu thông tin hơn, và giáo trình nhấn mạnh việc này cải thiện trực tiếp chất lượng học của mô hình [S01, Module 1.2]. Với bảng pandas, đặc trưng mới thường là cột được tính từ các cột có sẵn, ví dụ tỉ lệ hoặc tích của hai cột.
@@ -227,7 +225,7 @@ Hãy tạo hai đặc trưng: `khieu_nai_moi_thang = so_khieu_nai / so_thang` v�
 - Thống kê của pandas bỏ qua NaN mặc định, khác NumPy; cần ghi nhớ khi chuyển đổi giữa hai thư viện [W20].
 - Ngoại lai theo IQR dùng `quantile` [W23]; z-score theo công thức $z=(x-\mu)/\sigma$ với $\mu$, $\sigma$ lấy từ tập dùng để `fit` [W24].
 - Data pipeline gồm làm sạch, EDA, và tạo đặc trưng; mỗi bước phải có lý do và kết quả kiểm tra được [S01, Module 1.2].
-- Biểu đồ tương quan và phép chia/nhân theo phần tử giữa hai cột còn chờ nguồn bổ sung (xem mục 3.5 và 3.6).
+- Phép chia/nhân theo phần tử giữa hai cột còn chờ nguồn bổ sung (xem mục 3.6).
 
 ## 7. Câu hỏi ôn tập
 1. Giải thích vì sao `df["x"].mean()` với `x = [1, NaN, 3]` cho kết quả 2,0 chứ không phải 4/3, và nêu lệnh đếm số giá trị thiếu của cột `x`. *(CLO2 · Bloom 2)*
@@ -273,7 +271,7 @@ Tổng: LT 100 phút + TH 100 phút = 200 phút (khớp 2 giờ LT + 2 giờ TH)
 | Thời gian (phút) | Hoạt động giảng viên | Hoạt động sinh viên | CLO |
 |---|---|---|---|
 | 0–10 | Hướng dẫn giải nén `student.zip`, đọc `student-mat.csv` bằng `read_csv` [W21, W25] | Tạo notebook cá nhân, nạp dữ liệu, chạy `head()` | CLO2 |
-| 10–35 | Hướng dẫn EDA: `describe()`, histogram của `G3`, boxplot của `absences` [W22]; biểu đồ tương quan theo mục 3.5 chờ nguồn | Vẽ ít nhất 2 biểu đồ, ghi nhận xét | CLO2 |
+| 10–35 | Hướng dẫn EDA: `describe()`, histogram của `G3`, boxplot của `absences` [W22]; vẽ ít nhất 2 biểu đồ (histogram, boxplot) đã dạy ở mục 3.5 | Vẽ ít nhất 2 biểu đồ, ghi nhận xét | CLO2 |
 | 35–60 | Hướng dẫn làm sạch: đếm NaN bằng `isna().sum()` (kỳ vọng 0 theo [W25]), ngoại lai IQR trên `absences` [W23], ghi lý do | Viết ô làm sạch, ghi lý do cho từng cột | CLO2 |
 | 60–80 | Hướng dẫn tạo đặc trưng (ví dụ `G2 - G1`) và chuẩn hoá một cột bằng z-score [W24]; kiểm tra kết quả | Tạo ít nhất 2 đặc trưng, kiểm tra kết quả | CLO2 |
 | 80–95 | Chữa nhanh lỗi thường gặp (mục 5); kiểm tra notebook chạy từ đầu đến cuối | Hoàn thiện notebook, sửa lỗi | CLO2 |

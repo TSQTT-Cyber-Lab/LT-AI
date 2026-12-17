@@ -16,7 +16,7 @@ Quy ước trích dẫn: `[S01, Chương 2, Module 2.2]` trỏ tới giáo trìn
 ## 1. Mục tiêu bài học
 Sau buổi học, sinh viên có thể:
 - Giải thích vì sao văn bản phải được tách thành token trước khi đưa vào mô hình, và phân biệt tokenization theo từ, theo ký tự và theo subword [S01, Chương 2, Module 2.2][W39] — *CLO1, Bloom 2*
-- Theo dõi và giải thích một vòng merge của thuật toán Byte Pair Encoding (BPE) trên một tập từ có tần suất cho trước: nêu cặp được gộp, tần suất của cặp và lý do chọn [W39] — *CLO1, Bloom 2* (tự tính tay các vòng gộp trên tập từ mới là phần vận dụng thuộc LAB-05, dự kiến)
+- Theo dõi và giải thích một vòng merge của thuật toán Byte Pair Encoding (BPE) trên một tập từ có tần suất cho trước: nêu cặp được gộp, tần suất của cặp và lý do chọn [W39] — *CLO1, Bloom 2* (tự tính tay các vòng gộp trên tập từ mới là phần vận dụng thuộc LAB-05, dự kiến; không nằm trong mục tiêu buổi lý thuyết)
 - Mô tả embedding như một bảng tra cứu vector và xác định shape đầu ra của `nn.Embedding` [W41] — *CLO1, Bloom 2*
 - Giải thích công thức Scaled Dot-Product Attention và đọc, diễn giải từng bước tính đầu ra của attention cho hai token đã cho [W40] — *CLO1, Bloom 2*
 - Nêu vai trò của positional encoding và hai giai đoạn huấn luyện pre-training, fine-tuning/alignment [S01, Chương 2, Module 2.2][W40] — *CLO1, Bloom 2*
@@ -99,7 +99,9 @@ Giáo trình mô tả LLM hiện đại được huấn luyện qua hai giai đo
 
 Khối encoder/decoder chi tiết (residual connection, LayerNorm, Feed-forward) không được dạy ở mức chi tiết tuần này; sinh viên chỉ cần nhận ra vị trí của attention trong kiến trúc tổng thể. [Cần bổ sung tài liệu: nguồn về cấu trúc khối Transformer (residual, LayerNorm, Feed-forward) nếu giảng viên muốn đưa vào tuần này].
 
-### 3.5 Bức tranh mô hình đóng và mã nguồn mở
+### 3.5 Tự học: bức tranh mô hình đóng/mở và benchmark
+**Phần này không dạy trên lớp và không so điểm benchmark; sinh viên đọc ở nhà (xem mục 9).**
+
 Giáo trình phân biệt nhóm mô hình tiên phong đóng (Frontier Models như GPT, Gemini, Claude) với nhóm mã nguồn mở có chi phí tối ưu (như DeepSeek R1, Qwen, Llama) và so sánh trên các hệ quy chiếu chuẩn như MMLU (tri thức tổng hợp) và HumanEval (lập trình) [S01, Chương 2, Module 2.2]. Tuần này không so điểm benchmark cụ thể và không ghi phiên bản mô hình, vì các con số thay đổi nhanh; sinh viên học cách đọc một bảng benchmark và đặt câu hỏi về điều kiện đo.
 
 ## 4. Ví dụ minh hoạ
@@ -107,10 +109,12 @@ Giáo trình phân biệt nhóm mô hình tiên phong đóng (Frontier Models nh
 ### Ví dụ 1 — Một vòng BPE trên tập từ có tần suất [W39] (CLO1 · Bloom 2)
 **Đề (theo ví dụ của [W39]):** Tập từ với tần suất: ("hug", 10), ("pug", 5), ("pun", 12), ("bun", 4), ("hugs", 5). Bảng ký tự nền là `["b", "g", "h", "n", "p", "s", "u"]`. Các bước gộp đầu tiên được trình bày để sinh viên theo dõi và giải thích.
 
+*Trên lớp dạy bước 1–2 (vòng gộp thứ nhất). Bước 3–4 (vòng thứ hai) để sinh viên đối chiếu ở câu hỏi 4 và buổi thực hành.*
+
 **Lời giải:**
 - Bước 1: viết mỗi từ dưới dạng các ký tự tách rời: ("h" "u" "g", 10), ("p" "u" "g", 5), ("p" "u" "n", 12), ("b" "u" "n", 4), ("h" "u" "g" "s", 5) [W39].
-- Bước 2: đếm cặp ký tự liền kề. Cặp "u"+"g" xuất hiện trong "hug", "pug", "hugs" với tổng tần suất 10 + 5 + 5 = 20, nhiều nhất trong các cặp có "u" và "g". Gộp "u"+"g" thành "ug" [W39].
-- Bước 3: cặp "u"+"n" xuất hiện trong "pun" và "bun" với tổng tần suất 12 + 4 = 16, là cặp phổ biến tiếp theo. Gộp thành "un" [W39].
+- Bước 2: đếm cặp ký tự liền kề trên toàn bộ tập từ. Cặp "u"+"g" xuất hiện trong "hug", "pug", "hugs" với tổng tần suất 10 + 5 + 5 = 20. So sánh với các cặp khác: 20 (u+g) > 17 (p+u: "pug" 5 + "pun" 12) > 16 (u+n: "pun" 12 + "bun" 4) > 15 (h+u: "hug" 10 + "hugs" 5). Cặp "u"+"g" có tần suất lớn nhất nên được gộp thành "ug" [W39].
+- Bước 3: cặp "u"+"n" xuất hiện trong "pun" và "bun" với tổng tần suất 12 + 4 = 16. Lưu ý: sau khi gộp "ug", "pug" thành "p" "ug" nên cặp "p"+"u" chỉ còn 12 (trong "pun"); cặp "u"+"n" 16 là cặp lớn nhất ở vòng này. Gộp thành "un" [W39].
 - Bước 4: từ vựng sau hai lần gộp là `["b", "g", "h", "n", "p", "s", "u", "ug", "un"]` [W39].
 
 **Nhận xét:** Thuật toán chỉ đếm tần suất, không hiểu nghĩa. Vì vậy "ug" có thể xuất hiện trong nhiều từ khác nhau như một mảnh chung. Vòng thứ ba được đưa vào câu hỏi 8, mục 7, dưới dạng đọc bảng tần suất đã cho để xác định cặp được gộp tiếp theo (xem câu hỏi 8, mục 7).
@@ -155,12 +159,12 @@ print(out.shape)                                         # torch.Size([2, 3, 4])
 **Bối cảnh:** Một ngân hàng tại Việt Nam triển khai trợ lý trả lời khách hàng bằng tiếng Việt. Khách hỏi: "Tôi muốn chuyển khoản liên ngân hàng". Câu này có nhiều từ ghép như "chuyển khoản" và "liên ngân hàng".
 
 **Phân tích:**
-- Bước 1: nếu tokenization theo từ, các từ ghép tiếng Việt dễ làm từ vựng phình to, và một từ mới như tên sản phẩm mới có nguy cơ thành `<unk>` [W39, mục "Word-level tokenization"].
-- Bước 2: nếu tokenization theo ký tự, câu dài hơn nhiều và từng ký tự mang ít nghĩa [W39, mục "Character-level tokenization"].
+- Bước 1: nếu tokenization theo từ, các từ ghép tiếng Việt dễ làm từ vựng phình to, và một từ mới như tên sản phẩm mới có nguy cơ thành `<unk>` (suy luận áp dụng cho tiếng Việt từ mô tả chung trong [W39, mục "Word-level tokenization"]; [W39] không khảo sát tiếng Việt).
+- Bước 2: nếu tokenization theo ký tự, câu dài hơn nhiều và từng ký tự mang ít nghĩa (suy luận áp dụng từ [W39, mục "Character-level tokenization"], không phải kết quả đo trên tiếng Việt).
 - Bước 3: tokenization subword tách các mảnh thường gặp và giữ các từ phổ biến nguyên vẹn. [W39] liệt kê BPE (ví dụ Llama, Gemma, Qwen2) và WordPiece (họ BERT) là các thuật toán subword đang dùng trong thực tế.
 - Bước 4: để biết số token thực tế của một câu tiếng Việt cụ thể, sinh viên đếm bằng tokenizer của mô hình đang dùng trong đồ án, không ước lượng bằng cảm tính.
 
-**Nhận xét:** Chi phí API và độ trễ tỷ lệ với số token, nên cách tách token ảnh hưởng trực tiếp đến CLO4 (đánh đổi chi phí và độ trễ, tuần 10). Tuần này chỉ nêu cơ chế, chưa so sánh chi phí.
+**Nhận xét:** Chi phí API và độ trễ thường tăng theo số token [Cần bổ sung tài liệu: nguồn về cách nhà cung cấp mô hình tính phí theo token và độ trễ theo số token; sẽ dùng ở tuần 10]. Vì vậy cách tách token có liên hệ với CLO4 (đánh đổi chi phí và độ trễ, tuần 10). Tuần này chỉ nêu cơ chế, chưa so sánh chi phí.
 
 ## 5. Lỗi thường gặp và hiểu lầm
 
@@ -187,12 +191,12 @@ print(out.shape)                                         # torch.Size([2, 3, 4])
 3. Trong công thức $\text{softmax}(QK^T/\sqrt{d_k})V$, nêu vai trò của từng ký hiệu và giải thích vì sao phải chia cho $\sqrt{d_k}$. *(CLO1 · Bloom 2)* [W40, mục 3.2.1]
 4. Cho tập từ ("bun", 4), ("pun", 12), ("pug", 5) đã tách thành ký tự, và bảng tần suất cặp ký tự ở vòng 1 đã tính sẵn: (p, u) 17; (u, n) 16; (b, u) 4; (u, g) 5. Nêu cặp được gộp ở vòng 1 và giải thích vì sao cặp này được chọn. Sau vòng 1, các từ là ("b" "u" "n", 4), ("pu" "n", 12), ("pu" "g", 5); nêu cặp có tần suất lớn nhất ở vòng 2 và tần suất của nó. *(CLO1 · Bloom 2)* [W39]
 5. Trong Ví dụ 2, nếu thay $V$ bằng ma trận đơn vị $\begin{pmatrix}1 & 0\\ 0 & 1\end{pmatrix}$ (các điều kiện khác giữ nguyên), hàng 1 của đầu ra bằng gì? Dựa vào bước 3 của Ví dụ 2 (trọng số hàng 1 là $[0{,}6698;\; 0{,}3302]$), hãy giải thích vì sao và làm tròn đến 3 chữ số thập phân. *(CLO1 · Bloom 2)* [W40]
-6. Một lô có shape $(4, 6)$ gồm chỉ số kiểu `LongTensor` (hoặc `IntTensor`) được đưa vào `nn.Embedding(num_embeddings=50, embedding_dim=8)`. Shape đầu ra là gì? Nếu thay đầu vào bằng tensor số thực, lỗi gì có thể xảy ra? *(CLO1 · Bloom 2)* [W41]
+6. Một lô có shape $(4, 6)$ gồm chỉ số kiểu `LongTensor` (hoặc `IntTensor`) được đưa vào `nn.Embedding(num_embeddings=50, embedding_dim=8)`. Shape đầu ra là gì? Nếu thay đầu vào bằng tensor số thực, lỗi gì có thể xảy ra? *(CLO1 · Bloom 2: áp dụng quy tắc shape $(*, H)$ đã học và giải thích lỗi kiểu dữ liệu)* [W41]
 7. Giải thích vì sao một mô hình chỉ được pre-training thường cần thêm giai đoạn fine-tuning/alignment trước khi dùng làm trợ lý. *(CLO1 · Bloom 2)* [S01, Chương 2, Module 2.2]
 8. Cho trạng thái từ sau hai lần gộp của Ví dụ 1: ("h" "ug", 10), ("p" "ug", 5), ("p" "un", 12), ("b" "un", 4), ("h" "ug" "s", 5). Bảng tần suất cặp ở vòng 3 đã tính sẵn: (h, ug) 15; (p, un) 12; (p, ug) 5; (ug, s) 5; (b, un) 4. Nêu cặp được gộp ở vòng 3, tần suất của cặp và token mới được tạo ra. *(CLO1 · Bloom 2)* [W39]
 
 **Đáp án gợi ý (dành cho giảng viên):**
-- Câu 4: Vòng 1, cặp ("p","u") có tần suất $12 + 5 = 17$ lớn nhất, gộp thành "pu" (cặp ("u","n") chỉ có $4 + 12 = 16$). Vòng 2, các từ là ("b","u","n", 4), ("pu","n", 12), ("pu","g", 5); cặp ("pu","n") có tần suất 12 là lớn nhất, gộp thành "pun". Đáp án này là phép tính từ tần suất đã cho, không phải kết quả trong [W39].
+- Câu 4: Vòng 1 (tính trên bảng tần suất trước khi gộp), cặp ("p","u") có tần suất $12 + 5 = 17$ lớn nhất, gộp thành "pu" (cặp ("u","n") chỉ có $4 + 12 = 16$). Vòng 2, các từ là ("b","u","n", 4), ("pu","n", 12), ("pu","g", 5); cặp ("pu","n") có tần suất 12 là lớn nhất, gộp thành "pun". Đáp án này là phép tính từ tần suất đã cho, không phải kết quả trong [W39].
 - Câu 5: Vì $V = I$, hàng 1 của đầu ra đúng bằng vector trọng số hàng 1: $[0{,}6698\cdot 1 + 0{,}3302\cdot 0;\; 0{,}6698\cdot 0 + 0{,}3302\cdot 1] \approx [0{,}670;\; 0{,}330]$.
 - Câu 8: Vòng 3 cặp ("h","ug") có tần suất $10 + 5 = 15$ lớn nhất (các cặp còn lại: p+un 12, p+ug 5, ug+s 5, b+un 4), gộp thành "hug". Đáp án là phép tính từ tần suất đã cho, không phải kết quả trực tiếp trong [W39].
 - Câu 6: Shape đầu ra là $(4, 6, 8)$ theo quy tắc $(*, H)$ [W41]. Tensor số thực không phải chỉ số hợp lệ cho bảng tra cứu, PyTorch báo lỗi kiểu dữ liệu.
@@ -209,25 +213,37 @@ print(out.shape)                                         # torch.Size([2, 3, 4])
 ## 9. Kế hoạch lên lớp
 Chuẩn bị của sinh viên (lớp học đảo ngược, theo đề cương tuần 5): đọc Module 2.2 của S01 và mục 3.1–3.3 của bài giảng này trước buổi học.
 
-Buổi lý thuyết (100 phút):
+Buổi lý thuyết (100 phút). Trên lớp chỉ dạy mục 3.1–3.4 và Ví dụ 1–4 (Ví dụ 4 chỉ thảo luận 10 phút). Mục 3.5 (bức tranh mô hình, benchmark) chuyển sang tự học.
 
 | Thời gian (phút) | Hoạt động giảng viên | Hoạt động sinh viên | CLO |
 |---|---|---|---|
-| 0–10 | Nối mạch tuần 4: hỏi nhanh về Softmax và tích vô hướng $w^Tx$ | Trả lời miệng, ghi ý chính | CLO1 |
-| 10–30 | Tokenization theo từ, ký tự, subword; Ví dụ 1 (BPE) trên bảng | Theo dõi vòng gộp thứ nhất của Ví dụ 1, nêu cặp được gộp và lý do | CLO1 |
-| 30–45 | Embedding như bảng tra cứu; Ví dụ 3 (`nn.Embedding`) demo trên máy giảng viên | Dự đoán shape trước khi chạy, rồi so với kết quả | CLO1 |
-| 45–70 | Công thức self-attention, sơ đồ luồng; Ví dụ 2 đọc từng bước trên bảng | Đối chiếu từng bước hàng 1 của Ví dụ 2 với công thức, giải thích vì sao token 1 được chú ý nhiều hơn | CLO1 |
-| 70–85 | Positional encoding (khái niệm); kiến trúc Transformer tổng quát; pre-training và fine-tuning/alignment | Ghi sơ đồ tổng quát, nêu ví dụ vì sao cần positional encoding | CLO1 |
-| 85–95 | Bức tranh mô hình đóng/mở và benchmark (không so điểm); Ví dụ 4 về chatbot tiếng Việt | Thảo luận nhóm 2 phút: vì sao không chỉ nhìn một con số benchmark | CLO1 |
-| 95–100 | Tóm tắt mục 6; giao câu hỏi 4 và 8 làm trước buổi thực hành | Ghi câu hỏi cần hỏi khi làm lab | CLO1 |
+| 0–5 | Câu hỏi mở đầu theo đề cương: so sánh CNN, Transformer và Diffusion (nhắc lại tuần 4) | Trả lời miệng 2–3 ý, ghi ý chính | CLO1 |
+| 5–25 | Ba cách tách token (mục 3.1); BPE vòng gộp thứ nhất (Ví dụ 1, bước 1–2) | Đếm cặp ký tự trên bảng, nêu cặp được gộp và lý do | CLO1 |
+| 25–35 | Embedding như bảng tra cứu; Ví dụ 3 (`nn.Embedding`) demo trên máy giảng viên | Dự đoán shape trước khi chạy, rồi so với kết quả | CLO1 |
+| 35–55 | Công thức self-attention (mục 3.3) và sơ đồ luồng; Ví dụ 2 đọc từng bước trên bảng | Đối chiếu hàng 1 của Ví dụ 2 với công thức, giải thích vì sao token 1 được chú ý nhiều hơn | CLO1 |
+| 55–70 | Positional encoding (chỉ khái niệm, không chứng minh); kiến trúc Transformer tổng quát (mục 3.4) | Ghi sơ đồ tổng quát, nêu vì sao cần positional encoding | CLO1 |
+| 70–80 | Hai giai đoạn huấn luyện LLM: pre-training và fine-tuning/alignment | Phân biệt mục tiêu và dữ liệu của hai giai đoạn | CLO1 |
+| 80–90 | Ví dụ 4: chatbot tiếng Việt, thảo luận cách tách một câu tiếng Việt | Thảo luận nhóm 2 phút | CLO1 |
+| 90–95 | Tóm tắt mục 6; giao câu hỏi 4 và 8 làm trước buổi thực hành | Ghi câu hỏi cần hỏi khi làm lab | CLO1 |
+| 95–100 | Hỏi đáp; nhắc đọc phần tự học bên dưới | Ghi câu hỏi còn lại | CLO1 |
 
-Buổi thực hành (100 phút): nội dung tokenization và `nn.Embedding` được thực hành theo bài LAB-05 (dự kiến, chưa biên soạn; đề bài do `lab-designer` biên soạn). Hoạt động tự lập trên như viết code BPE hoặc tự tính tần suất trên tập từ mới là vận dụng (Bloom 3) thuộc LAB-05, không dùng làm chuẩn đánh giá Bloom của CLO1 tuần này; chuẩn đó là mục 1 và câu hỏi 1–8, mục 7. Các mốc thời gian gợi ý:
+**Tự học (ngoài 100 phút trên lớp):**
+- Mục 3.5: đọc bức tranh mô hình đóng và mã nguồn mở, đọc bảng benchmark (MMLU, HumanEval) và ghi câu hỏi về điều kiện đo. Không so điểm benchmark cụ thể trong bài này.
+- Bảng WordPiece và Unigram trong [W39]: đọc để phân biệt ba thuật toán subword; không cần tính tay.
+
+**Quiz 2 (đề cương ghi trong tuần 5; minh chứng CLO1 cho A1, mục 7.2):** đề cương không ghi buổi cụ thể. Quyết định của bài giảng: đặt Quiz 2 ở 10 phút đầu buổi thực hành (xem bảng dưới), không lấy thời gian của buổi lý thuyết.
+
+Buổi thực hành (100 phút): nội dung tokenizer và độ tương đồng embedding theo đề cương, thực hiện theo bài LAB-05 (dự kiến, chưa biên soạn; đề bài do `lab-designer` biên soạn). Hoạt động tự viết code BPE hoặc tự tính tần suất trên tập từ mới là vận dụng (Bloom 3) thuộc LAB-05, không dùng làm chuẩn đánh giá CLO1 tuần này; chuẩn đó là mục 1 và câu hỏi 1–8, mục 7.
 
 | Thời gian (phút) | Hoạt động giảng viên | Hoạt động sinh viên | CLO |
 |---|---|---|---|
-| 0–20 | Hướng dẫn môi trường (Colab hoặc máy có PyTorch và thư viện tokenizer); demo tách một câu tiếng Anh và một câu tiếng Việt | Chạy tokenizer, ghi số token của từng câu | CLO1 |
-| 20–50 | Hướng dẫn vòng gộp BPE trên tập từ nhỏ; yêu cầu in cặp được gộp ở mỗi vòng | Hoàn thiện vòng gộp, đối chiếu với câu hỏi 4 | CLO1 |
-| 50–80 | Hướng dẫn `nn.Embedding` và kiểm tra shape với đầu vào batch | Viết và chạy đoạn tra cứu embedding, ghi shape | CLO1 |
-| 80–100 | Nhắc nộp notebook; nhận xét lỗi thường gặp (kiểu dữ liệu, shape) | Viết 5–8 dòng nhận xét về tokenization tiếng Việt và nộp | CLO1 |
+| 0–10 | Quiz 2 (10 phút, minh chứng CLO1 cho A1), theo mục Quiz 2 ở trên | Làm quiz cá nhân | CLO1 |
+| 10–25 | Hướng dẫn môi trường (Colab hoặc máy có PyTorch và thư viện tokenizer); demo tách một câu tiếng Anh và một câu tiếng Việt | Chạy tokenizer, ghi số token của từng câu | CLO1 |
+| 25–45 | In sẵn bảng các vòng gộp BPE trên tập từ nhỏ (dạng Ví dụ 1); hướng dẫn chạy đoạn code BPE có sẵn và in cặp được gộp ở mỗi vòng | Chạy đoạn code, đối chiếu cặp được gộp với bảng in sẵn và câu hỏi 4, giải thích vì sao cặp đó được chọn (Bloom 2) | CLO1 |
+| 45–65 | Hướng dẫn đo độ tương đồng giữa hai vector embedding bằng cosine, theo đề cương. Công thức cosine và cách lấy embedding từ mô hình cần nguồn đã mở trang gốc: [Cần bổ sung tài liệu: trang Hugging Face về lấy embedding và cosine similarity]. | Chạy đoạn có sẵn, đọc giá trị và so sánh hai cặp câu (Bloom 2) | CLO1 |
+| 65–85 | Hướng dẫn `nn.Embedding` và chạy đoạn tra cứu có sẵn với đầu vào batch | Chạy đoạn tra cứu, đọc shape đầu ra và giải thích theo quy tắc $(*, H)$ (Bloom 2) | CLO1 |
+| 85–100 | Nhắc nộp notebook; nhận xét lỗi thường gặp (kiểu dữ liệu, shape) | Viết 5–8 dòng giải thích số token và kết quả đã đo: số token của câu tiếng Việt và câu tiếng Anh, vì sao khác nhau (Bloom 2) | CLO1 |
 
-Ghi chú tổng: 100 phút lý thuyết + 100 phút thực hành = 2 giờ + 2 giờ, khớp đề cương tuần 5 (2 LT + 2 TH) [đề cương, mục 5 và mục 6]. Theo đề cương, nếu lớp quá tải có thể chuyển phần lab embedding sang tự học.
+Ghi chú về mức Bloom của thực hành: các hoạt động trên ở mức Bloom 2 (chạy và giải thích kết quả có sẵn) để khớp CLO1 của tuần này. Hoạt động tự viết code BPE hoặc tự tính tần suất trên tập từ mới là vận dụng (Bloom 3) thuộc LAB-05 (dự kiến); hoạt động đó không tính vào đánh giá CLO1 tuần này.
+
+Ghi chú tổng: 100 phút lý thuyết + 100 phút thực hành = 2 giờ + 2 giờ, khớp đề cương tuần 5 (2 LT + 2 TH) [đề cương, mục 5 và mục 6]. Quiz 2 đặt ở 10 phút đầu buổi thực hành; lab độ tương đồng cosine giữ theo đề cương, và phần này phải có nguồn trước khi chốt LAB-05. Theo đề cương, nếu lớp quá tải có thể chuyển phần lab embedding sang tự học.

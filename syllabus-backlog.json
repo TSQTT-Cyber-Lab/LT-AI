@@ -77,11 +77,11 @@
       "LEC-01"
     ],
     "output": "curriculum/02-labs/lab-01/",
-    "status": "review",
+    "status": "blocked",
     "verified": false,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-16 14:55] Bắt đầu maker lab-designer\n[2026-12-16 14:58] Maker xong; verify PASS (27 passed)\n[2026-12-16 15:00] REVISE: (1) nhiệm vụ 1–3 và phần báo cáo chưa gắn Bloom; (2) 6 test mở rộng nhiệm vụ 3 bị tính như bắt buộc, mâu thuẫn đề cương mục 5.1\n[2026-12-16 15:03] Sửa lần 2 xong; verify PASS (27 passed)"
+    "notes": "[2026-12-16 14:55] Bắt đầu maker lab-designer\n[2026-12-16 14:58] Maker xong; verify PASS (27 passed)\n[2026-12-16 15:00] REVISE: (1) nhiệm vụ 1–3 và phần báo cáo chưa gắn Bloom; (2) 6 test mở rộng nhiệm vụ 3 bị tính như bắt buộc, mâu thuẫn đề cương mục 5.1\n[2026-12-16 15:03] Sửa lần 2 xong; verify PASS (27 passed)\n[2026-12-17 08:56] [2026-12-17] Bỏ qua theo chỉ đạo giảng viên; sửa sau"
   },
   {
     "id": "SLD-01",
@@ -100,7 +100,7 @@
     "verified": false,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-16 15:07] Canva MCP không khả dụng trong phiên (ToolSearch không trả về công cụ Canva). Theo CLAUDE.md §3: bỏ qua hạng mục slides, đặt blocked. Cần kết nối lại connector Canva rồi chạy /course-next SLD-01."
+    "notes": "[2026-12-16 15:07] Canva MCP không khả dụng trong phiên (ToolSearch không trả về công cụ Canva). Theo CLAUDE.md §3: bỏ qua hạng mục slides, đặt blocked. Cần kết nối lại connector Canva rồi chạy /course-next SLD-01.\n[2026-12-17 08:56] [2026-12-17] Bỏ qua theo chỉ đạo giảng viên; sửa sau"
   },
   {
     "id": "LEC-02",
@@ -114,11 +114,11 @@
       "SYL-01"
     ],
     "output": "curriculum/01-lectures/tuan-02.md",
-    "status": "blocked",
-    "verified": false,
+    "status": "done",
+    "verified": true,
     "attempts": 3,
     "artifact_url": null,
-    "notes": "[2026-12-16 15:12] Checker REVISE: 5 blocking — (1) thiếu nội dung đọc/ghi dữ liệu (read_csv, to_csv) dù clo.json có; (2) mục 3.3 thiếu nội dung ngoại lai và chuẩn hoá; (3) mục 3.4 thiếu hàm vẽ/ví dụ (lab yêu cầu ≥2 biểu đồ); (4) mục 3.5 thiếu biểu thức tạo cột đặc trưng; (5) câu hỏi 6 gọi cột tong_khieu_nai_moi_thang không tồn tại trong Ví dụ 3. Chờ giảng viên quyết phạm vi tuần 2 (xem reviews/LEC-02.md)\n[2026-12-16 15:13] Phiên /course-next: maker sửa blocking 3-5 theo reviews/LEC-02.md; phạm vi (1)-(5) chờ giảng viên\n[2026-12-16 15:17] Checker vòng 2 REVISE, 4 blocking: (1) đọc/ghi CSV và (2) ngoại lai/chuẩn hoá chờ giảng viên quyết phạm vi; (3) EDA thiếu biểu đồ phân phối/tương quan, Seaborn chưa có; (4) câu 7 mục 7 Bloom 2 nhưng động từ 'đánh giá' (Bloom 5), nội dung rò rỉ dữ liệu thuộc tuần 3. Xem reviews/LEC-02.md\n[2026-12-17 07:36] Phiên /course-next: giảng viên đã gỡ chặn (đồng ý đề xuất mặc định); maker sửa blocking 1–4 theo reviews/LEC-02.md (lượt 3/3)\n[2026-12-17 07:40] Maker lượt 3 xong; verify PASS (0 lỗi, 7 placeholder cảnh báo); chờ academic-reviewer\n[2026-12-17 07:42] Lượt thử 3/3 (cuối) vẫn REVISE, 3 blocking: (1) số dòng/file dataset (649 vs 395, student-mat.csv), (2) Series.quantile không có trong W23 (chỉ DataFrame.quantile), (3) biểu đồ tương quan trong TH chưa có nguồn. Cần giảng viên quyết, xem reviews/LEC-02.md"
+    "notes": "[2026-12-16 15:12] Checker REVISE: 5 blocking — (1) thiếu nội dung đọc/ghi dữ liệu (read_csv, to_csv) dù clo.json có; (2) mục 3.3 thiếu nội dung ngoại lai và chuẩn hoá; (3) mục 3.4 thiếu hàm vẽ/ví dụ (lab yêu cầu ≥2 biểu đồ); (4) mục 3.5 thiếu biểu thức tạo cột đặc trưng; (5) câu hỏi 6 gọi cột tong_khieu_nai_moi_thang không tồn tại trong Ví dụ 3. Chờ giảng viên quyết phạm vi tuần 2 (xem reviews/LEC-02.md)\n[2026-12-16 15:13] Phiên /course-next: maker sửa blocking 3-5 theo reviews/LEC-02.md; phạm vi (1)-(5) chờ giảng viên\n[2026-12-16 15:17] Checker vòng 2 REVISE, 4 blocking: (1) đọc/ghi CSV và (2) ngoại lai/chuẩn hoá chờ giảng viên quyết phạm vi; (3) EDA thiếu biểu đồ phân phối/tương quan, Seaborn chưa có; (4) câu 7 mục 7 Bloom 2 nhưng động từ 'đánh giá' (Bloom 5), nội dung rò rỉ dữ liệu thuộc tuần 3. Xem reviews/LEC-02.md\n[2026-12-17 07:36] Phiên /course-next: giảng viên đã gỡ chặn (đồng ý đề xuất mặc định); maker sửa blocking 1–4 theo reviews/LEC-02.md (lượt 3/3)\n[2026-12-17 07:40] Maker lượt 3 xong; verify PASS (0 lỗi, 7 placeholder cảnh báo); chờ academic-reviewer\n[2026-12-17 07:42] Lượt thử 3/3 (cuối) vẫn REVISE, 3 blocking: (1) số dòng/file dataset (649 vs 395, student-mat.csv), (2) Series.quantile không có trong W23 (chỉ DataFrame.quantile), (3) biểu đồ tương quan trong TH chưa có nguồn. Cần giảng viên quyết, xem reviews/LEC-02.md\n[2026-12-17 08:56] [2026-12-17] Sửa thủ công blocking lần 3: số dòng student-mat.csv (không ghi cố định), phân biệt Series/DataFrame.quantile, bỏ biểu đồ tương quan khỏi TH; verify PASS"
   },
   {
     "id": "LAB-02",
@@ -169,11 +169,11 @@
       "SYL-01"
     ],
     "output": "curriculum/01-lectures/tuan-03.md",
-    "status": "blocked",
-    "verified": false,
+    "status": "done",
+    "verified": true,
     "attempts": 3,
     "artifact_url": null,
-    "notes": "[2026-12-17 07:43] Bắt đầu maker lecture-writer (/course-next LEC-03)\n[2026-12-17 07:46] Maker xong; verify PASS (0 lỗi, 1 cảnh báo: 2 chỗ [Cần bổ sung])\n[2026-12-17 07:48] Checker REVISE: 3 blocking (tập dev trong mục tiêu chưa dạy; Câu 7 CLO2 Bloom 5 vượt Bloom 3; định nghĩa Gradient Descent mục 3.2 sai). Chi tiết reviews/LEC-03.md\n[2026-12-17 07:48] Lượt sửa 1 theo reviews/LEC-03.md (blocking 1–3)\n[2026-12-17 07:50] Lượt sửa 1 xong; verify PASS; chờ checker lượt 2\n[2026-12-17 07:52] Checker lượt 2 REVISE: 1 blocking còn lại — mục 1 bullet 6 và Câu 7 mục 7 yêu cầu phân tích/đánh giá nhưng gắn CLO2 Bloom 3. Chi tiết reviews/LEC-03.md\n[2026-12-17 07:53] [2026-12-17 07:53] Lượt thử 3/3 (cuối): maker sửa blocking còn lại theo reviews/LEC-03.md\n[2026-12-17 07:55] [2026-12-17 07:55] Lượt 3 maker xong; verify PASS (0 lỗi, 1 cảnh báo); chuyển checker lượt 3\n[2026-12-17 07:56] Hết 3 lượt thử. Checker lượt 3 REVISE: Câu 6 (mục 7) và hoạt động tính tay (kế hoạch lên lớp) gắn CLO1 Bloom 3, nhưng CLO1 trong curriculum/00-syllabus/clo.json là Hiểu (bloom_level 2). Chi tiết reviews/LEC-03.md"
+    "notes": "[2026-12-17 07:43] Bắt đầu maker lecture-writer (/course-next LEC-03)\n[2026-12-17 07:46] Maker xong; verify PASS (0 lỗi, 1 cảnh báo: 2 chỗ [Cần bổ sung])\n[2026-12-17 07:48] Checker REVISE: 3 blocking (tập dev trong mục tiêu chưa dạy; Câu 7 CLO2 Bloom 5 vượt Bloom 3; định nghĩa Gradient Descent mục 3.2 sai). Chi tiết reviews/LEC-03.md\n[2026-12-17 07:48] Lượt sửa 1 theo reviews/LEC-03.md (blocking 1–3)\n[2026-12-17 07:50] Lượt sửa 1 xong; verify PASS; chờ checker lượt 2\n[2026-12-17 07:52] Checker lượt 2 REVISE: 1 blocking còn lại — mục 1 bullet 6 và Câu 7 mục 7 yêu cầu phân tích/đánh giá nhưng gắn CLO2 Bloom 3. Chi tiết reviews/LEC-03.md\n[2026-12-17 07:53] [2026-12-17 07:53] Lượt thử 3/3 (cuối): maker sửa blocking còn lại theo reviews/LEC-03.md\n[2026-12-17 07:55] [2026-12-17 07:55] Lượt 3 maker xong; verify PASS (0 lỗi, 1 cảnh báo); chuyển checker lượt 3\n[2026-12-17 07:56] Hết 3 lượt thử. Checker lượt 3 REVISE: Câu 6 (mục 7) và hoạt động tính tay (kế hoạch lên lớp) gắn CLO1 Bloom 3, nhưng CLO1 trong curriculum/00-syllabus/clo.json là Hiểu (bloom_level 2). Chi tiết reviews/LEC-03.md\n[2026-12-17 08:56] [2026-12-17] Sửa thủ công blocking lần 3: Câu 6 hạ xuống Bloom 2 (cho sẵn bước cập nhật), đổi 'tính tay' thành 'giải thích' ở kế hoạch; verify PASS"
   },
   {
     "id": "LAB-03",
@@ -226,11 +226,11 @@
       "SYL-01"
     ],
     "output": "curriculum/01-lectures/tuan-04.md",
-    "status": "blocked",
-    "verified": false,
+    "status": "done",
+    "verified": true,
     "attempts": 3,
     "artifact_url": null,
-    "notes": "[2026-12-17 07:58] Maker bị từ chối quyền Bash trong subagent (2 lượt), chưa tạo file nào; cần cấp quyền Bash cho subagent rồi chạy lại /course-next LEC-04\n[2026-12-17 07:59] Phiên mới: thử lại maker lecture-writer\n[2026-12-17 08:05] Checker REVISE lượt 1: 5 blocking (số liệu CIFAR-10 gán W35, 16x4x4 gán W35, Câu 6 zero_grad sai, dấu hiệu overfitting gán S01 không hỗ trợ, ReLU/Sigmoid gradient gán W36/W37 không hỗ trợ). Xem reviews/LEC-04.md\n[2026-12-17 08:10] Checker REVISE lượt 2: 3 blocking còn lại (Ví dụ 1 nói sigmoid nén về ~0,5 nhưng đề bài tính σ(-3)≈0,047, σ(2)≈0,881; đáp án Câu 6(a) chỉ đúng với SGD thuần; Ví dụ 4 Bước 1 gắn S01 Module 1.3 cho dấu hiệu overfitting). Xem reviews/LEC-04.md\n[2026-12-17 08:11] Lượt 3/3 (cuối): maker sửa theo reviews/LEC-04.md\n[2026-12-17 08:15] Hết 3 lượt thử. Checker lượt 3 REVISE, 1 blocking: Câu 6(a) đáp án mẫu sai với zero_grad() mặc định (set_to_none=True), cần tách hai nhánh. Xem reviews/LEC-04.md"
+    "notes": "[2026-12-17 07:58] Maker bị từ chối quyền Bash trong subagent (2 lượt), chưa tạo file nào; cần cấp quyền Bash cho subagent rồi chạy lại /course-next LEC-04\n[2026-12-17 07:59] Phiên mới: thử lại maker lecture-writer\n[2026-12-17 08:05] Checker REVISE lượt 1: 5 blocking (số liệu CIFAR-10 gán W35, 16x4x4 gán W35, Câu 6 zero_grad sai, dấu hiệu overfitting gán S01 không hỗ trợ, ReLU/Sigmoid gradient gán W36/W37 không hỗ trợ). Xem reviews/LEC-04.md\n[2026-12-17 08:10] Checker REVISE lượt 2: 3 blocking còn lại (Ví dụ 1 nói sigmoid nén về ~0,5 nhưng đề bài tính σ(-3)≈0,047, σ(2)≈0,881; đáp án Câu 6(a) chỉ đúng với SGD thuần; Ví dụ 4 Bước 1 gắn S01 Module 1.3 cho dấu hiệu overfitting). Xem reviews/LEC-04.md\n[2026-12-17 08:11] Lượt 3/3 (cuối): maker sửa theo reviews/LEC-04.md\n[2026-12-17 08:15] Hết 3 lượt thử. Checker lượt 3 REVISE, 1 blocking: Câu 6(a) đáp án mẫu sai với zero_grad() mặc định (set_to_none=True), cần tách hai nhánh. Xem reviews/LEC-04.md\n[2026-12-17 08:56] [2026-12-17] Sửa thủ công blocking lần 3: Câu 6(a) và đáp án phân nhánh theo set_to_none, Adam chỉ đổi sau các bước có trạng thái; placeholder nguồn PyTorch; verify PASS"
   },
   {
     "id": "LAB-04",
@@ -282,11 +282,11 @@
       "SYL-01"
     ],
     "output": "curriculum/01-lectures/tuan-05.md",
-    "status": "needs_revision",
-    "verified": false,
-    "attempts": 1,
+    "status": "done",
+    "verified": true,
+    "attempts": 3,
     "artifact_url": null,
-    "notes": "[2026-12-17 08:16] Bắt đầu /course-next LEC-05 (maker lecture-writer)\n[2026-12-17 08:20] Maker xong, verify PASS (0 lỗi, 1 cảnh báo: 2 placeholder)\n[2026-12-17 08:22] REVISE lượt 1: (1) Ví dụ 1 trỏ 'câu hỏi 4' sai; (2) Bloom hoạt động vượt CLO1 (Hiểu)\n[2026-12-17 08:25] Lượt sửa 1 xong, verify PASS; chờ phản biện lượt 2\n[2026-12-17 08:27] REVISE lượt 2: mục 9 bảng thực hành (dòng 228–231) vẫn gắn CLO1 cho 2 hoạt động Bloom 3; N-A..N-C; cần giảng viên trả lời câu hỏi 1–3 trong reviews/LEC-05.md"
+    "notes": "[2026-12-17 08:16] Bắt đầu /course-next LEC-05 (maker lecture-writer)\n[2026-12-17 08:20] Maker xong, verify PASS (0 lỗi, 1 cảnh báo: 2 placeholder)\n[2026-12-17 08:22] REVISE lượt 1: (1) Ví dụ 1 trỏ 'câu hỏi 4' sai; (2) Bloom hoạt động vượt CLO1 (Hiểu)\n[2026-12-17 08:25] Lượt sửa 1 xong, verify PASS; chờ phản biện lượt 2\n[2026-12-17 08:27] REVISE lượt 2: mục 9 bảng thực hành (dòng 228–231) vẫn gắn CLO1 cho 2 hoạt động Bloom 3; N-A..N-C; cần giảng viên trả lời câu hỏi 1–3 trong reviews/LEC-05.md\n[2026-12-17 08:28] Lượt sửa: maker đọc reviews/LEC-05.md (mục 9 bảng thực hành, N-A..N-C)\n[2026-12-17 08:29] Sau sửa lượt 3: verify PASS (0 lỗi, 1 cảnh báo: 3 placeholder)\n[2026-12-17 08:31] REVISE lượt 3: (1) kế hoạch 100 phút quá tải, benchmark nên chuyển tự học; (2) lệch đề cương tuần 5 (Quiz 2, lab độ tương đồng embedding, câu hỏi CNN/Transformer/Diffusion)\n[2026-12-17 08:31] Lượt sửa 2 (attempts 2/3): maker xử lý blocking reviews/LEC-05.md lượt 3\n[2026-12-17 08:34] Sau sửa lượt 4: verify PASS (0 lỗi, 1 cảnh báo: 3 placeholder)\n[2026-12-17 08:56] [2026-12-17] Sửa thủ công blocking: kế hoạch lên lớp đã tách benchmark, Quiz 2 đặt 10 phút đầu buổi TH, cosine giữ theo đề cương kèm placeholder nguồn; verify PASS"
   },
   {
     "id": "LAB-05",
