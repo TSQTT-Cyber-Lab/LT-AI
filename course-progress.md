@@ -694,3 +694,11 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Vấn đề / việc cần giảng viên quyết: 5 câu trong reviews/LAB-05.md, mục "Câu hỏi cho giảng viên": (1) Bloom B1; (2) tự viết hay chạy code có sẵn, 100 phút (B2); (3) thang điểm 40 / 30–39 / 20–29 / 0–19 (B3); (4) mô hình/tokenizer, cách nộp, hạn nộp; (5) GV chạy thử starter và đo thời gian.
 - Gợi ý cho phiên sau: GV ghi quyết định vào reviews/LAB-05.md, rồi chạy /course-next LAB-05. Đây là lượt thử cuối (attempts 2/3): maker sửa B1–B3 và N1–N7 một lượt, verify, rồi checker. Nếu vẫn REVISE thì chuyển blocked và báo GV.
 - Lưu ý git: chỉ commit course-progress.md; không có thay đổi sản phẩm.
+
+## 2026-12-17 10:39 — LAB-05 → needs_revision (không mở lượt maker/checker, vẫn chờ GV)
+- Đã làm: /course-next LAB-05. Đọc backlog, course.json, 30 dòng cuối progress, reviews/LAB-05.md. Working tree sạch; commit gần nhất 10:37 chỉ ghi nhật ký, chưa có quyết định mới của GV về B1–B3. Không chạy maker/checker: attempts 2/3, nếu sửa lúc này thì B1–B2 vẫn REVISE và tiêu hao lượt cuối. Trạng thái giữ nguyên needs_revision.
+- Nguồn mới: không.
+- Chưa làm (chờ GV quyết B1–B2, làm cùng một lượt maker): B3 thang điểm; N1 xoá .pytest_cache/ và __pycache__/; N2 README dòng 139–141; N3 giới hạn _merge_seq; N4 biên output_shape([[]]); N5 mốc thời gian câu 3; N6 placeholder README dòng 60 và tuan-05.md dòng 243; N7 Quiz 2.
+- Vấn đề / việc cần giảng viên quyết (chi tiết reviews/LAB-05.md, mục "Câu hỏi cho giảng viên"): (1) B1 Bloom: giữ tự viết mã và nâng nhiệm vụ 1–4 lên Bloom 3, hoặc hạ hoạt động xuống chạy-và-giải-thích; (2) B2 lịch 100 phút: 6 hàm tự viết có khả thi không, sửa LEC-05 dòng 242–245 theo README hay chuyển về nhà, bỏ "nhắc nộp notebook"; (3) B3 thang điểm tiêu chí A 40 / 30–39 / 20–29 / 0–19; (4) mô hình/tokenizer ngoài lớp (README dòng 68), cách nộp và hạn nộp (dòng 123), phiên bản Python/pytest (dòng 17); (5) GV chạy thử `LAB_TARGET=starter python -m pytest tests -q` và đo thời gian thực tế.
+- Gợi ý cho phiên sau: GV ghi quyết định (1)–(5) vào reviews/LAB-05.md hoặc khối nhật ký này, rồi chạy /course-next LAB-05. Maker sửa B1–B3 và N1–N7 trong một lượt, verify, rồi checker. Đây là lượt thử cuối: nếu vẫn REVISE thì chuyển blocked và báo GV.
+- Lưu ý git: chỉ commit course-progress.md; không có thay đổi sản phẩm.
