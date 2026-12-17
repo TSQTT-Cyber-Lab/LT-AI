@@ -468,3 +468,13 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
   (5) Softmax và CrossEntropyLoss dạy tuần 4 hay dời sang tuần 5/LAB-04.
   (6) Giảng viên chạy lại verify.py và đoạn mã kiểm chứng Câu 6(a) trên máy có PyTorch. Phiên này không chạy được mã PyTorch.
 - Gợi ý cho phiên sau: giảng viên chốt câu hỏi (1), sau đó đặt lại LEC-04 về todo (hoặc needs_revision) để maker sửa tách nhánh Câu 6(a). Hết lượt thử nên cần quyết định của giảng viên trước khi chạy /course-next LEC-04 tiếp.
+
+## 2026-12-17 08:27 — LEC-05 → needs_revision (lượt thử 1/3; dừng sau 1 vòng sửa trong phiên)
+- Đã làm: /course-next LEC-05. Maker lecture-writer tạo curriculum/01-lectures/tuan-05.md (verify PASS, 2 placeholder Q/K/V). Checker lượt 1: REVISE, 2 blocking (Ví dụ 1 trỏ "câu hỏi 4" sai; Bloom hoạt động vượt CLO1 = Hiểu). Maker sửa một vòng: thêm câu 8 về vòng BPE thứ ba, hạ Bloom các hoạt động về 2, ghi phản hồi trong reviews/LEC-05.md. verify.py: PASS. Checker lượt 2: REVISE, còn 1 blocking mới: mục 9 bảng thực hành (dòng 228–231) vẫn gắn CLO1 cho 2 hoạt động Bloom 3, mâu thuẫn với dòng 224. Non-blocking: N-A (ghi rõ 20 > 17 > 16 trong Ví dụ 1), N-B (W39 không nói tiếng Việt), N-C (chi phí tỷ lệ số token thiếu nguồn), N-D.
+- Nguồn mới: W38 (Attention Is All You Need, arXiv abstract), W39 (HF Tokenizer summary), W40 (arXiv 1706.03762 HTML), W41 (PyTorch nn.Embedding). Đăng ký bằng sources.py từ maker lượt 1. NotebookLM chưa xác thực (authenticated=false), nên không có nguồn N; Perplexity trả 401, dùng WebFetch làm phương án dự phòng.
+- Vấn đề / việc cần giảng viên quyết:
+  (1) Nguồn cho phép chiếu tuyến tính tạo Q, K, V từ embedding (placeholder ở mục 2 và 3); hiện chưa có nguồn đã đăng ký.
+  (2) Quiz 2, lab độ tương đồng embedding và câu hỏi so sánh CNN/Transformer/Diffusion có trong đề cương tuần 5 nhưng chưa có chỗ trong buổi học. Giữ hay dời?
+  (3) Mục 8.3 đề cương cần bổ sung W38–W41 (hoặc để bài giảng tự quản lý nguồn)?
+  (4) CLO1 Bloom 2 (Hiểu) trong clo.json: xác nhận không nâng lên Vận dụng. Nếu giữ, hoạt động tự lập BPE/attention phải chuyển sang LAB-05.
+- Gợi ý cho phiên sau: /course-next LEC-05 (còn 2 lượt thử). Maker sửa mục 9 (dòng 228–231) theo reviews/LEC-05.md, đóng N-A..N-C, rồi chạy phản biện lại. Nếu giảng viên trả lời câu hỏi (1)–(4) thì đưa vào prompt maker.

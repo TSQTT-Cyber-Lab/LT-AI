@@ -282,11 +282,11 @@
       "SYL-01"
     ],
     "output": "curriculum/01-lectures/tuan-05.md",
-    "status": "todo",
+    "status": "needs_revision",
     "verified": false,
-    "attempts": 0,
+    "attempts": 1,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-17 08:16] Bắt đầu /course-next LEC-05 (maker lecture-writer)\n[2026-12-17 08:20] Maker xong, verify PASS (0 lỗi, 1 cảnh báo: 2 placeholder)\n[2026-12-17 08:22] REVISE lượt 1: (1) Ví dụ 1 trỏ 'câu hỏi 4' sai; (2) Bloom hoạt động vượt CLO1 (Hiểu)\n[2026-12-17 08:25] Lượt sửa 1 xong, verify PASS; chờ phản biện lượt 2\n[2026-12-17 08:27] REVISE lượt 2: mục 9 bảng thực hành (dòng 228–231) vẫn gắn CLO1 cho 2 hoạt động Bloom 3; N-A..N-C; cần giảng viên trả lời câu hỏi 1–3 trong reviews/LEC-05.md"
   },
   {
     "id": "LAB-05",
