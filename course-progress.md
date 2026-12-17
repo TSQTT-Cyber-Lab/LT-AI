@@ -730,3 +730,11 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
   5. Q4: điền phiên bản Python/pytest (README dòng 17) và hạn nộp (README dòng 124).
   6. Sửa nhỏ: README dòng 83–84 số bước sai (BPE là bước 3, cosine là bước 5); registry W42 ghi chú "chưa mở toàn trang" mâu thuẫn lượt 3.
 - Gợi ý cho phiên sau: chạy starter kiểm chứng như mục 1; các mục 2–6 là tuỳ chọn cải thiện, có thể làm cùng lượt với LAB-06 nếu giảng viên muốn.
+
+## 2026-12-17 — LEC-06 → needs_revision (/course-next LEC-06: vẫn chờ GV, không mở lượt maker mới)
+- Đã làm: đọc backlog (needs_revision, attempts 1), course.json, 30 dòng cuối progress, reviews/LEC-06.md (REVISE lượt 2). Working tree sạch. Không có quyết định mới của GV về LEC-06 trong nhật ký hay reviews; câu hỏi (1)–(4) và (7) ở khối 10:30 vẫn mở. Không chạy maker/checker, không đổi trạng thái.
+- Nguồn mới: không.
+- Chưa làm (chờ GV): blocking 1 — chọn generate_content (W43) hay Interactions API (W44) và tên model GEMINI_MODEL, gỡ nhãn [Cần kiểm chứng] khỏi khối mã; blocking 2 — chốt ai viết và cung cấp mock_llm (hoặc cho phép bản cài đặt tối thiểu trong mục 3.5), thêm định nghĩa kiem_tra_json vào Ví dụ 5. Reviewer ghi rõ: không đặt done khi chưa có quyết định về câu hỏi 1 và 3.
+- Vấn đề / việc cần giảng viên quyết: (1) API và tên model; (2) cập nhật đề cương mục 8.3 để thêm W43, W44; (3) ai viết mock_llm, có cho sinh viên dùng không, có cố định đặc tả trước LAB-06 không; (4) lớp có GEMINI_API_KEY cho Ví dụ 5 không hay chỉ mock_llm; (5) chấp nhận placeholder ToT (mục 3.3) và lỗi JSON bọc markdown (mục 5) không; (6) tiết 50 hay 60 phút (buổi 100 phút đang quá tải theo reviewer); (7) cố định đặc tả mock_llm trước LAB-06.
+- Gợi ý cho phiên sau: GV trả lời (1)–(4) và (7) bằng văn bản vào reviews/LEC-06.md hoặc khối nhật ký này. Sau đó đặt LEC-06 về needs_revision (lượt thử mới, attempts hiện là 1), rồi /course-next LEC-06: maker sửa blocking 1–2 theo reviews/LEC-06.md, verify, checker lần 3. Nếu vẫn REVISE thì chuyển blocked.
+- Lưu ý git: chỉ add course-progress.md; không có thay đổi sản phẩm.
