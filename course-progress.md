@@ -442,3 +442,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
   (4) Mục 2 phụ thuộc nội dung tuần 2 (StandardScaler). LEC-02 đang blocked; cần chốt trước khi duyệt LEC-03.
   (5) Non-blocking 2–12 trong reviews/LEC-03.md chưa xử lý hết (lượt sửa chỉ được giao blocking 1).
 - Gợi ý cho phiên sau: giảng viên chọn phương án (1). Hạng mục đã hết lượt thử, nên cần quyết định của giảng viên để đặt lại (set LEC-03 needs_revision hoặc todo) trước khi chạy /course-next LEC-03 tiếp.
+
+## 2026-12-17 — LEC-04 → todo (chặn hạ tầng: subagent bị từ chối Bash)
+- Đã làm: /course-next LEC-04. Đọc backlog, course.json, 30 dòng cuối progress. Set in_progress. Maker lecture-writer lượt 1 và lượt 2 đều bị từ chối quyền Bash ngay lệnh đầu tiên, nên không tạo file nào. Điều phối viên (phiên chính) chạy Bash được: `verify.py LEC-04` báo đúng 1 lỗi (thiếu tuan-04.md). Đã đặt lại LEC-04 về todo, chưa tăng số lần thử.
+- Nguồn mới: không có.
+- Vấn đề / việc cần giảng viên quyết: cấp quyền Bash cho subagent (lệnh `python scripts/...` từ thư mục gốc môn) rồi chạy lại. Chưa có quyết định phạm vi nào.
+- Gợi ý cho phiên sau: /course-next LEC-04. Nội dung cần lấy: CLO1–CLO2 từ clo.json (kiểm tra Bloom), tuần 4 đề cương (LT 2 giờ, TH 2 giờ, Fashion-MNIST), nguồn PyTorch chính thức đăng ký qua sources.py (W..), không dùng NotebookLM vì chưa xác thực.

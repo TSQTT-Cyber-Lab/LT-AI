@@ -228,9 +228,9 @@
     "output": "curriculum/01-lectures/tuan-04.md",
     "status": "todo",
     "verified": false,
-    "attempts": 0,
+    "attempts": 1,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-17 07:58] Maker bị từ chối quyền Bash trong subagent (2 lượt), chưa tạo file nào; cần cấp quyền Bash cho subagent rồi chạy lại /course-next LEC-04"
   },
   {
     "id": "LAB-04",
