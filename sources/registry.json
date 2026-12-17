@@ -379,5 +379,14 @@
     "md": null,
     "accessed": "2026-12-17",
     "note": "Lookup table; đầu vào LongTensor, đầu ra (*, embedding_dim); truy cập 2026-12-17"
+  },
+  {
+    "id": "W42",
+    "type": "web",
+    "title": "scikit-learn, sklearn.metrics.pairwise.cosine_similarity (công thức <X,Y>/(||X||·||Y||))",
+    "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html",
+    "md": null,
+    "accessed": "2026-12-17",
+    "note": "Định nghĩa cosine similarity = tích vô hướng chuẩn hoá theo độ dài vector; dùng cho LAB-05 nhiệm vụ 4; truy cập 2026-12-17 (tra cứu bằng WebSearch, chưa mở toàn trang)"
   }
 ]
