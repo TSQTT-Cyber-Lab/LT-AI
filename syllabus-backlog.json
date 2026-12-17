@@ -336,11 +336,11 @@
       "SYL-01"
     ],
     "output": "curriculum/01-lectures/tuan-06.md",
-    "status": "review",
+    "status": "needs_revision",
     "verified": false,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-17 10:18] Bắt đầu lượt maker 1\n[2026-12-17 10:21] Verify PASS; chuyển checker"
+    "notes": "[2026-12-17 10:18] Bắt đầu lượt maker 1\n[2026-12-17 10:21] Verify PASS; chuyển checker\n[2026-12-17 10:24] REVISE lượt 1: W09 chưa đủ nguồn cho chi tiết SDK; Ví dụ 5 lỗi khóa JSON (ten_san_pham vs so_tien_vnd); mock_llm chưa định nghĩa; mục 9 đảo ngược sai theo đề cương; mục 10 ghi chú nội bộ; còn 2 placeholder\n[2026-12-17 10:27] Sửa lượt 2 xong; verify PASS; chuyển checker lượt 2\n[2026-12-17 10:30] REVISE lượt 2: (1) chọn generate_content (W43) hay Interactions API (W44) và tên model — cần giảng viên; (2) mock_llm chưa có bản cài đặt, do giảng viên cung cấp; Ví dụ 5 dùng kiem_tra_json chưa định nghĩa lại; còn 4 placeholder"
   },
   {
     "id": "LAB-06",

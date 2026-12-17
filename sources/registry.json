@@ -388,5 +388,23 @@
     "md": null,
     "accessed": "2026-12-17",
     "note": "Định nghĩa cosine similarity = tích vô hướng chuẩn hoá theo độ dài vector; dùng cho LAB-05 nhiệm vụ 4; truy cập 2026-12-17 (tra cứu bằng WebSearch, chưa mở toàn trang)"
+  },
+  {
+    "id": "W43",
+    "type": "web",
+    "title": "Migrate to the Google GenAI SDK (trang chuyển hướng aistudio.google.com/docs/migrate)",
+    "url": "https://aistudio.google.com/docs/migrate",
+    "md": null,
+    "accessed": "2026-12-17",
+    "note": "Đã mở trang 2026-12-17 qua WebFetch: có client.models.generate_content, genai.Client(), types.GenerateContentConfig(temperature, response_mime_type='application/json'), response.text, export GEMINI_API_KEY; pip install -U -q google-genai; trang không ghi ngày. Dòng import types không hiện trong đoạn mã trích; không có chữ 'deprecated' cho google-generativeai"
+  },
+  {
+    "id": "W44",
+    "type": "web",
+    "title": "Gemini API - Get started (aistudio.google.com/docs/get-started)",
+    "url": "https://aistudio.google.com/docs/get-started",
+    "md": null,
+    "accessed": "2026-12-17",
+    "note": "Đã mở 2026-12-17 qua WebFetch: trang hiện hướng dẫn Interactions API (client.interactions.create, output_text), không dùng generate_content; pip install -U google-genai; export GEMINI_API_KEY"
   }
 ]
