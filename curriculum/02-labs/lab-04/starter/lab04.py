@@ -48,8 +48,6 @@ def conv_output_size(h_in, kernel_size, stride=1, padding=0, dilation=1) -> int:
 
     H_out = floor((H_in + 2*padding - dilation*(kernel_size - 1) - 1) / stride + 1)
     Nếu kết quả <= 0 thì ném ValueError.
-
-    Gợi ý: dùng phép chia nguyên // để lấy phần nguyên dưới.
     """
     # TODO: cài đặt theo docstring
     raise NotImplementedError("TODO: conv_output_size")
@@ -95,7 +93,7 @@ def train_one_epoch(model, batches, optimizer, loss_fn) -> float:
 
     Thứ tự trong mỗi batch: dự đoán -> loss -> backward() -> step() -> zero_grad().
     batches: iterable các cặp (X, y). Không có batch nào thì ném ValueError.
-    Gọi model.train() ở đầu hàm.
+    Đặt mô hình ở chế độ huấn luyện trước khi lặp qua các batch.
     """
     # TODO: cài đặt theo docstring
     raise NotImplementedError("TODO: train_one_epoch")
@@ -104,7 +102,7 @@ def train_one_epoch(model, batches, optimizer, loss_fn) -> float:
 def evaluate(model, batches, loss_fn) -> tuple[float, float]:
     """Trả về (loss trung bình, accuracy) trên tập được truyền vào.
 
-    Gọi model.eval(). Không được tạo gradient (xem torch.no_grad). Dự đoán là lớp có logits
+    Đặt mô hình ở chế độ đánh giá trước khi lặp qua các batch. Không được tạo gradient. Dự đoán là lớp có logits
     lớn nhất (argmax theo dim=1). Tập rỗng thì ném ValueError.
     """
     # TODO: cài đặt theo docstring
@@ -119,8 +117,6 @@ def best_epoch_by_validation(history) -> int:
     history: danh sách dict, mỗi dict có khoá "val_loss". Chỉ đọc "val_loss";
     các khoá khác (ví dụ "test_acc") không được dùng để chọn epoch.
     Khi hòa, lấy epoch đầu tiên. Lịch sử rỗng thì ném ValueError.
-
-    Gợi ý: xem tham số key của hàm min. Hàm cần trả về chỉ số của epoch, không phải giá trị loss.
     """
     # TODO: cài đặt theo docstring
     raise NotImplementedError("TODO: best_epoch_by_validation")

@@ -245,11 +245,11 @@
       "LEC-04"
     ],
     "output": "curriculum/02-labs/lab-04/",
-    "status": "review",
+    "status": "blocked",
     "verified": false,
     "attempts": 2,
     "artifact_url": null,
-    "notes": "[2026-12-17 09:38] Bắt đầu: maker lab-designer\n[2026-12-17 09:44] Maker xong, verify PASS; chờ academic-reviewer\n[2026-12-17 09:48] REVISE lượt 1: 4 blocking (thời lượng 100 phút; starter lộ lời giải; rubric mâu thuẫn assert 75%; trích dẫn W27/W28 sai) — xem reviews/LAB-04.md\n[2026-12-17 09:53] Sửa lượt 2 xong, verify PASS; chờ academic-reviewer lượt 2\n[2026-12-17 09:56] REVISE lượt 2: 3 blocking — (1) README dòng 48/82 mâu thuẫn quy tắc tập kiểm thử đánh giá một lần; (2) notebook cell-15 Phần G dùng test_loader; (3) starter lab04.py dòng 123 gợi ý key= của min. Xem reviews/LAB-04.md\n[2026-12-17 09:57] Phiên mới: maker sửa theo reviews/LAB-04.md (lượt REVISE 2)\n[2026-12-17 10:01] Maker lượt 3 sửa B1–B3 + N1,N2,N5,N6,N7; verify PASS; chờ academic-reviewer lượt 3"
+    "notes": "[2026-12-17 09:38] Bắt đầu: maker lab-designer\n[2026-12-17 09:44] Maker xong, verify PASS; chờ academic-reviewer\n[2026-12-17 09:48] REVISE lượt 1: 4 blocking (thời lượng 100 phút; starter lộ lời giải; rubric mâu thuẫn assert 75%; trích dẫn W27/W28 sai) — xem reviews/LAB-04.md\n[2026-12-17 09:53] Sửa lượt 2 xong, verify PASS; chờ academic-reviewer lượt 2\n[2026-12-17 09:56] REVISE lượt 2: 3 blocking — (1) README dòng 48/82 mâu thuẫn quy tắc tập kiểm thử đánh giá một lần; (2) notebook cell-15 Phần G dùng test_loader; (3) starter lab04.py dòng 123 gợi ý key= của min. Xem reviews/LAB-04.md\n[2026-12-17 09:57] Phiên mới: maker sửa theo reviews/LAB-04.md (lượt REVISE 2)\n[2026-12-17 10:01] Maker lượt 3 sửa B1–B3 + N1,N2,N5,N6,N7; verify PASS; chờ academic-reviewer lượt 3\n[2026-12-17 10:04] Hết 3 lượt thử. Checker lượt 3: REVISE — B1 còn mở ở quy trình (Restart & Run All chạy Phần F sớm; bước 7 cho phép chạy lại); starter lộ cơ chế softmax (lab04.py dòng 74)"
   },
   {
     "id": "SLD-04",
@@ -300,11 +300,11 @@
       "LEC-05"
     ],
     "output": "curriculum/02-labs/lab-05/",
-    "status": "todo",
+    "status": "in_progress",
     "verified": false,
-    "attempts": 0,
+    "attempts": 1,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-17 10:04] course-next: maker lab-designer lượt 1"
   },
   {
     "id": "SLD-05",

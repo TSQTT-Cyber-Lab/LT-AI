@@ -1,69 +1,73 @@
-# Phản biện LAB-04 — lần 2
+# Phản biện LAB-04 — lần 3
 VERDICT: REVISE
-Điểm: chính xác 4/5 · căn chỉnh 3/5 · sư phạm 3/5 · đánh giá 3/5 · hình thức 4/5
+Điểm: chính xác 4/5 · căn chỉnh 4/5 · sư phạm 3/5 · đánh giá 3/5 · hình thức 4/5
 
-Lượt 1 (VERDICT: REVISE, 4 blocking) được giữ làm căn cứ đối chiếu. Kết quả kiểm tra từng blocking lượt 1 ở mục "Trạng thái blocking lượt 1" bên dưới.
+Phạm vi đọc (lần 3): `curriculum/02-labs/lab-04/README.md` (toàn bộ), `starter/lab04.py` (toàn bộ), `starter/LAB04-khung.ipynb` (17 cell), `solution/lab04.py` (toàn bộ), `tests/test_lab04.py`, `tests/test_optional_selection.py`, `tests/conftest.py`, `curriculum/01-lectures/tuan-04.md` (mục 3.3–3.4, 4 Ví dụ 1–3, 9), `curriculum/00-syllabus/clo.json`, `sources/registry.json` (W27, W28, W30–W37), `sources/md/S01-giao-trinh-lap-trinh-ai.md` (Module 1.3, Module 2.1, Bài thực hành Chương 2), `templates/lab.md`.
 
-Phạm vi đọc (lần 2): `curriculum/02-labs/lab-04/` (README.md, starter/lab04.py, starter/LAB04-khung.ipynb, solution/lab04.py, tests/test_lab04.py, tests/test_optional_selection.py, tests/conftest.py), `curriculum/01-lectures/tuan-04.md` (mục 9, dòng 240–263 và dòng 132), `curriculum/00-syllabus/clo.json`, `sources/registry.json` (W27, W28, W30–W37), `sources/md/S01-giao-trinh-lap-trinh-ai.md` (Module 2.1, dòng 129–136; Chương 2 Bài thực hành, dòng 208–217).
+Kiểm tra đã chạy và giới hạn:
+- `python scripts/verify.py LAB-04`: PASS, 0 lỗi, 1 cảnh báo (còn 10 đánh dấu `[Cần bổ sung…]`, tăng từ 9 ở lượt 2). Cảnh báo này không chặn.
+- Solution: verify.py báo 30 passed (26 bắt buộc, 4 tuỳ chọn). Tôi đối chiếu lại đếm test: nhiệm vụ 1 có 14 test, nhiệm vụ 2 có 12 test, tổng 26. Khớp README.
+- Starter: CHƯA chạy pytest. Hai lệnh Bash (có và không có `LAB_TARGET=starter`) bị từ chối quyền trong phiên này. Kết luận về starter là suy luận tĩnh: 9 hàm đều `raise NotImplementedError`.
+- Notebook: CHƯA thực thi, và CHƯA kiểm bằng `nbformat.validate` (module không được cài trong môi trường). Kiểm cấu trúc bằng `json` thì được: nbformat 4.5, 17 cell, mọi cell có `id` và không trùng, mọi code cell có `execution_count: null` và `outputs: []`, kernelspec python3. Các cell được ghi thành một dòng mỗi cell, không thụt lề kiểu Jupyter. JSON hợp lệ nhưng diff khó đọc (xem N8).
+- Trích dẫn kiểm ngẫu nhiên: S01 Module 2.1 (dòng 129–131: perceptron, ReLU, Sigmoid, Softmax, backprop) khớp; S01 Chương 2 Bài thực hành (dòng 217: CNN đạt tối thiểu 75% trên tập kiểm thử) khớp; S01 Module 1.3 (dòng 50–56: overfitting, regularization) khớp. W27, W30, W33, W34, W36, W37, W35 khớp với ghi chú registry. Lưu ý: chỉ đối chiếu ghi chú registry, chưa mở lại trang web gốc. Chưa kiểm nội dung W17, W18, W26 (README dòng 15, 16, 12).
+- Kiểm số học Ví dụ 1 và 2 (LEC-04): z = 2·0,5 − 1·1,5 + 0,5 = 0; f'(0) = −6; w1 = 0,6. Chuỗi kích thước 28→24→12→8→4 đúng. Test `conv_output_size(26, 2, stride=2) == 13` đúng theo công thức.
 
-Kiểm tra đã chạy:
-- `python scripts/verify.py LAB-04`: không có ✗. Có 1 cảnh báo: "Không còn đánh dấu '[Cần bổ sung…]' (hiện có 9)". Đây là cảnh báo, không phải lỗi. Số placeholder tăng từ 5 lên 9 vì các chỗ thiếu nguồn được ghi công khai.
-- `python -m pytest curriculum/02-labs/lab-04/tests -q` (mặc định trỏ `solution/`): 30 passed (26 bắt buộc, 4 tuỳ chọn).
-- `LAB_TARGET=starter python -m pytest ...`: bị từ chối quyền trong phiên này, nên KHÔNG chạy được. Kết luận về starter dưới đây là suy luận tĩnh từ mã (cả 9 hàm starter đều `raise NotImplementedError`).
-- Notebook starter không được thực thi (cần tải Fashion-MNIST và điền TODO). Đánh giá notebook dựa trên đọc mã.
-- Kiểm trích dẫn ngẫu nhiên (7 mục): W27 (registry: "mục 3.1 k-fold, test set giữ lại"), W30 (requires_grad, .backward(), .grad), W33/W34 (công thức H_out), W36/W37 (ReLU, Sigmoid), S01 Module 2.1 (dòng 131: perceptron, ReLU, Sigmoid, Softmax, autograd), S01 Chương 2 Bài thực hành (dòng 217: đạt tối thiểu 75% trên tập kiểm thử), W32 (xem non-blocking N1).
+## Trạng thái các blocking lượt 2
 
-## Trạng thái blocking lượt 1
-
-| # | Nội dung lượt 1 | Trạng thái lần 2 |
+| # | Nội dung lượt 2 | Trạng thái lượt 3 |
 |---|---|---|
-| 1 | Thời lượng 100 phút, LEC-04 mục 9 | Đã xử lý phía LAB-04: README dòng 52–63 có bảng phân bổ 5 khối, phương án (b), phần về nhà có thu. Phần còn lại (LEC-04 dòng 261 "thu nộp notebook", dòng 260 "ghi accuracy trên tập kiểm thử" trong lớp) là quyết định của giảng viên, README dòng 112 đã nêu rõ. Không còn là blocking của LAB-04. |
-| 2 | Starter lộ lời giải | Phần lớn đã xử lý: `perceptron` (dòng 26) chỉ nêu tên API; `gradient_step` (dòng 39–40) không còn đoạn code; `cross_entropy_from_logits` (dòng 87) chỉ nêu hướng. `best_epoch_by_validation` sửa một phần, còn lại blocking mới B3. |
-| 3 | Rubric và assert 75% | Assert đã bỏ (LAB04-khung.ipynb, cell-13 chỉ `print`); rubric C theo bậc (README dòng 99, 104). Phát sinh mâu thuẫn mới ở bước 7, xem blocking B1. |
-| 4 | Trích dẫn W27/W28 | Đã xử lý: W28 không còn trong `lab-04/` (đã gỡ khỏi solution dòng 7). W27 chỉ còn ở nguyên tắc "không chọn cấu hình bằng tập kiểm thử", ghi rõ là suy luận. Chỗ thiếu nguồn ghi `[Cần bổ sung tài liệu: …]` (README dòng 10, 34, 35, 37; solution dòng 8, 102, 139). Còn một trích dẫn chưa khớp, xem N1 (W32). |
+| B1 | README dòng 48 và bước 7 mâu thuẫn về quy tắc tập kiểm thử | Một phần. Dòng 48 và bước 7 đã thống nhất theo phương án (a) "đánh giá một lần" và rubric C đã khớp. Còn mâu thuẫn mới ở mức quy trình, xem B1 bên dưới. |
+| B2 | Notebook Phần G dùng `test_loader` | Đã xử lý. Cell-15 dùng `val_loader`; cell-8, README dòng 49 khớp. |
+| B3 | Gợi ý `key=` của `best_epoch_by_validation` | Đã xử lý. Starter `lab04.py` dòng 114–122 không còn câu "Gợi ý". |
+
+Blocking lượt 1 còn mở: starter lộ cơ chế của `softmax_probs` (xem B2 bên dưới). Lượt 1 đánh dấu việc này "sửa một phần".
 
 ## Vấn đề bắt buộc sửa (blocking)
 
-B1. **[README.md dòng 48 và dòng 82, bước 7] Quy tắc đánh giá tập kiểm thử mâu thuẫn trong chính README.**
-   Bằng chứng: dòng 48 yêu cầu Phần F "đánh giá **một lần** trên tập kiểm thử sau khi đã chốt số epoch". Dòng 82 (bước 7) lại viết: "Nếu Phần F chưa đạt 75%, điều chỉnh tiếp chỉ dựa trên tập kiểm định, và ghi trong báo cáo mọi lần chạy Phần F." Hai câu này không thể cùng đúng. Sinh viên được hướng dẫn chạy lại Phần F sau khi đã thấy kết quả kiểm thử, và việc quyết định điều chỉnh bị kích hoạt bởi kết quả kiểm thử. Điều này trái với tiêu chí B mức Giỏi ("không dùng tập kiểm thử để chọn cấu hình", README dòng 98) và với rubric C ("chốt cấu hình trước khi đánh giá kiểm thử", dòng 99).
-   Đề xuất: viết lại bước 7 theo một quy tắc duy nhất. Ví dụ: "Chốt số epoch và cấu hình hoàn toàn trên tập kiểm định. Chạy Phần F đúng một lần. Nếu chưa đạt 75%, ghi kết quả trung thực và phân tích nguyên nhân trong Phần H, không sửa mô hình sau khi xem kết quả kiểm thử." Đồng thời sửa dòng 48 cho khớp. Quy tắc này có thể cần giảng viên xác nhận (xem Câu hỏi 6).
+B1. **[README.md dòng 48, 82; LAB04-khung.ipynb cell-0, cell-12, cell-13] Quy trình chạy notebook vẫn kích hoạt Phần F trước khi chốt cấu hình.**
+   Bằng chứng:
+   - Bước 7 (README dòng 82) yêu cầu "hoàn thiện các TODO và chạy Restart & Run All", rồi mới "Chốt số epoch… Sau đó chạy Phần F đúng một lần". Restart & Run All thực thi cả cell-13 (Phần F), vì cell-13 không có điều kiện chặn. Sinh viên làm đúng hướng dẫn sẽ đánh giá trên tập kiểm thử trước khi chốt số epoch.
+   - Cell-0 cũng yêu cầu "chạy notebook từ đầu đến cuối (Restart & Run All)". Cell-12 viết "Chỉ chạy đúng một lần, sau khi đã chốt số epoch".
+   - Bước 7 còn cho phép chạy lại: "Nếu lỡ chạy lại Phần F, ghi rõ trong báo cáo". Câu này mâu thuẫn với "đúng một lần" ở dòng 48 và cell-12.
+   Đây là đúng loại mâu thuẫn B1 của lượt 1, chỉ chuyển sang chỗ khác. Mục tiêu tiêu chí B và C (không dùng tập kiểm thử để chọn cấu hình) không được bảo đảm nếu hướng dẫn chạy theo thứ tự đã viết.
+   Đề xuất: (1) Trong bước 7 và cell-0, hướng dẫn chạy đến hết Phần E khi phát triển (chạy từng ô, hoặc Run All Above đến cell-11); chỉ Restart & Run All ở lần nộp cuối, sau khi chốt. (2) Thêm điều kiện chặn vào cell-13, ví dụ biến `RUN_TEST = False` đặt ở cell-9 và chỉ đổi thành `True` khi chốt, hoặc ghi rõ trong cell-12. (3) Bỏ câu "Nếu lỡ chạy lại Phần F…" hoặc viết lại: nếu chạy lại thì phải ghi số lần chạy trong báo cáo Phần H và không được sửa cấu hình theo kết quả. Lựa chọn (a) hay (b) là quyết định của giảng viên (xem Câu hỏi 3). Dù chọn phương án nào, ba chỗ trên phải nói cùng một điều.
 
-B2. **[starter/LAB04-khung.ipynb, cell-8 (markdown Phần D) và cell-15 (code Phần G)] Notebook dùng tập kiểm thử ngoài Phần F, trái với quy tắc đã nêu.**
-   Bằng chứng: cell-8 ghi "Tập kiểm thử chỉ dùng ở Phần F, một lần duy nhất." Nhưng cell-15 (Phần G) chạy `xb, yb = next(iter(test_loader))` để lấy ảnh kiểm thử, và Phần G nằm sau Phần F. Đây là lần dùng tập kiểm thử thứ hai, mâu thuẫn trực tiếp với cell-8 và với README dòng 48.
-   Đề xuất: đổi Phần G sang `val_loader` (ảnh kiểm định), hoặc sửa cell-8 và README để nói rõ Phần G dùng ảnh kiểm định. Nếu giữ tập kiểm thử ở Phần G thì phải ghi rõ đây không dùng để chọn cấu hình.
-
-B3. **[starter/lab04.py dòng 123] Gợi ý của `best_epoch_by_validation` vẫn chỉ ra cơ chế lời giải.**
-   Bằng chứng: dòng 123 viết "Gợi ý: xem tham số key của hàm min. Hàm cần trả về chỉ số của epoch, không phải giá trị loss." Lượt 1 (blocking 2) yêu cầu bỏ hẳn gợi ý cho hàm này, vì đây là hàm một dòng. Lời giải tham khảo là `min(range(len(history)), key=lambda i: history[i]["val_loss"])` (solution dòng 168). Gợi ý hiện tại chỉ ra đúng `key=` và `min`, nên chưa đạt tiêu chí "starter không lộ lời giải". Lần sửa này là sửa một phần.
-   Đề xuất: xoá câu "Gợi ý: …" ở dòng 123. Dòng 119–120 đã nêu đủ ràng buộc (chỉ đọc `val_loss`).
+B2. **[starter/lab04.py dòng 74; README.md dòng 34, 76] Starter vẫn nêu cơ chế ổn định số của `softmax_probs`, và README mâu thuẫn với chính nó.**
+   Bằng chứng: docstring starter dòng 74 viết "Trừ max của từng dòng trước khi lấy exp để tránh tràn số". Đây chính là bước thiết kế then chốt của lời giải (solution dòng 95). README dòng 34 cũng viết "Phải ổn định số: trừ max của từng dòng trước khi lấy exp". Nhưng README dòng 76 lại yêu cầu "tự tìm cách ổn định số". Lượt 1 (blocking 2) yêu cầu không lộ lời giải, và việc này chưa xong ở `softmax_probs`. Hàm `cross_entropy_from_logits` (starter dòng 85) đã làm đúng: "tự tìm cách tính ổn định số".
+   Đề xuất: bỏ cụm "Trừ max của từng dòng trước khi lấy exp" ở starter dòng 74, thay bằng "phải ổn định số (xem mục 4 của README)". Ở README dòng 34, bỏ cụm "trừ max của từng dòng trước khi lấy exp". Giữ nguyên dòng 76 và tên test `test_softmax_stable_for_large_logits` để sinh viên vẫn phải tự tìm cách.
 
 ## Góp ý nên sửa (non-blocking)
 
-N1. **[README.md dòng 10] Trích dẫn [W32] chưa khớp (lượt 1, N6, chưa xử lý).** README viết "áp dụng Softmax và hàm mất mát cross-entropy trên logits [W32]". Ghi chú registry của W32 chỉ liệt kê `model(X)`, loss_fn, backward, step, zero_grad, không nhắc Softmax hay logits. Đề xuất: tách thành hai phần. Phần vòng lặp giữ [W31][W32]. Phần Softmax/CE trên logits ghi `[Cần bổ sung tài liệu: …]` hoặc thêm nguồn mới qua `scripts/sources.py add`.
+N1. **[starter/lab04.py dòng 96, 105; README.md dòng 78–79] Gợi ý `model.train()`/`model.eval()` vẫn còn (N2 lượt 1, chưa xử lý).** Rubric B (README dòng 98, mức Khá và Đạt) chấm đúng việc "thiếu `model.eval()`/`model.train()`", nên gợi ý trong docstring làm mất tác dụng của tiêu chí này. Đề xuất: giữ ở docstring hàm bằng một câu chung "đặt chế độ của mô hình đúng với huấn luyện hoặc đánh giá", bỏ ở README bước 4.
 
-N2. **[starter/lab04.py dòng 52, 98, 107] Gợi ý còn lộ một phần (lượt 1, N11, chưa xử lý).** Dòng 52 gợi ý "dùng phép chia nguyên //". Dòng 98 và 107 nêu sẵn `model.train()` và `model.eval()`. Đây là gợi ý nhỏ, nhưng tiêu chí B mức Giỏi đang chấm đúng các điểm này. Nên bỏ hoặc ghi rõ đây là chủ đích.
+N2. **[tests/test_lab04.py dòng 191–201] Test "không tạo gradient khi evaluate" vẫn yếu (N3 lượt 1, chưa xử lý).** `p.grad is None` đúng ngay cả khi `evaluate` không gọi `backward()`, nên không phát hiện được việc quên `torch.no_grad()`. Đề xuất: bọc `loss_fn` trong test để ghi `torch.is_grad_enabled()` lúc `evaluate` gọi nó, và assert giá trị đó là `False`. Đây là chỗ tiêu chí B "evaluate không tạo gradient" cần test thật.
 
-N3. **[tests/test_lab04.py dòng 113–117 và 191–201] Test chưa phát hiện được lỗi thường gặp (lượt 1, N12, một phần).** Dòng 113–117 chỉ kiểm tra logits có giá trị ngoài [0,1]; yếu. Dòng 201 kiểm `p.grad is None`, điều này luôn đúng nếu không gọi `backward()`. Vì vậy test không phát hiện được `evaluate` quên `torch.no_grad()`. Đề xuất: bọc `loss_fn` để ghi `torch.is_grad_enabled()` hoặc `requires_grad` của đầu vào trong lúc gọi `evaluate`. Dòng 185–188 đã được cải thiện (so với `nn.CrossEntropyLoss`).
+N3. **[curriculum/02-labs/lab-04/ .pytest_cache/, tests/__pycache__/, solution/__pycache__/] Artefact còn trong thư mục sản phẩm (N4 lượt 1, chưa xử lý).** Xoá trước khi đóng gói, hoặc thêm `.gitignore`.
 
-N4. **[curriculum/02-labs/lab-04/] Artefact trong thư mục sản phẩm (lượt 1, N13, chưa xử lý).** Còn `.pytest_cache/`, `tests/__pycache__/`, `solution/__pycache__/`. Xoá trước khi đóng gói, hoặc thêm `.gitignore`.
+N4. **[starter/LAB04-khung.ipynb cell-4 so với cell-5; README.md dòng 45] Phần B không khớp.** Markdown cell-4 yêu cầu "chọn x, w, b sao cho z = −3". Cell-5 đã đặt sẵn `x=[-3], w=[1], b=0`. TODO trong cell-5 đã đúng (chỉ cần thêm bộ z = 2). Đề xuất: sửa markdown cell-4 thành "kiểm tra bộ đã đặt sẵn cho z = −3, rồi tự chọn bộ cho z = 2".
 
-N5. **[starter/LAB04-khung.ipynb, cell-4 và cell-5 (Phần B)] TODO không có việc để làm.** Markdown yêu cầu "chọn x, w, b sao cho z = -3". Nhưng cell-5 đã có sẵn `x=[-3], w=[1], b=0` (đúng z = -3), còn TODO lại bảo "đổi x, w, b để z = -3". Markdown cũng yêu cầu thử thêm z = 2, nhưng cell-5 chưa có. Đề xuất: để trống x, w, b, hoặc ghi rõ TODO là thêm trường hợp z = 2.
+N5. **[README.md dòng 53–61] Bảng thời gian vẫn chưa đo (N8 lượt 2).** Dòng 53 nêu "các khối thời gian giữ theo LEC-04 mục 9" và sau đó sắp lại nội dung. Đề xuất: đổi thành "khung thời gian tham khảo, chưa đo" và ghi rõ đây là điều chỉnh so với LEC-04.
 
-N6. **[starter/LAB04-khung.ipynb, cell-9; README dòng 60, 87] Bản "trên lớp" không chạy được 1 epoch.** README yêu cầu chạy "1 epoch" trong buổi học và nộp bản "chạy đến hết Phần D (1 epoch)". Nhưng cell-9 đặt `EPOCHS = 5` và không có cách chuyển sang 1. Đề xuất: ghi `EPOCHS = 1  # bản lớp; bản về nhà đặt số epoch đã chốt` hoặc thêm hướng dẫn rõ.
+N6. **[curriculum/01-lectures/tuan-04.md dòng 132] Ngoài phạm vi LAB-04 nhưng còn mở (N9 lượt 2).** Header Ví dụ 1 vẫn ghi `[W28]`, trong khi ghi chú registry của W28 nói về SGD, không nói về perceptron. Chuyển người phụ trách LEC-04.
 
-N7. **[starter/LAB04-khung.ipynb, cell-12 và cell-16] Báo cáo Phần H không hỏi về ngưỡng 75%.** Phần F ghi kết quả đạt/chưa đạt "được ghi trong báo cáo Phần H", nhưng 4 câu hỏi ở cell-16 không hỏi điều này. Đề xuất: thêm vào câu 1 "so với ngưỡng 75%: đạt hay chưa đạt".
+N7. **[curriculum/02-labs/lab-04/ — README.md dòng 10, 17, 34, 35, 37, 88, 106; solution dòng 8, 102, 139] Số chỗ thiếu nguồn.** Verify báo 10 đánh dấu `[Cần bổ sung…]` trên toàn thư mục bài (lượt 2: 9). Đây là hệ quả đúng nguyên tắc "không tự điền", nhưng cần giảng viên hoặc `sources.py add` xử lý trước khi phát đề. Các số dòng README là theo lượt 3; kiểm lại trước khi sửa.
 
-N8. **[README.md dòng 53–61] Bảng phân bổ thời gian chưa đo và có chỗ không khớp LEC-04 mục 9.** README nói "Các khối thời gian giữ theo LEC-04 mục 9", nhưng nội dung từng khối đã được sắp lại (ví dụ: LEC-04 đặt vòng lặp huấn luyện ở 35–60, bảng này đặt Softmax/CE/build_cnn ở 35–60 và vòng lặp ở 60–85). README đã nói "nội dung từng khối được sắp lại", nên đây là góp ý về cách diễn đạt. Thời gian thực tế cần đo (README dòng 111).
+N8. **[starter/LAB04-khung.ipynb] Định dạng JSON.** Cell được ghi thành một dòng mỗi cell, không thụt lề kiểu Jupyter. Jupyter đọc được. Nhưng `git diff` khó đọc và khó duyệt bằng mắt. Đề xuất: lưu lại bằng `nbformat.write` hoặc `json.dump(indent=1)`, và chạy `nbformat.validate` khi có môi trường.
 
-N9. **[curriculum/01-lectures/tuan-04.md dòng 132] Ngoài phạm vi LAB-04, nhưng liên quan đến W28 đã gỡ khỏi lab.** Header Ví dụ 1 ghi `[S01, Chương 2, Module 2.1][W28][W36][W37]` để gắn cho perceptron. Ghi chú registry của W28 là trang scikit-learn SGD mục 1.5.8.1, không định nghĩa perceptron. Chuyển người phụ trách LEC-04 để sửa.
-
-N10. **Điều kiện trước khi PASS.** Starter chưa được chạy trong phiên này (xem phần đầu). Trước khi chốt PASS cần: (a) chạy `LAB_TARGET=starter python -m pytest curriculum/02-labs/lab-04/tests -q`, kỳ vọng các test bắt buộc không đạt vì `NotImplementedError` (suy luận tĩnh: `test_build_cnn_rejects_32x32_input` và `test_train_one_epoch_empty_raises` gọi `build_cnn()` ngoài khối `raises`, nên báo lỗi thay vì fail đúng nghĩa); (b) chạy Restart & Run All notebook sau khi điền TODO bằng solution, để kiểm tra đồ thị và Phần F không lỗi.
+N9. **[README.md dòng 82] Nên thêm bước chạy kiểm tra trước khi phát đề.** Hiện chưa có bằng chứng starter chạy được (test báo NotImplementedError là kỳ vọng). Sau khi sửa B1 và B2, cần chạy: `LAB_TARGET=starter` pytest (kỳ vọng fail đúng nghĩa trước khi làm), và Restart & Run All sau khi điền TODO bằng solution, để kiểm tra đồ thị và Phần F không lỗi (xem N10 lượt 2).
 
 ## Câu hỏi cho giảng viên (cần con người quyết)
 
-1. **Đồng bộ LEC-04 với phương án (b).** `tuan-04.md` dòng 260 yêu cầu "ghi accuracy trên tập kiểm thử" trong lớp. Dòng 261 ghi "thu nộp notebook" và "nộp notebook" ở 85–100 phút. Với phương án (b) của README, buổi lớp chỉ thu bản tiến độ, phần còn lại thu về nhà. Xác nhận phương án này và sửa LEC-04, hay chọn phương án khác. Đây không phải blocking của LAB-04 vì README đã nêu rõ.
-2. **Bản "trên lớp" có được chấm không?** README dòng 85–87 chưa nói rõ. Nếu có chấm thì tiêu chí nào áp dụng.
-3. **Quy tắc tập kiểm thử (B1).** Chọn một trong hai: (a) Phần F chạy đúng một lần, không điều chỉnh sau kết quả, chấm theo bậc; (b) cho phép chạy lại Phần F sau khi điều chỉnh trên tập kiểm định, và ghi rõ mọi lần chạy. Lựa chọn này ảnh hưởng đến tiêu chí C và cách hiểu "đánh giá một lần".
-4. **Chấm tiêu chí C khi accuracy 70–74,9%** (README dòng 106). Giáo trình chỉ nêu ngưỡng 75% tối thiểu.
+1. **Quy tắc tập kiểm thử (B1).** Xác nhận phương án (a): Phần F chạy đúng một lần, không điều chỉnh sau kết quả. Lượt 3 coi phương án này là mặc định. Dù chọn (a) hay (b), cần quyết: có cho phép chạy lại Phần F không, và nếu có thì ghi thế nào trong báo cáo.
+2. **Điều kiện chặn Phần F trong notebook.** Giảng viên có đồng ý dùng biến cờ (ví dụ `RUN_TEST = False`) để ngăn chạy nhầm trong Restart & Run All không?
+3. **Bản "trên lớp" có được chấm không** (README dòng 85–87)? Nếu có, tiêu chí nào áp dụng? Đồng bộ với LEC-04 dòng 260–261 (đang yêu cầu ghi accuracy kiểm thử và thu notebook trong buổi lớp).
+4. **Chấm tiêu chí C khi accuracy 70–74,9%** (README dòng 106).
 5. **Cộng điểm nhiệm vụ 3** (README dòng 105). Hiện để trống.
 6. **Hạn nộp, cách nộp, và phiên bản PyTorch/torchvision** (README dòng 17, 63, 88). Vẫn là placeholder.
-7. **Môi trường kiểm tay trước khi phát đề.** Giảng viên có máy hoặc Colab để chạy notebook, `LAB_TARGET=starter` và đo thời gian mỗi epoch trên CPU không (README dòng 111)?
+7. **Môi trường kiểm thử trước khi phát đề.** Giảng viên có máy hoặc Colab để chạy `LAB_TARGET=starter` pytest, chạy notebook, và đo thời gian mỗi epoch trên CPU không (README dòng 111)?
+
+## Điều kiện để PASS ở lượt sau
+- B1 và B2 được sửa theo đề xuất, hoặc giảng viên chọn phương án khác bằng văn bản.
+- Chạy `LAB_TARGET=starter python -m pytest curriculum/02-labs/lab-04/tests -q` và ghi kết quả (kỳ vọng: 26 test bắt buộc không đạt đúng nghĩa trước khi làm).
+- Chạy Restart & Run All notebook sau khi điền TODO bằng solution, không lỗi, và Phần F chỉ chạy khi có cờ cho phép.
+- `python scripts/verify.py LAB-04` không có ✗ (hiện đạt).

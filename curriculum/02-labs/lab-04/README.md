@@ -7,7 +7,7 @@ Cải biên từ bài tập cũ: không có (registry không có nguồn nhóm `
 - Mô tả một nút perceptron $z=w^Tx+b$ và giải thích cách tính đầu ra với hai hàm kích hoạt ReLU, Sigmoid [S01, Chương 2, Module 2.1][W36][W37] — *CLO1 · Bloom 2*
 - Giải thích cập nhật $w \leftarrow w-\eta\,\partial L/\partial w$ và kiểm chứng một bước gradient bằng `requires_grad`, `.backward()`, `.grad` [W30][W31] — *CLO2 · Bloom 3*
 - Tính kích thước đầu ra của `Conv2d` và `MaxPool2d` cho ảnh 28×28 bằng công thức, và xây CNN có lớp `Linear` nhận đúng 256 đặc trưng [W33][W34] — *CLO2 · Bloom 3*
-- Viết vòng lặp huấn luyện đúng thứ tự (dự đoán, loss, `backward()`, `step()`, `zero_grad()`), áp dụng Softmax và hàm mất mát cross-entropy trên logits [W32]. Nguồn cho việc `nn.CrossEntropyLoss` nhận logits: [Cần bổ sung tài liệu: nguồn chính thức về đầu vào logits của `nn.CrossEntropyLoss`] — *CLO2 · Bloom 3*
+- Viết vòng lặp huấn luyện đúng thứ tự (dự đoán, loss, `backward()`, `step()`, `zero_grad()`) [W31][W32]. Áp dụng Softmax và hàm mất mát cross-entropy trên logits: [Cần bổ sung tài liệu: nguồn về Softmax và cross-entropy trên logits, theo mục 3.6 của LEC-04]. Nguồn cho việc `nn.CrossEntropyLoss` nhận logits: [Cần bổ sung tài liệu: nguồn chính thức về đầu vào logits của `nn.CrossEntropyLoss`] — *CLO2 · Bloom 3*
 - Vẽ đường cong loss và accuracy của tập train và tập kiểm định, nhận xét overfitting/underfitting, và đạt accuracy tối thiểu 75% trên tập kiểm thử mà không dùng tập đó để chọn cấu hình [S01, Chương 2, Bài thực hành][W27] — *CLO1 · Bloom 2 (nhận xét), CLO2 · Bloom 3 (huấn luyện)*
 - Phạm vi CLO1: CLO1 trong đề cương có nhắc Precision, Recall và F1. Bài này chỉ đo **accuracy và loss**; Precision, Recall và F1 được thực hành ở LAB-03 [W26]. Nếu giảng viên muốn đo trong bài này, cần thêm một câu hỏi vào Phần H.
 
@@ -45,8 +45,8 @@ Hoàn thiện `starter/LAB04-khung.ipynb` theo các phần A–H, đúng thứ t
 1. Phần A–C: chạy `gradient_step`, `perceptron`, và in shape từng lớp của `build_cnn` cho ảnh 28×28.
 2. Phần D: tách 5 000 ảnh kiểm định từ tập train (`random_split` với seed cố định). Hoàn thiện vòng lặp: mỗi epoch ghi `train_loss`, `train_acc`, `val_loss`, `val_acc` vào `history`.
 3. Phần E: vẽ hai đồ thị loss và accuracy của train và kiểm định theo epoch.
-4. Phần F: đánh giá **một lần** trên tập kiểm thử sau khi đã chốt số epoch. Accuracy cần đạt **tối thiểu 75%**. Ô này không dùng `assert`: notebook luôn chạy hết và in thông báo đạt/chưa đạt, để Restart & Run All không dừng giữa chừng.
-5. Phần G: áp dụng `softmax_probs` lên logits của 8 ảnh kiểm thử, kiểm tra mỗi dòng cộng bằng 1.
+4. Phần F: đánh giá **đúng một lần** trên tập kiểm thử, sau khi đã chốt số epoch và cấu hình trên tập kiểm định. Accuracy cần đạt **tối thiểu 75%**. Ô này không dùng `assert`: notebook luôn chạy hết và in thông báo đạt/chưa đạt, để Restart & Run All không dừng giữa chừng. Nếu chưa đạt, ghi kết quả trung thực trong Phần H; không sửa mô hình sau khi xem kết quả kiểm thử.
+5. Phần G: áp dụng `softmax_probs` lên logits của 8 ảnh kiểm định (không dùng tập kiểm thử), kiểm tra mỗi dòng cộng bằng 1.
 6. Phần H: báo cáo 5–8 dòng trả lời 4 câu hỏi trong notebook.
 
 ### Phân bổ thời gian buổi thực hành (100 phút) và phần làm về nhà
@@ -79,7 +79,7 @@ Chọn phương án (b) trong phản biện: giữ nguyên đề và tiêu chí,
    - `evaluate`: đặt chế độ đánh giá của mô hình; không để việc tạo gradient xảy ra; dự đoán theo chiều lớp.
 5. **Kiểm tra toàn bộ bắt buộc.** Chạy `LAB_TARGET=starter python -m pytest tests/test_lab04.py -q`. Mục tiêu: 26/26 test đạt.
 6. **Nhiệm vụ 3 (tuỳ chọn)** khi 26 test đã đạt. Kiểm tra bằng `LAB_TARGET=starter python -m pytest tests/test_optional_selection.py -q`.
-7. **Notebook.** Sao chép `starter/LAB04-khung.ipynb` thành `LAB04-<MaSV>.ipynb`, hoàn thiện các TODO và chạy Restart & Run All. Chốt số epoch và cấu hình dựa trên đường cong kiểm định. Nếu Phần F chưa đạt 75%, điều chỉnh tiếp chỉ dựa trên tập kiểm định, và ghi trong báo cáo mọi lần chạy Phần F. Notebook không dừng khi chưa đạt 75%; việc này được chấm ở tiêu chí C.
+7. **Notebook.** Sao chép `starter/LAB04-khung.ipynb` thành `LAB04-<MaSV>.ipynb`, hoàn thiện các TODO và chạy Restart & Run All. Chốt số epoch và cấu hình chỉ dựa trên đường cong và accuracy trên tập kiểm định. Sau đó chạy Phần F đúng một lần. Nếu chưa đạt 75%, ghi kết quả trung thực và phân tích nguyên nhân trong Phần H; không sửa mô hình hay huấn luyện lại sau khi đã xem kết quả kiểm thử. Nếu lỡ chạy lại Phần F, ghi rõ trong báo cáo. Notebook không dừng khi chưa đạt 75%; việc này được chấm ở tiêu chí C.
 8. **Viết báo cáo** trong Phần H của notebook: 5–8 dòng, mỗi câu có số liệu hoặc căn cứ từ đường cong. Không kết luận overfitting nếu chỉ dựa vào một điểm số; cần đường cong qua các epoch.
 
 ## 5. Sản phẩm nộp
@@ -95,8 +95,8 @@ Thang điểm tính trên **phần bắt buộc** (nhiệm vụ 1–2 và notebo
 | Tiêu chí | Giỏi (100%) | Khá (75%) | Đạt (50%) | Chưa đạt (0–25%) | Điểm |
 |---|---|---|---|---|---|
 | **A. Tính đúng đắn** (test tự động, 26 test bắt buộc; 6,0 điểm) | 26/26 test đạt | 20–25 test đạt | 13–19 test đạt | 0–12 test đạt | 6,0 / 4,5 / 3,0 / 0–1,5 |
-| **B. Mã nguồn và huấn luyện** (2,0 điểm) | Không dùng tập kiểm thử để chọn cấu hình; `evaluate` không tạo gradient; `train_one_epoch` đúng thứ tự `backward`–`step`–`zero_grad`; xử lý biên (batch rỗng, ảnh 32×32, softmax số lớn) | Đúng kết quả nhưng thiếu một trường hợp biên, hoặc thiếu docstring một hàm | Đúng một phần: có hàm đúng nhưng thiếu `model.eval()`/`model.train()`, hoặc dùng Softmax trước `CrossEntropyLoss` mà không giải thích | Không chạy được, hoặc sai kiểu đầu vào/đầu ra | 2,0 / 1,5 / 1,0 / 0–0,5 |
-| **C. Notebook, đường cong và báo cáo** (2,0 điểm) | Accuracy kiểm thử ≥ 75%, chốt cấu hình trước khi đánh giá kiểm thử; có đồ thị loss/accuracy train và kiểm định; nhận xét overfitting/underfitting đúng căn cứ; Softmax kiểm tra được tổng bằng 1; báo cáo trả lời đủ 4 câu | Accuracy ≥ 75% và đủ đồ thị, nhưng nhận xét chung chung hoặc thiếu căn cứ | Accuracy từ 70% đến dưới 75%, hoặc thiếu một đồ thị | Accuracy dưới 70%; hoặc notebook có lỗi khi Restart & Run All; hoặc chọn cấu hình bằng tập kiểm thử | 2,0 / 1,5 / 1,0 / 0–0,5 |
+| **B. Mã nguồn và huấn luyện** (2,0 điểm) | Không dùng tập kiểm thử để chọn cấu hình, không sửa mô hình sau khi xem kết quả kiểm thử; `evaluate` không tạo gradient; `train_one_epoch` đúng thứ tự `backward`–`step`–`zero_grad`; xử lý biên (batch rỗng, ảnh 32×32, softmax số lớn) | Đúng kết quả nhưng thiếu một trường hợp biên, hoặc thiếu docstring một hàm | Đúng một phần: có hàm đúng nhưng thiếu `model.eval()`/`model.train()`, hoặc dùng Softmax trước `CrossEntropyLoss` mà không giải thích | Không chạy được, hoặc sai kiểu đầu vào/đầu ra | 2,0 / 1,5 / 1,0 / 0–0,5 |
+| **C. Notebook, đường cong và báo cáo** (2,0 điểm) | Accuracy kiểm thử ≥ 75%, chốt số epoch và cấu hình trên tập kiểm định trước khi đánh giá kiểm thử; có đồ thị loss/accuracy train và kiểm định; nhận xét overfitting/underfitting đúng căn cứ; Softmax kiểm tra được tổng bằng 1; báo cáo trả lời đủ 4 câu | Accuracy ≥ 75% và đủ đồ thị, nhưng nhận xét chung chung hoặc thiếu căn cứ | Accuracy từ 70% đến dưới 75%, hoặc thiếu một đồ thị | Accuracy dưới 70%; hoặc notebook có lỗi khi Restart & Run All; hoặc sửa mô hình/cấu hình sau khi xem kết quả kiểm thử | 2,0 / 1,5 / 1,0 / 0–0,5 |
 
 Ghi chú:
 - Tổng điểm = A + B + C, làm tròn đến 0,5.
