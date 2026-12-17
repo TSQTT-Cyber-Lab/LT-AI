@@ -423,3 +423,10 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
   (4) 7 chỗ [Cần bổ sung tài liệu]: hệ số 1,5 của IQR, ddof, heatmap, phép chia giữa Series, isna().sum(), chia cho 0, bảng lỗi thường gặp.
   (5) Bộ dữ liệu LAB-02: không có giá trị khuyết; cần quyết có tạo khuyết nhân tạo (ghi rõ) hay không.
 - Gợi ý cho phiên sau: giảng viên trả lời (1)–(3), sau đó đặt lại hạng mục để maker có lượt mới (quyết định của giảng viên, không tự chạy tiếp).
+
+## 2026-12-17 — LEC-03 → needs_revision (lượt thử 2/3, dừng sau 1 vòng sửa trong phiên)
+- Đã làm: /course-next LEC-03. Đọc backlog (todo, phụ thuộc SYL-01 đã done), course.json, 30 dòng cuối progress. Maker lecture-writer viết tuan-03.md (verify PASS, 2 placeholder). Checker lượt 1: REVISE, 3 blocking. Maker sửa lượt 2 (tập dev, Câu 7, Gradient Descent, nhiều góp ý non-blocking; thêm nguồn W29). Verify PASS. Checker lượt 2: REVISE, còn 1 blocking.
+- Nguồn mới: W29 (scikit-learn, Decision Trees, mục 1.10, truy cập 2026-12-17).
+- Vấn đề / việc cần giảng viên quyết: không có quyết định phạm vi bắt buộc. Blocking còn lại là lỗi căn chỉnh Bloom, maker tự sửa được.
+- Còn placeholder: ngưỡng đạt học phần của trường (Ví dụ 2); nguồn Accuracy khi lớp mất cân bằng (mục 5); phụ thuộc StandardScaler tuần 2 (chờ LEC-02 xác nhận).
+- Gợi ý cho phiên sau: /course-next LEC-03 (lượt thử cuối). Maker sửa mục 1 bullet 6 và Câu 7 mục 7 theo reviews/LEC-03.md: hạ yêu cầu xuống Bloom 3 (chỉ tính và chọn chỉ số trên ma trận cho sẵn, bỏ lập luận chi phí) hoặc đổi nhãn CLO khác (kiểm tra clo.json). Nếu lượt cuối vẫn REVISE, hạng mục chuyển sang blocked.

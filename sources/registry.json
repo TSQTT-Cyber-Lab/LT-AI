@@ -235,5 +235,41 @@
     "md": null,
     "accessed": "2026-12-17",
     "note": "Đã mở trang gốc 2026-12-17 qua WebFetch; 649 instance, CC BY 4.0; file student-mat.csv nằm trong student.zip; biến studytime, G1, G2, G3, failures, absences; trang ghi không có giá trị khuyết"
+  },
+  {
+    "id": "W26",
+    "type": "web",
+    "title": "scikit-learn - Model evaluation: quantifying the quality of predictions (Accuracy, Precision/Recall/F1, Confusion matrix)",
+    "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+    "md": null,
+    "accessed": "2026-12-17",
+    "note": "Đã mở trang gốc 2026-12-17 qua WebFetch; §3.4.4.2 accuracy, §3.4.4.6 confusion matrix, §3.4.4.9 precision/recall/F1 (tp/(tp+fp), tp/(tp+fn), F1 = 2PR/(P+R))"
+  },
+  {
+    "id": "W27",
+    "type": "web",
+    "title": "scikit-learn - Cross-validation: evaluating estimator performance",
+    "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+    "md": null,
+    "accessed": "2026-12-17",
+    "note": "Đã mở trang gốc 2026-12-17 qua WebFetch; mục 3.1 k-fold, test set giữ lại; mục 3.1.1 tiền xử lý học từ tập train và áp dụng cho dữ liệu giữ lại, khuyến nghị Pipeline"
+  },
+  {
+    "id": "W28",
+    "type": "web",
+    "title": "scikit-learn - Stochastic Gradient Descent (SGD), mục 1.5.8.1",
+    "url": "https://scikit-learn.org/stable/modules/sgd.html",
+    "md": null,
+    "accessed": "2026-12-17",
+    "note": "Đã mở trang gốc 2026-12-17 qua WebFetch; công thức cập nhật w <- w - eta[...]; eta là learning rate, điều khiển bước trong không gian tham số"
+  },
+  {
+    "id": "W29",
+    "type": "web",
+    "title": "scikit-learn - Decision Trees (mục 1.10, ưu điểm: Requires little data preparation)",
+    "url": "https://scikit-learn.org/stable/modules/tree.html",
+    "md": null,
+    "accessed": "2026-12-17",
+    "note": "Đã mở trang gốc 2026-12-17 qua WebFetch; mục 1.10 liệt kê 'Requires little data preparation'; trang không ghi rõ 'không cần scaler' nên chỉ dùng như suy luận có nguồn"
   }
 ]
