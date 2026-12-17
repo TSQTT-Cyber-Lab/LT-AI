@@ -710,3 +710,10 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Vấn đề / việc cần giảng viên quyết (chi tiết reviews/LAB-05.md, mục "Câu hỏi cho giảng viên"): (1) Bloom B1: giữ tự viết mã và nâng nhiệm vụ 1–4 lên Bloom 3, hoặc hạ xuống chạy-và-giải-thích; (2) B2 lịch 100 phút và LEC-05 mục 9 (chấp nhận hay chuyển việc về nhà); (3) B3 thang điểm 40 / 30–39 / 20–29 / 0–19; (4) mô hình/tokenizer ngoài lớp, cách nộp, hạn nộp; (5) GV chạy thử `LAB_TARGET=starter python -m pytest tests -q` và đo thời gian thực tế.
 - Gợi ý cho phiên sau: GV ghi quyết định (1)–(5) vào reviews/LAB-05.md, rồi chạy /course-next LAB-05. Đây là lượt thử cuối: maker sửa B1–B3 và N1–N7 trong một lượt, verify, rồi checker. Nếu vẫn REVISE thì chuyển blocked và báo GV.
 - Lưu ý git: chỉ commit course-progress.md; không có thay đổi sản phẩm.
+
+## 2026-12-17 — LAB-05 → needs_revision (/course-next LAB-05: vẫn chờ GV, không mở lượt mới)
+- Đã làm: đọc backlog, course.json, 30 dòng cuối progress. Working tree sản phẩm sạch; không có quyết định mới của GV trong reviews/LAB-05.md hay README. verify.py LAB-05: PASS (50 test lời giải; 1 cảnh báo: 4 placeholder [Cần bổ sung]). Không mở maker/checker: attempts 2/3, B1–B2 cần GV quyết trước.
+- Nguồn mới: không.
+- Chưa làm: B1, B2, B3, N1–N7 — gộp vào một lượt maker sau khi GV quyết B1–B2.
+- Vấn đề / việc cần giảng viên quyết: 5 câu trong reviews/LAB-05.md, mục "Câu hỏi cho giảng viên" (xem khối 10:40 phía trên).
+- Gợi ý cho phiên sau: GV ghi quyết định vào reviews/LAB-05.md, rồi chạy /course-next LAB-05. Nếu vẫn REVISE sau lượt thử cuối thì chuyển blocked và báo GV.
