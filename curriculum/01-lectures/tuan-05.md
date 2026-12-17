@@ -233,17 +233,19 @@ Buổi lý thuyết (100 phút). Trên lớp chỉ dạy mục 3.1–3.4 và Ví
 
 **Quiz 2 (đề cương ghi trong tuần 5; minh chứng CLO1 cho A1, mục 7.2):** đề cương không ghi buổi cụ thể. Quyết định của bài giảng: đặt Quiz 2 ở 10 phút đầu buổi thực hành (xem bảng dưới), không lấy thời gian của buổi lý thuyết.
 
-Buổi thực hành (100 phút): nội dung tokenizer và độ tương đồng embedding theo đề cương, thực hiện theo bài LAB-05 (dự kiến, chưa biên soạn; đề bài do `lab-designer` biên soạn). Hoạt động tự viết code BPE hoặc tự tính tần suất trên tập từ mới là vận dụng (Bloom 3) thuộc LAB-05, không dùng làm chuẩn đánh giá CLO1 tuần này; chuẩn đó là mục 1 và câu hỏi 1–8, mục 7.
+Buổi thực hành (100 phút): nội dung tokenizer và độ tương đồng embedding theo đề cương, thực hiện theo bài LAB-05 (`curriculum/02-labs/lab-05/README.md`). Hoạt động trên lớp là chạy và giải thích kết quả có sẵn (CLO1, Bloom 2), khoảng 65 phút (phút 10–75). Việc tự viết code BPE, cosine và tra cứu embedding cùng báo cáo được giao về nhà.
 
 | Thời gian (phút) | Hoạt động giảng viên | Hoạt động sinh viên | CLO |
 |---|---|---|---|
 | 0–10 | Quiz 2 (10 phút, minh chứng CLO1 cho A1), theo mục Quiz 2 ở trên | Làm quiz cá nhân | CLO1 |
-| 10–25 | Hướng dẫn môi trường (Colab hoặc máy có PyTorch và thư viện tokenizer); demo tách một câu tiếng Anh và một câu tiếng Việt | Chạy tokenizer, ghi số token của từng câu | CLO1 |
-| 25–45 | In sẵn bảng các vòng gộp BPE trên tập từ nhỏ (dạng Ví dụ 1); hướng dẫn chạy đoạn code BPE có sẵn và in cặp được gộp ở mỗi vòng | Chạy đoạn code, đối chiếu cặp được gộp với bảng in sẵn và câu hỏi 4, giải thích vì sao cặp đó được chọn (Bloom 2) | CLO1 |
-| 45–65 | Hướng dẫn đo độ tương đồng giữa hai vector embedding bằng cosine, theo đề cương. Công thức cosine và cách lấy embedding từ mô hình cần nguồn đã mở trang gốc: [Cần bổ sung tài liệu: trang Hugging Face về lấy embedding và cosine similarity]. | Chạy đoạn có sẵn, đọc giá trị và so sánh hai cặp câu (Bloom 2) | CLO1 |
-| 65–85 | Hướng dẫn `nn.Embedding` và chạy đoạn tra cứu có sẵn với đầu vào batch | Chạy đoạn tra cứu, đọc shape đầu ra và giải thích theo quy tắc $(*, H)$ (Bloom 2) | CLO1 |
-| 85–100 | Nhắc nộp notebook; nhận xét lỗi thường gặp (kiểu dữ liệu, shape) | Viết 5–8 dòng giải thích số token và kết quả đã đo: số token của câu tiếng Việt và câu tiếng Anh, vì sao khác nhau (Bloom 2) | CLO1 |
+| 10–20 | Hướng dẫn môi trường (Python và pytest; không cần PyTorch hay Internet); chạy kiểm tra ban đầu trên khung starter | Thấy test FAIL đúng chỗ TODO | CLO1 |
+| 20–35 | Chạy đoạn BPE có sẵn của Ví dụ 1 và in cặp được gộp ở mỗi vòng; đối chiếu với bảng in sẵn | Chạy đoạn code, giải thích vì sao cặp (u, g) tần suất 20 được chọn và trả lời câu hỏi 4 (Bloom 2) | CLO1 |
+| 35–47 | Chạy đoạn cosine có sẵn trên bảng vector giả lập của LAB-05. Công thức cosine: [W42] | Đọc giá trị cosine của truy vấn với ba câu, so sánh và giải thích (Bloom 2) | CLO1 |
+| 47–55 | Chạy đoạn tra cứu `nn.Embedding` có sẵn với lô 2 × 3 (Ví dụ 3) | Đọc shape đầu ra và giải thích theo quy tắc $(*, H)$ (Bloom 2) | CLO1 |
+| 55–65 | Nhận xét lỗi thường gặp (kiểu dữ liệu, shape); trả lời câu hỏi trực tiếp | Ghi câu hỏi còn lại (Bloom 2) | CLO1 |
+| 65–75 | Giao bài về nhà: hoàn thiện nhiệm vụ 1–4 có kiểm thử, viết báo cáo, tuỳ chọn nhiệm vụ 5 | Ghi nhận tiêu chí nộp (README LAB-05 mục 5) | CLO1 |
+| 75–100 | Hỏi đáp; ghi thời gian thực tế của từng hoạt động để hiệu chỉnh (thời lượng chưa đo) | Ghi câu hỏi còn lại | CLO1 |
 
-Ghi chú về mức Bloom của thực hành: các hoạt động trên ở mức Bloom 2 (chạy và giải thích kết quả có sẵn) để khớp CLO1 của tuần này. Hoạt động tự viết code BPE hoặc tự tính tần suất trên tập từ mới là vận dụng (Bloom 3) thuộc LAB-05 (dự kiến); hoạt động đó không tính vào đánh giá CLO1 tuần này.
+Ghi chú về mức Bloom của thực hành: các hoạt động trên lớp và các nhiệm vụ 1–4 của LAB-05 đều ở mức CLO1 · Bloom 2. Việc tự viết code là phần làm về nhà, được chấm bằng kiểm thử tự động của LAB-05.
 
-Ghi chú tổng: 100 phút lý thuyết + 100 phút thực hành = 2 giờ + 2 giờ, khớp đề cương tuần 5 (2 LT + 2 TH) [đề cương, mục 5 và mục 6]. Quiz 2 đặt ở 10 phút đầu buổi thực hành; lab độ tương đồng cosine giữ theo đề cương, và phần này phải có nguồn trước khi chốt LAB-05. Theo đề cương, nếu lớp quá tải có thể chuyển phần lab embedding sang tự học.
+Ghi chú tổng: 100 phút lý thuyết + 100 phút thực hành = 2 giờ + 2 giờ, khớp đề cương tuần 5 (2 LT + 2 TH) [đề cương, mục 5 và mục 6]. Quiz 2 đặt ở 10 phút đầu buổi thực hành; lab độ tương đồng cosine giữ theo đề cương, và nguồn công thức cosine đã đăng ký là [W42]. Theo đề cương, nếu lớp quá tải có thể chuyển phần lab embedding sang tự học.

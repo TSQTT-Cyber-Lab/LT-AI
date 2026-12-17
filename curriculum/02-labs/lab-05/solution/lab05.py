@@ -59,7 +59,11 @@ def count_pairs(word_freqs):
 
 
 def _merge_seq(seq, a, b):
-    """Gộp mọi cặp (a, b) liền kề trong seq, từ trái sang phải, không chồng lấn."""
+    """Gộp mọi cặp (a, b) liền kề trong seq, từ trái sang phải, không chồng lấn.
+
+    Giới hạn: token là chuỗi, nên ('a', 'bc') và ('ab', 'c') cùng thành 'abc' và không
+    phân biệt được trong từ vựng. Bài không xử lý trường hợp này (xem README mục 3, nhiệm vụ 2).
+    """
     out = []
     i = 0
     while i < len(seq):
@@ -147,7 +151,11 @@ class EmbeddingTable:
         return out
 
     def output_shape(self, ids):
-        """Shape (batch, L, H) của kết quả lookup. Lô rỗng hoặc dòng lệch độ dài thì ném ValueError."""
+        """Shape (batch, L, H) của kết quả lookup. Lô rỗng hoặc dòng lệch độ dài thì ném ValueError.
+
+        Biên: lô [[]] (một dòng rỗng) không phải lô rỗng theo đặc tả này; mọi dòng có cùng độ dài 0,
+        nên trả về (1, 0, H).
+        """
         if not ids or any(len(row) != len(ids[0]) for row in ids):
             raise ValueError("lô phải không rỗng và mọi dòng có cùng độ dài")
         return (len(ids), len(ids[0]), self.embedding_dim)

@@ -10,7 +10,7 @@ Không phát cho sinh viên. Các số dưới đây tính bằng tay và bằng
 
 Điểm cần có: giải thích số token theo từ ít hơn số ký tự; nêu một ưu điểm (chuỗi ngắn, giữ nghĩa từ) và một nhược điểm (từ mới, từ ghép tiếng Việt dễ thành `<unk>` khi từ vựng cố định) [W39]. Không chấp nhận số liệu chép từ bài giảng mà không nói rõ là của LEC-05.
 
-## Câu 2 — Vòng BPE trên Ví dụ 1 (Bloom 3)
+## Câu 2 — Vòng BPE trên Ví dụ 1 (Bloom 2)
 - Vòng 1: cặp `("u","g")`, tần suất 20 (10 + 5 + 5), lớn nhất. Đối chiếu: `("p","u")` 17, `("u","n")` 16, `("h","u")` 15.
 - Vòng 2: cặp `("u","n")`, tần suất 16 (12 + 4). Đối chiếu: `("h","ug")` 15, `("p","u")` 12.
 - Vòng 3: cặp `("h","ug")`, tần suất 15 (10 + 5). Đối chiếu: `("p","un")` 12, `("p","ug")` 5, `("ug","s")` 5, `("b","un")` 4.

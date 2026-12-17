@@ -717,3 +717,16 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Chưa làm: B1, B2, B3, N1–N7 — gộp vào một lượt maker sau khi GV quyết B1–B2.
 - Vấn đề / việc cần giảng viên quyết: 5 câu trong reviews/LAB-05.md, mục "Câu hỏi cho giảng viên" (xem khối 10:40 phía trên).
 - Gợi ý cho phiên sau: GV ghi quyết định vào reviews/LAB-05.md, rồi chạy /course-next LAB-05. Nếu vẫn REVISE sau lượt thử cuối thì chuyển blocked và báo GV.
+
+## 2026-12-17 — LAB-05 → done (/course-next LAB-05, lượt 4 thử cuối)
+- Đã làm: áp quyết định của giảng viên (reviews/LAB-05.md, mục "Quyết định của giảng viên"): hoạt động B1+B2 chuyển sang "chạy và giải thích" (Bloom 2 theo CLO1); thang điểm tiêu chí A theo số test (40); placeholder tuỳ chọn; N1–N7. Maker sửa README, dap-an-bao-cao.md, lab05.py (starter và solution, chỉ docstring), tuan-05.md (LEC-05 mục 9). Checker lượt 4: VERDICT PASS, không có blocking. verify.py LAB-05 --review: PASS. pytest solution: 50/50.
+- Nguồn mới: không.
+- Chưa xác minh: LAB_TARGET=starter (kỳ vọng 40 lỗi NotImplementedError). Bash bị từ chối khi chạy lệnh có biến môi trường, nên không chạy được. Xoá __pycache__ không thực hiện được vì bị từ chối quyền; thư mục này đã được gitignore nên không vào commit.
+- Vấn đề / việc cần giảng viên quyết hoặc làm (không chặn PASS):
+  1. Chạy `$env:LAB_TARGET="starter"; python -m pytest tests -q` trong lab-05 (PowerShell) và xác nhận 40 lỗi NotImplementedError trước khi phát đề.
+  2. Q1 (checker): nhiệm vụ 1–4 chấm bằng test nhưng gắn Bloom 2 — giữ hay đổi Bloom 3?
+  3. Q2: ai chuẩn bị đoạn code demo trên lớp và bảng in sẵn (README dòng 99, tuan-05.md dòng 242 đang là placeholder)?
+  4. Q3: ai đo thời gian thực tế bảng 65 phút?
+  5. Q4: điền phiên bản Python/pytest (README dòng 17) và hạn nộp (README dòng 124).
+  6. Sửa nhỏ: README dòng 83–84 số bước sai (BPE là bước 3, cosine là bước 5); registry W42 ghi chú "chưa mở toàn trang" mâu thuẫn lượt 3.
+- Gợi ý cho phiên sau: chạy starter kiểm chứng như mục 1; các mục 2–6 là tuỳ chọn cải thiện, có thể làm cùng lượt với LAB-06 nếu giảng viên muốn.

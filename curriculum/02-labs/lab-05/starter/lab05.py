@@ -109,6 +109,7 @@ class EmbeddingTable:
         """Shape (batch, L, H) của kết quả lookup: batch = số dòng, L = độ dài dòng, H = embedding_dim.
 
         Lô rỗng hoặc các dòng khác độ dài thì ném ValueError.
+        Lô [[]] (một dòng rỗng) được coi là hợp lệ và trả về (1, 0, H).
         """
         # TODO: hoàn thiện output_shape
         raise NotImplementedError("TODO: output_shape")
