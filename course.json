@@ -23,7 +23,7 @@
     "enabled": true
   },
   "canva": {
-    "enabled": true,
+    "enabled": false,
     "brand_kit": "",
     "slides_per_lecture": true
   },

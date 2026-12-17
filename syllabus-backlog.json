@@ -96,11 +96,11 @@
       "LEC-01"
     ],
     "output": "curriculum/01-lectures/slides/tuan-01.md",
-    "status": "blocked",
+    "status": "done",
     "verified": false,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-16 15:07] Canva MCP không khả dụng trong phiên (ToolSearch không trả về công cụ Canva). Theo CLAUDE.md §3: bỏ qua hạng mục slides, đặt blocked. Cần kết nối lại connector Canva rồi chạy /course-next SLD-01.\n[2026-12-17 08:56] [2026-12-17] Bỏ qua theo chỉ đạo giảng viên; sửa sau"
+    "notes": "[2026-12-16 15:07] Canva MCP không khả dụng trong phiên (ToolSearch không trả về công cụ Canva). Theo CLAUDE.md §3: bỏ qua hạng mục slides, đặt blocked. Cần kết nối lại connector Canva rồi chạy /course-next SLD-01.\n[2026-12-17 08:56] [2026-12-17] Bỏ qua theo chỉ đạo giảng viên; sửa sau\n[2026-12-17] Bỏ qua: không dùng Canva (canva.enabled=false)"
   },
   {
     "id": "LEC-02",
@@ -150,11 +150,11 @@
       "LEC-02"
     ],
     "output": "curriculum/01-lectures/slides/tuan-02.md",
-    "status": "blocked",
+    "status": "done",
     "verified": false,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-17 09:12] Bắt đầu /course-next SLD-02 (maker: slide-designer)\n[2026-12-17 09:13] Canva MCP không kết nối được trong phiên (ToolSearch 'canva' và 'mcp__claude_ai_Canva__' không có công cụ nào, 2 lần). Dàn ý slide đã có tại curriculum/01-lectures/slides/tuan-02.md, chưa có thiết kế/link Canva. Theo CLAUDE.md §3: bỏ qua slides, đặt blocked. Chạy lại khi Canva kết nối."
+    "notes": "[2026-12-17 09:12] Bắt đầu /course-next SLD-02 (maker: slide-designer)\n[2026-12-17 09:13] Canva MCP không kết nối được trong phiên (ToolSearch 'canva' và 'mcp__claude_ai_Canva__' không có công cụ nào, 2 lần). Dàn ý slide đã có tại curriculum/01-lectures/slides/tuan-02.md, chưa có thiết kế/link Canva. Theo CLAUDE.md §3: bỏ qua slides, đặt blocked. Chạy lại khi Canva kết nối.\n[2026-12-17] Bỏ qua: không dùng Canva (canva.enabled=false)"
   },
   {
     "id": "LEC-03",
@@ -207,11 +207,11 @@
       "LEC-03"
     ],
     "output": "curriculum/01-lectures/slides/tuan-03.md",
-    "status": "blocked",
+    "status": "done",
     "verified": false,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-17 09:37] Canva không kết nối: ToolSearch 'canva' không có công cụ nào (CLAUDE.md §3: slides → blocked)"
+    "notes": "[2026-12-17 09:37] Canva không kết nối: ToolSearch 'canva' không có công cụ nào (CLAUDE.md §3: slides → blocked)\n[2026-12-17] Bỏ qua: không dùng Canva (canva.enabled=false)"
   },
   {
     "id": "LEC-04",
@@ -245,11 +245,11 @@
       "LEC-04"
     ],
     "output": "curriculum/02-labs/lab-04/",
-    "status": "needs_revision",
+    "status": "review",
     "verified": false,
-    "attempts": 1,
+    "attempts": 2,
     "artifact_url": null,
-    "notes": "[2026-12-17 09:38] Bắt đầu: maker lab-designer\n[2026-12-17 09:44] Maker xong, verify PASS; chờ academic-reviewer\n[2026-12-17 09:48] REVISE lượt 1: 4 blocking (thời lượng 100 phút; starter lộ lời giải; rubric mâu thuẫn assert 75%; trích dẫn W27/W28 sai) — xem reviews/LAB-04.md\n[2026-12-17 09:53] Sửa lượt 2 xong, verify PASS; chờ academic-reviewer lượt 2\n[2026-12-17 09:56] REVISE lượt 2: 3 blocking — (1) README dòng 48/82 mâu thuẫn quy tắc tập kiểm thử đánh giá một lần; (2) notebook cell-15 Phần G dùng test_loader; (3) starter lab04.py dòng 123 gợi ý key= của min. Xem reviews/LAB-04.md"
+    "notes": "[2026-12-17 09:38] Bắt đầu: maker lab-designer\n[2026-12-17 09:44] Maker xong, verify PASS; chờ academic-reviewer\n[2026-12-17 09:48] REVISE lượt 1: 4 blocking (thời lượng 100 phút; starter lộ lời giải; rubric mâu thuẫn assert 75%; trích dẫn W27/W28 sai) — xem reviews/LAB-04.md\n[2026-12-17 09:53] Sửa lượt 2 xong, verify PASS; chờ academic-reviewer lượt 2\n[2026-12-17 09:56] REVISE lượt 2: 3 blocking — (1) README dòng 48/82 mâu thuẫn quy tắc tập kiểm thử đánh giá một lần; (2) notebook cell-15 Phần G dùng test_loader; (3) starter lab04.py dòng 123 gợi ý key= của min. Xem reviews/LAB-04.md\n[2026-12-17 09:57] Phiên mới: maker sửa theo reviews/LAB-04.md (lượt REVISE 2)\n[2026-12-17 10:01] Maker lượt 3 sửa B1–B3 + N1,N2,N5,N6,N7; verify PASS; chờ academic-reviewer lượt 3"
   },
   {
     "id": "SLD-04",
@@ -264,11 +264,11 @@
       "LEC-04"
     ],
     "output": "curriculum/01-lectures/slides/tuan-04.md",
-    "status": "todo",
+    "status": "done",
     "verified": false,
     "attempts": 0,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-17] Bỏ qua: không dùng Canva (canva.enabled=false)"
   },
   {
     "id": "LEC-05",
@@ -318,11 +318,11 @@
       "LEC-05"
     ],
     "output": "curriculum/01-lectures/slides/tuan-05.md",
-    "status": "todo",
+    "status": "done",
     "verified": false,
     "attempts": 0,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-17] Bỏ qua: không dùng Canva (canva.enabled=false)"
   },
   {
     "id": "LEC-06",
@@ -372,11 +372,11 @@
       "LEC-06"
     ],
     "output": "curriculum/01-lectures/slides/tuan-06.md",
-    "status": "todo",
+    "status": "done",
     "verified": false,
     "attempts": 0,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-17] Bỏ qua: không dùng Canva (canva.enabled=false)"
   },
   {
     "id": "LEC-07",
@@ -426,11 +426,11 @@
       "LEC-07"
     ],
     "output": "curriculum/01-lectures/slides/tuan-07.md",
-    "status": "todo",
+    "status": "done",
     "verified": false,
     "attempts": 0,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-17] Bỏ qua: không dùng Canva (canva.enabled=false)"
   },
   {
     "id": "LEC-08",
@@ -466,11 +466,11 @@
       "LEC-08"
     ],
     "output": "curriculum/01-lectures/slides/tuan-08.md",
-    "status": "todo",
+    "status": "done",
     "verified": false,
     "attempts": 0,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-17] Bỏ qua: không dùng Canva (canva.enabled=false)"
   },
   {
     "id": "LEC-09",
@@ -520,11 +520,11 @@
       "LEC-09"
     ],
     "output": "curriculum/01-lectures/slides/tuan-09.md",
-    "status": "todo",
+    "status": "done",
     "verified": false,
     "attempts": 0,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-17] Bỏ qua: không dùng Canva (canva.enabled=false)"
   },
   {
     "id": "LEC-10",
@@ -577,11 +577,11 @@
       "LEC-10"
     ],
     "output": "curriculum/01-lectures/slides/tuan-10.md",
-    "status": "todo",
+    "status": "done",
     "verified": false,
     "attempts": 0,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-17] Bỏ qua: không dùng Canva (canva.enabled=false)"
   },
   {
     "id": "LEC-11",
@@ -631,11 +631,11 @@
       "LEC-11"
     ],
     "output": "curriculum/01-lectures/slides/tuan-11.md",
-    "status": "todo",
+    "status": "done",
     "verified": false,
     "attempts": 0,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-17] Bỏ qua: không dùng Canva (canva.enabled=false)"
   },
   {
     "id": "LEC-12",
@@ -688,11 +688,11 @@
       "LEC-12"
     ],
     "output": "curriculum/01-lectures/slides/tuan-12.md",
-    "status": "todo",
+    "status": "done",
     "verified": false,
     "attempts": 0,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-17] Bỏ qua: không dùng Canva (canva.enabled=false)"
   },
   {
     "id": "LEC-13",
@@ -745,11 +745,11 @@
       "LEC-13"
     ],
     "output": "curriculum/01-lectures/slides/tuan-13.md",
-    "status": "todo",
+    "status": "done",
     "verified": false,
     "attempts": 0,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-17] Bỏ qua: không dùng Canva (canva.enabled=false)"
   },
   {
     "id": "LEC-14",
@@ -802,11 +802,11 @@
       "LEC-14"
     ],
     "output": "curriculum/01-lectures/slides/tuan-14.md",
-    "status": "todo",
+    "status": "done",
     "verified": false,
     "attempts": 0,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-17] Bỏ qua: không dùng Canva (canva.enabled=false)"
   },
   {
     "id": "LEC-15",
@@ -840,11 +840,11 @@
       "LEC-15"
     ],
     "output": "curriculum/01-lectures/slides/tuan-15.md",
-    "status": "todo",
+    "status": "done",
     "verified": false,
     "attempts": 0,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-17] Bỏ qua: không dùng Canva (canva.enabled=false)"
   },
   {
     "id": "ASM-A1",
