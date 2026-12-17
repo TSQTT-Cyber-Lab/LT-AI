@@ -148,7 +148,10 @@ def bpe_encode(word, merges):
 
 
 def softmax(row):
-    """Softmax của một dãy số; kết quả là phân phối có tổng bằng 1. Dãy rỗng thì ném ValueError."""
+    """Softmax của một dãy số; kết quả là phân phối có tổng bằng 1. Dãy rỗng thì ném ValueError.
+
+    Tuỳ chọn, xem README mục 3 nhiệm vụ 5.
+    """
     # TODO: hoàn thiện softmax (tuỳ chọn)
     raise NotImplementedError("TODO: softmax")
 
@@ -158,6 +161,8 @@ def scaled_dot_product_attention(Q, K, V):
 
     Trả về ma trận n x d_v. Q và K khác số cột, hoặc K và V khác số hàng thì ném ValueError.
     Dùng softmax theo từng hàng của ma trận điểm.
+
+    Tuỳ chọn, xem README mục 3 nhiệm vụ 5.
     """
     # TODO: hoàn thiện scaled_dot_product_attention (tuỳ chọn)
     raise NotImplementedError("TODO: scaled_dot_product_attention")

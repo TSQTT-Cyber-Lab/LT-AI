@@ -47,7 +47,7 @@ Lớp `EmbeddingTable` mô phỏng `nn.Embedding` của PyTorch bằng list thu�
 
 ### Nhiệm vụ 4 (cơ bản) — độ tương đồng cosine — *(CLO1 · Bloom 2)* — bắt buộc, 9 test
 - `cosine_similarity(u, v)`: $\dfrac{u\cdot v}{\lVert u\rVert\,\lVert v\rVert}$. Ném `ValueError` nếu hai vector khác số chiều, rỗng, hoặc có vector không.
-- `most_similar(query, table)`: `table` là dict `{tên: vector}`. Trả về tên có cosine với `query` lớn nhất. Khi hòa, lấy tên đứng trước theo thứ tự từ điển. Bảng rỗng ném `ValueError`.
+- `most_similar(query, table)`: `table` là dict `{tên: vector}`. Trả về tên có cosine với `query` lớn nhất. Khi hòa, lấy tên đứng trước theo thứ tự từ điển. Bảng rỗng ném `ValueError`. Nếu `query` hoặc một vector trong bảng khác số chiều, rỗng, hoặc là vector không, `cosine_similarity` ném `ValueError` và `most_similar` để lỗi đó lan ra ngoài (không bỏ qua ứng viên đó).
 - Vector giả lập dùng trong báo cáo (không phải embedding từ mô hình thật; giá trị do giảng viên đặt):
 
 | Ký hiệu | Câu | Vector |
@@ -57,7 +57,7 @@ Lớp `EmbeddingTable` mô phỏng `nn.Embedding` của PyTorch bằng list thu�
 | B | "Thời tiết hôm nay đẹp" | [0.0, 0.1, 0.9] |
 | C | "Chuyển tiền liên ngân hàng" | [0.85, 0.15, 0.05] |
 
-- Định nghĩa cosine ở trên và cách lấy embedding từ mô hình chưa có nguồn đã đăng ký: [Cần bổ sung tài liệu: định nghĩa cosine và cách lấy embedding]. Không tự điền nguồn; khi có nguồn, giảng viên đăng ký bằng `python scripts/sources.py add` rồi thay đánh dấu này.
+- Công thức cosine ở trên: [W42] (trang scikit-learn `sklearn.metrics.pairwise.cosine_similarity`, K(X, Y) = ⟨X, Y⟩ / (‖X‖·‖Y‖); truy cập 2026-12-17). Cách lấy embedding từ một mô hình thật chưa có nguồn đã đăng ký: [Cần bổ sung tài liệu: cách lấy embedding từ mô hình]. Bài này không dùng embedding thật (vector ở bảng trên là giả lập).
 
 ### Nhiệm vụ 5 (tuỳ chọn, không tính điểm) — BPE cho từ mới và self-attention — *(CLO1 · Bloom 3, vượt CLO1; không tính điểm)* — 10 test
 - **5A.** `bpe_encode(word, merges)`: tách một từ mới bằng các cặp đã học. Bắt đầu từ danh sách ký tự, rồi áp dụng lần lượt từng cặp trong `merges` theo đúng thứ tự học. Từ rỗng trả về `[]`. Kiểm tra: `LAB_TARGET=starter python -m pytest tests/test_optional_bpe_encode.py -q` (5 test).
@@ -70,6 +70,7 @@ Lớp `EmbeddingTable` mô phỏng `nn.Embedding` của PyTorch bằng list thu�
 - Đọc phần tự học của LEC-05 mục 3.5 (mô hình đóng/mở, bảng benchmark MMLU, HumanEval). Phần này không có trong bài và không so điểm benchmark.
 
 ## 4. Hướng dẫn thực hiện
+Lưu ý: lịch trình dưới đây là dự kiến, chưa đo trên lớp; cần thử một lần trên lớp trước khi phát đề.
 Phân bổ thời gian trên lớp: 100 phút. Bảng dưới cộng đủ 100 phút và gồm cả nhiệm vụ 1 và yêu cầu bổ sung của nhiệm vụ 1. Khung này khác LEC-05 mục 9 ở ba điểm đã nêu ở mục 4.1 [Cần giảng viên quyết].
 
 | Thời gian (phút) | Thời lượng | Hoạt động | Mốc cần đạt |
@@ -121,6 +122,7 @@ Lưu ý: test chỉ kiểm tra kết quả và hành vi, không kiểm tra cách
   4. *(CLO1 · Bloom 2)* Tính cosine giữa truy vấn q và ba câu A, B, C ở bảng nhiệm vụ 4 (có thể dùng `cosine_similarity`). Cho biết câu nào gần truy vấn nhất và giải thích kết luận. Nêu rõ đây là vector giả lập, không phải embedding thật.
 - Tên file nộp: `LAB05-<MaSV>.zip`, chứa `lab05.py` và `bao-cao.md`. Cách nộp và hạn nộp: [Cần bổ sung tài liệu: giảng viên xác nhận cách nộp và hạn nộp].
 - Tự kiểm tra trước khi nộp: `LAB_TARGET=starter python -m pytest tests/test_lab05.py -q` phải đạt 40/40 test bắt buộc.
+- Gói phát cho sinh viên không gồm thư mục `solution/` và `solution/dap-an-bao-cao.md` (lời giải tham khảo và đáp án báo cáo, chỉ dành cho giảng viên).
 
 ## 6. Tiêu chí chấm (Rubric — tổng 10 điểm)
 Thang điểm tính trên **phần bắt buộc** (nhiệm vụ 1–4, và `bao-cao.md`). Nhiệm vụ 5 là tuỳ chọn, không nằm trong 10 điểm. Tiêu chí A chấm theo số test đạt trên 40 test bắt buộc (`tests/test_lab05.py`). Tiêu chí B và C chấm theo đọc mã và báo cáo.
