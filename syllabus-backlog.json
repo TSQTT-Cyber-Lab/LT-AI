@@ -150,11 +150,11 @@
       "LEC-02"
     ],
     "output": "curriculum/01-lectures/slides/tuan-02.md",
-    "status": "todo",
+    "status": "blocked",
     "verified": false,
-    "attempts": 0,
+    "attempts": 1,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-17 09:12] Bắt đầu /course-next SLD-02 (maker: slide-designer)\n[2026-12-17 09:13] Canva MCP không kết nối được trong phiên (ToolSearch 'canva' và 'mcp__claude_ai_Canva__' không có công cụ nào, 2 lần). Dàn ý slide đã có tại curriculum/01-lectures/slides/tuan-02.md, chưa có thiết kế/link Canva. Theo CLAUDE.md §3: bỏ qua slides, đặt blocked. Chạy lại khi Canva kết nối."
   },
   {
     "id": "LEC-03",
