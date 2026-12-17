@@ -18,7 +18,7 @@ Sau buổi học, sinh viên có thể:
 - Mô tả cấu trúc một nút perceptron (đầu vào, trọng số, bias, hàm kích hoạt) và mô tả cách đầu ra được tạo ra từ một bộ số cho trước [S01, Chương 2, Module 2.1][W28] — *CLO1, Bloom 2*
 - Giải thích vai trò của hàm kích hoạt phi tuyến ReLU và Sigmoid, và mô tả giá trị của chúng tại các điểm cho trước [S01, Chương 2, Module 2.1][W36][W37] — *CLO1, Bloom 2*
 - Giải thích luồng forward (lan truyền xuôi), backward (lan truyền ngược) và cập nhật trọng số trong một bước huấn luyện mạng nơ-ron [S01, Chương 2, Module 2.1][W31][W32] — *CLO1, Bloom 2*
-- Nhận diện overfitting và underfitting khi mạng nơ-ron huấn luyện, qua đường cong loss và accuracy trên tập train và tập kiểm định [S01, Chương 1, Module 1.3][W32] — *CLO1, Bloom 2*
+- Nhận diện overfitting và underfitting khi mạng nơ-ron huấn luyện, qua đường cong loss và accuracy trên tập train và tập kiểm định [S01, Chương 1, Module 1.3] — *CLO1, Bloom 2*
 - Tạo tensor, bật `requires_grad`, gọi `backward()` và đọc `.grad` trong PyTorch để kiểm chứng một bước gradient bằng tay [W30] — *CLO2, Bloom 3*
 - Viết vòng lặp huấn luyện đúng thứ tự trong PyTorch và tính đúng kích thước đầu ra của lớp `Conv2d` và `MaxPool2d` cho ảnh 28×28 [W31][W32][W33][W34] — *CLO2, Bloom 3*
 - Xây dựng mạng CNN cơ bản trên Fashion-MNIST, vẽ loss và accuracy qua các epoch, và báo cáo kết quả trên tập kiểm thử [S01, Chương 2, Bài thực hành][W35] — *CLO2, Bloom 3*
@@ -75,7 +75,7 @@ flowchart LR
 Tên gọi "lan truyền ngược" không có nghĩa là có một công thức đặc biệt riêng. Nó là cách áp dụng đạo hàm theo chuỗi lên đồ thị tính toán, từ loss quay về các tham số. Chi tiết toán học của đạo hàm chuỗi chưa được giáo trình chứng minh và không được dạy ở tuần này; giáo trình chỉ yêu cầu hiểu ở mức khái niệm [S01, Chương 2, Module 2.1].
 
 ### 3.3 Tensor và autograd trong PyTorch
-Tensor là mảng nhiều chiều, cùng vai trò với `ndarray` của NumPy [W18]. Giáo trình nêu hai lợi thế của PyTorch: cấu trúc dữ liệu Tensor và tính toán tăng tốc trên GPU, cùng cơ chế tính đạo hàm tự động (autograd) [S01, Chương 2, Module 2.1].
+Tensor là mảng nhiều chiều, tương tự `ndarray` của NumPy về cách dùng shape và chỉ số [W18]. Giáo trình nêu hai lợi thế của PyTorch: cấu trúc dữ liệu Tensor và tính toán tăng tốc trên GPU, cùng cơ chế tính đạo hàm tự động (autograd) [S01, Chương 2, Module 2.1].
 
 Autograd theo dõi các phép toán trên tensor có `requires_grad=True`. Khi gọi `.backward()` trên một đại lượng vô hướng (thường là loss), PyTorch tính gradient và lưu vào thuộc tính `.grad` của từng tensor tham số [W30]. Một tensor đầu ra cũng cần gradient nếu chỉ một tensor đầu vào có `requires_grad=True` [W30].
 
@@ -138,7 +138,7 @@ Giáo trình giới thiệu RNN/LSTM cho dữ liệu chuỗi thông qua trạng 
 - Bước 3: ReLU: $\text{ReLU}(0) = \max(0, 0) = 0$ [W36].
 - Bước 4: Sigmoid: $\sigma(0) = \dfrac{1}{1+e^{0}} = \dfrac{1}{2} = 0{,}5$ [W37].
 
-**Nhận xét:** Cùng một giá trị $z=0$ cho hai đầu ra khác nhau. ReLU cắt mọi giá trị âm về 0, còn Sigmoid nén mọi giá trị vào khoảng quanh 0,5 tại điểm 0. Sinh viên tự tính thêm $z=-3$ và $z=2$ để so sánh hình dạng hai hàm.
+**Nhận xét:** Cùng một giá trị $z=0$ cho hai đầu ra khác nhau. ReLU cắt mọi giá trị âm về 0 và giữ nguyên giá trị dương. Sigmoid đưa mọi giá trị vào khoảng $(0;\,1)$: tại $z=0$ cho $0{,}5$, tại $z=-3$ cho khoảng $0{,}047$ và tại $z=2$ cho khoảng $0{,}881$ (phép tính theo công thức [W37]). Sinh viên tự tính lại hai giá trị $z=-3$ và $z=2$ để đối chiếu với các số trên.
 
 ### Ví dụ 2 — Một bước gradient bằng autograd: $f(w)=(w-3)^2$ [W30][W31] (CLO2 · Bloom 3)
 **Đề:** Với $f(w)=(w-3)^2$, $w_0=0$ và $\eta=0{,}1$, dùng PyTorch để tính gradient và một bước cập nhật, rồi đối chiếu với tính tay.
@@ -177,7 +177,7 @@ print(w)                                     # tensor(0.6000, requires_grad=True
 **Bối cảnh (giả lập, Việt Nam):** Một xưởng may tại Việt Nam huấn luyện CNN để phân loại ảnh sản phẩm may lỗi và đạt, trên 5.000 ảnh tự chụp. Sau 20 epoch, loss train giảm đều và accuracy train đạt 98%. Trên tập kiểm định, loss tăng từ epoch thứ 8 và accuracy dừng ở 71%.
 
 **Lời giải:**
-- Bước 1: nhận diện hiện tượng. Điểm train cao, điểm kiểm định thấp và khoảng cách lớn là dấu hiệu của overfitting (quá khớp): mô hình khớp tốt với tập train nhưng tổng quát kém trên dữ liệu mới [S01, Chương 1, Module 1.3]. Việc xác nhận bằng đường cong loss cần nguồn ở mục 3.6.
+- Bước 1: nhận diện hiện tượng. Hiện tượng cần nhận diện là overfitting (quá khớp) [S01, Chương 1, Module 1.3]. Số liệu của ví dụ (accuracy train 98%, kiểm định 71%) cho thấy khoảng cách lớn giữa hai tập, nhưng việc kết luận đây là overfitting và cách đọc đường cong loss cần nguồn: [Cần bổ sung tài liệu: nguồn định nghĩa overfitting và đường cong loss train/kiểm định, xem mục 3.6].
 - Bước 2: xác định thời điểm. Loss kiểm định bắt đầu tăng từ epoch 8, trong khi loss train vẫn giảm. Đây là thời điểm đáng chú ý khi phân tích đường cong; không chọn epoch dựa trên tập kiểm thử.
 - Bước 3: đề xuất hướng khắc phục có căn cứ. Điều chuẩn (regularization) và phân tích lỗi (error analysis) để quyết định nên bổ sung dữ liệu hay điều chỉnh kiến trúc mô hình [S01, Chương 1, Module 1.3]. Việc chọn cấu hình không dựa trên tập kiểm thử là suy luận từ nguyên tắc ở mục 3.6 [W27, mục 3.1].
 
@@ -188,9 +188,9 @@ print(w)                                     # tensor(0.6000, requires_grad=True
 | Hiểu lầm | Thực tế | Cách nhận biết (nguồn) |
 |---|---|---|
 | Gradient tự động được xóa sau mỗi lần backward | Gradient được cộng dồn; phải gọi `optimizer.zero_grad()` trước mỗi lần tính gradient mới | Gradient tăng bất thường qua các bước ([W31]; [W32]) |
-| Learning rate càng lớn càng học nhanh | Learning rate là hệ số điều khiển kích thước bước [W28, mục 1.5.8.1]; giá trị lớn có thể khiến huấn luyện không ổn định, nhỏ quá thì học chậm [Cần bổ sung tài liệu: nguồn về hiện tượng dao động khi learning rate lớn] | So sánh hai giá trị η trong mục 3.2 và Câu hỏi 6 của Tuần 3 ([W28, mục 1.5.8.1]) |
+| Learning rate càng lớn càng học nhanh | Learning rate là hệ số điều khiển kích thước bước [W28, mục 1.5.8.1]; giá trị lớn có thể khiến huấn luyện không ổn định, nhỏ quá thì học chậm [Cần bổ sung tài liệu: nguồn về hiện tượng dao động khi learning rate lớn] | So sánh Ví dụ 2 (η=0,1) và Câu hỏi 6 của Tuần 3 (η=0,5 và η=1,1, xem `tuan-03.md`) ([W28, mục 1.5.8.1]) |
 | Kích thước sau Conv và Pool giữ nguyên như ví dụ LeNet 32×32 | Kích thước phải tính lại theo công thức; cho ảnh 28×28 thì lớp Linear nhận 256 đặc trưng, không phải 400 | Lỗi shape khi chạy forward; tính theo Ví dụ 3 (công thức [W33][W34]) |
-| Đánh giá mạng trên chính tập train là đủ | Điểm trên dữ liệu đã học luôn lạc quan và không cho biết khả năng tổng quát hóa | Điểm train rất cao nhưng kiểm định thấp ([S01, Chương 1, Module 1.3]; mục 3.6) |
+| Đánh giá mạng trên chính tập train là đủ | Điểm trên dữ liệu đã học thường cao hơn điểm trên dữ liệu mới, nên không cho biết khả năng tổng quát hóa (suy luận từ Ví dụ 4) | Điểm train rất cao nhưng kiểm định thấp (Ví dụ 4; nguồn đường cong loss ở mục 3.6 còn để trống) |
 | Dùng tập kiểm thử để chọn số epoch | Tập kiểm thử khi đó không còn là đánh giá độc lập | Chọn epoch theo accuracy trên tập kiểm thử (suy luận từ [W27, mục 3.1]) |
 | Autograd tự tính đạo hàm nên không cần hiểu | Người học vẫn phải hiểu gradient để chẩn đoán lỗi như không cập nhật hoặc loss không giảm | Chỉ chạy được mã nhưng không giải thích được kết quả ([S01, Chương 2, Module 2.1]) |
 
@@ -209,12 +209,17 @@ print(w)                                     # tensor(0.6000, requires_grad=True
 3. Mô tả vai trò của forward, `loss.backward()`, `optimizer.step()` trong một bước huấn luyện. Vì sao phải gọi `optimizer.zero_grad()`? *(CLO1 · Bloom 2)* [W31][W32]
 4. Trong quá trình huấn luyện, loss train giảm đều nhưng loss kiểm định tăng từ epoch thứ 8. Nêu tên hiện tượng [S01, Chương 1, Module 1.3] và hai dấu hiệu để nhận diện [Cần bổ sung tài liệu: nguồn đường cong loss], không dùng tập kiểm thử để kết luận. *(CLO1 · Bloom 2)*
 5. Ảnh đầu vào $1\times 28\times 28$ đi qua `Conv2d(1, 8, kernel_size=3, stride=1, padding=0)` rồi `MaxPool2d(2)`. Tính kích thước đầu ra sau mỗi lớp và số đặc trưng sau Flatten. *(CLO2 · Bloom 3)* [W33][W34]
-6. Viết khung mã PyTorch cho một epoch huấn luyện theo đúng thứ tự của tài liệu [W32] (dự đoán, tính loss, `backward()`, `step()`, `zero_grad()`). Sau đó dự đoán và kiểm chứng bằng một đoạn mã nhỏ: (a) nếu đặt `optimizer.zero_grad()` giữa `loss.backward()` và `optimizer.step()`, trọng số có thay đổi sau bước cập nhật không, và vì sao? (b) nếu bỏ hẳn `optimizer.zero_grad()`, `.grad` của một tham số thay đổi thế nào qua hai batch liên tiếp? *(CLO2 · Bloom 3)* [W31][W32]
+6. Viết khung mã PyTorch cho một epoch huấn luyện theo đúng thứ tự của tài liệu [W32] (dự đoán, tính loss, `backward()`, `step()`, `zero_grad()`). Sau đó dự đoán và kiểm chứng bằng một đoạn mã nhỏ, với bộ tối ưu `torch.optim.SGD` thuần (không momentum, không weight decay): (a) nếu đặt `optimizer.zero_grad()` giữa `loss.backward()` và `optimizer.step()`, trọng số có thay đổi sau bước cập nhật không, và vì sao? Sau đó lặp lại với `torch.optim.Adam` và nêu kết quả khác biệt (nếu có); (b) nếu bỏ hẳn `optimizer.zero_grad()`, `.grad` của một tham số thay đổi thế nào qua hai batch liên tiếp? *(CLO2 · Bloom 3)* [W31][W32]
 7. Thiết kế một thí nghiệm CNN trên Fashion-MNIST: nêu cách chia dữ liệu, các đại lượng cần ghi qua từng epoch, và cách trình bày kết quả trên tập kiểm thử để đạt tiêu chí accuracy tối thiểu 75%. *(CLO2 · Bloom 3)* [S01, Chương 2, Bài thực hành][W35]
 
 **Đáp án mẫu (dành cho giảng viên):**
-- Câu 6(a): Không, trọng số không đổi. `zero_grad()` đặt gradient của tham số về rỗng (`None`) hoặc 0 trước khi `step()` chạy, nên bước cập nhật không có gradient để áp dụng. Đoạn mã kiểm chứng: in `w` trước và sau `step()`.
-- Câu 6(b): Gradient bị cộng dồn. Sau batch 1 là $g_1$; sau batch 2 khi không xóa là $g_1 + g_2$, nên bước cập nhật dùng tổng gradient của nhiều batch thay vì gradient của một batch.
+- Câu 1: Bốn thành phần là đầu vào $x$, trọng số $w$, bias $b$ và hàm kích hoạt $f$ [S01, Chương 2, Module 2.1][W28]. Bias $b$ là hệ số chặn: dịch điểm quyết định của nút, vì $z=w^Tx+b$ cộng thêm $b$ vào tích vô hướng (công thức ở mục 3.1).
+- Câu 2: $\text{ReLU}(-2)=0$, $\text{ReLU}(3)=3$, $\sigma(0)=0{,}5$ [W36][W37]. Với $x>0$ lớn, $\text{ReLU}'(x)=1$ không đổi, còn $\sigma'(x)=\sigma(x)(1-\sigma(x))$ tiến về 0 khi $x$ lớn (suy luận từ công thức đạo hàm, không có trong [W36][W37]), nên gradient của Sigmoid bị "bão hòa" còn ReLU thì không.
+- Câu 3: Forward tạo dự đoán; `loss.backward()` tính gradient của loss theo các tham số; `optimizer.step()` cập nhật tham số theo gradient; `optimizer.zero_grad()` xóa gradient cũ vì gradient được cộng dồn qua các lần `backward()` [W31][W32].
+- Câu 5: Conv2d(1, 8, 3): $28-3+1=26$, đầu ra $8\times 26\times 26$ [W33]. MaxPool2d(2): $\lfloor(26-1-1)/2\rfloor+1=13$, đầu ra $8\times 13\times 13$ [W34]. Sau Flatten: $8\cdot 13\cdot 13=1352$ đặc trưng (phép tính từ công thức).
+- Câu 6(a): Với `torch.optim.SGD` thuần (không momentum, không weight decay): **không**, trọng số không đổi. `zero_grad()` đặt gradient về `None` (mặc định từ PyTorch 2.x) hoặc về 0; trong cả hai trường hợp, SGD thuần không có gradient khác 0 để áp dụng, nên $w \leftarrow w - \eta\cdot 0$ hoặc bị bỏ qua. Với `torch.optim.Adam` (hoặc SGD có momentum), trọng số **có thể đổi** dù gradient bằng 0, vì bộ tối ưu dùng trạng thái nội bộ (đà, moment) từ các bước trước. Đáp án này là giả định của bộ tối ưu nêu trong câu hỏi; giảng viên chạy đoạn mã kiểm chứng (in `w` trước và sau `step()`) để xác nhận trên phiên bản PyTorch đang dùng trước khi chốt.
+- Câu 6(b): Gradient bị cộng dồn. Sau batch 1 là $g_1$; sau batch 2 khi không xóa là $g_1 + g_2$, nên bước cập nhật dùng tổng gradient của nhiều batch thay vì gradient của một batch. Đáp án này không phụ thuộc bộ tối ưu.
+- Câu 7: Chia dữ liệu thành tập train (học tham số), tập kiểm định (theo dõi và chọn cấu hình) và tập kiểm thử (đánh giá cuối cùng, không dùng để chọn epoch) [W27, mục 3.1][S01, Chương 2, Bài thực hành]. Ghi loss và accuracy của train và kiểm định qua từng epoch. Báo cáo accuracy trên tập kiểm thử một lần sau khi đã chốt cấu hình, kèm đường cong và nêu rõ tập nào dùng để chọn cấu hình. Ngưỡng 75% theo [S01, Chương 2, Bài thực hành]; tập dữ liệu Fashion-MNIST theo [W35].
 
 ## 8. Tài liệu tham khảo
 - [S01] Giáo trình "Làm chủ AI từ cơ bản đến nâng cao", Chương 1 (Module 1.2, 1.3), Chương 2 (Module 2.1, Bài thực hành Chương 2).

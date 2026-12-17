@@ -455,3 +455,16 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Vấn đề / việc cần giảng viên quyết: (1) lab cố định Fashion-MNIST hay cho chọn CIFAR-10; (2) dấu hiệu đường cong loss: chấp nhận kiến thức phổ thông với nhãn [Cần bổ sung] hay chỉ định nguồn; (3) Softmax và CrossEntropyLoss dạy tuần 4 hay dời sang tuần 5/LAB-04; (4) bộ tối ưu chuẩn cho Câu 6 (SGD hay Adam).
 - Còn lại (blocking chưa sửa): Ví dụ 1 ghi sigmoid nén về ~0,5 nhưng đề bài tính σ(-3)≈0,047 và σ(2)≈0,881; đáp án Câu 6(a) chỉ đúng với SGD thuần; Ví dụ 4 Bước 1 vẫn gắn [S01, Module 1.3] cho dấu hiệu overfitting. Non-blocking: chỉ dẫn "so sánh hai giá trị η trong mục 3.2" sai (hai η nằm ở Ví dụ 2 và Câu 6 Tuần 3); [W32] không hỗ trợ Mục tiêu 4; LAB-04 chưa tồn tại.
 - Gợi ý cho phiên sau: /course-next LEC-04 (còn 1 lượt thử). Maker sửa 3 blocking trên theo reviews/LEC-04.md. Cần chạy verify.py LEC-04 từ phiên chính (subagent bị từ chối Bash). Nếu lượt sau vẫn REVISE thì hạng mục chuyển blocked.
+
+## 2026-12-17 — LEC-04 → blocked (hết 3 lượt thử)
+- Đã làm: /course-next LEC-04 lượt 3 (cuối). Maker lecture-writer sửa 3 blocking của lượt 2 (sigmoid Ví dụ 1; Câu 6(a) về bộ tối ưu; Ví dụ 4 Bước 1 gắn nguồn overfitting) và một số non-blocking (chỉ dẫn η, [W32], §3.3, đáp án Câu 1–3, 5, 7). verify.py LEC-04: PASS (0 lỗi, 1 cảnh báo, 7 placeholder). Checker academic-reviewer lượt 3: REVISE, 1 blocking, 6 non-blocking.
+- Blocking còn lại: Câu 6(a) đáp án mẫu (reviews/LEC-04.md). zero_grad() mặc định đặt grad=None, nên SGD và Adam đều không cập nhật w như đáp án nói; Adam chỉ đổi trọng số khi set_to_none=False. Cần tách hai nhánh trong đáp án và bỏ câu "giả định của bộ tối ưu nêu trong câu hỏi".
+- Nguồn mới: không có ở lượt này.
+- Vấn đề / việc cần giảng viên quyết:
+  (1) Câu 6(a) dạy hành vi mặc định (set_to_none=True) hay cả hai cài đặt?
+  (2) Đường cong loss (overfitting): giữ placeholder hay đăng ký nguồn cụ thể?
+  (3) Câu 4 có giữ placeholder trong đề sinh viên không?
+  (4) Lab cố định Fashion-MNIST hay cho chọn CIFAR-10? (LAB-04 chưa tồn tại)
+  (5) Softmax và CrossEntropyLoss dạy tuần 4 hay dời sang tuần 5/LAB-04.
+  (6) Giảng viên chạy lại verify.py và đoạn mã kiểm chứng Câu 6(a) trên máy có PyTorch. Phiên này không chạy được mã PyTorch.
+- Gợi ý cho phiên sau: giảng viên chốt câu hỏi (1), sau đó đặt lại LEC-04 về todo (hoặc needs_revision) để maker sửa tách nhánh Câu 6(a). Hết lượt thử nên cần quyết định của giảng viên trước khi chạy /course-next LEC-04 tiếp.
