@@ -20,7 +20,7 @@ Sau buổi học, sinh viên có thể:
 - Nhận diện overfitting và underfitting qua chênh lệch độ chính xác giữa train và test, và nêu hướng khắc phục gồm regularization [S01, Module 1.3] — *CLO1, Bloom 2*
 - Tính Accuracy, Precision, Recall và F1 từ ma trận nhầm lẫn (confusion matrix) bằng tay, rồi kiểm chứng bằng `sklearn.metrics` [W26] — *CLO2, Bloom 3*
 - Triển khai pipeline huấn luyện bằng scikit-learn có chia tập dữ liệu và kiểm định chéo (cross-validation), trong đó tiền xử lý được học từ tập train [W24][W27] — *CLO2, Bloom 3*
-- So sánh ít nhất 2 thuật toán bằng cross-validation, chọn chỉ số đánh giá phù hợp và viết ghi chú phân tích lỗi (error analysis) cho các mẫu bị dự đoán sai [S01, Module 1.3][S01, Chương 1, Bài thực hành] — *CLO2, Bloom 3*
+- Thực hiện so sánh ít nhất 2 thuật toán bằng cross-validation và báo cáo bảng so sánh F1, kèm mô tả các mẫu bị dự đoán sai (error analysis) [S01, Module 1.3][S01, Chương 1, Bài thực hành] — *CLO2, Bloom 3*
 
 ## 2. Kiến thức tiên quyết
 - Mảng và vector hoá trên NumPy, aggregation theo `axis` (xem Tuần 1).
@@ -170,7 +170,7 @@ print("F1       :", f1_score(y_test, y_pred))
 - Recall $= \dfrac{16}{16+4} = \dfrac{16}{20} = 0{,}80$: trong 20 sinh viên thật sự rớt, mô hình tìm được 16.
 - F1 $= \dfrac{2\cdot 16}{2\cdot 16 + 8 + 4} = \dfrac{32}{44} \approx 0{,}727$, khớp với $\dfrac{2\cdot 0{,}667\cdot 0{,}80}{0{,}667+0{,}80}\approx 0{,}727$.
 
-**Nhận xét:** Accuracy 88% nghe cao, nhưng chỉ 20 trong 100 sinh viên là nhãn dương, nên Accuracy che khuất việc mô hình bỏ sót 4 sinh viên. Với bài toán cảnh báo, Recall là chỉ số cần quan tâm vì FN là sinh viên không được hỗ trợ kịp; còn Precision quyết định số cuộc gọi tư vấn bị lãng phí. Lựa chọn chỉ số là quyết định nghiệp vụ, không phải kỹ thuật thuần tuý (xem Câu 7 mục 7). Bảng dữ liệu thực tế có thể lấy từ bộ UCI Student Performance với các biến như `absences`, `failures`, `studytime` [W25]; nhãn "đạt/không đạt" và ngưỡng điểm do giảng viên quy định [Cần bổ sung tài liệu: quy định ngưỡng đạt học phần của trường].
+**Nhận xét:** Accuracy 88% nghe cao, nhưng chỉ 20 trong 100 sinh viên là nhãn dương, nên Accuracy che khuất việc mô hình bỏ sót 4 sinh viên. Ví dụ này chỉ tính bốn đại lượng trên; việc chọn chỉ số nào làm tiêu chí chính là quyết định nghiệp vụ và sẽ được học ở tuần sau. Bảng dữ liệu thực tế có thể lấy từ bộ UCI Student Performance với các biến như `absences`, `failures`, `studytime` [W25]; nhãn "đạt/không đạt" và ngưỡng điểm do giảng viên quy định [Cần bổ sung tài liệu: quy định ngưỡng đạt học phần của trường].
 
 ### Ví dụ 3 — Chọn chỉ số khi so sánh hai thuật toán bằng cross-validation (bài thực hành)
 **Đề:** So sánh Logistic Regression và Decision Tree trên tập train bằng 5-fold cross-validation, chọn chỉ số F1 vì nhãn cần phát hiện là lớp hiếm.
@@ -200,7 +200,7 @@ print("F1       :", f1_score(y_test, y_pred))
 - Học có giám sát dự đoán nhãn từ dữ liệu có nhãn (hồi quy, phân loại); học không giám sát tìm cấu trúc trong dữ liệu không nhãn (phân cụm, PCA) [S01, Module 1.3].
 - Tập train học tham số; tập dev (validation) dùng chọn siêu tham số; khi dùng CV thì các fold thay vai trò dev; tập test chỉ dùng một lần để đánh giá cuối [W27, mục 3.1].
 - Overfitting: train cao, test thấp; underfitting: cả hai thấp; khắc phục bằng kiểm soát độ phức tạp và regularization [S01, Module 1.3][W28].
-- Accuracy, Precision, Recall, F1 đều tính từ ma trận nhầm lẫn; chọn chỉ số theo chi phí của sai sót [W26].
+- Accuracy, Precision, Recall, F1 đều tính từ ma trận nhầm lẫn [W26]; việc chọn chỉ số làm tiêu chí chính sẽ được học ở tuần sau.
 - Tiền xử lý phải học trên tập train và đưa vào `Pipeline` để tránh rò rỉ dữ liệu [W24][W27].
 - Quy trình chuẩn: chia dữ liệu → CV trên train → chọn mô hình → đánh giá một lần trên test → phân tích lỗi [S01, Module 1.3].
 
@@ -211,7 +211,7 @@ print("F1       :", f1_score(y_test, y_pred))
 4. Giải thích vì sao không nên dùng tập test để chọn siêu tham số, và cross-validation giúp gì trong việc này. *(CLO1 · Bloom 2)* [W27]
 5. Một nhóm viết: `X_scaled = StandardScaler().fit_transform(X)` trên toàn bộ dữ liệu, rồi mới gọi `cross_val_score`. Hãy chỉ ra rò rỉ dữ liệu và viết lại đoạn mã đúng bằng `Pipeline`. *(CLO2 · Bloom 3)* [W24][W27]
 6. Với $f(w)=(w-3)^2$, $w_0=0$, hãy tính $w_1$ khi $\eta=0{,}5$ và khi $\eta=1{,}1$ theo quy tắc $w \leftarrow w-\eta f'(w)$. Nêu nhận xét về tốc độ học. *(CLO1 · Bloom 3)* [W28]
-7. Hệ thống cảnh báo sinh viên nguy cơ rớt học phần được kiểm trên 100 sinh viên của tập test, ma trận nhầm lẫn: TP = 6, FP = 2, FN = 9, TN = 83. Hãy tính Precision và Recall, chọn một trong hai chỉ số làm tiêu chí chính cho hệ thống và nêu lý do ngắn dựa trên chi phí của FP và FN. *(CLO2 · Bloom 3)* [W26]; Ví dụ 2
+7. Hệ thống cảnh báo sinh viên nguy cơ rớt học phần được kiểm trên 100 sinh viên của tập test, ma trận nhầm lẫn: TP = 6, FP = 2, FN = 9, TN = 83. Hãy tính Precision và Recall từ ma trận, rồi cho biết chỉ số nào cao hơn. *(CLO2 · Bloom 3)* [W26]; Ví dụ 2
 
 **Đáp án tham khảo** (giảng viên dùng để chấm; sinh viên không xem trước):
 1. (a) Học có giám sát, vì có nhãn là điểm thi; bài toán hồi quy, dùng Linear Regression [S01, Module 1.3]. (b) Học không giám sát, vì không có nhãn; bài toán phân cụm (Clustering) [S01, Module 1.3].
@@ -225,7 +225,7 @@ print("F1       :", f1_score(y_test, y_pred))
    ```
    (Khi có tập test, áp dụng trên `X_train`, `y_train` như mục 3.6.) [W24][W27, mục 3.1.1]
 6. $\eta=0{,}5$: $w_1 = 0 - 0{,}5\cdot 2(0-3) = 3$. $\eta=1{,}1$: $w_1 = 0 - 1{,}1\cdot 2(0-3) = 6{,}6$. Nhận xét: $\eta=0{,}5$ đưa $w_1$ đúng nghiệm 3 chỉ vì hàm bậc hai một biến rất đơn giản, không suy ra "0,5 là tốc độ học tốt nhất" cho mô hình thật. $\eta=1{,}1$ làm $w_1$ vượt xa nghiệm (6,6), phù hợp với hiện tượng phân kỳ ở mục 3.2 [W28, mục 1.5.8.1].
-7. Precision $= 6/(6+2) = 0{,}75$; Recall $= 6/(6+9) = 0{,}40$. Tham khảo: Recall thường được ưu tiên trong bài toán cảnh báo vì FN (9 sinh viên rớt không được tư vấn) gây hậu quả lớn hơn FP (một cuộc gọi không cần thiết), như lập luận ở Ví dụ 2. Chấp nhận lập luận khác nếu sinh viên nêu rõ chi phí và giả định.
+7. Precision $= 6/(6+2) = 0{,}75$; Recall $= 6/(6+9) = 0{,}40$. Precision cao hơn Recall: trong 8 lần dự đoán rớt có 6 lần đúng, nhưng chỉ tìm được 6 trong 15 sinh viên thật sự rớt. Việc chọn chỉ số làm tiêu chí chính cho hệ thống sẽ được học ở tuần sau.
 
 ## 8. Tài liệu tham khảo
 - [S01] Giáo trình "Làm chủ AI từ cơ bản đến nâng cao", Chương 1, Module 1.2 và Module 1.3, Câu hỏi ôn tập và Bài thực hành Chương 1.
@@ -257,7 +257,7 @@ Buổi thực hành (100 phút):
 | 10–25 | Hướng dẫn notebook khung: đọc `student-mat.csv`, định nghĩa nhãn nhị phân, chia train/test có `stratify` | Chạy các ô đầu, kiểm tra kích thước hai tập | CLO2 |
 | 25–50 | Hướng dẫn huấn luyện Logistic Regression và Decision Tree; in điểm train và test để quan sát overfitting | Huấn luyện hai mô hình, ghi bảng train/test | CLO2 |
 | 50–75 | Hướng dẫn `cross_val_score` với `Pipeline` 5-fold; nhắc không dùng tập test | Tính CV F1 cho hai mô hình, ghi trung bình và độ lệch chuẩn | CLO2 |
-| 75–90 | Hướng dẫn `confusion_matrix` và 4 chỉ số trên tập test; yêu cầu viết ghi chú phân tích lỗi | Tính chỉ số, viết 5–8 dòng phân tích lỗi cuối notebook | CLO2 |
+| 75–90 | Hướng dẫn `confusion_matrix` và 4 chỉ số trên tập test; yêu cầu mô tả các mẫu bị dự đoán sai | Tính chỉ số, viết 5–8 dòng mô tả lỗi cuối notebook | CLO2 |
 | 90–100 | Kiểm tra tự động (nếu có), thu nộp notebook | Nộp notebook đã chạy từ đầu đến cuối | CLO2 |
 
 Ghi chú tổng: 100 phút lý thuyết + 100 phút thực hành = 2 giờ + 2 giờ, khớp đề cương tuần 3 [đề cương mục 5]. Phần đề bài thực hành và tiêu chí cụ thể do `lab-designer` biên soạn trong hạng mục LAB-03.

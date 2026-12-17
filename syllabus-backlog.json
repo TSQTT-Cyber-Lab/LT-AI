@@ -169,11 +169,11 @@
       "SYL-01"
     ],
     "output": "curriculum/01-lectures/tuan-03.md",
-    "status": "needs_revision",
+    "status": "blocked",
     "verified": false,
-    "attempts": 2,
+    "attempts": 3,
     "artifact_url": null,
-    "notes": "[2026-12-17 07:43] Bắt đầu maker lecture-writer (/course-next LEC-03)\n[2026-12-17 07:46] Maker xong; verify PASS (0 lỗi, 1 cảnh báo: 2 chỗ [Cần bổ sung])\n[2026-12-17 07:48] Checker REVISE: 3 blocking (tập dev trong mục tiêu chưa dạy; Câu 7 CLO2 Bloom 5 vượt Bloom 3; định nghĩa Gradient Descent mục 3.2 sai). Chi tiết reviews/LEC-03.md\n[2026-12-17 07:48] Lượt sửa 1 theo reviews/LEC-03.md (blocking 1–3)\n[2026-12-17 07:50] Lượt sửa 1 xong; verify PASS; chờ checker lượt 2\n[2026-12-17 07:52] Checker lượt 2 REVISE: 1 blocking còn lại — mục 1 bullet 6 và Câu 7 mục 7 yêu cầu phân tích/đánh giá nhưng gắn CLO2 Bloom 3. Chi tiết reviews/LEC-03.md"
+    "notes": "[2026-12-17 07:43] Bắt đầu maker lecture-writer (/course-next LEC-03)\n[2026-12-17 07:46] Maker xong; verify PASS (0 lỗi, 1 cảnh báo: 2 chỗ [Cần bổ sung])\n[2026-12-17 07:48] Checker REVISE: 3 blocking (tập dev trong mục tiêu chưa dạy; Câu 7 CLO2 Bloom 5 vượt Bloom 3; định nghĩa Gradient Descent mục 3.2 sai). Chi tiết reviews/LEC-03.md\n[2026-12-17 07:48] Lượt sửa 1 theo reviews/LEC-03.md (blocking 1–3)\n[2026-12-17 07:50] Lượt sửa 1 xong; verify PASS; chờ checker lượt 2\n[2026-12-17 07:52] Checker lượt 2 REVISE: 1 blocking còn lại — mục 1 bullet 6 và Câu 7 mục 7 yêu cầu phân tích/đánh giá nhưng gắn CLO2 Bloom 3. Chi tiết reviews/LEC-03.md\n[2026-12-17 07:53] [2026-12-17 07:53] Lượt thử 3/3 (cuối): maker sửa blocking còn lại theo reviews/LEC-03.md\n[2026-12-17 07:55] [2026-12-17 07:55] Lượt 3 maker xong; verify PASS (0 lỗi, 1 cảnh báo); chuyển checker lượt 3\n[2026-12-17 07:56] Hết 3 lượt thử. Checker lượt 3 REVISE: Câu 6 (mục 7) và hoạt động tính tay (kế hoạch lên lớp) gắn CLO1 Bloom 3, nhưng CLO1 trong curriculum/00-syllabus/clo.json là Hiểu (bloom_level 2). Chi tiết reviews/LEC-03.md"
   },
   {
     "id": "LAB-03",

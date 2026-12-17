@@ -430,3 +430,15 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Vấn đề / việc cần giảng viên quyết: không có quyết định phạm vi bắt buộc. Blocking còn lại là lỗi căn chỉnh Bloom, maker tự sửa được.
 - Còn placeholder: ngưỡng đạt học phần của trường (Ví dụ 2); nguồn Accuracy khi lớp mất cân bằng (mục 5); phụ thuộc StandardScaler tuần 2 (chờ LEC-02 xác nhận).
 - Gợi ý cho phiên sau: /course-next LEC-03 (lượt thử cuối). Maker sửa mục 1 bullet 6 và Câu 7 mục 7 theo reviews/LEC-03.md: hạ yêu cầu xuống Bloom 3 (chỉ tính và chọn chỉ số trên ma trận cho sẵn, bỏ lập luận chi phí) hoặc đổi nhãn CLO khác (kiểm tra clo.json). Nếu lượt cuối vẫn REVISE, hạng mục chuyển sang blocked.
+
+## 2026-12-17 — LEC-03 → blocked (hết 3 lượt thử)
+- Đã làm: /course-next LEC-03 lượt 3. Maker sửa blocking 1 theo phương án (a) giữ Bloom 3 cho CLO2: Mục 1 bullet 6 đổi thành hoạt động Vận dụng; Câu 7 và đáp án chỉ tính và so sánh Precision/Recall, bỏ lập luận chi phí FP/FN; đồng bộ Ví dụ 2, Tóm tắt và kế hoạch thực hành. verify.py LEC-03: PASS (0 lỗi, 1 cảnh báo: 2 placeholder `[Cần bổ sung]`). Checker academic-reviewer lượt 3: REVISE, 1 blocking.
+- Blocking còn lại: Câu 6 (mục 7) và hoạt động tính tay 2 bước cập nhật (kế hoạch lên lớp) gắn CLO1 Bloom 3, nhưng CLO1 trong `curriculum/00-syllabus/clo.json` là Hiểu (bloom_level 2). Đã đối chiếu lại clo.json: blocking này đúng.
+- Nguồn mới: không có ở lượt này.
+- Vấn đề / việc cần giảng viên quyết:
+  (1) Sửa Câu 6 và hoạt động tính tay xuống Bloom 2 (khuyến nghị, không đổi đề cương), hay giữ Bloom 3 và đổi CLO (tuần 3 có thể cần CLO khác), hay nâng Bloom của CLO1 trong clo.json (đổi đề cương, chốt ở cổng SYL-01).
+  (2) Đáp án tham khảo (mục 7) nằm trong file bài giảng: tách ra tài liệu riêng hay giữ với ghi chú "chỉ dành cho giảng viên".
+  (3) Ví dụ 2 và mục 5 còn placeholder (ngưỡng đạt học phần; nguồn Accuracy khi lớp mất cân bằng).
+  (4) Mục 2 phụ thuộc nội dung tuần 2 (StandardScaler). LEC-02 đang blocked; cần chốt trước khi duyệt LEC-03.
+  (5) Non-blocking 2–12 trong reviews/LEC-03.md chưa xử lý hết (lượt sửa chỉ được giao blocking 1).
+- Gợi ý cho phiên sau: giảng viên chọn phương án (1). Hạng mục đã hết lượt thử, nên cần quyết định của giảng viên để đặt lại (set LEC-03 needs_revision hoặc todo) trước khi chạy /course-next LEC-03 tiếp.
