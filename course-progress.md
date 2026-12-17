@@ -448,3 +448,10 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: không có.
 - Vấn đề / việc cần giảng viên quyết: cấp quyền Bash cho subagent (lệnh `python scripts/...` từ thư mục gốc môn) rồi chạy lại. Chưa có quyết định phạm vi nào.
 - Gợi ý cho phiên sau: /course-next LEC-04. Nội dung cần lấy: CLO1–CLO2 từ clo.json (kiểm tra Bloom), tuần 4 đề cương (LT 2 giờ, TH 2 giờ, Fashion-MNIST), nguồn PyTorch chính thức đăng ký qua sources.py (W..), không dùng NotebookLM vì chưa xác thực.
+
+## 2026-12-17 — LEC-04 → needs_revision (lượt thử 2/3, dừng sau 1 vòng sửa trong phiên)
+- Đã làm: /course-next LEC-04 (phiên thứ hai). Đọc backlog, course.json, 30 dòng cuối progress. Maker lecture-writer lượt 1 tạo tuan-04.md (verify PASS, 2 placeholder). Checker lượt 1: REVISE, 5 blocking (gán nguồn sai: 60.000 mẫu và 16×4×4 gán W35; Câu 6 zero_grad sai; dấu hiệu overfitting gán S01 Module 1.3; gradient ReLU/Sigmoid gán W36/W37). Maker sửa một vòng: xử lý cả 5 blocking và non-blocking, ghi phản hồi trong reviews/LEC-04.md. verify.py LEC-04: PASS (0 lỗi, 6 placeholder). Checker lượt 2: REVISE, còn 3 blocking.
+- Nguồn mới: không có ở phiên này. Lượt maker đầu đã đăng ký W30–W37 (PyTorch chính thức).
+- Vấn đề / việc cần giảng viên quyết: (1) lab cố định Fashion-MNIST hay cho chọn CIFAR-10; (2) dấu hiệu đường cong loss: chấp nhận kiến thức phổ thông với nhãn [Cần bổ sung] hay chỉ định nguồn; (3) Softmax và CrossEntropyLoss dạy tuần 4 hay dời sang tuần 5/LAB-04; (4) bộ tối ưu chuẩn cho Câu 6 (SGD hay Adam).
+- Còn lại (blocking chưa sửa): Ví dụ 1 ghi sigmoid nén về ~0,5 nhưng đề bài tính σ(-3)≈0,047 và σ(2)≈0,881; đáp án Câu 6(a) chỉ đúng với SGD thuần; Ví dụ 4 Bước 1 vẫn gắn [S01, Module 1.3] cho dấu hiệu overfitting. Non-blocking: chỉ dẫn "so sánh hai giá trị η trong mục 3.2" sai (hai η nằm ở Ví dụ 2 và Câu 6 Tuần 3); [W32] không hỗ trợ Mục tiêu 4; LAB-04 chưa tồn tại.
+- Gợi ý cho phiên sau: /course-next LEC-04 (còn 1 lượt thử). Maker sửa 3 blocking trên theo reviews/LEC-04.md. Cần chạy verify.py LEC-04 từ phiên chính (subagent bị từ chối Bash). Nếu lượt sau vẫn REVISE thì hạng mục chuyển blocked.

@@ -271,5 +271,77 @@
     "md": null,
     "accessed": "2026-12-17",
     "note": "Đã mở trang gốc 2026-12-17 qua WebFetch; mục 1.10 liệt kê 'Requires little data preparation'; trang không ghi rõ 'không cần scaler' nên chỉ dùng như suy luận có nguồn"
+  },
+  {
+    "id": "W30",
+    "type": "web",
+    "title": "PyTorch - Autograd: Automatic Differentiation (tutorial, docs.pytorch.org)",
+    "url": "https://docs.pytorch.org/tutorials/beginner/blitz/autograd_tutorial.html",
+    "md": null,
+    "accessed": "2026-12-17",
+    "note": "Đã mở trang gốc 2026-12-17 qua WebFetch; requires_grad, .backward(), .grad; output tensor cần gradient nếu một input có requires_grad=True"
+  },
+  {
+    "id": "W31",
+    "type": "web",
+    "title": "PyTorch - Neural Networks (tutorial, docs.pytorch.org)",
+    "url": "https://docs.pytorch.org/tutorials/beginner/blitz/neural_networks_tutorial.html",
+    "md": null,
+    "accessed": "2026-12-17",
+    "note": "Đã mở trang gốc 2026-12-17 qua WebFetch; khai báo mạng nn.Module (Conv2d, Linear), loss, backward, quy tắc weight = weight - lr*gradient; cảnh báo gradient cộng dồn nếu không xóa"
+  },
+  {
+    "id": "W32",
+    "type": "web",
+    "title": "PyTorch - Optimizing Model Parameters (training loop, docs.pytorch.org)",
+    "url": "https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html",
+    "md": null,
+    "accessed": "2026-12-17",
+    "note": "Đã mở trang gốc 2026-12-17 qua WebFetch; train_loop: model(X), loss_fn, backward, optimizer.step, zero_grad; learning rate, batch size, epochs"
+  },
+  {
+    "id": "W33",
+    "type": "web",
+    "title": "torch.nn.Conv2d (PyTorch 2.15 docs)",
+    "url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.Conv2d.html",
+    "md": null,
+    "accessed": "2026-12-17",
+    "note": "Đã mở trang gốc 2026-12-17 qua WebFetch; công thức H_out, W_out có padding, dilation, kernel_size, stride"
+  },
+  {
+    "id": "W34",
+    "type": "web",
+    "title": "torch.nn.MaxPool2d (PyTorch 2.15 docs)",
+    "url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.MaxPool2d.html",
+    "md": null,
+    "accessed": "2026-12-17",
+    "note": "Đã mở trang gốc 2026-12-17 qua WebFetch; công thức H_out, W_out và định nghĩa max pooling trên cửa sổ kernel_size"
+  },
+  {
+    "id": "W35",
+    "type": "web",
+    "title": "PyTorch - Quickstart (FashionMNIST, NeuralNetwork, docs.pytorch.org)",
+    "url": "https://docs.pytorch.org/tutorials/beginner/basics/quickstart_tutorial.html",
+    "md": null,
+    "accessed": "2026-12-17",
+    "note": "Đã mở trang gốc 2026-12-17 qua WebFetch; FashionMNIST 28x28, 1 kênh, 10 lớp, datasets.FashionMNIST train=True/False; nn.Flatten, nn.Linear, nn.ReLU"
+  },
+  {
+    "id": "W36",
+    "type": "web",
+    "title": "torch.nn.ReLU (PyTorch 2.15 docs)",
+    "url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.ReLU.html",
+    "md": null,
+    "accessed": "2026-12-17",
+    "note": "Đã mở trang gốc 2026-12-17 qua WebFetch; ReLU(x)=max(0,x) áp dụng theo từng phần tử"
+  },
+  {
+    "id": "W37",
+    "type": "web",
+    "title": "torch.nn.Sigmoid (PyTorch 2.15 docs)",
+    "url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.Sigmoid.html",
+    "md": null,
+    "accessed": "2026-12-17",
+    "note": "Đã mở trang gốc 2026-12-17 qua WebFetch; Sigmoid(x)=1/(1+exp(-x)); trang không nêu miền giá trị đầu ra"
   }
 ]
