@@ -402,3 +402,13 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Lý do dừng: blocking 1 (đọc/ghi CSV), blocking 2 (ngoại lai/chuẩn hoá) và câu 7 (rò rỉ dữ liệu, Bloom 5 hay chuyển tuần 3) là quyết định phạm vi của giảng viên. Lượt thử cuối còn 1 (attempts=2/3). Chạy maker lúc này gần như chắc chắn REVISE và hạng mục sẽ chuyển sang blocked (CLAUDE.md §2).
 - Vấn đề / việc cần giảng viên quyết: câu 1–6 trong reviews/LEC-02.md. Đề xuất mặc định của phiên này nếu giảng viên đồng ý: (1) giữ đọc/ghi CSV và ngoại lai/chuẩn hoá trong tuần 2, đăng ký nguồn pandas "Getting data in/out", "Visualization", IQR/z-score qua sources.py; (2) cho phép đăng ký nguồn mới; (3) chuyển câu 7 sang tuần 3; (4) chọn một bộ dữ liệu công khai cho LAB-02 và đồng bộ với bài giảng; (5) xác nhận bỏ NumPy khỏi tuần 2; (6) cho phép sửa đề cương mục 5 và thống nhất ngày truy cập W19/W20.
 - Gợi ý cho phiên sau: giảng viên trả lời 1–6 (hoặc đồng ý mặc định trên), cập nhật clo.json/đề cương nếu dời phạm vi, rồi chạy /course-next LEC-02. Lượt cuối nên dùng khi đã có quyết định; nếu vẫn REVISE thì hạng mục chuyển sang blocked.
+
+## 2026-12-17 — Giảng viên đồng ý đề xuất mặc định (gỡ chặn LEC-02)
+- Quyết định của giảng viên (đồng ý toàn bộ đề xuất mặc định):
+  (1) Giữ đọc/ghi CSV và ngoại lai/chuẩn hoá trong tuần 2, không dời. Đăng ký nguồn qua `sources.py`: pandas "Getting data in/out", "Visualization", và nguồn IQR/z-score (ưu tiên pandas `quantile` hoặc scikit-learn `StandardScaler`/`MinMaxScaler`). Chỉ dùng nguồn đã mở trang gốc.
+  (2) Cho phép đăng ký nguồn mới cho các mục trên.
+  (3) Câu 7 (rò rỉ dữ liệu khi điền khuyết trước khi chia tập) chuyển sang tuần 3. Xoá khỏi mục 7 của tuần 2, không giữ Bloom 5.
+  (4) Bộ dữ liệu LAB-02: chọn một bộ dữ liệu công khai, có nguồn đã mở trang gốc; đồng bộ mục 9 TH 0–10 của bài giảng và đề cương mục 5. Thay `df` giả lập bằng dữ liệu này khi có thể.
+  (5) Xác nhận: NumPy đã bỏ khỏi tuần 2, đồng nhất với LEC-01.
+  (6) Cho phép sửa đề cương mục 5. Thống nhất ngày truy cập W19/W20 = 2026-12-16 (theo registry).
+- Lượt thử còn lại: 1 (attempts=2/3). Maker cần xử lý blocking 1–4 trong reviews/LEC-02.md theo các quyết định trên, kể cả góp ý non-blocking 8, 11, 14 và sửa nhãn Bloom câu 2.
