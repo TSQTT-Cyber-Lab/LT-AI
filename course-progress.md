@@ -686,3 +686,11 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Vấn đề / việc cần giảng viên quyết: xem khối 2026-12-17 10:40 phía trên (B1 Bloom: giữ tự viết mã và nâng lên Bloom 3, hoặc hạ xuống chạy-và-giải-thích; B2 lịch 100 phút và LEC-05 mục 9; B3 thang điểm 40 / 30–39 / 20–29 / 0–19; placeholder mô hình, nộp bài, phiên bản Python/pytest; chạy thử starter).
 - Gợi ý cho phiên sau: GV ghi quyết định vào reviews/LAB-05.md rồi chạy /course-next LAB-05. Đây là lượt thử cuối: maker sửa B1–B3 và N1–N7 trong một lượt, verify, checker. Nếu vẫn REVISE thì chuyển blocked và báo GV.
 - Lưu ý git: không có thay đổi sản phẩm. Chỉ commit course-progress.md.
+
+## 2026-12-17 — LAB-05 → needs_revision (không mở lượt maker/checker, vẫn chờ GV)
+- Đã làm: /course-next LAB-05. Đọc backlog, course.json, 30 dòng cuối progress, reviews/LAB-05.md. Working tree sạch; không có thay đổi mới ngoài nhật ký. verify.py LAB-05: PASS (50 test lời giải; 1 cảnh báo: 4 placeholder [Cần bổ sung]). Không mở maker/checker: attempts 2/3, B1–B2 phụ thuộc quyết định GV, lượt sửa lúc này sẽ tiêu hao lượt cuối và vẫn REVISE.
+- Nguồn mới: không.
+- Chưa làm (làm cùng lượt với B1–B2 sau khi GV quyết): B3 thang điểm; N1 xoá .pytest_cache/ và __pycache__/; N2 README dòng 139–141; N3 giới hạn _merge_seq; N4 biên output_shape([[]]); N5 mốc thời gian câu 3; N6 placeholder; N7 Quiz 2.
+- Vấn đề / việc cần giảng viên quyết: 5 câu trong reviews/LAB-05.md, mục "Câu hỏi cho giảng viên": (1) Bloom B1; (2) tự viết hay chạy code có sẵn, 100 phút (B2); (3) thang điểm 40 / 30–39 / 20–29 / 0–19 (B3); (4) mô hình/tokenizer, cách nộp, hạn nộp; (5) GV chạy thử starter và đo thời gian.
+- Gợi ý cho phiên sau: GV ghi quyết định vào reviews/LAB-05.md, rồi chạy /course-next LAB-05. Đây là lượt thử cuối (attempts 2/3): maker sửa B1–B3 và N1–N7 một lượt, verify, rồi checker. Nếu vẫn REVISE thì chuyển blocked và báo GV.
+- Lưu ý git: chỉ commit course-progress.md; không có thay đổi sản phẩm.
