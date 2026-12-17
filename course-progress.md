@@ -412,3 +412,14 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
   (5) Xác nhận: NumPy đã bỏ khỏi tuần 2, đồng nhất với LEC-01.
   (6) Cho phép sửa đề cương mục 5. Thống nhất ngày truy cập W19/W20 = 2026-12-16 (theo registry).
 - Lượt thử còn lại: 1 (attempts=2/3). Maker cần xử lý blocking 1–4 trong reviews/LEC-02.md theo các quyết định trên, kể cả góp ý non-blocking 8, 11, 14 và sửa nhãn Bloom câu 2.
+
+## 2026-12-17 07:43 — LEC-02 → blocked (hết 3 lượt thử)
+- Đã làm: /course-next LEC-02 sau khi giảng viên gỡ chặn. Maker lượt 3 viết lại tuan-02.md, cập nhật de-cuong mục 5 tuần 2, đăng ký nguồn W21–W25 (đã mở trang gốc). verify.py LEC-02: PASS (0 lỗi, 7 placeholder cảnh báo). Checker academic-reviewer: REVISE, 3 blocking.
+- Nguồn mới: W21 (pandas IO), W22 (pandas visualization), W23 (DataFrame.quantile), W24 (StandardScaler), W25 (UCI Student Performance).
+- Vấn đề / việc cần giảng viên quyết:
+  (1) Số dòng dataset: bài ghi 649 dòng cho student-mat.csv. Checker cho rằng student-mat có ~395 dòng, 649 là student-por; cần kiểm tra len(df) trước khi sửa. Registry W25 ghi 649 cho cả bộ.
+  (2) Series.quantile: W23 chỉ hỗ trợ DataFrame.quantile, nhưng Ví dụ 4 dùng trên Series. Cần sửa ví dụ hoặc đăng ký nguồn cho Series.quantile.
+  (3) Biểu đồ tương quan (mục 3.5, TH 0–10) chưa có nguồn: giữ (đăng ký nguồn) hay bỏ khỏi TH tuần 2.
+  (4) 7 chỗ [Cần bổ sung tài liệu]: hệ số 1,5 của IQR, ddof, heatmap, phép chia giữa Series, isna().sum(), chia cho 0, bảng lỗi thường gặp.
+  (5) Bộ dữ liệu LAB-02: không có giá trị khuyết; cần quyết có tạo khuyết nhân tạo (ghi rõ) hay không.
+- Gợi ý cho phiên sau: giảng viên trả lời (1)–(3), sau đó đặt lại hạng mục để maker có lượt mới (quyết định của giảng viên, không tự chạy tiếp).

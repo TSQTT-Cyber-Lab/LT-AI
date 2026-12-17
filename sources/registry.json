@@ -190,5 +190,50 @@
     "md": null,
     "accessed": "2026-12-16",
     "note": "Đã mở trang gốc 2026-12-15 qua WebFetch; NaN/None/NaT, isna/notna, dropna, fillna, tính toán với NaN. Đếm NaN theo cột df.isna().sum() không có trong trang"
+  },
+  {
+    "id": "W21",
+    "type": "web",
+    "title": "pandas User Guide - Getting data in/out (IO tools)",
+    "url": "https://pandas.pydata.org/docs/user_guide/io.html",
+    "md": null,
+    "accessed": "2026-12-17",
+    "note": "Đã mở trang gốc 2026-12-17 qua WebFetch; read_csv (CSV & text files), DataFrame.to_csv (Writing out data)"
+  },
+  {
+    "id": "W22",
+    "type": "web",
+    "title": "pandas User Guide - Chart visualization",
+    "url": "https://pandas.pydata.org/docs/user_guide/visualization.html",
+    "md": null,
+    "accessed": "2026-12-17",
+    "note": "Đã mở trang gốc 2026-12-17 qua WebFetch; mục Histograms, Box plots, df.plot(kind='hist'/'box'), Plotting with missing data"
+  },
+  {
+    "id": "W23",
+    "type": "web",
+    "title": "pandas API - DataFrame.quantile",
+    "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.quantile.html",
+    "md": null,
+    "accessed": "2026-12-17",
+    "note": "Đã mở trang gốc 2026-12-17 qua WebFetch; chữ ký quantile(q=0.5,...), 0<=q<=1, trả về Series khi q là float; dùng cho IQR"
+  },
+  {
+    "id": "W24",
+    "type": "web",
+    "title": "scikit-learn - StandardScaler",
+    "url": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html",
+    "md": null,
+    "accessed": "2026-12-17",
+    "note": "Đã mở trang gốc 2026-12-17 qua WebFetch; z = (x - mu)/sigma, sigma là ddof=0; with_mean, with_std; fit trên tập train, transform áp dụng"
+  },
+  {
+    "id": "W25",
+    "type": "web",
+    "title": "UCI Machine Learning Repository - Student Performance",
+    "url": "https://archive.ics.uci.edu/dataset/320/student+performance",
+    "md": null,
+    "accessed": "2026-12-17",
+    "note": "Đã mở trang gốc 2026-12-17 qua WebFetch; 649 instance, CC BY 4.0; file student-mat.csv nằm trong student.zip; biến studytime, G1, G2, G3, failures, absences; trang ghi không có giá trị khuyết"
   }
 ]
