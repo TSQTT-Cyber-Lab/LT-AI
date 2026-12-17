@@ -207,11 +207,11 @@
       "LEC-03"
     ],
     "output": "curriculum/01-lectures/slides/tuan-03.md",
-    "status": "todo",
+    "status": "blocked",
     "verified": false,
-    "attempts": 0,
+    "attempts": 1,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-17 09:37] Canva không kết nối: ToolSearch 'canva' không có công cụ nào (CLAUDE.md §3: slides → blocked)"
   },
   {
     "id": "LEC-04",
