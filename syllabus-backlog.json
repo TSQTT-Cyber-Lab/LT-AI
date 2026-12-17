@@ -188,11 +188,11 @@
       "LEC-03"
     ],
     "output": "curriculum/02-labs/lab-03/",
-    "status": "todo",
+    "status": "blocked",
     "verified": false,
-    "attempts": 0,
+    "attempts": 1,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-17 09:14] Bắt đầu lượt 1 (maker lab-designer)\n[2026-12-17 09:19] Maker xong; verify PASS (solution 28 passed); chờ academic-reviewer\n[2026-12-17 09:22] REVISE lượt 1: 5 blocking (CLO gắn sai nhiệm vụ 1–2; Bloom 4–5 gắn CLO2 Bloom 3; khối lượng vượt thời lượng; thiếu notebook khung/đáp án; NGUONG chưa định nghĩa). Chi tiết: reviews/LAB-03.md\n[2026-12-17 09:27] Lượt sửa 1 xong; verify PASS (solution 28 passed); chờ academic-reviewer lượt 2\n[2026-12-17 09:30] REVISE lượt 2: 2 blocking (câu báo cáo 3 Bloom 4 vượt CLO2; README mục 4 chưa tách rõ phần lớp và phần về nhà với 7 hàm). Chi tiết: reviews/LAB-03.md. Lượt thử 3/3\n[2026-12-17 09:33] Lượt sửa 3 (cuối) xong; verify PASS (28 passed); chờ academic-reviewer lượt 3\n[2026-12-17 09:36] Hết 3 lượt thử. REVISE lượt 3: 1 blocking — ô import lab03 không có điều kiện trong starter/LAB03-khung.ipynb (lỗi ModuleNotFoundError nếu thiếu lab03.py/Colab). Chi tiết reviews/LAB-03.md"
   },
   {
     "id": "SLD-03",
