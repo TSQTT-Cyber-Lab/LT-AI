@@ -132,11 +132,11 @@
       "LEC-02"
     ],
     "output": "curriculum/02-labs/lab-02/",
-    "status": "todo",
-    "verified": false,
-    "attempts": 0,
+    "status": "done",
+    "verified": true,
+    "attempts": 2,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-17 08:57] /course-next LAB-02: maker lab-designer\n[2026-12-17 09:02] maker lượt 1 xong; verify PASS (25 passed); chờ checker\n[2026-12-17 09:05] checker lượt 1: REVISE, 3 blocking (xem reviews/LAB-02.md)\n[2026-12-17 09:06] lượt sửa 1: maker sửa theo reviews/LAB-02.md\n[2026-12-17 09:07] lượt sửa 1 xong; verify PASS (25 passed); chờ checker lượt 2\n[2026-12-17 09:10] verify --review PASS (lượt 2)"
   },
   {
     "id": "SLD-02",
