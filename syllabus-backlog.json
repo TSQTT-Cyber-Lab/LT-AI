@@ -408,11 +408,11 @@
       "LEC-07"
     ],
     "output": "curriculum/02-labs/lab-07/",
-    "status": "needs_revision",
+    "status": "review",
     "verified": false,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-18 06:10] Maker lượt 1\n[2026-12-18 06:21] Maker lượt 1 xong, solution 39/39, starter fail 39/39, verify PASS\n[2026-12-18 06:37] Checker REVISE: thiếu test thứ tự phạt trước top-k/top-p"
+    "notes": "[2026-12-18 06:10] Maker lượt 1\n[2026-12-18 06:21] Maker lượt 1 xong, solution 39/39, starter fail 39/39, verify PASS\n[2026-12-18 06:37] Checker REVISE: thiếu test thứ tự phạt trước top-k/top-p\n[2026-12-18 06:55] Maker lượt 2 thêm test thứ tự, 40/40"
   },
   {
     "id": "SLD-07",
@@ -502,11 +502,11 @@
       "LEC-09"
     ],
     "output": "curriculum/02-labs/lab-09/",
-    "status": "review",
+    "status": "needs_revision",
     "verified": false,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-18 06:21] Maker lượt 1\n[2026-12-18 06:37] Maker lượt 1 xong, verify PASS"
+    "notes": "[2026-12-18 06:21] Maker lượt 1\n[2026-12-18 06:37] Maker lượt 1 xong, verify PASS\n[2026-12-18 06:55] Checker REVISE: README thiếu quy tắc mã lỗi khi thiếu khoá/sai kiểu"
   },
   {
     "id": "SLD-09",
@@ -558,11 +558,11 @@
       "LEC-10"
     ],
     "output": "curriculum/02-labs/lab-10/",
-    "status": "in_progress",
+    "status": "review",
     "verified": false,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-18 06:37] Bắt đầu maker"
+    "notes": "[2026-12-18 06:37] Bắt đầu maker\n[2026-12-18 06:55] Maker lượt 1 xong"
   },
   {
     "id": "SLD-10",
@@ -613,11 +613,11 @@
       "LEC-11"
     ],
     "output": "curriculum/02-labs/lab-11/",
-    "status": "todo",
+    "status": "review",
     "verified": false,
     "attempts": 0,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-18 06:55] Maker lượt 1 xong"
   },
   {
     "id": "SLD-11",
@@ -669,11 +669,11 @@
       "LEC-12"
     ],
     "output": "curriculum/02-labs/lab-12/",
-    "status": "todo",
+    "status": "in_progress",
     "verified": false,
-    "attempts": 0,
+    "attempts": 1,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-18 06:55] Bắt đầu maker"
   },
   {
     "id": "SLD-12",
@@ -726,11 +726,11 @@
       "LEC-13"
     ],
     "output": "curriculum/02-labs/lab-13/",
-    "status": "todo",
+    "status": "in_progress",
     "verified": false,
-    "attempts": 0,
+    "attempts": 1,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-18 06:55] Bắt đầu maker"
   },
   {
     "id": "SLD-13",

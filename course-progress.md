@@ -604,3 +604,27 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: không.
 - Vấn đề: góp ý mới chưa sửa: Điều 38 khoản 2 Luật 91 còn thiếu ngoại lệ ở tr.37 (doanh nghiệp dịch vụ xử lý dữ liệu, dữ liệu nhạy cảm, số lượng lớn chủ thể); Ví dụ 3 bước 4 và câu 6 thiếu Điều 15 khoản 1 điểm c cho bên triển khai; Điều 20 khoản 6 điểm b thiếu cụm "thuộc cơ quan, tổ chức đó". Checker chỉ đối chiếu qua trích đoạn ngắn (Công báo bị proxy chặn). Lượt LAB-07 trước có ghi nhận lại tiến độ: maker lượt 2 thêm test thứ tự phạt trước top-k/top-p.
 - Gợi ý cho phiên sau: sửa 3 góp ý luật trong FIN-01; nhờ người có chuyên môn pháp lý rà mục 3 trước khi dạy.
+
+## 2026-12-18 13:55 — LAB-07 → review
+- Đã làm: checker lượt 1 REVISE (test thứ tự phạt/temperature không phân biệt được vì hai phép giao hoán); maker lượt 2 thêm test phạt trước top-k/top-p, 33 test bắt buộc + 7 tuỳ chọn, solution 40/40, starter fail 40/40, verify PASS.
+- Nguồn mới: không.
+- Vấn đề: lỗi gốc N2/N4 trong tuan-07.md (mục 3.7, mục 2 dòng 28) chưa sửa.
+- Gợi ý cho phiên sau: checker lượt 2.
+
+## 2026-12-18 13:55 — LAB-09 → needs_revision
+- Đã làm: maker lượt 1 (32 bắt buộc + 7 tuỳ chọn, solution 39/39, starter fail); checker lượt 1 REVISE: README không nói rõ cách gắn mã lỗi khi prompt/completion thiếu khoá hoặc sai kiểu, trong khi test đòi khớp đúng tập mã.
+- Nguồn mới: không.
+- Vấn đề: đột biến `<` thành `<=` ở so_completion_ngan lọt; giảng viên cần quyết trọng số phiếu (câu 5 là minh chứng duy nhất CLO4 Bloom 4).
+- Gợi ý cho phiên sau: maker lượt 2.
+
+## 2026-12-18 13:55 — LAB-10 → review
+- Đã làm: maker lượt 1, 37 bắt buộc + 8 tuỳ chọn, solution 45/45, starter fail, 9/9 đột biến bị bắt, verify PASS.
+- Nguồn mới: W160 (HTTPX MockTransport).
+- Vấn đề: endpoint bài giảng /v1/hoi đổi thành /chat; giá Gemini (W95) cần kiểm lại trước khi phát đề.
+- Gợi ý cho phiên sau: checker.
+
+## 2026-12-18 13:55 — LAB-11 → review
+- Đã làm: maker lượt 1, 35 bắt buộc + 4 tuỳ chọn, solution 39/39, starter fail, 11/11 đột biến bị bắt, verify PASS; du_lieu/kho (tuần 11, tái tạo đúng số Ví dụ 3/4/4b/5) và du_lieu/kho-tuan12 chép nguyên văn.
+- Nguồn mới: W161 (HashingVectorizer), W162 (Hit@k/MRR).
+- Vấn đề: LEC-11 không in nội dung cong-tac-phi.md, bao-mat.md; cần giảng viên chọn kho chuẩn.
+- Gợi ý cho phiên sau: checker.
