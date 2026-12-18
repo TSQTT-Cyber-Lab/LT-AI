@@ -11,7 +11,7 @@ sources: [S01, W09, W23, W26, W43, W46, W97, W98, W104, W109, W110, W111, W112, 
 
 Ghi chú: Tuần 11 đã dựng pipeline RAG có trích dẫn bằng LangChain v1 và để ngỏ ba việc: hội thoại nhiều lượt, đầu vào không phải văn bản, và câu hỏi "pipeline này tốt đến đâu?" (xem Tuần 11). Tuần này trả lời cả ba. Trọng tâm là **bộ Evals** (bộ câu hỏi kiểm thử tự động có đáp án chuẩn): đây là phần nền của tiêu chí T3 trong đồ án A3; Evals cho agent, Guardrails và giám sát production học tiếp ở Tuần 13–14.
 
-Quy ước: `[S01, Chương 4, Module 4.1]` trỏ tới giáo trình S01 (bản Markdown không có số trang); `[W109]`–`[W117]` mở trang gốc ngày 2026-12-18 (mục 8). Máy biên soạn: Python 3.13.18, `langchain` 1.7.0, `langchain-core` 1.9.5, `langgraph` 1.3.4, pandas 3.0.5, scikit-learn 1.10.0, **không có** khoá API: Ví dụ 1, 3–6 **đã chạy** với mô hình giả lập, kết quả chép nguyên văn; mọi đoạn gọi Gemini thật ghi rõ **"mã minh hoạ, chưa chạy"**. Kho "quy định nội bộ" là dữ liệu giả lập.
+Quy ước: `[S01, Chương 4, Module 4.1]` trỏ tới giáo trình S01 (bản Markdown không có số trang); `[W109]`–`[W117]` mở ngày 2026-12-18; với nhiều trang, công cụ trả bản lưu đệm và ngày lưu được ghi kèm ở mục 8. Máy biên soạn: Python 3.13.18, `langchain` 1.7.0, `langchain-core` 1.9.5, `langgraph` 1.3.4, pandas 3.0.5, scikit-learn 1.10.0, **không có** khoá API: Ví dụ 1, 3–6 **đã chạy** với mô hình giả lập, kết quả chép nguyên văn; mọi đoạn gọi Gemini thật ghi rõ **"mã minh hoạ, chưa chạy"**. Kho "quy định nội bộ" là dữ liệu giả lập.
 
 ## 1. Mục tiêu bài học
 Sau buổi học, sinh viên có thể:
@@ -71,7 +71,11 @@ Trong đó: $s$ là số token của system prompt (và ngữ cảnh cố địn
 ### 3.3 Gemini đa phương thức qua `google-genai`
 Giáo trình yêu cầu "khai thác API hệ sinh thái Google Gemini để xử lý và suy luận đồng thời trên dữ liệu văn bản, hình ảnh, âm thanh và video trong cùng một luồng ứng dụng" [S01, Chương 4, Module 4.1]. Với SDK `google-genai` (SDK được khuyến nghị thay `google-generativeai` [W09]), cách làm chung là: `contents` của `generate_content` là **danh sách các phần**, mỗi phần là văn bản, một tệp đã tải lên, hoặc dữ liệu nhị phân bọc bằng `types.Part.from_bytes(data=..., mime_type=...)` [W110].
 
-Hai cách đưa tệp vào: **nhúng trực tiếp** (tổng yêu cầu tối đa 20 MB) hoặc **Files API** `client.files.upload(file=...)` cho yêu cầu lớn hơn, hiệu quả hơn khi dùng lại một tệp, và được khuyên dùng cho tài liệu lớn hoặc hội thoại nhiều lượt [W110][W111][W112]. Thông số (ba trang thuộc "Generate Content API (Legacy)", cùng API Tuần 6 dùng):
+Hai cách đưa tệp vào: **nhúng trực tiếp** (dữ liệu nhị phân đi kèm yêu cầu) hoặc **Files API** `client.files.upload(file=...)` (tải tệp lên trước rồi tham chiếu). Giới hạn khác nhau theo loại dữ liệu:
+- **Ảnh và âm thanh:** khi nhúng trực tiếp, tổng yêu cầu (prompt văn bản, system instruction và dữ liệu nhúng) tối đa 20 MB; yêu cầu lớn hơn phải dùng Files API, và Files API cũng hiệu quả hơn khi dùng lại cùng một tệp nhiều lần [W110][W112].
+- **PDF:** tối đa 50 MB hoặc 1000 trang, giới hạn này áp dụng cho **cả** nhúng trực tiếp lẫn Files API; nhúng trực tiếp hợp với tài liệu nhỏ hoặc xử lý tạm thời, còn Files API được khuyên dùng cho tệp lớn hoặc khi dùng lại một tài liệu qua nhiều yêu cầu, hội thoại nhiều lượt [W111].
+
+Thông số (ba trang thuộc "Generate Content API (Legacy)", cùng API Tuần 6 dùng):
 
 | Loại | MIME tiêu biểu | Giới hạn | Token | Nguồn |
 |---|---|---|---|---|
@@ -121,10 +125,10 @@ print(hd, r2.text, sep="\n---\n")
 ### 3.4 Bộ Evals: tập dữ liệu, câu hỏi vàng và các loại evaluator
 Các khái niệm theo tài liệu đánh giá của LangSmith [W116]:
 - **Tập dữ liệu** (*dataset*) là tập các **ví dụ** (*example*) dùng để đánh giá ứng dụng; mỗi ví dụ là một cặp đầu vào kiểm thử và **đầu ra tham chiếu** (*reference output*). Đầu ra tham chiếu không đưa vào ứng dụng, chỉ evaluator dùng.
-- **Evaluator** có bốn loại: con người; mã (*code evaluator*, hàm quy tắc xác định); **LLM-as-judge** (dùng LLM chấm đầu ra); *pairwise* (so đầu ra của hai phiên bản ứng dụng).
+- **Evaluator**: trang liệt kê năm cách chấm — con người; mã (*code evaluator*, hàm quy tắc xác định); **LLM-as-judge** (dùng LLM chấm đầu ra, quy tắc chấm viết trong prompt); mô hình quyết định (*decision model*); *pairwise* (so đầu ra của hai phiên bản ứng dụng). Bài này dùng ba loại: mã, LLM-as-judge và con người.
 - **Offline** chạy trên tập ví dụ có đầu ra tham chiếu; **online** chạy trên vết (*trace*) production, không có đầu ra tham chiếu.
 - **Kiểm thử hồi quy** (*regression testing*): bảo đảm phiên bản mới không làm giảm chất lượng.
-- Khởi đầu: "tạo 10–20 ví dụ chất lượng cao, bao phủ các tình huống phổ biến và trường hợp biên".
+- Khởi đầu: "tạo 10–20 ví dụ chất lượng cao, bao phủ các tình huống phổ biến và trường hợp biên"; ở phần khái niệm, trang còn gợi ý 5–10 ví dụ "tốt" cho mỗi thành phần quan trọng.
 
 Trong bài này, **câu hỏi vàng** (*golden question*) là một ví dụ offline gồm: câu hỏi (kèm lịch sử nếu là câu nối tiếp), đáp án chuẩn, **bằng chứng** (chuỗi văn bản phải có trong đoạn truy xuất đúng) và **loại**. Gán nhãn bằng chuỗi bằng chứng thay vì mã chunk giúp nhãn vẫn đúng khi đổi `chunk_size` — mã chunk thay đổi theo cách chia, nội dung thì không.
 
@@ -184,7 +188,7 @@ Bài báo "Judging LLM-as-a-Judge" của Zheng và cộng sự (NeurIPS 2023) ph
 - **Chấm một câu trả lời** (*single answer grading*): judge cho điểm trực tiếp một câu trả lời.
 - **Chấm có tham chiếu** (*reference-guided grading*): cung cấp lời giải tham chiếu khi có. Bộ câu hỏi vàng của chúng ta thuộc kiểu này.
 
-Bốn hạn chế được bài báo nêu [W114, mục 3.3]: **thiên lệch vị trí** (ưu ái một vị trí), **thiên lệch độ dài** (ưu ái câu trả lời dài dòng), **tự đề cao** (ưu ái câu trả lời do chính mình sinh), và **năng lực hạn chế khi chấm toán, suy luận**. Biện pháp giảm thiểu [W114, mục 3.4]: gọi judge hai lần **đổi chỗ** hai câu trả lời và chỉ tính thắng khi hai lần nhất quán; thêm ví dụ few-shot (ba ví dụ chấm nâng độ nhất quán vị trí của GPT-4 từ 65,0% lên 77,5%); chain-of-thought (judge tự giải trước rồi mới chấm); đưa lời giải tham chiếu vào prompt judge. Kết quả chính: judge mạnh như GPT-4 đạt **trên 80% đồng thuận** với sở thích của con người, ngang mức đồng thuận giữa hai người [W114, Tóm tắt; mục 1].
+Bốn hạn chế được bài báo nêu [W114, mục 3.3]: **thiên lệch vị trí** (ưu ái một vị trí), **thiên lệch độ dài** (ưu ái câu trả lời dài dòng), **tự đề cao** (có thể ưu ái câu trả lời do chính mình sinh; bài báo nêu khả năng này nhưng do dữ liệu hạn chế và chênh lệch nhỏ nên chưa kết luận được là có), và **năng lực hạn chế khi chấm toán, suy luận**. Biện pháp giảm thiểu [W114, mục 3.4]: gọi judge hai lần **đổi chỗ** hai câu trả lời và chỉ tính thắng khi hai lần nhất quán; thêm ví dụ few-shot (ba ví dụ chấm nâng độ nhất quán vị trí của GPT-4 từ 65,0% lên 77,5%); chain-of-thought (judge tự giải trước rồi mới chấm); đưa lời giải tham chiếu vào prompt judge. Kết quả chính: judge mạnh như GPT-4 đạt **trên 80% đồng thuận** với sở thích của con người, ngang mức đồng thuận giữa hai người [W114, Tóm tắt; mục 1]. Lưu ý cách đo: con số này là của **so sánh cặp** và chỉ tính trên các phiếu **không hoà** (thiết lập S2: GPT-4–người 85%, người–người 81%); khi tính cả phiếu hoà và phiếu không nhất quán (thiết lập S1) thì chỉ khoảng 66% và 63% [W114, mục 4.2, Bảng 5].
 
 Thực hành trong hướng dẫn LangSmith [W115]: mỗi judge trả về **đầu ra có cấu trúc** gồm trường giải thích và một kết luận boolean; trường giải thích đặt **trước** để mô hình lập luận trước khi kết luận, prompt yêu cầu giải thích từng bước. Đồ án có thể dùng LangSmith hoặc tự viết bằng pandas như Ví dụ 6; điều bắt buộc là cách chấm minh bạch và lặp lại được.
 
@@ -223,7 +227,7 @@ def judge_gemini(cau_hoi, tra_loi, dap_an):
     return PhanXet.model_validate_json(r.text)
 ```
 
-Để giảm thiên lệch tự đề cao, nên chọn `MODEL_JUDGE` khác mô hình sinh câu trả lời khi điều kiện cho phép [W114, mục 3.3]. Để chạy thử pipeline không cần khoá API, dùng judge giả lập **cùng giao diện** (đã chạy): trả `PhanXet` với `dat=True` khi mọi con số trong đáp án chuẩn có trong câu trả lời, đi qua `model_dump_json()` rồi `model_validate_json()` như với JSON thật [W43].
+Để phòng khả năng thiên lệch tự đề cao (bài báo nêu nhưng chưa kết luận [W114, mục 3.3]), nên chọn `MODEL_JUDGE` khác mô hình sinh câu trả lời khi điều kiện cho phép. Để chạy thử pipeline không cần khoá API, dùng judge giả lập **cùng giao diện** (đã chạy): trả `PhanXet` với `dat=True` khi mọi con số trong đáp án chuẩn có trong câu trả lời, đi qua `model_dump_json()` rồi `model_validate_json()` như với JSON thật [W43].
 
 ```python
 import re
@@ -349,7 +353,7 @@ HumanMessage | Nộp hồ sơ trong bao lâu?
 **Nhận xét:** Còn đúng 4 tin nhắn, giữ system prompt, mở đầu phần hội thoại bằng tin nhắn người dùng — đúng yêu cầu "lịch sử còn lại phải hợp lệ" [W109]. Cái giá: tên "Lan" đã bị cắt. Nếu thông tin cũ còn cần (tên, mã nhân viên), dùng tóm tắt hoặc lưu riêng thông tin đó thay vì chỉ cắt. Mô hình giả lập kiểm chứng **cơ chế** lưu/nạp lịch sử, không kiểm chứng chất lượng hội thoại.
 
 ### Ví dụ 2 — Ước lượng token: lịch sử hội thoại và đầu vào đa phương thức [W109][W110][W111][W112] (CLO6 · Bloom 3)
-**Đề:** (a) Trợ lý có system prompt + ngữ cảnh cố định $s = 300$ token, mỗi câu hỏi $u = 50$, mỗi câu trả lời $a = 150$ token, phiên dài $n = 20$ lượt. Tính token đầu vào ở lượt 20 và tổng cả phiên khi gửi lại toàn bộ lịch sử; lượt nào vượt ngưỡng 4000 token của ví dụ `SummarizationMiddleware` [W109]? (b) Nếu chỉ giữ 3 lượt gần nhất (6 tin nhắn), tổng giảm bao nhiêu phần trăm? (c) Ước lượng token cho: ảnh 300×200, ảnh 960×540, ảnh 1920×1080, PDF 12 trang, ghi âm 2 phút 30 giây.
+**Đề:** (a) Trợ lý có system prompt + ngữ cảnh cố định $s = 300$ token, mỗi câu hỏi $u = 50$, mỗi câu trả lời $a = 150$ token, phiên dài $n = 20$ lượt. Tính token đầu vào ở lượt 20 và tổng cả phiên khi gửi lại toàn bộ lịch sử; lượt nào vượt ngưỡng 4000 token của ví dụ `SummarizationMiddleware` [W109] (so sánh xấp xỉ: ngưỡng của middleware tính trên các tin nhắn trong trạng thái agent, còn $T_i$ ở đây gồm cả system prompt và ngữ cảnh cố định)? (b) Nếu chỉ giữ 3 lượt gần nhất (6 tin nhắn), tổng giảm bao nhiêu phần trăm? (c) Ước lượng token cho: ảnh 300×200, ảnh 960×540, ảnh 1920×1080, PDF 12 trang, ghi âm 2 phút 30 giây.
 
 **Lời giải.**
 - (a) $T_{20} = 300 + 200 \times 19 + 50 = 4150$ token. Tổng: $20 \times 350 + 200 \times \frac{20 \times 19}{2} = 7000 + 38000 = 45000$ token. $T_i \ge 4000 \Leftrightarrow 350 + 200(i-1) \ge 4000 \Leftrightarrow i \ge 19{,}25$, nên lượt 20 là lượt đầu vượt 4000.
@@ -430,7 +434,7 @@ print(cohen_kappa_score(nguoi, judge)); print(confusion_matrix(nguoi, judge, lab
  [2 2]]
 ```
 
-**Nhận xét:** Tỷ lệ khớp 83% nghe ngang mức "trên 80%" của bài báo [W114], nhưng kappa 0,57 dưới mốc 0,8 [W26]: phần lớn sự khớp đến từ việc cả hai hay cho "đạt". Judge này **dễ dãi**, làm tỷ lệ đúng bị thổi phồng. Hành động: đọc `giai_thich` của câu 3 và 11, sửa prompt judge (yêu cầu so từng con số, thêm ví dụ few-shot có câu "không đạt" [W114, mục 3.4]) rồi đo lại trên mẫu khác; 12 câu chỉ đủ phát hiện xu hướng.
+**Nhận xét:** Tỷ lệ khớp 83% nghe ngang mức "trên 80%" của bài báo [W114], nhưng hai con số không so trực tiếp được: bài báo đo so sánh cặp trên phiếu không hoà, còn ở đây là chấm nhị phân có tham chiếu (mục 3.6). Quan trọng hơn, kappa 0,57 dưới mốc 0,8 [W26]: phần lớn sự khớp đến từ việc cả hai hay cho "đạt". Judge này **dễ dãi**, làm tỷ lệ đúng bị thổi phồng. Hành động: đọc `giai_thich` của câu 3 và 11, sửa prompt judge (yêu cầu so từng con số, thêm ví dụ few-shot có câu "không đạt" [W114, mục 3.4]) rồi đo lại trên mẫu khác; 12 câu chỉ đủ phát hiện xu hướng.
 
 ### Ví dụ 6 — Chạy bộ Evals 10 câu, phân tích lỗi và so sánh hai cấu hình (công ty phần mềm ở Việt Nam, dữ liệu giả lập) [S01, Chương 4, Bài thực hành Chương 4][W97][W116][W117][W23] (CLO5 · Bloom 5)
 **Đề:** Với kho ở đầu mục 4, xây bộ 10 câu hỏi vàng (8 trong phạm vi thuộc 4 loại, 2 ngoài phạm vi). Hệ RAG giả lập: truy xuất top-3; nếu điểm top-1 dưới ngưỡng thì trả câu từ chối; ngược lại **trích** câu trong top-3 trùng nhiều âm tiết nhất với truy vấn và ghi số đoạn (giả lập bước sinh của LLM, không suy luận được). Chấm bằng evaluator mã. So cấu hình A (ngưỡng 0,25, chỉ dùng câu hiện tại) và B (ngưỡng 0,27, truy vấn = lịch sử + câu hiện tại).
@@ -542,7 +546,7 @@ B: lich_su + nguong 0.27  0.875 0.646         0.5          0.375           1.0  
 | Q08 | Lỗi sinh/suy luận | Hạng 1 nhưng cần tính 12 + 1 = 13; bước sinh chỉ trích câu | LLM thật + prompt yêu cầu tính; judge có tham chiếu chấm (mục 3.6) |
 | Q09 | Từ chối sai | Ngoài phạm vi nhưng top-1 = 0,2599 > 0,25 | Nâng ngưỡng, kiểm lại trên câu trong phạm vi |
 
-**Đánh giá B.** B đổi **hai** yếu tố cùng lúc — trái quy tắc ở mục 3.7; may là tách được: Q03 sửa nhờ lịch sử (top-1 lên 0,5485, hạng 1), Q09 sửa nhờ ngưỡng. Không câu nào từ đạt thành không đạt, nên không có hồi quy trên bộ này [W116]. Nhưng (1) ngưỡng 0,27 được chọn **sau khi** xem điểm của chính 10 câu, nên từ chối đúng 1,0 là ước lượng lạc quan, và Q05 (0,2485) vẫn bị chặn nhầm; (2) 30% → 50% chỉ là 2 câu. Kết luận có căn cứ: "ghép lịch sử vào truy vấn sửa lỗi câu nối tiếp; ngưỡng cần kiểm lại trên câu mới". Q04–Q08 còn sai cần embedding thật và LLM thật. Độ trễ chỉ vài phần mười mili giây vì không gọi LLM; p95 của A cao hơn hẳn p50 do lần gọi đầu khởi động (mục 3.5).
+**Đánh giá B.** B đổi **hai** yếu tố cùng lúc — trái quy tắc ở mục 3.7; may là tách được: Q03 sửa nhờ lịch sử (top-1 lên 0,5485, hạng 1), Q09 sửa nhờ ngưỡng. Không câu nào từ đạt thành không đạt, nên không có hồi quy trên bộ này [W116]. Nhưng (1) ngưỡng 0,27 được chọn **sau khi** xem điểm của chính 10 câu, nên từ chối đúng 1,0 là ước lượng lạc quan, và Q05 (0,2485) vẫn bị chặn nhầm; (2) 30% → 50% chỉ là 2 câu. Kết luận có căn cứ: "ghép lịch sử vào truy vấn sửa lỗi câu nối tiếp; ngưỡng cần kiểm lại trên câu mới". Q04–Q08 còn sai cần embedding thật và LLM thật. Thêm một lưu ý về Q03 ở B: bước sinh giả lập trích câu "Mật khẩu tài khoản công ty dài ít nhất 12 ký tự và phải đổi sau mỗi 90 ngày." vì câu này trùng nhiều âm tiết với **câu hỏi trong lịch sử** (độ dài mật khẩu); câu đó tình cờ chứa luôn "90 ngày" nên evaluator từ khoá chấm đạt. Đây là giới hạn của evaluator mã: chứa đúng từ khoá chưa chắc là trả lời đúng ý câu hỏi, nên cần LLM judge có tham chiếu hoặc người chấm một mẫu (mục 3.6). Độ trễ chỉ vài phần mười mili giây vì không gọi LLM; p95 của A cao hơn hẳn p50 do lần gọi đầu khởi động (mục 3.5).
 
 ## 5. Lỗi thường gặp và hiểu lầm
 
@@ -552,13 +556,13 @@ B: lich_su + nguong 0.27  0.875 0.646         0.5          0.375           1.0  
 | Giữ toàn bộ lịch sử là an toàn nhất | Có thể vượt cửa sổ ngữ cảnh, chậm, đắt, mô hình bị phân tâm | Token đầu vào tăng tuyến tính theo lượt (Ví dụ 2; [W109]) |
 | Hit@3 cao là truy xuất tốt | Đoạn đúng có thể luôn ở hạng 3; câu cần nhiều đoạn có thể chỉ lấy được một | So MRR, Recall@k với Hit@k (Ví dụ 3) |
 | Báo cáo độ trễ trung bình là đủ | Trung bình che các lần chậm bất thường | Trung bình 2,0 s nhưng p95 6,9 s (Ví dụ 4; [W23]) |
-| LLM judge khách quan, không cần kiểm | Có thiên lệch vị trí, độ dài, tự đề cao; chấm toán/suy luận kém | Đo kappa với người chấm; đổi chỗ khi so cặp ([W114]; Ví dụ 5) |
+| LLM judge khách quan, không cần kiểm | Có thiên lệch vị trí, độ dài, có thể cả tự đề cao; chấm toán/suy luận kém | Đo kappa với người chấm; đổi chỗ khi so cặp ([W114]; Ví dụ 5) |
 | Chỉnh cấu hình đến khi bộ câu vàng đạt 100% là xong | Quá khớp với bộ câu vàng; cần câu chưa dùng để kiểm | Ngưỡng chọn sau khi xem điểm (Ví dụ 6; Tuần 3) |
 
 ## 6. Tóm tắt
 - Chat Memory là bộ nhớ theo thread: `create_agent(..., checkpointer=InMemorySaver())` + `{"configurable": {"thread_id": ...}}`; production dùng checkpointer lưu bền như `PostgresSaver` [W109]. Với `google-genai`, `client.chats.create` lưu các lượt [W46].
 - Lịch sử dài vừa đắt vừa làm mô hình kém đi; ba chiến lược: cắt, xoá (`RemoveMessage`), tóm tắt (`SummarizationMiddleware`) [W109]. Câu hỏi nối tiếp cần tăng cường truy vấn trước khi truy xuất [W97].
-- Gemini đa phương thức [S01, Chương 4, Module 4.1]: `contents` là danh sách phần (văn bản, `types.Part.from_bytes`, tệp Files API); nhúng ≤ 20 MB; ảnh 258 token/ô, PDF 258 token/trang, âm thanh 32 token/giây [W110][W111][W112].
+- Gemini đa phương thức [S01, Chương 4, Module 4.1]: `contents` là danh sách phần (văn bản, `types.Part.from_bytes`, tệp Files API); ảnh và âm thanh nhúng trực tiếp: tổng yêu cầu ≤ 20 MB [W110][W112]; PDF ≤ 50 MB hoặc 1000 trang cho cả nhúng lẫn Files API [W111]; ảnh 258 token/ô, PDF 258 token/trang, âm thanh 32 token/giây [W110][W111][W112].
 - Bộ Evals = tập ví dụ (đầu vào + đầu ra tham chiếu) + evaluator (mã, LLM judge, người, pairwise), chạy trước khi phát hành và làm kiểm thử hồi quy [W116][S01, Chương 4, Module 4.3]; câu vàng có đủ loại, kể cả nối tiếp và ngoài phạm vi.
 - Chỉ số: Hit@k, Recall@k, MRR [W117] cho truy xuất; tỷ lệ đúng, từ chối đúng, groundedness/faithfulness [W113][W115] cho câu trả lời; p50/p95 cho độ trễ [W23].
 - LLM judge: ba kiểu, bốn hạn chế, các biện pháp đổi chỗ/few-shot/CoT/tham chiếu [W114]; đầu ra cấu trúc giải thích trước kết luận [W115]; phải đo đồng thuận với người chấm bằng kappa [W26].
@@ -586,33 +590,33 @@ B: lich_su + nguong 0.27  0.875 0.646         0.5          0.375           1.0  
 - Câu 7: Q07 — lỗi truy xuất do lệch từ vựng: `hang` = NaN, top-1 là đoạn vé máy bay; cải tiến: embedding ngữ nghĩa thật hoặc viết lại truy vấn [W97][W98]; kiểm bằng Hit@3/hạng của Q07 và các câu "dien_dat_khac" sau khi chạy lại. Q08 — lỗi sinh/suy luận: `hang` = 1 nhưng `dung` = False; cải tiến: LLM thật với prompt yêu cầu tính, judge có tham chiếu; kiểm bằng tỷ lệ đúng của loại "suy_luan" và đọc giải thích của judge.
 - Câu 8: (1) 20 điểm phần trăm = 2/10 câu; (2) B đổi cả lịch sử lẫn ngưỡng — phần tăng do ngưỡng chỉ là Q09; (3) ngưỡng chọn sau khi xem điểm của chính bộ này → lạc quan, Q05 vẫn bị chặn nhầm. Báo cáo đúng: tách hai thay đổi, báo cáo riêng đúng-trong-phạm-vi và từ-chối-đúng, liệt kê câu thay đổi trạng thái, kiểm trên tập câu mới [W116]. Chấm theo lập luận.
 - Câu 9: chấm cặp gọi hai lần đổi chỗ, chỉ tính thắng khi nhất quán [W114, mục 3.4]; prompt dặn không thưởng độ dài, có đáp án tham chiếu, giải thích trước kết luận [W115]; judge khác mô hình sinh [W114, mục 3.3]; kiểm judge bằng mẫu người chấm, báo cáo tỷ lệ khớp và kappa. Chấm theo lập luận.
-- Câu 10: chấm theo T3 của rubric A3 (đề cương mục 7.3) và mẫu ở mục 9: đủ loại câu (có ngoài phạm vi, nối tiếp), lược đồ có bằng chứng, chỉ số truy xuất + câu trả lời + p50/p95, quy trình một-yếu-tố và kiểm hồi quy.
+- Câu 10: chấm theo T3 của rubric A3 (đề cương mục 7.3) và phiếu peer review ở mục 9 của bài này: đủ loại câu (có ngoài phạm vi, nối tiếp), lược đồ có bằng chứng, chỉ số truy xuất + câu trả lời + p50/p95, quy trình một-yếu-tố và kiểm hồi quy.
 
 ## 8. Tài liệu tham khảo
 - [S01] Giáo trình "Làm chủ AI từ cơ bản đến nâng cao", Chương 4: Module 4.1 (Retrieval & Chat Memory; Tích hợp AI đa phương thức với Google Gemini); Module 4.3 (Đánh giá tự động (Evals) & Giám sát: "Start with evals", độ trễ, tỷ lệ lỗi, chi phí token); Câu hỏi ôn tập Chương 4; Bài thực hành Chương 4 (Đồ án: bộ Evals ít nhất 20 câu, tiêu chí 3 "Guardrails & Bộ test Evals": tỷ lệ đúng, latency).
 - [W09] Google AI for Developers, "Migrate to the Google GenAI SDK". https://ai.google.dev/gemini-api/docs/migrate (truy cập 2026-12-15; xem Tuần 6).
 - [W23] pandas API reference, `DataFrame.quantile`. https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.quantile.html (xem Tuần 2).
-- [W26] scikit-learn, "Model evaluation: quantifying the quality of predictions", mục 3.4.4.5 Cohen's kappa. https://scikit-learn.org/stable/modules/model_evaluation.html (xem Tuần 3; mở lại 2026-12-18).
+- [W26] scikit-learn, "Model evaluation: quantifying the quality of predictions", mục 3.4.4.5 Cohen's kappa. https://scikit-learn.org/stable/modules/model_evaluation.html (truy cập 2026-12-17; xem Tuần 3).
 - [W43] Google AI for Developers, "Gemini API — Structured outputs" (Generate Content API, Legacy). https://ai.google.dev/gemini-api/docs/generate-content/structured-output?hl=en (xem Tuần 6).
 - [W46] Google AI for Developers, "Gemini API — Getting started". https://ai.google.dev/gemini-api/docs/generate-content/get-started (xem Tuần 6).
 - [W97] LangChain Docs (Python), "Retrieval" (Hybrid RAG: query enhancement, retrieval validation, answer validation). https://docs.langchain.com/oss/python/langchain/retrieval.md (truy cập 2026-12-18; công cụ trả bản lưu đệm 2026-10-28).
 - [W98] LangChain Docs (Python), "Build a semantic search engine". https://docs.langchain.com/oss/python/langchain/knowledge-base.md (xem Tuần 11).
 - [W104] Google AI for Developers, "Embeddings" (Gemini API). https://ai.google.dev/gemini-api/docs/embeddings.md.txt (xem Tuần 11).
-- [W109] LangChain Docs (Python), "Short-term memory". https://docs.langchain.com/oss/python/langchain/short-term-memory (truy cập 2026-12-18).
+- [W109] LangChain Docs (Python), "Short-term memory". https://docs.langchain.com/oss/python/langchain/short-term-memory (truy cập 2026-12-18; công cụ trả bản lưu đệm 2026-10-27).
 - [W110] Google AI for Developers, "Image understanding" (Gemini Generate Content API, Legacy). https://ai.google.dev/gemini-api/docs/generate-content/image-understanding (truy cập 2026-12-18; công cụ trả bản lưu đệm 2026-11-01).
-- [W111] Google AI for Developers, "Document understanding" (Gemini Generate Content API, Legacy). https://ai.google.dev/gemini-api/docs/generate-content/document-processing (truy cập 2026-12-18; trang cập nhật 2026-10-09).
-- [W112] Google AI for Developers, "Audio understanding" (Gemini Generate Content API, Legacy). https://ai.google.dev/gemini-api/docs/generate-content/audio (truy cập 2026-12-18; trang cập nhật 2026-10-19).
-- [W113] S. Es, J. James, L. Espinosa-Anke, S. Schockaert, "RAGAS: Automated Evaluation of Retrieval Augmented Generation", arXiv:2309.15217v2 (EACL 2024 demo). https://arxiv.org/html/2309.15217v2 (truy cập 2026-12-18).
-- [W114] L. Zheng và cộng sự, "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", NeurIPS 2023 Datasets and Benchmarks, arXiv:2306.05685v4. https://arxiv.org/html/2306.05685v4 (truy cập 2026-12-18).
-- [W115] LangSmith Docs, "Evaluate a RAG application". https://docs.langchain.com/langsmith/evaluate-rag-tutorial (truy cập 2026-12-18).
-- [W116] LangSmith Docs, "Evaluation concepts". https://docs.langchain.com/langsmith/evaluation-concepts (truy cập 2026-12-18).
-- [W117] NIST, TREC-9 Question Answering Track, slide "QA Track Scoring Metric" (Mean reciprocal rank). https://trec.nist.gov/presentations/TREC9/qa/tsld005.htm (truy cập 2026-12-18).
+- [W111] Google AI for Developers, "Document understanding" (Gemini Generate Content API, Legacy). https://ai.google.dev/gemini-api/docs/generate-content/document-processing (truy cập 2026-12-18; công cụ trả bản lưu đệm 2026-11-01; trang cập nhật 2026-10-09).
+- [W112] Google AI for Developers, "Audio understanding" (Gemini Generate Content API, Legacy). https://ai.google.dev/gemini-api/docs/generate-content/audio (truy cập 2026-12-18; công cụ trả bản lưu đệm 2026-11-02; trang cập nhật 2026-10-19).
+- [W113] S. Es, J. James, L. Espinosa-Anke, S. Schockaert, "RAGAS: Automated Evaluation of Retrieval Augmented Generation", arXiv:2309.15217v2 (EACL 2024 demo). https://arxiv.org/html/2309.15217v2 (truy cập 2026-12-18; công cụ trả bản lưu đệm 2026-11-11).
+- [W114] L. Zheng và cộng sự, "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", NeurIPS 2023 Datasets and Benchmarks, arXiv:2306.05685v4. https://arxiv.org/html/2306.05685v4 (truy cập 2026-12-18; công cụ trả bản lưu đệm 2026-11-22).
+- [W115] LangSmith Docs, "Evaluate a RAG application". https://docs.langchain.com/langsmith/evaluate-rag-tutorial (truy cập 2026-12-18; công cụ không hiển thị ngày lưu).
+- [W116] LangSmith Docs, "Evaluation concepts". https://docs.langchain.com/langsmith/evaluation-concepts (truy cập 2026-12-18; công cụ không hiển thị ngày lưu).
+- [W117] NIST, TREC-9 Question Answering Track, slide "QA Track Scoring Metric" (Mean reciprocal rank). https://trec.nist.gov/presentations/TREC9/qa/tsld005.htm (truy cập 2026-12-18; công cụ trả bản lưu đệm 2026-11-20).
 - Xem Tuần 3 cho precision/recall, chia train/dev/test; Tuần 6 cho `google-genai`, Pydantic; Tuần 10 cho FastAPI và ràng buộc dữ liệu; Tuần 11 cho pipeline RAG, `NhungTuiAmTiet`, `kho_rag.py`; Tuần 13 cho Function Calling, MCP và đánh giá agent; Tuần 14 cho Guardrails, OWASP, Evals tự động trong Docker và giám sát.
 
 ## 9. Kế hoạch lên lớp
 Chuẩn bị: sinh viên đọc Module 4.1, 4.3 của S01 và mục 3.2, 3.4 của bài; mang pipeline RAG Tuần 11 của nhóm. Giảng viên chạy lại Ví dụ 1, 5, 6 trên máy lab (kiểm `trim_messages`, `InMemorySaver` nếu phiên bản khác), chuẩn bị một ảnh hoá đơn mẫu và một PDF quy chế giả lập nếu lớp có khoá API.
 
-Buổi lý thuyết (100 phút). Dạy mục 3.1–3.7, Ví dụ 1–6.
+Buổi lý thuyết (100 phút). Dạy mục 3.1–3.7, Ví dụ 1–6. Lịch khá chặt: nếu thiếu giờ, giao sinh viên tự đọc phần RAGAS ở mục 3.5 và Ví dụ 2(c), rồi kiểm qua câu hỏi 3 ở đầu buổi thực hành.
 
 | Thời gian (phút) | Hoạt động giảng viên | Hoạt động sinh viên | CLO |
 |---|---|---|---|

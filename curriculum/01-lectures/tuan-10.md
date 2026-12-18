@@ -95,7 +95,7 @@ $$
 M_{KV} = 2 \cdot n_{ctx} \cdot L \cdot n_{kv} \cdot d_{head} \cdot b_{KV}
 $$
 
-Trong đó: hệ số 2 ứng với K và V; $n_{ctx}$ là độ dài ngữ cảnh (số token prompt cộng token sinh); $L$ là số lớp; $n_{kv}$ là số head K/V; $d_{head}$ là số chiều mỗi head (thường $= $ `hidden_size` / số head Q); $b_{KV}$ là số byte mỗi giá trị (giả định 2 byte, tức lưu 16-bit; runtime có thể lưu kiểu khác). $M_{KV}$ **tăng tuyến tính theo độ dài ngữ cảnh**: cùng một mô hình, đặt `--context-length` 32.768 thay vì 4.096 làm KV cache lớn gấp 8 lần (Ví dụ 2). Tài liệu Hugging Face minh hoạ cho mô hình `bigcode/octocoder` (dùng đủ mọi head, không GQA): ở 16.000 token, KV cache khoảng 15 GB ở float16 [W96]; đây là con số của riêng mô hình đó, không phải con số chung cho mọi LLM (so với Qwen2.5-7B có GQA ở Ví dụ 2).
+Trong đó: hệ số 2 ứng với K và V; $n_{ctx}$ là độ dài ngữ cảnh (số token prompt cộng token sinh); $L$ là số lớp; $n_{kv}$ là số head K/V; $d_{head}$ là số chiều mỗi head (thường $= $ `hidden_size` / số head Q); $b_{KV}$ là số byte mỗi giá trị (giả định 2 byte, tức lưu 16-bit; runtime có thể lưu kiểu khác). $M_{KV}$ **tăng tuyến tính theo độ dài ngữ cảnh**: cùng một mô hình, đặt `--context-length` 32.768 thay vì 4.096 làm KV cache lớn gấp 8 lần (Ví dụ 2). Tài liệu Hugging Face minh hoạ với mô hình `bigcode/octocoder`: nếu mỗi head có K/V riêng thì ở 16.000 token KV cache cần khoảng 15 GB ở float16; vì mô hình này thực tế dùng Multi-Query Attention (MQA, một cặp K/V chung cho mọi head), con số giảm xuống dưới 400 MB [W96]. Đây là ví dụ cùng chiều với Ví dụ 2: chia sẻ K/V (MQA, GQA) làm KV cache nhỏ đi nhiều lần so với phép tính dùng đủ mọi head.
 
 **Bộ đệm tính toán** ($M_{\text{đệm}}$) phụ thuộc runtime và cấu hình, bài giảng không có công thức có nguồn; giá trị thật phải đo hoặc xem ước lượng của LM Studio. Lệnh `lms load --estimate-only <model_key>` in ước lượng bộ nhớ rồi thoát mà không nạp; bộ ước lượng tính tới độ dài ngữ cảnh, flash attention, mô hình có thị giác hay không, và phản ánh các cờ `--context-length`, `--gpu` [W86].
 
@@ -108,7 +108,7 @@ Về tốc độ, tài liệu Hugging Face nhận xét: trong giải mã tự h�
 1. Tìm và tải mô hình GGUF trong tab Discover (cần mạng) hoặc nạp tay tệp đã tải ở nơi khác [W84].
 2. Nạp mô hình bằng giao diện hoặc CLI: `lms load <model_key> --context-length 4096 --gpu max --identifier qwen-lab` [W86]. Cờ `--ttl` cho phép tự gỡ mô hình sau một khoảng thời gian không dùng [W86].
 3. Bật máy chủ cục bộ. Các endpoint tương thích OpenAI gồm `GET /v1/models`, `POST /v1/chat/completions`, `POST /v1/embeddings`, `POST /v1/completions`, `POST /v1/responses`; ví dụ trong tài liệu dùng `http://localhost:1234/v1` (giả định cổng 1234) và nói có thể dùng lại client OpenAI có sẵn bằng cách đổi "base URL" [W83]. Đây là điểm nối với FastAPI ở mục 3.7.
-4. Ngoài ra LM Studio có REST API riêng. Bản v0 trả thêm khối `stats` gồm `tokens_per_second`, `time_to_first_token`, `generation_time`, `stop_reason` và khối `usage` (`prompt_tokens`, `completion_tokens`, `total_tokens`); trang tài liệu khuyên dùng API v1 cho dự án mới [W87]. Bài này dùng v0 chỉ để đọc `stats` khi đo.
+4. Ngoài ra LM Studio có REST API riêng. Bản v0 trả thêm khối `stats` gồm `tokens_per_second`, `time_to_first_token`, `generation_time`, `stop_reason` và khối `usage` (`prompt_tokens`, `completion_tokens`, `total_tokens`); trang tài liệu khuyên dùng API v1 cho dự án mới [W87] (đây là REST API v1 riêng của LM Studio, khác với các endpoint `/v1/...` tương thích OpenAI ở bước 3 dù trùng chữ "v1"). Bài này dùng v0 chỉ để đọc `stats` khi đo.
 
 **Định nghĩa chỉ số đo** (dùng thống nhất trong lab và báo cáo đồ án; định nghĩa là của học phần, tên trường lấy từ [W87]):
 
@@ -144,8 +144,9 @@ for lan in range(6):                                        # lần 0 là khởi
     t0 = time.perf_counter()
     d = httpx.post(URL, json=body, timeout=300).json()
     dau_cuoi = time.perf_counter() - t0
-    if "stats" not in d:                                    # endpoint /v1/... không trả khối stats [W87]
-        raise RuntimeError("Phản hồi không có khối 'stats': kiểm tra URL là /api/v0/..., không phải /v1/...")
+    if "stats" not in d:                                    # khối stats là phần mở rộng của REST API riêng của LM Studio [W87]
+        raise RuntimeError("Phản hồi không có khối 'stats': kiểm tra URL là /api/v0/chat/completions, "
+                           "không phải endpoint tương thích OpenAI /v1/chat/completions")
     n_out, s = d["usage"]["completion_tokens"], d["stats"]
     if lan == 0:
         continue
@@ -285,7 +286,7 @@ Q4_K_M    4.5000      4.28G     4.68G    -8.5%        4.920
 Q2_K      2.6250      2.50G     3.02G   -17.3%        3.175
 ```
 
-So với bảng của llama.cpp (Llama 3.1 8B): F16 16,0005; Q8_0 8,5008; Q6_K 6,5633; Q5_K_M 5,7036; Q4_K_M 4,8944; Q2_K 3,1593 [W76]. Bit hiệu dụng của Qwen2.5-7B lệch không quá khoảng 0,03 bit so với Llama 3.1 8B ở mọi kiểu: lớn nhất ở Q4_K_M ($4{,}920 - 4{,}8944 \approx 0{,}025$ bit), các kiểu còn lại lệch 0,007–0,016 bit.
+So với bảng của llama.cpp (Llama 3.1 8B): F16 16,0005; Q8_0 8,5008; Q6_K 6,5633; Q5_K_M 5,7036; Q4_K_M 4,8944; Q2_K 3,1593 [W76]. Bit hiệu dụng của Qwen2.5-7B lệch không quá khoảng 0,03 bit so với Llama 3.1 8B ở mọi kiểu: lớn nhất ở Q4_K_M ($4{,}920 - 4{,}8944 \approx 0{,}026$ bit), các kiểu còn lại lệch 0,007–0,016 bit.
 
 **Trả lời (c):** với 8 GB cho trọng số, tải được Q2_K (3,02), Q4_K_M (4,68), Q5_K_M (5,44), Q6_K (6,25); Q8_0 (8,10 GB) vượt; F16 (15,23 GB) vượt xa. Đây mới là trọng số; còn KV cache và bộ đệm (Ví dụ 2).
 

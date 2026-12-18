@@ -562,3 +562,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: W65–W74 (LoRA, QLoRA, DPO, PEFT LoraConfig, TRL SFT/DPO Trainer, Transformers bitsandbytes, config và model card Qwen2.5-0.5B-Instruct, LIMA).
 - Vấn đề: còn 1 chỗ [Cần bổ sung tài liệu] (môi trường GPU, phiên bản thư viện, dữ liệu demo). Bài khá dày (~63k ký tự); câu 1, 2, 8 chưa có đáp án; trích dropout 0,05 với [W16] và "fp4 [W71]" chưa đúng chỗ.
 - Gợi ý cho phiên sau: nếu có lượt sửa, rút gọn bài và bổ sung đáp án câu 1, 2, 8. Câu hỏi giảng viên: (1) GPU và phiên bản transformers/trl/peft/bitsandbytes; (2) giữ Qwen2.5-0.5B-Instruct hay đổi Qwen3-0.6B; (3) lab tuần 9 tính điểm A1 thế nào khi rubric yêu cầu 60% test tự động; (4) phần chạy lại bằng GPU không tính điểm; (5) nhóm A3 2–3 người, chấm cá nhân bằng vấn đáp.
+
+## 2026-12-18 16:40 — LEC-11 → done
+- Đã làm: Bài giảng tuần 11 (RAG với LangChain v1: loader, chia đoạn, embedding, InMemoryVectorStore, truy xuất có trích dẫn, create_agent). Mã chạy thật với langchain 1.7.0 và embedding giả lập. Checker lượt 1 REVISE (2 blocking trích dẫn W07, W101); maker lượt 2 sửa; checker lượt 2 PASS (4/5/4/4/5).
+- Nguồn mới: W97–W108 (tài liệu LangChain v1, embeddings Gemini, bài RAG gốc), W118–W119 (PyPI langchain, langchain-core). Note W101 trong registry đã sửa bỏ câu trích không có trong trang.
+- Vấn đề: còn 2 chỗ [Cần bổ sung tài liệu] (OCR PDF scan tiếng Việt; vector store lưu bền cho đồ án). Checker lượt 2 đính chính: bản W07 hiện hành có nêu mốc Python 3.11 từ langchain 1.5/core 1.8 (lượt 1 dựa trên bản lưu đệm cũ). Bài dài ~61k ký tự.
+- Gợi ý cho phiên sau: LAB-11 phải cấp nguyên văn hai tệp kho/ để tái lập Ví dụ 3–6; cân nhắc cập nhật note W07. Câu hỏi giảng viên: (1) lab dùng Gemini embedding thật hay giả lập; (2) phòng máy có Python ≥3.11 không; (3) vector store lưu bền cho đồ án; (4) nạp PDF bằng pypdf hay gói đối tác.

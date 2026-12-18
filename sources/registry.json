@@ -1162,5 +1162,167 @@
     "md": null,
     "accessed": "2026-12-18",
     "note": "LEC-13; đã mở trang gốc 2026-12-18: namespace langchain.mcp cần langchain[mcp]>=1.4.0 (beta); MCPAdapter(...) as adapter; await adapter.list_tools(); create_agent(model, tools); langchain-mcp-adapters là cách trước 1.4.0; xây trên FastMCP"
+  },
+  {
+    "id": "W129",
+    "type": "web",
+    "title": "OWASP GenAI Security Project - LLM01:2026 Prompt Injection",
+    "url": "https://genai.owasp.org/llm2026/llm012026-prompt-injection/",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-14; mở trang gốc 2026-12-18 qua WebFetch (bản lưu đệm 2026-12-17; trang sửa 2026-10-27): đầu vào gồm văn bản người dùng, nội dung truy xuất, đầu ra tool, ảnh/âm thanh, bộ nhớ; không tách kiến trúc giữa chỉ dẫn và dữ liệu; trực tiếp vs gián tiếp; chưa có cách ngăn chặn tin cậy, phòng thủ theo kiến trúc; biện pháp: giới hạn vai trò, kiểm đầu ra bằng schema chặt, lọc mọi phương thức, không để khoá trong mô hình, loại Unicode vô hình, người duyệt hành động đặc quyền, Rule of Two, ghi bộ nhớ là đặc quyền, bảo vệ MCP server, kiểm thử với kẻ tấn công thích nghi. Trang có đoạn văn bản dạng chỉ dẫn trong vùng chat-widget (bị bỏ qua)."
+  },
+  {
+    "id": "W130",
+    "type": "web",
+    "title": "OWASP GenAI Security Project - LLM02:2026 Sensitive Information Disclosure",
+    "url": "https://genai.owasp.org/llm2026/llm022026-sensitive-information-disclosure/",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-14; mở trang gốc 2026-12-18 (bản lưu đệm 2026-12-18; sửa 2026-10-27): rò qua câu trả lời, đối số tool, reasoning trace, đoạn truy xuất, log, embedding, kênh phụ; Tier 1: minimize context, authorize before retrieval, system-prompt hygiene, sanitize with classifiers not regex alone, budget queries, scrub logs"
+  },
+  {
+    "id": "W131",
+    "type": "web",
+    "title": "OWASP GenAI Security Project - LLM03:2026 Excessive Agency",
+    "url": "https://genai.owasp.org/llm2026/llm032026-excessive-agency/",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-14; mở trang gốc 2026-12-18 (bản lưu đệm 2026-12-17; sửa 2026-10-27): nguyên nhân excessive functionality/permissions/autonomy; 9 biện pháp: minimize tools, minimize tool functionality, avoid open-ended tools, minimize permissions, execute in user's context, require user approval, complete mediation, monitor tool use, rate limiting"
+  },
+  {
+    "id": "W132",
+    "type": "web",
+    "title": "OWASP GenAI Security Project - LLM06:2026 Unbounded Consumption",
+    "url": "https://genai.owasp.org/llm2026/llm062026-unbounded-consumption/",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-14; mở trang gốc 2026-12-18 (bản lưu đệm 2026-12-17; sửa 2026-10-27): suy luận quá mức không kiểm soát gây gián đoạn, chi phí, nhân bản mô hình; Denial of Wallet; biện pháp: rate limiting & input size validation, hard spending caps, agentic circuit breakers (giới hạn bước, độ sâu, thời gian, chi phí)"
+  },
+  {
+    "id": "W133",
+    "type": "web",
+    "title": "OWASP GenAI Security Project - LLM08:2026 Hidden Context Exposure",
+    "url": "https://genai.owasp.org/llm2026/llm082026-hidden-context-exposure/",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-14; mở trang gốc 2026-12-18 (bản lưu đệm 2026-12-17; sửa 2026-10-27): trích xuất/suy ra chỉ dẫn ẩn (system prompt, chỉ dẫn nhà phát triển, văn bản chính sách truy xuất, schema tool); không gồm bộ nhớ bền vững; biện pháp: không để dữ liệu nhạy cảm trong ngữ cảnh ẩn, guardrail tất định, phân quyền độc lập với LLM; trang không nói quan hệ với mục System Prompt Leakage 2025"
+  },
+  {
+    "id": "W134",
+    "type": "web",
+    "title": "OWASP GenAI Security Project - LLM10:2026 Improper Output Handling",
+    "url": "https://genai.owasp.org/llm2026/llm102026-improper-output-handling/",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-14; mở trang gốc 2026-12-18 (bản lưu đệm 2026-12-17; sửa 2026-10-27): kiểm tra, làm sạch, xử lý đầu ra chưa đủ; ví dụ shell/eval, XSS, SQL injection, path traversal, ảnh Markdown tự tải lộ dữ liệu; biện pháp: zero-trust, mã hoá đầu ra theo ngữ cảnh, truy vấn tham số hoá, CSP, chặn yêu cầu tự động ra ngoài"
+  },
+  {
+    "id": "W135",
+    "type": "web",
+    "title": "Greshake et al., Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection (arXiv:2302.12173, trang abstract)",
+    "url": "https://arxiv.org/abs/2302.12173",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-14; mở trang gốc 2026-12-18 (bản lưu đệm 2026-12-15; v2 5/5/2023): tiêm chỉ dẫn vào dữ liệu có khả năng được truy xuất; ứng dụng tích hợp LLM xoá nhoà ranh giới dữ liệu và chỉ dẫn; phân loại tác động (đánh cắp dữ liệu, lây lan, làm nhiễm hệ sinh thái thông tin); thiếu biện pháp giảm thiểu hiệu quả"
+  },
+  {
+    "id": "W136",
+    "type": "web",
+    "title": "FastAPI docs - FastAPI in Containers - Docker",
+    "url": "https://fastapi.tiangolo.com/deployment/docker/",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-14; mở trang gốc 2026-12-18 (bản lưu đệm 2026-12-17): Dockerfile mẫu FROM python:3.14, WORKDIR /code, COPY requirements.txt trước để dùng cache, pip install --no-cache-dir --upgrade, COPY ./app, CMD exec form [fastapi, run, app/main.py, --port, 80]; exec form để tắt êm và chạy lifespan cleanup; --proxy-headers sau proxy TLS; ảnh tiangolo/uvicorn-gunicorn-fastapi đã deprecated"
+  },
+  {
+    "id": "W137",
+    "type": "web",
+    "title": "FastAPI docs - Middleware",
+    "url": "https://fastapi.tiangolo.com/tutorial/middleware/",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-14; mở trang gốc 2026-12-18: middleware làm việc với mọi request trước path operation và mọi response trước khi trả; @app.middleware('http') async def f(request, call_next); time.perf_counter() chính xác hơn time.time(); middleware thêm sau là lớp ngoài cùng"
+  },
+  {
+    "id": "W138",
+    "type": "web",
+    "title": "Docker Docs - Building best practices",
+    "url": "https://docs.docker.com/build/building/best-practices/",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-14; mở trang gốc 2026-12-18 (bản lưu đệm 2026-12-17): multi-stage, base image tin cậy và nhỏ, .dockerignore, pin digest (tag có thể đổi), không cài gói thừa, mỗi container một mối quan tâm, USER không root với UID/GID tường minh, ENV tạo layer giữ giá trị (rủi ro lộ), thứ tự cache"
+  },
+  {
+    "id": "W139",
+    "type": "web",
+    "title": "Docker Docs - Dockerfile reference",
+    "url": "https://docs.docker.com/reference/dockerfile/",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-14; mở trang gốc 2026-12-18 (bản lưu đệm 2026-12-17): FROM, WORKDIR (tự tạo, nên đặt tường minh), COPY, RUN, ENV (giữ trong container; ARG cho biến chỉ lúc build), EXPOSE 'doesn't actually publish the port' (cần -p), USER, CMD (chỉ CMD cuối có hiệu lực; exec form không qua shell). Mục HEALTHCHECK không đọc được trong lần truy cập"
+  },
+  {
+    "id": "W140",
+    "type": "web",
+    "title": "Docker Docs - Containerize a Python application (guide)",
+    "url": "https://docs.docker.com/guides/python/containerize.md",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-14; mở trang gốc 2026-12-18 (bản lưu đệm không rõ ngày): Dockerfile do docker init sinh: ARG PYTHON_VERSION, python:${PYTHON_VERSION}-slim, PYTHONDONTWRITEBYTECODE=1, PYTHONUNBUFFERED=1, adduser UID 10001 appuser, RUN --mount=type=cache pip, USER appuser, EXPOSE 8000, CMD uvicorn; compose.yaml services.server.build.context . ports 8000:8000; docker compose up --build; .dockerignore loại .git, .env, __pycache__, .venv"
+  },
+  {
+    "id": "W141",
+    "type": "web",
+    "title": "Docker Docs - Compose file reference: Define services (restart, ports, depends_on)",
+    "url": "https://docs.docker.com/reference/compose-file/services.md",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-14; mở trang gốc 2026-12-18 (bản lưu đệm 2026-12-18): restart no/always/on-failure/unless-stopped; ports '8000:8000'; depends_on condition service_healthy; build/healthcheck ở workload spec, environment ở container spec"
+  },
+  {
+    "id": "W142",
+    "type": "web",
+    "title": "Docker Docs - Compose file reference: Workload specification (healthcheck)",
+    "url": "https://docs.docker.com/reference/compose-file/workload-spec.md",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-14; mở trang gốc 2026-12-18 (bản lưu đệm 2026-12-16): healthcheck test phần tử đầu NONE/CMD/CMD-SHELL; interval, timeout, start_period, start_interval là duration, retries số nguyên; mặc định giống HEALTHCHECK của Dockerfile"
+  },
+  {
+    "id": "W143",
+    "type": "web",
+    "title": "Docker Docs - Compose file reference: Container specification (env_file, environment)",
+    "url": "https://docs.docker.com/reference/compose-file/container-spec.md",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-14; mở trang gốc 2026-12-18 (bản lưu đệm 2026-12-17): env_file: .env, đường dẫn tương đối tính từ thư mục chứa file Compose; environment ghi đè env_file; boolean phải đặt trong ngoặc kép"
+  },
+  {
+    "id": "W144",
+    "type": "web",
+    "title": "LangChain Docs (Python) - Guardrails",
+    "url": "https://docs.langchain.com/oss/python/langchain/guardrails",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-14; mở trang gốc 2026-12-18: guardrail kiểm tra, lọc nội dung ở các điểm then chốt; deterministic (regex, từ khoá; nhanh, dự đoán được, rẻ, có thể bỏ sót) vs model-based (LLM/classifier; tinh hơn, chậm, đắt); PIIMiddleware redact/mask/hash/block; HumanInTheLoopMiddleware; hook before_agent/after_agent; xếp lớp chạy theo thứ tự"
+  },
+  {
+    "id": "W145",
+    "type": "web",
+    "title": "Gemini API - Understand and count tokens (Generate Content API, Legacy)",
+    "url": "https://ai.google.dev/gemini-api/docs/generate-content/tokens",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-14; mở trang gốc 2026-12-18 (bản lưu đệm 2026-11-02): response.usage_metadata có prompt_token_count, candidates_token_count, total_token_count, thoughts_token_count, cached_content_token_count; client.models.count_tokens"
+  },
+  {
+    "id": "W146",
+    "type": "web",
+    "title": "Gemini API - Understand and count tokens (Interactions API)",
+    "url": "https://ai.google.dev/gemini-api/docs/tokens",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-14; mở trang gốc 2026-12-18 (bản lưu đệm 2026-11-02): với mô hình Gemini một token tương đương khoảng 4 ký tự, 100 token khoảng 60-80 từ tiếng Anh; count_tokens chỉ đếm đầu vào; interaction.usage có total_input_tokens, total_output_tokens, total_tokens"
   }
 ]

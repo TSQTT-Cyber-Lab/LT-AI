@@ -595,11 +595,11 @@
       "SYL-01"
     ],
     "output": "curriculum/01-lectures/tuan-11.md",
-    "status": "review",
-    "verified": false,
+    "status": "done",
+    "verified": true,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-18 04:42] Maker lượt 1\n[2026-12-18 05:03] Maker lượt 1 xong, verify PASS\n[2026-12-18 05:20] Checker lượt 1 REVISE: 2 blocking trích dẫn W07, W101\n[2026-12-18 05:34] Maker lượt 2 sửa 2 blocking + 4 non-blocking, verify PASS"
+    "notes": "[2026-12-18 04:42] Maker lượt 1\n[2026-12-18 05:03] Maker lượt 1 xong, verify PASS\n[2026-12-18 05:20] Checker lượt 1 REVISE: 2 blocking trích dẫn W07, W101\n[2026-12-18 05:34] Maker lượt 2 sửa 2 blocking + 4 non-blocking, verify PASS\n[2026-12-18 05:54] Checker PASS"
   },
   {
     "id": "LAB-11",

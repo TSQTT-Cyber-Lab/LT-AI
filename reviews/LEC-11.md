@@ -1,5 +1,52 @@
-# Phản biện LEC-11 — lần 1
-VERDICT: REVISE
+# Phản biện LEC-11 — lần 2
+VERDICT: PASS
+Điểm: chính xác 4/5 · căn chỉnh 5/5 · sư phạm 4/5 · đánh giá 4/5 · hình thức 5/5
+
+Phạm vi kiểm tra lượt 2: `diff /tmp/tuan-11.bak curriculum/01-lectures/tuan-11.md` (9 chỗ sửa: dòng 7, 46, 99, 150, 241, 274, 702, 725–726, 730/732); `sources/registry.json` các mục W07, W101, W118, W119 (đọc trực tiếp); `curriculum/01-lectures/tuan-09.md` (mục 3.1, dòng 36–49); metadata gói đã cài; trang nguồn mở lại bằng WebFetch ngày 2026-12-18.
+
+`python scripts/verify.py LEC-11`: PASS, 0 lỗi, 1 cảnh báo (vẫn 2 đánh dấu `[Cần bổ sung…]` hợp lệ như lượt 1). Không có ✗.
+
+## Kiểm tra từng ý của lượt 1
+**B1 (yêu cầu Python, dòng 241 và 730) — đã xử lý.**
+- Câu mới: "LangChain v1 bỏ hỗ trợ Python 3.9, mọi gói cần Python ≥3.10 [W07]; riêng các bản dùng trong bài, `langchain` 1.7.0 và `langchain-core` 1.9.5, khai báo `Requires-Python` là `>=3.11.0` (<4.0.0) trên PyPI [W118][W119]".
+- [W118] https://pypi.org/project/langchain/ (WebFetch 2026-12-18, lưu đệm 2026-12-18): "langchain 1.7.0", "Released: Dec 15, 2026", Meta "Python <4.0.0, >=3.11.0". Khớp.
+- [W119] https://pypi.org/project/langchain-core/ (WebFetch 2026-12-18, lưu đệm 2026-12-16): "langchain-core 1.9.5", "Released: Dec 14, 2026", "<4.0.0, >=3.11.0". Khớp.
+- Metadata gói trên máy: `langchain` 1.7.0 và `langchain-core` 1.9.5 `Requires-Python <4.0.0,>=3.11.0` (cùng `langchain-text-splitters` 1.2.0; `langgraph` 1.3.4 `>=3.11`). Khớp. Registry W118/W119 ghi đúng số phiên bản, ngày phát hành, ngày truy cập; mục 8 (dòng 725–726) có đủ URL và ngày.
+- **Đính chính lượt 1:** lần mở W07 hôm nay (WebFetch 2026-12-18, không kèm dấu lưu đệm, khác bản lưu đệm 2026-10-26 dùng ở lượt 1) trả về mục "Raised minimum Python version": "`langchain` 1.0 and `langchain-core` 1.0 require Python 3.10 or later." và "The minimum rises to Python 3.11 in `langchain` 1.5 and `langchain-core` 1.8."; câu "All LangChain packages" không còn trên trang. Nghĩa là câu gốc "từ 1.5/1.8 cần Python ≥3.11 [W07]" có nguồn trên bản trang hiện hành; nhận định B1 của lượt 1 dựa trên bản lưu đệm cũ. Bản sửa của maker vẫn đúng và có bằng chứng mạnh hơn (PyPI + metadata), nên không yêu cầu hoàn lại; chỉ còn một chỗ diễn đạt chưa sát trang W07 hiện hành (xem N1).
+
+**B2 (câu trích W101, dòng 99) — đã xử lý.**
+- Câu trích "should no longer be used…" đã bỏ. Diễn đạt mới: `PyPDFLoader` thuộc nhóm loader cộng đồng của `langchain-community`, "user-contributed and unverified"; ở mục PDF, hướng dẫn đối tác (Unstructured, Upstage Document Parse Loader, Docling) liệt kê trước [W101].
+- Đối chiếu W101 (WebFetch 2026-12-18, lưu đệm 2026-10-27): "Community document loaders are user-contributed and unverified."; dòng bảng "`PyPDFLoader` | Load PDF files with `pypdf` (`langchain-community`) | Community"; "Hosted partner guides are listed first", ba mục đầu của PDF là Unstructured, Upstage Document Parse Loader, Docling; cụm "should no longer be used" không có trên trang. Khớp.
+- Lời khuyên ưu tiên gói đối tác hoặc tự viết hàm nạp được tách rõ là khuyến nghị của giảng viên, không gán cho trang. Đúng cách.
+- Ghi chú W101 trong registry đã sạch: chỉ còn các ý có trên trang và một câu ghi nhận bản ghi chú trước sai. Đạt.
+
+**N1 lượt 1 (tệp `kho/`) — đã xử lý một phần, chấp nhận.** Dòng 274 cam kết LAB-11 cấp đủ `kho/cong-tac-phi.md`, `kho/bao-mat.md`. LAB-11 hiện `todo` (chưa có `curriculum/02-labs/lab-11/`), nên đây là ràng buộc chuyển sang LAB-11 (xem N3).
+
+**N2 lượt 1 (Tuần 9 mục 3.1, dòng 46) — đã xử lý.** Tuần 9 mục 3.1 (dòng 36) có bảng so sánh với dòng RAG (dòng 44) và ý LIMA (dòng 49). Đúng.
+
+**N3 lượt 1 (W104 "first", dòng 150) — đã xử lý.** "mô hình embedding đa phương thức đầu tiên của Gemini API" khớp câu "the first multimodal embedding model in the Gemini API" đã đối chiếu ở lượt 1.
+
+**N4 lượt 1 (đáp án câu 7(c), dòng 702) — đã xử lý.** Chạy lại trong thư mục riêng (`python -I`, `langgraph-prebuilt` 1.1.3, mô hình giả lập `GenericFakeChatModel`): `from langgraph.prebuilt import create_react_agent` import được; `create_react_agent(m, tools=[], prompt="...")` tạo agent và `invoke` chạy; cảnh báo đúng nguyên văn `LangGraphDeprecatedSinceV10 | create_react_agent has been moved to `langchain.agents`. Please update your import to `from langchain.agents import create_agent`. Deprecated in LangGraph V1.0 to be removed in V2.0.` Câu trong bài (có "...") khớp. Inline code dùng hai dấu backtick bao backtick đơn là hợp lệ Markdown. Đã bỏ chú thích "chưa chạy thử".
+
+**N5 lượt 1 (khối lượng buổi lý thuyết, dòng 732) — đã xử lý.** Thêm phương án chuyển đoạn "Ở quy mô lớn" (MIPS, DPR) sang tự đọc.
+
+Không phát hiện lỗi mới do các chỗ sửa gây ra: danh sách `sources` ở frontmatter có W118, W119 và cả hai đã có trong registry (verify "Mọi mã trích dẫn có trong registry" ✓); mục 8 thêm đúng hai nguồn; không còn mốc "1.5/1.8" nào thiếu nguồn trong bài.
+
+## Vấn đề bắt buộc sửa (blocking)
+Không còn.
+
+## Góp ý nên sửa (non-blocking)
+1. [Mục 3.8 điểm 5, dòng 241] "LangChain v1 bỏ hỗ trợ Python 3.9, mọi gói cần Python ≥3.10 [W07]" — bản W07 hiện hành chỉ ghi "`langchain` 1.0 and `langchain-core` 1.0 require Python 3.10 or later", thêm "The minimum rises to Python 3.11 in `langchain` 1.5 and `langchain-core` 1.8" và "Python 3.9 reached end of life in October 2025"; không có "mọi gói". Đề xuất: "`langchain` 1.0/`langchain-core` 1.0 cần Python ≥3.10; từ `langchain` 1.5/`langchain-core` 1.8 nâng lên ≥3.11 [W07]; các bản dùng trong bài khai báo `>=3.11.0` [W118][W119]". Cập nhật ghi chú W07 trong registry bằng `sources.py` (ghi chú hiện chưa có ý về Python, ngày truy cập 2026-12-15).
+2. [Đáp án câu 7(c), dòng 702] "nếu `langgraph` đã được kéo theo khi cài `langchain`" — điều kiện này luôn đúng: metadata `langchain` 1.7.0 khai báo phụ thuộc bắt buộc `langgraph<1.4.0,>=1.3.2`. Có thể viết thẳng "`langchain` 1.7.0 kéo theo `langgraph` (phụ thuộc bắt buộc) nên dòng import vẫn chạy…", cho sinh viên thấy vì sao máy "chỉ cài `langchain`" vẫn có `langgraph.prebuilt`.
+3. [Dòng 274, ràng buộc cho LAB-11] Khi làm LAB-11, mã khởi đầu phải chứa nguyên văn `kho/cong-tac-phi.md` (353 ký tự) và `kho/bao-mat.md` (367 ký tự) sao cho Ví dụ 3–6 tái lập đúng "So tai lieu: 3 [367, 353, 479]" và 7 chunk; checker LAB-11 nên kiểm điểm này.
+
+## Câu hỏi cho giảng viên (cần con người quyết)
+1. (Giữ từ lượt 1) Lab tuần 11 dùng Gemini embedding thật (cần khoá API, gửi nội dung tài liệu ra máy chủ Google) hay embedding "đồ chơi" `NhungTuiAmTiet`? Lựa chọn quyết định ngưỡng 0,35 ở Ví dụ 4b có dùng được trong lab không.
+2. (Giữ từ lượt 1) Phòng máy có Python ≥3.11 không? `langchain` 1.7.0/`langchain-core` 1.9.5 không cài được trên Python 3.10.
+
+---
+
+# Phản biện LEC-11 — lần 1 (lưu lại; kết luận lượt 1: REVISE)
 Điểm: chính xác 3/5 · căn chỉnh 5/5 · sư phạm 4/5 · đánh giá 4/5 · hình thức 4/5
 
 Phạm vi kiểm tra: `curriculum/01-lectures/tuan-11.md` (763 dòng, 61.129 ký tự); `curriculum/00-syllabus/clo.json` (CLO6, tuần 10–12); `curriculum/00-syllabus/de-cuong-chi-tiet.md` (mục 5 dòng tuần 11, mục 7.3 rubric A3 T1a); `templates/lecture.md` (đủ 9 mục, đúng thứ tự); bài giảng tuần 5 (Lab 05 cosine), tuần 6 (mục 3.6, biến `MODEL`), tuần 9 (mục 3.1, 3.4), tuần 10 (mục 3.5, 3.7); `sources/registry.json` (S01, W07, W09, W42, W46, W97–W108); `sources/md/S01-giao-trinh-lap-trinh-ai.md` (dòng 313–320, 338, 394, 401, 406).
