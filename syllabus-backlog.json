@@ -354,11 +354,11 @@
       "LEC-06"
     ],
     "output": "curriculum/02-labs/lab-06/",
-    "status": "review",
-    "verified": false,
+    "status": "done",
+    "verified": true,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-18 06:10] Maker lượt 1\n[2026-12-18 06:21] Maker lượt 1 xong, solution 39/39, starter fail 39/39, verify PASS"
+    "notes": "[2026-12-18 06:10] Maker lượt 1\n[2026-12-18 06:21] Maker lượt 1 xong, solution 39/39, starter fail 39/39, verify PASS\n[2026-12-18 06:37] Checker PASS"
   },
   {
     "id": "SLD-06",

@@ -592,3 +592,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: W159 (FastAPI CLI, ở lượt maker 2).
 - Vấn đề: góp ý không bắt buộc còn mở: khối Ví dụ 3 vẫn ghi `from guard import` (chép vào gốc dự án sẽ lỗi ModuleNotFoundError, mã thoát 1 trùng "KHÔNG ĐẠT"); câu dẫn W159 nên dẫn kèm W136; câu "trọng tâm đồ án [W12]" gán nhầm nguồn; accessed của W12 còn 2026-12-15. Commit này cũng gom bản nháp tuan-15 lượt 2, lab-09 và review LAB-06/07 (do git add -A).
 - Gợi ý cho phiên sau: sửa Ví dụ 3 cùng lượt rà soát cuối (FIN-01).
+
+## 2026-12-18 13:36 — LAB-06 → done
+- Đã làm: checker lượt 1 tự chạy solution 39/39 PASS, starter 32/32 test bắt buộc FAIL; số stub, số test, thang 60/40 khớp README; VERDICT PASS (4/4/4/4/4).
+- Nguồn mới: không.
+- Vấn đề: 11 góp ý không bắt buộc, đáng chú ý: số liệu bảng câu 1 và 3 của báo cáo lộ qua test và README dòng 184; chưa có test bắt lỗi thiếu strip() cho y_chinh; URL W53 bị chuyển hướng; tiêu chí B chưa chấm rõ CoT; LEC-06 dòng 409 còn ghi LAB-06 "chưa biên soạn".
+- Gợi ý cho phiên sau: câu hỏi giảng viên: dùng mock_llm làm minh chứng gọi LLM tuần 6; chấm theo cặp hay cá nhân, kênh và hạn nộp; bảng phiên bản thư viện; đo thử 100 phút; tên mô hình Gemini và chạy thử gemini_llm.py.
