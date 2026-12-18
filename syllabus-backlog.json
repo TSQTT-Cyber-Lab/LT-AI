@@ -336,11 +336,11 @@
       "SYL-01"
     ],
     "output": "curriculum/01-lectures/tuan-06.md",
-    "status": "in_progress",
-    "verified": false,
+    "status": "done",
+    "verified": true,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-17 10:18] Bắt đầu lượt maker 1"
+    "notes": "[2026-12-17 10:18] Bắt đầu lượt maker 1\n[2026-12-18 03:31] Maker lượt 1 xong, verify PASS\n[2026-12-18 03:33] Checker lần 1 PASS"
   },
   {
     "id": "LAB-06",

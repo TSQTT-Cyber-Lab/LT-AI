@@ -388,5 +388,104 @@
     "md": null,
     "accessed": "2026-12-17",
     "note": "Định nghĩa cosine similarity = tích vô hướng chuẩn hoá theo độ dài vector; dùng cho LAB-05 nhiệm vụ 4; truy cập 2026-12-17 (tra cứu bằng WebSearch, chưa mở toàn trang)"
+  },
+  {
+    "id": "W43",
+    "type": "web",
+    "title": "Gemini API - Structured outputs (Generate Content API, Legacy)",
+    "url": "https://ai.google.dev/gemini-api/docs/generate-content/structured-output?hl=en",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch; response_mime_type application/json + response_json_schema=Model.model_json_schema(); Recipe.model_validate_json(response.text); đảm bảo JSON đúng cú pháp khớp schema nhưng không đảm bảo giá trị đúng ngữ nghĩa, luôn validate trong ứng dụng; chỉ hỗ trợ tập con JSON Schema; trang gắn nhãn Legacy"
+  },
+  {
+    "id": "W44",
+    "type": "web",
+    "title": "Gemini API - Structured outputs (Interactions API)",
+    "url": "https://ai.google.dev/gemini-api/docs/structured-output.md.txt",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch (bản .md.txt); client.interactions.create(response_format={mime_type, schema}); minLength/maxLength và một số từ khoá khác không được ép trong constrained decoding; minItems/maxItems được ép"
+  },
+  {
+    "id": "W45",
+    "type": "web",
+    "title": "Gemini API - Prompt design strategies",
+    "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies.md.txt",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch (bản .md.txt); zero-shot/few-shot, khuyến nghị luôn có ví dụ few-shot, quá nhiều ví dụ có thể overfit, định dạng ví dụ nhất quán; instructions, input, constraints, response format, system instruction (persona); break down/chain/aggregate; JSON phức tạp dùng structured output"
+  },
+  {
+    "id": "W46",
+    "type": "web",
+    "title": "Gemini API - Getting started (Generate Content API, Legacy)",
+    "url": "https://ai.google.dev/gemini-api/docs/generate-content/get-started",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch; pip install -q -U google-genai; export GEMINI_API_KEY; genai.Client(); client.models.generate_content(model, contents); client.chats.create"
+  },
+  {
+    "id": "W47",
+    "type": "web",
+    "title": "Gemini API - Text generation (Generate Content API, Legacy), mục System instructions and other configurations",
+    "url": "https://ai.google.dev/gemini-api/docs/generate-content/text-generation",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch; types.GenerateContentConfig(system_instruction=...); temperature/top_p/top_k không có tác dụng với Gemini 4 và Gemini 3.6+ (cảnh báo deprecation, sẽ trả lỗi 400), Gemini 3 trước đó nên giữ mặc định"
+  },
+  {
+    "id": "W48",
+    "type": "web",
+    "title": "Wei et al., Chain-of-Thought Prompting Elicits Reasoning in Large Language Models (arXiv:2201.11903, trang abstract)",
+    "url": "https://arxiv.org/abs/2201.11903",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18; sinh các bước suy luận trung gian cải thiện bài toán phức tạp; khả năng xuất hiện ở mô hình đủ lớn khi có vài ví dụ kèm suy luận; số học, thường thức, ký hiệu; GSM8K"
+  },
+  {
+    "id": "W49",
+    "type": "web",
+    "title": "Yao et al., Tree of Thoughts: Deliberate Problem Solving with Large Language Models (arXiv:2305.10601, trang abstract)",
+    "url": "https://arxiv.org/abs/2305.10601",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18; ToT tổng quát hoá CoT, xét nhiều nhánh 'thought', tự đánh giá, nhìn trước/quay lui; Game of 24: GPT-4 CoT 4% so với ToT 74%"
+  },
+  {
+    "id": "W50",
+    "type": "web",
+    "title": "Yao et al., ReAct: Synergizing Reasoning and Acting in Language Models (arXiv:2210.03629, toàn văn HTML)",
+    "url": "https://arxiv.org/html/2210.03629",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18; xen kẽ suy luận và hành động; mục 3.1 không gian hành động search[entity], lookup[string], finish[answer] trên Wikipedia API; mục 3.2 các bước thought-action-observation; phụ lục C.1 nhãn Thought/Action/Observation"
+  },
+  {
+    "id": "W51",
+    "type": "web",
+    "title": "Python 3 documentation - json: JSON encoder and decoder",
+    "url": "https://docs.python.org/3/library/json.html",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18; json.loads giải mã str/bytes chứa tài liệu JSON; JSONDecodeError là lớp con của ValueError, có msg, doc, pos, lineno, colno; dữ liệu không phải JSON hợp lệ thì raise JSONDecodeError"
+  },
+  {
+    "id": "W52",
+    "type": "web",
+    "title": "Pydantic Docs - Validation Errors (json_invalid, missing, int_parsing)",
+    "url": "https://pydantic.dev/docs/validation/latest/errors/validation_errors",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18; json_invalid khi đầu vào không phải chuỗi JSON hợp lệ; missing khi thiếu trường bắt buộc; int_parsing khi không parse được int"
+  },
+  {
+    "id": "W53",
+    "type": "web",
+    "title": "Claude Platform Docs - Prompting best practices (Use examples effectively; Chain complex prompts)",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/chain-prompts",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18; few-shot/multishot 3-5 ví dụ, liên quan, đa dạng, có cấu trúc; prompt chaining còn hữu ích khi cần kiểm tra đầu ra trung gian; mẫu self-correction: nháp -> rà soát theo tiêu chí -> sửa, mỗi bước một lời gọi API; CoT thủ công: yêu cầu đặt đáp án cuối trong thẻ <answer> để tách"
   }
 ]
