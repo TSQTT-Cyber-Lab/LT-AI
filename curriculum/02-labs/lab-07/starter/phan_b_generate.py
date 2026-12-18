@@ -20,7 +20,8 @@ model = AutoModelForCausalLM.from_pretrained(MODEL_ID)
 # Bước B1: xem mặc định của mô hình TRƯỚC khi thực nghiệm (ghi vào bao-cao.md, câu 4a)
 print(model.generation_config)
 
-# Bước B2: cùng một prompt, 3 chiến lược, đặt tường minh mọi tham số giải mã cần so sánh
+# Bước B2: cùng một prompt, 3 chiến lược; đặt tường minh do_sample và repetition_penalty cho mọi cấu hình,
+# thêm temperature, top_p, top_k=0 cho Sampling (do_sample=False thì generate() không áp temperature/top-k/top-p)
 messages = [{"role": "system", "content": "Bạn là hướng dẫn viên du lịch."},
             {"role": "user", "content": "Viết 3 câu giới thiệu biển Nha Trang cho du khách."}]
 inputs = tok.apply_chat_template(messages, add_generation_prompt=True,

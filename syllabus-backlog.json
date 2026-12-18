@@ -408,11 +408,11 @@
       "LEC-07"
     ],
     "output": "curriculum/02-labs/lab-07/",
-    "status": "review",
+    "status": "needs_revision",
     "verified": false,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-18 06:10] Maker lượt 1\n[2026-12-18 06:21] Maker lượt 1 xong, solution 39/39, starter fail 39/39, verify PASS"
+    "notes": "[2026-12-18 06:10] Maker lượt 1\n[2026-12-18 06:21] Maker lượt 1 xong, solution 39/39, starter fail 39/39, verify PASS\n[2026-12-18 06:37] Checker REVISE: thiếu test thứ tự phạt trước top-k/top-p"
   },
   {
     "id": "SLD-07",
@@ -502,11 +502,11 @@
       "LEC-09"
     ],
     "output": "curriculum/02-labs/lab-09/",
-    "status": "in_progress",
+    "status": "review",
     "verified": false,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-18 06:21] Maker lượt 1"
+    "notes": "[2026-12-18 06:21] Maker lượt 1\n[2026-12-18 06:37] Maker lượt 1 xong, verify PASS"
   },
   {
     "id": "SLD-09",
@@ -558,11 +558,11 @@
       "LEC-10"
     ],
     "output": "curriculum/02-labs/lab-10/",
-    "status": "todo",
+    "status": "in_progress",
     "verified": false,
-    "attempts": 0,
+    "attempts": 1,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-18 06:37] Bắt đầu maker"
   },
   {
     "id": "SLD-10",
@@ -821,11 +821,11 @@
       "SYL-01"
     ],
     "output": "curriculum/01-lectures/tuan-15.md",
-    "status": "needs_revision",
-    "verified": false,
+    "status": "done",
+    "verified": true,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-18 05:54] Maker lượt 1\n[2026-12-18 06:10] Maker lượt 1 xong, verify PASS\n[2026-12-18 06:21] Checker lượt 1 REVISE: Điều 15 khoản 2 và Điều 7 khoản 2 điểm b Luật 134 tóm lược sai"
+    "notes": "[2026-12-18 05:54] Maker lượt 1\n[2026-12-18 06:10] Maker lượt 1 xong, verify PASS\n[2026-12-18 06:21] Checker lượt 1 REVISE: Điều 15 khoản 2 và Điều 7 khoản 2 điểm b Luật 134 tóm lược sai\n[2026-12-18 06:37] Maker lượt 2 sửa 2 blocking Điều 15, Điều 7 và 10 góp ý\n[2026-12-18 06:55] Checker PASS"
   },
   {
     "id": "SLD-15",

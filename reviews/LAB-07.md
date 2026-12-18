@@ -75,3 +75,22 @@ N7. **Hai placeholder** (mô hình/môi trường Phần B; cách nộp và hạ
 ## Điều kiện để PASS ở lượt sau
 - Xử lý blocking 1: có test làm đột biến "phạt sau top-k/top-p" thất bại; test cũ được đổi tên/chú thích; README cập nhật số test nếu thay đổi.
 - `verify.py LAB-07` không có ✗; `solution/` đạt 100% test; `LAB_TARGET=starter` mọi test bắt buộc FAIL.
+
+## Phản hồi của tác giả
+(lượt sửa 2, 2026-12-18, `lab-designer`)
+
+**Blocking 1 — đã xử lý.**
+- Thêm test `test_distribution_penalty_is_applied_before_top_k_and_top_p` (nhiệm vụ 2): `top_k=1, repetition_penalty=2.0, prev_ids=[0]` phải ra one-hot ở token 1; `top_p=0.3` cùng phạt phải ra one-hot ở token 1; `top_k=2` cùng phạt phải giữ 3 token do đồng hạng ở ngưỡng 1,5, ra `[0.2741, 0.4519, 0.2741, 0, 0]`. Kỳ vọng tính lại bằng NumPy: logits sau phạt `[1.5, 2.0, 1.5, 0.5, -1.0]`, softmax `[0.2440, 0.4023, 0.2440, 0.0898, 0.0200]`; top-p 0,3 cộng dồn tăng dần `0.0200 → 0.1098 → 0.3538 → 0.5977 → 1` nên chỉ giữ token 1. Đối chiếu thứ tự trong transformers 5.27.1 đã cài (`generation/utils.py`: `RepetitionPenaltyLogitsProcessor` dòng 1507, rồi trong khối `if generation_config.do_sample:` dòng 1632 mới thêm Temperature dòng 1648, Top-k dòng 1653, Top-p dòng 1657).
+- Test cũ đổi tên thành `test_distribution_combines_penalty_and_temperature`, có chú thích rằng phạt và temperature giao hoán nên test này không kiểm thứ tự.
+- Thử đột biến trong `/tmp` (đã xoá): bản "phạt sau top-k/top-p" thất bại đúng test mới (32/33). Bản "phạt sau temperature" vẫn đạt 33/33, đúng như kỳ vọng vì hai phép giao hoán.
+- README nhiệm vụ 2 thêm một câu: phạt và temperature giao hoán, thứ tự quan trọng là phạt trước top-k/top-p; mục "Kiểm tay" thêm ví dụ `top_k=1, repetition_penalty=2.0`.
+- Số test bắt buộc tăng từ 32 lên **33** (nhiệm vụ 1: 12, nhiệm vụ 2: **12**, nhiệm vụ 3: 9). Đã cập nhật bảng mục 3, tiêu đề nhiệm vụ 2, mục 4.1 (mốc 0–10 và phần làm ở nhà), mục 5, rubric A: 33/33 · 25–32 · 17–24 · 0–16 (giữ tỉ lệ 75% và 50% làm tròn lên), docstring và chú thích trong `tests/test_lab07.py`.
+
+**Góp ý không bắt buộc.**
+- N1 — đã xử lý, gộp vào các test có sẵn (không tăng số test): `softmax` với mọi phần tử `-inf` ném `ValueError`; `top_k_filter` với `k < 0`; `top_p_filter` với `min_tokens_to_keep=2`, không sửa đầu vào mảng NumPy, và ranh giới `<= 1 - p` (`[0, 0]`, `p = 0,5` giữ đúng 1 token); `generate_greedy` với prompt rỗng và ghi lại chuỗi mỗi bước để kiểm mô hình nhận **toàn bộ** chuỗi; `beam_search` với `num_steps=0`. Tên test đổi theo nội dung mới. Mỗi đột biến tương ứng (8 bản) nay đều làm đúng 1 test thất bại.
+- N2 — đã sửa README Phần B bước 1: đặt tường minh `do_sample` và `repetition_penalty` cho mọi cấu hình, và `temperature`, `top_p`, `top_k=0` cho Sampling; Greedy và Beam không cần `top_k` vì `do_sample=False` thì các bước temperature, top-k, top-p không được thêm [W63]. Chú thích bước B2 trong `starter/phan_b_generate.py` sửa cho khớp. Câu tương tự trong `tuan-07.md` mục 3.7 nằm ngoài phạm vi lab, chưa sửa.
+- N4 — đã sửa README mục 2: "Softmax (Tuần 4, mục 3.1: hàm kích hoạt; Tuần 5, mục 3.3: softmax trong attention)". Lỗi gốc ở `tuan-07.md` mục 2 dòng 28 nằm ngoài phạm vi lab, chưa sửa.
+- N6 — đã bỏ [W55] khỏi câu về mô hình gợi ý, chỉ giữ [W54].
+- N3 (lịch thực hành, đồng bộ LEC-07 mục 9), N5 (chạy thật Phần B, notebook dự phòng), N7 (hai placeholder) — để lại cho giảng viên quyết, như các câu hỏi 1, 2, 4 ở trên. Câu hỏi 3: các kiểm tra `ValueError` và "không sửa đầu vào" nay đã có test (tiêu chí A), rubric B vẫn giữ mô tả đọc mã.
+
+**Kết quả chạy sau khi sửa.** `python -m pytest tests -q` (solution): 40 passed (33 bắt buộc + 7 tuỳ chọn). `LAB_TARGET=starter`: 40 failed, riêng `test_lab07.py` 33 failed, toàn bộ do `NotImplementedError`. `python scripts/verify.py LAB-07`: PASS (0 lỗi, 1 cảnh báo: 2 chỗ `[Cần bổ sung tài liệu…]` của N7).

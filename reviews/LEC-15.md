@@ -1,5 +1,44 @@
+# Phản biện LEC-15 — lần 2
+VERDICT: PASS
+Điểm: chính xác 4/5 · căn chỉnh 5/5 · sư phạm 4/5 · đánh giá 4/5 · hình thức 4/5
+
+Phạm vi kiểm (ngày 2026-12-18): `diff /tmp/tuan-15.bak curriculum/01-lectures/tuan-15.md` (14 khối thay đổi); đọc lại mục 1, 3.3, 3.4, 3.8 (gồm sơ đồ Mermaid), Ví dụ 2–4, bảng mục 5, đáp án câu 6, kế hoạch lên lớp; `clo.json` (CLO5, CLO6); `registry.json` (W147, W148, W150, W157). Mở lại W148 và W150 bằng WebFetch. Kết quả WebFetch không ghi ngày lưu đệm hay dấu thời gian, nên không xác định được là bản gốc hay bản lưu đệm. Tải PDF Công báo bằng curl vẫn bị proxy chặn (403), nên đối chiếu dựa trên trích đoạn nguyên văn ngắn, nối tiếp nhau do WebFetch trả về, không đọc toàn văn liền mạch.
+
+Kết quả tự động: `python scripts/verify.py LEC-15` → PASS, 0 lỗi, 1 cảnh báo (6 đánh dấu `[Cần bổ sung…]`, đều hợp lý).
+
+## Kiểm tra hai vấn đề blocking của lần 1
+1. **Đã xử lý.** Sơ đồ mục 3.8 (dòng 156–157): nút rủi ro trung bình ghi "giải trình khi cơ quan nhà nước yêu cầu (Điều 15.1)"; nút rủi ro thấp ghi "giải trình khi cơ quan có thẩm quyền yêu cầu, nếu có dấu hiệu vi phạm hoặc ảnh hưởng quyền, lợi ích hợp pháp (Điều 15.2)". Khớp W148 tr.13: khoản 2 điểm a, b "có trách nhiệm giải trình khi có yêu cầu của cơ quan nhà nước có thẩm quyền trong trường hợp có dấu hiệu vi phạm pháp luật hoặc ảnh hưởng đến quyền, lợi ích hợp pháp của tổ chức, cá nhân". Hai mức nay phân biệt rõ. Dòng 147 trích khoản 1 điểm b đúng nguyên văn liền mạch: "khi có yêu cầu của cơ quan nhà nước trong thanh tra, kiểm tra hoặc khi có dấu hiệu rủi ro hoặc sự cố", nội dung giải trình (mục đích sử dụng, nguyên lý hoạt động ở mức mô tả chức năng, dữ liệu đầu vào chủ yếu, biện pháp quản lý rủi ro) và "không yêu cầu tiết lộ mã nguồn, thuật toán chi tiết" đều khớp. Chữ "chỉ" ở rủi ro thấp đúng: khoản 2 điểm c là quyền và trách nhiệm của người sử dụng, không thêm nghĩa vụ cho nhà cung cấp, bên triển khai. Số trang tr.13 đúng.
+2. **Đã xử lý.** Dòng 99 trích nguyên văn Điều 7 khoản 2 điểm b, khớp W148 tr.8 từng chữ ("Sử dụng yếu tố giả mạo hoặc mô phỏng người, sự kiện thật để lừa dối hoặc thao túng nhận thức, hành vi của con người một cách có chủ đích và có hệ thống, gây tổn hại nghiêm trọng đến quyền, lợi ích hợp pháp của con người"), có câu dẫn khoản 2 ("phát triển, cung cấp, triển khai hoặc sử dụng hệ thống AI nhằm"), và nêu rõ phải đủ các yếu tố. Ví dụ 4 (dòng 326) chuyển sang lập luận có điều kiện, lý do chính dựa vào quyền với hình ảnh, giọng nói và Điều 11, đúng đề xuất.
+
+## Đối chiếu các trích dẫn mới thêm (W148, W150)
+- Điều 7 khoản 1 (tr.7), khoản 2 điểm d "trật tự, an toàn xã hội" (tr.8), khoản 5 "tẩy xoá, làm sai lệch ... nhãn, cảnh báo bắt buộc" (tr.8): khớp.
+- Điều 9 khoản 1 điểm a (Ví dụ 3 bước 2, tr.9): danh sách đối tượng thiệt hại khớp nguyên văn.
+- Điều 11 khoản 1 "trừ trường hợp pháp luật có quy định khác" (tr.10): khớp.
+- Điều 14 khoản 6 **điểm b** (tr.21): "Không được tái nhận dạng dữ liệu cá nhân sau khi đã được khử nhận dạng, trừ trường hợp pháp luật có quy định khác": khớp, đúng điểm b.
+- Điều 20 khoản 6 (tr.25): bốn trường hợp miễn đánh giá tác động khớp (điểm a, b, c, d). Xem góp ý 3 về điểm b.
+- Điều 33 khoản 1 điểm a (tr.34): "Cơ quan chuyên trách bảo vệ dữ liệu cá nhân thuộc Bộ Công an": khớp.
+- Điều 38 khoản 2: phần đã trích (doanh nghiệp nhỏ, khởi nghiệp; Điều 21, Điều 22 và khoản 2 Điều 33; 05 năm) khớp, nhưng khoản này kéo sang tr.37 và có ngoại lệ chưa nêu. Xem góp ý 1.
+- Đáp án câu 6 thêm "giải trình theo Điều 15 khoản 1 [W148, tr.13]": đúng.
+
+Mermaid (kiểm tay, không có `mmdc`, không được cài gói): hai sơ đồ hợp lệ. Mọi nhãn có ký tự đặc biệt (`(`, `)`, `:`, `;`, `,`, `?`, `&`, `.`) nằm trong dấu nháy kép; không có dấu nháy kép lồng bên trong nhãn; nút quyết định `{"..."}`; nhãn cạnh `-- "Có" -->` đúng; không dùng `end` làm id. Nhãn mới ở nút MR, LR dài nên khung sẽ rộng, chỉ ảnh hưởng bố cục.
+
+10 góp ý của lần 1 đều đã xử lý: cụm "pháp luật có quy định khác"; Điều 9.1.a đầy đủ ở Ví dụ 3; Điều 7 khoản 2 điểm d và khoản 5; Điều 33, 20.6, 38.2; cách viết về quy tắc EEOC (khớp thông cáo W157); ghi "theo hình minh hoạ" cho 11 lĩnh vực UNESCO; ghi rõ phân tích của giảng viên ở Ví dụ 2; tách mục tiêu "so sánh" thành Bloom 4 (CLO6 có mức 6 nên phù hợp); câu 6 phần nghĩa vụ làm ở nhà; ghi chú bản lưu đệm ở phần quy ước.
+
+## Vấn đề bắt buộc sửa (blocking)
+Không có.
+
+## Góp ý nên sửa (non-blocking)
+1. [Mục 3.3, dòng 87, Điều 38 khoản 2] Bài trích đến "trong 05 năm" và dẫn [W150, tr.36], nhưng khoản này còn sang tr.37 với ngoại lệ: không áp dụng cho "doanh nghiệp nhỏ, doanh nghiệp khởi nghiệp kinh doanh dịch vụ xử lý dữ liệu cá nhân, trực tiếp xử lý dữ liệu cá nhân nhạy cảm hoặc xử lý dữ liệu cá nhân của số lượng lớn chủ thể dữ liệu cá nhân". Ngoại lệ này sát với tình huống trợ lý chăm sóc khách hàng (có thể xử lý dữ liệu của nhiều khách). Nên nêu ngoại lệ thay cho câu "phải đọc ở toàn văn", và sửa trang thành tr.36–37.
+2. [Ví dụ 3 bước 4, dòng 317; đáp án câu 6] Bước 1 xác định công ty vừa là nhà cung cấp vừa là bên triển khai, nhưng bước 4 chỉ nêu điều kiện của Điều 15 khoản 1 **điểm b** (nhà cung cấp). Với vai trò bên triển khai, **điểm c** quy định riêng: giải trình "về việc vận hành, kiểm soát rủi ro, xử lý sự cố và bảo vệ quyền, lợi ích hợp pháp của tổ chức, cá nhân khi có yêu cầu của cơ quan nhà nước có thẩm quyền trong quá trình thanh tra, kiểm tra hoặc xử lý sự cố" [W148, tr.13]. Nên ghi "Điều 15 khoản 1 điểm b (với vai trò nhà cung cấp) và điểm c (với vai trò bên triển khai)". Tương tự ở câu 6: trường là bên triển khai (điểm c), công ty là nhà cung cấp (điểm b).
+3. [Mục 3.3, dòng 87, Điều 20 khoản 6 điểm b] Nguyên văn là lưu dữ liệu "của người lao động **thuộc cơ quan, tổ chức đó**" trên dịch vụ điện toán đám mây. Bài bỏ cụm này, nên sinh viên có thể hiểu rộng thành dữ liệu người lao động nói chung. Nên thêm cụm này.
+4. [Dòng 147] Câu "nhà cung cấp giải trình ... (Điều 15 khoản 1)" nên ghi rõ "khoản 1 điểm b" để khớp với cách dẫn điểm ở các chỗ khác (Điều 14 khoản 6 điểm b, Điều 33 khoản 1 điểm a).
+
+## Câu hỏi cho giảng viên (cần con người quyết)
+Giữ nguyên 5 câu hỏi của lần 1 (sĩ số và lịch bảo vệ; chấm cá nhân qua vấn đáp; trợ lý tuyển sinh có thuộc "lĩnh vực giáo dục" theo Điều 35 không; có nhờ đồng nghiệp ngành luật rà mục 3.3, 3.4, 3.8 không; có giữ phần EEOC/Hoa Kỳ không). Câu 4 càng nên cân nhắc, vì bản sửa thêm nhiều trích dẫn điều khoản và phần đối chiếu vẫn dựa trên trích đoạn chứ không đọc toàn văn liền mạch.
+
+---
+
 # Phản biện LEC-15 — lần 1
-VERDICT: REVISE
 Điểm: chính xác 4/5 · căn chỉnh 4/5 · sư phạm 4/5 · đánh giá 4/5 · hình thức 4/5
 
 Phạm vi kiểm (ngày 2026-12-18): `backlog.py get LEC-15`; `curriculum/01-lectures/tuan-15.md` (397 dòng); `clo.json` (tuần 15, CLO5, CLO6, A3); đề cương mục 5 (tuần 15), 5.1, 7.3, 9; `tuan-14.md` (mục 3.5, 3.9, Ví dụ 1) và `tuan-10.md` (mục 3.5, Ví dụ 6) để kiểm liên tục; S01 Module 4.4 và câu hỏi ôn tập Chương 4 trong `sources/md/S01-giao-trinh-lap-trinh-ai.md` (dòng 340–420); toàn bộ nguồn W147–W157 mở bằng WebFetch.

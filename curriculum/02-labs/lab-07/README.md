@@ -12,9 +12,9 @@ Cải biên từ: Phần B cải biên từ [S01, Bài thực hành Chương 3, 
 Mọi mục tiêu thuộc CLO3 ("Vận dụng ... tham số giải mã (temperature, top-k, top-p, beam search) để điều khiển đầu ra của LLM, gọi LLM bằng mã Python", Bloom 3, `clo.json`).
 
 ## 2. Yêu cầu chuẩn bị
-- Kiến thức: Tuần 7 (`curriculum/01-lectures/tuan-07.md`, mục 3.1–3.7; Ví dụ 1–4). Softmax (Tuần 5, mục 3.2). NumPy: `np.exp`, `np.argsort`, `np.cumsum`, `np.random.default_rng` (Tuần 1).
+- Kiến thức: Tuần 7 (`curriculum/01-lectures/tuan-07.md`, mục 3.1–3.7; Ví dụ 1–4). Softmax (Tuần 4, mục 3.1: hàm kích hoạt; Tuần 5, mục 3.3: softmax trong attention). NumPy: `np.exp`, `np.argsort`, `np.cumsum`, `np.random.default_rng` (Tuần 1).
 - Môi trường **Phần A** (nhiệm vụ 1–4, chấm tự động): Python 3 có `numpy` và `pytest`. Chỉ cần CPU, không cần mạng, không cần PyTorch. Bản biên soạn đã chạy với Python 3.13, NumPy 2.5.3, pytest 9.1.1.
-- Môi trường **Phần B** (chạy `generate()` thật, không chấm tự động): cần `torch`, `transformers` và mạng để tải mô hình lần đầu; có thể dùng Google Colab [W17]. Mô hình gợi ý: `Qwen/Qwen2.5-0.5B-Instruct`, mô hình nhỏ dùng trong ví dụ của tài liệu Hugging Face [W54][W55]. [Cần bổ sung tài liệu: mô hình nhỏ và môi trường chạy (Colab hay phòng máy có PyTorch) chốt cho lớp, đề cương mục 10, điểm cần xác nhận số 4.]
+- Môi trường **Phần B** (chạy `generate()` thật, không chấm tự động): cần `torch`, `transformers` và mạng để tải mô hình lần đầu; có thể dùng Google Colab [W17]. Mô hình gợi ý: `Qwen/Qwen2.5-0.5B-Instruct`, mô hình nhỏ dùng trong ví dụ mã của tài liệu Hugging Face [W54]. [Cần bổ sung tài liệu: mô hình nhỏ và môi trường chạy (Colab hay phòng máy có PyTorch) chốt cho lớp, đề cương mục 10, điểm cần xác nhận số 4.]
 - Vì sao không dùng Gemini API: với Gemini 4 và Gemini 3.6 trở lên, `temperature`, `top_p`, `top_k` không còn tác dụng [W47].
 
 ## 3. Đề bài
@@ -22,7 +22,7 @@ Bạn hoàn thiện `starter/lab07.py` gồm 11 hàm, chia 4 nhiệm vụ, rồi
 
 | Phần | Nội dung | Số hàm | Test | Tính điểm |
 |---|---|---|---|---|
-| Bắt buộc | Nhiệm vụ 1–3 (`tests/test_lab07.py`) | 9 | 32 | Tiêu chí A (6,0) và B (2,0) |
+| Bắt buộc | Nhiệm vụ 1–3 (`tests/test_lab07.py`) | 9 | 33 | Tiêu chí A (6,0) và B (2,0) |
 | Tuỳ chọn | Nhiệm vụ 4 (`tests/test_optional_lab07.py`) | 2 | 7 | Không |
 | Bắt buộc, không chấm tự động | Phần B (`starter/phan_b_generate.py`) và `bao-cao.md` câu 1–5 | — | — | Tiêu chí C (2,0) |
 
@@ -36,12 +36,12 @@ Quy ước chung cho mọi hàm nhận `logits`: đầu vào là dãy số 1 chi
 
 Kiểm tay: với logits Ví dụ 1 `[3.0, 2.0, 1.5, 0.5, -1.0]`, $T = 0{,}5$ cho `[0.8388, 0.1135, 0.0418, 0.0057, 0.0003]`, top-p 0,75 giữ 2 token `[0.7311, 0.2689, 0, 0, 0]` (bài giảng, Ví dụ 1, bước 3 và 6).
 
-### Nhiệm vụ 2 (vận dụng) — `apply_repetition_penalty`, `decoding_distribution`, `sample_tokens` *(CLO3 · Bloom 3)* — bắt buộc, 11 test
+### Nhiệm vụ 2 (vận dụng) — `apply_repetition_penalty`, `decoding_distribution`, `sample_tokens` *(CLO3 · Bloom 3)* — bắt buộc, 12 test
 - `apply_repetition_penalty(logits, prev_ids, penalty)`: với token có chỉ số trong `prev_ids`, logit âm **nhân** `penalty`, logit còn lại **chia** `penalty` [W58]; mỗi token bị phạt tối đa một lần dù xuất hiện nhiều lần [W57]. `penalty = 1.0` không đổi gì, `penalty > 1.0` là phạt [W56][W57]. `penalty <= 0` hoặc chỉ số ngoài từ điển ném `ValueError`. Lý do nhân logit âm: công thức gốc của CTRL chia mọi logit cho $\theta$ [W61, mục 4.1], làm logit âm *tăng* lên (bài giảng, mục 3.4).
-- `decoding_distribution(logits, temperature=1.0, top_k=None, top_p=None, repetition_penalty=1.0, prev_ids=())`: trả phân phối lấy mẫu theo đúng thứ tự `_get_logits_processor` của Transformers: `repetition_penalty` → temperature → top-k → top-p [W63]; top-p lấy softmax trên logits đã qua top-k, tức tính trên phân phối **đã chuẩn hoá lại sau top-k** [W58][W63]. `top_p` là `None` hoặc `1.0` thì bỏ bước top-p. Lưu ý: trong `generate()`, temperature, top-k, top-p chỉ được áp khi `do_sample=True` [W55][W63]; hàm này mô tả phân phối của nhánh lấy mẫu.
+- `decoding_distribution(logits, temperature=1.0, top_k=None, top_p=None, repetition_penalty=1.0, prev_ids=())`: trả phân phối lấy mẫu theo đúng thứ tự `_get_logits_processor` của Transformers: `repetition_penalty` → temperature → top-k → top-p [W63]; top-p lấy softmax trên logits đã qua top-k, tức tính trên phân phối **đã chuẩn hoá lại sau top-k** [W58][W63]. `top_p` là `None` hoặc `1.0` thì bỏ bước top-p. Thứ tự giữa phạt và temperature không làm đổi kết quả, vì hai phép giao hoán: $(z/\theta)/T = (z/T)/\theta$ và $(z\theta)/T = (z/T)\theta$ với $T > 0$. Thứ tự thật sự quan trọng là phạt **trước** top-k/top-p: phạt có thể đổi thứ hạng các token, nên đổi tập token được giữ lại. Lưu ý: trong `generate()`, temperature, top-k, top-p chỉ được áp khi `do_sample=True` [W55][W63]; hàm này mô tả phân phối của nhánh lấy mẫu.
 - `sample_tokens(probs, n, seed)`: rút `n` token độc lập theo `probs` bằng `np.random.default_rng(seed)`; cùng `seed` phải cho cùng kết quả. `probs` có phần tử âm hoặc tổng khác 1 (sai số $10^{-6}$) ném `ValueError`.
 
-Kiểm tay: Ví dụ 1 bước 8 — `top_k=3, top_p=0.85` phải ra `[0.7311, 0.2689, 0, 0, 0]` (2 token), không phải 3 token; Ví dụ 4 — phạt 1,2 cho token 0 và 4 ra `[0.4685, 0.2842, 0.1724, 0.0634, 0.0116]`.
+Kiểm tay: Ví dụ 1 bước 8 — `top_k=3, top_p=0.85` phải ra `[0.7311, 0.2689, 0, 0, 0]` (2 token), không phải 3 token; Ví dụ 4 — phạt 1,2 cho token 0 và 4 ra `[0.4685, 0.2842, 0.1724, 0.0634, 0.0116]`; `top_k=1, repetition_penalty=2.0, prev_ids=[0]` phải dồn toàn bộ xác suất vào token 1 (logit 3,0 bị phạt còn 1,5 < 2,0), còn nếu lọc top-k trước rồi mới phạt thì sẽ ra token 0.
 
 ### Nhiệm vụ 3 (vận dụng) — `generate_greedy`, `beam_search` *(CLO3 · Bloom 3)* — bắt buộc, 9 test
 Hai hàm làm việc với "mô hình đồ chơi" xác định (hàm Python trả logits hoặc log-xác suất), có trong `tests/toy_models.py`. Không có mô hình thật.
@@ -57,7 +57,7 @@ Mô hình đồ chơi bigram (từ điển `<eos>, biển, đẹp, và, xanh, .`
 
 ### Phần B — `model.generate()` trên mô hình mã nguồn mở nhỏ *(CLO3 · Bloom 3)* — bắt buộc, chấm qua báo cáo (câu 4), không chấm tự động
 Chạy `starter/phan_b_generate.py` trên Colab hoặc máy có PyTorch. **Mã này là mã minh hoạ, chưa chạy trong phiên biên soạn** (máy biên soạn không có PyTorch), dựng theo mã mục 3.7 của bài giảng tuần 7 và các mẫu trong tài liệu Hugging Face [W54][W55]. Script làm ba việc:
-1. In `model.generation_config` trước khi thực nghiệm. Giá trị trong `generation_config.json` của mô hình được dùng trước mặc định của thư viện [W56]; với `Qwen/Qwen2.5-0.5B-Instruct`, tệp này đặt `do_sample: true`, `temperature: 0.7`, `top_p: 0.8`, `top_k: 20`, `repetition_penalty: 1.1` [W62]. Vì vậy script đặt **tường minh** `do_sample`, `top_k` và `repetition_penalty` cho mọi cấu hình.
+1. In `model.generation_config` trước khi thực nghiệm. Giá trị trong `generation_config.json` của mô hình được dùng trước mặc định của thư viện [W56]; với `Qwen/Qwen2.5-0.5B-Instruct`, tệp này đặt `do_sample: true`, `temperature: 0.7`, `top_p: 0.8`, `top_k: 20`, `repetition_penalty: 1.1` [W62]. Vì vậy script đặt **tường minh** `do_sample` và `repetition_penalty` cho mọi cấu hình, và `temperature`, `top_p`, `top_k=0` cho cấu hình Sampling. Greedy và Beam không cần đặt `top_k`: khi `do_sample=False`, `generate()` không thêm các bước temperature, top-k, top-p [W63].
 2. Cùng một prompt (dùng chat template [W55]), chạy Greedy (`do_sample=False, num_beams=1`), Beam (`num_beams=4`) và Sampling (`do_sample=True, temperature=0.8, top_p=0.9, top_k=0`), mỗi cấu hình với `repetition_penalty` 1,0 và 1,2, mỗi lần 2 seed cố định bằng `set_seed` [W58], `max_new_tokens=80`.
 3. Chạy lô 2 prompt `"1, 2, 3"` và `"A, B, C, D, E"` với đệm phải rồi đệm trái (ví dụ lô của tài liệu [W55]).
 
@@ -84,14 +84,14 @@ Buổi thực hành 100 phút theo kế hoạch mục 9 của bài giảng tuầ
 
 | Thời gian (phút) | Hoạt động | Mốc cần đạt |
 |---|---|---|
-| 0–10 | Kiểm tra môi trường: `numpy`, `pytest`; trên Colab cài `transformers`, `torch` và tải trước mô hình. Chạy `LAB_TARGET=starter python -m pytest tests/test_lab07.py -q` | Thấy 32 test FAIL do `NotImplementedError` |
+| 0–10 | Kiểm tra môi trường: `numpy`, `pytest`; trên Colab cài `transformers`, `torch` và tải trước mô hình. Chạy `LAB_TARGET=starter python -m pytest tests/test_lab07.py -q` | Thấy 33 test FAIL do `NotImplementedError` |
 | 10–35 | Phần A trên lớp: nhiệm vụ 1, `apply_repetition_penalty`, `decoding_distribution` (được cải biên từ `phan_phoi_giai_ma`); làm câu 1 báo cáo | Có bảng phân phối câu 1; các test nhiệm vụ 1 đạt |
 | 35–70 | Phần B: chạy `phan_b_generate.py` (hoặc nhận đầu ra đã lưu của giảng viên) | Có đầu ra 3 chiến lược × 2 penalty và lô đệm phải/trái |
 | 70–85 | Lập bảng so sánh định tính (câu 4) | Có bảng câu 4b |
 | 85–95 | Quiz 3 (không thuộc bài này, không chấm ở đây) | — |
 | 95–100 | Ghi lại số test đạt, nhận việc về nhà | — |
 
-**Phần làm ở nhà** (trước hạn nộp): hoàn thiện `sample_tokens` và nhiệm vụ 3 cho đủ 32/32 test bắt buộc; câu 2, 3, 5 của báo cáo; nhiệm vụ 4 nếu muốn.
+**Phần làm ở nhà** (trước hạn nộp): hoàn thiện `sample_tokens` và nhiệm vụ 3 cho đủ 33/33 test bắt buộc; câu 2, 3, 5 của báo cáo; nhiệm vụ 4 nếu muốn.
 
 ### 4.2 Các bước
 1. **Lấy khung mã.** Sửa trực tiếp `starter/lab07.py`. Không đổi tên hàm, chữ ký, không thêm thư viện ngoài NumPy.
@@ -113,15 +113,15 @@ Buổi thực hành 100 phút theo kế hoạch mục 9 của bài giảng tuầ
 - `bao-cao.md`: trả lời câu 1–5, phụ lục là đầu ra nguyên văn của Phần B (hoặc ghi rõ đã dùng đầu ra do giảng viên cung cấp).
 - Không nộp thư mục `tests/`.
 - Cách nộp và hạn nộp: [Cần bổ sung tài liệu: giảng viên xác nhận cách nộp (file riêng hay nén `LAB07-<MaSV>.zip`) và hạn nộp].
-- Tự kiểm tra trước khi nộp: `LAB_TARGET=starter python -m pytest tests/test_lab07.py -q` (mục tiêu 32/32).
+- Tự kiểm tra trước khi nộp: `LAB_TARGET=starter python -m pytest tests/test_lab07.py -q` (mục tiêu 33/33).
 
 ## 6. Tiêu chí chấm (Rubric — tổng 10 điểm)
 
-Theo đề cương mục 7.3, mỗi lab chấm 10 điểm: test tự động 60%, chất lượng mã và nhận xét 40%. Thang chỉ tính phần bắt buộc; nhiệm vụ 4 không tính điểm. Tiêu chí A chấm theo **số test đạt trên 32 test bắt buộc**; phần trăm ở tiêu đề cột là tỉ lệ điểm của tiêu chí, không phải tỉ lệ test.
+Theo đề cương mục 7.3, mỗi lab chấm 10 điểm: test tự động 60%, chất lượng mã và nhận xét 40%. Thang chỉ tính phần bắt buộc; nhiệm vụ 4 không tính điểm. Tiêu chí A chấm theo **số test đạt trên 33 test bắt buộc**; phần trăm ở tiêu đề cột là tỉ lệ điểm của tiêu chí, không phải tỉ lệ test.
 
 | Tiêu chí | Giỏi (100% điểm) | Khá (75% điểm) | Đạt (50% điểm) | Chưa đạt (0–25% điểm) | Điểm |
 |---|---|---|---|---|---|
-| **A. Tính đúng đắn** (32 test bắt buộc; 6,0 điểm) | 32/32 test đạt | 24–31 test đạt | 16–23 test đạt | 0–15 test đạt | 6,0 / 4,5 / 3,0 / 0–1,5 |
+| **A. Tính đúng đắn** (33 test bắt buộc; 6,0 điểm) | 33/33 test đạt | 25–32 test đạt | 17–24 test đạt | 0–16 test đạt | 6,0 / 4,5 / 3,0 / 0–1,5 |
 | **B. Chất lượng mã** (2,0 điểm) | Đúng thứ tự phạt → temperature → top-k → top-p; không sửa đầu vào; trừ max trong softmax; kiểm tra tham số sai bằng `ValueError`; chú thích rõ, ghi phần cải biên từ bài giảng | Đúng nhưng thiếu chú thích hoặc thiếu ghi nguồn cải biên | Chạy được nhưng có đoạn chép lặp, khó đọc, hoặc sửa đầu vào ở một hàm | Lỗi khi import hoặc không chạy được | 2,0 / 1,5 / 1,0 / 0–0,5 |
 | **C. Báo cáo và Phần B** (2,0 điểm) | Đủ 5 câu; số liệu câu 1–3 đúng và do mã tính; câu 4 có bảng 3 chiến lược × 2 penalty, nêu đúng tham số mặc định của mô hình và giải thích tác động từng siêu tham số; câu 5 lý giải gắn với đặc điểm tác vụ, có căn cứ | Đủ 5 câu nhưng một câu thiếu căn cứ hoặc bảng câu 4 thiếu một tiêu chí | Làm được 3–4 câu, hoặc câu 4 chỉ dán đầu ra không phân tích | Thiếu từ 3 câu trở lên hoặc không nộp | 2,0 / 1,5 / 1,0 / 0–0,5 |
 

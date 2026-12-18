@@ -1441,5 +1441,32 @@
     "md": null,
     "accessed": "2026-12-18",
     "note": "LEC-14 lượt sửa 2; mở 2026-12-18 qua WebFetch (bản lưu đệm 2026-12-17 13:00 UTC; trang không ghi ngày cập nhật): CLI 'Searching for package file structure from directories with __init__.py files'; entrypoint 'backend.main:app' với backend/__init__.py, backend/main.py tương đương 'from backend.main import app'; tự đoán đối tượng app trong main.py. Trang không nói về sys.path và chỉ minh hoạ dạng đường dẫn với fastapi dev"
+  },
+  {
+    "id": "W160",
+    "type": "web",
+    "title": "HTTPX docs - Transports (MockTransport)",
+    "url": "https://www.python-httpx.org/advanced/transports/",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LAB-10; mở 2026-12-18 qua WebFetch (bản lưu đệm 2026-12-17 12:22 UTC): 'During testing it can often be useful to be able to mock out a transport'; httpx.MockTransport(handler) với handler(request) trả httpx.Response(200, json=...); client = httpx.Client(transport=transport); gợi ý RESPX, pytest-httpx cho trường hợp nâng cao"
+  },
+  {
+    "id": "W161",
+    "type": "web",
+    "title": "scikit-learn 1.10.0 - sklearn.feature_extraction.text.HashingVectorizer",
+    "url": "https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.HashingVectorizer.html",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LAB-11; mở trang gốc 2026-12-18 qua WebFetch (trang hiển thị scikit-learn 1.10.0, không ghi ngày cập nhật): dùng hashing trick ánh xạ token -> chỉ số đặc trưng; 'This estimator is stateless and does not need to be fitted'; token_pattern mặc định chọn token từ 2 ký tự chữ-số trở lên; norm mặc định 'l2'; alternate_sign mặc định True (thêm dấu xen kẽ); n_features mặc định 2**20, nhỏ dễ va chạm băm; nhược điểm: không có inverse transform, có thể va chạm (distinct tokens can be mapped to the same feature index)"
+  },
+  {
+    "id": "W162",
+    "type": "web",
+    "title": "Lucidworks Docs - Evaluation metrics (Hit@k, Recall@k, MRR@k)",
+    "url": "https://doc.lucidworks.com/docs/lucidworks-search/06-metrics-and-analytics/evaluation-metrics",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LAB-11; mở trang gốc 2026-12-18 qua WebFetch (không ghi ngày cập nhật): Hit@k là chỉ báo nhị phân, = 1 nếu có tài liệu liên quan trong top k, ngược lại 0; Recall@k = số tài liệu liên quan trong top k / tổng số tài liệu liên quan; MRR@k = trung bình của 1/hạng của tài liệu liên quan đầu tiên (nếu hạng <= k, ngược lại 0)"
   }
 ]

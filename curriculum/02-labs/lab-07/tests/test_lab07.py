@@ -1,4 +1,4 @@
-"""Kiểm tra hành vi của LAB-07 — phần BẮT BUỘC (nhiệm vụ 1–3, 32 test, tính điểm).
+"""Kiểm tra hành vi của LAB-07 — phần BẮT BUỘC (nhiệm vụ 1–3, 33 test, tính điểm).
 
 Test chỉ kiểm tra kết quả và trường hợp biên, không kiểm tra cách cài đặt.
 Số liệu kỳ vọng lấy từ các ví dụ đã chạy của bài giảng tuần 7 (Ví dụ 1–4, câu ôn tập 3–5)
@@ -36,10 +36,12 @@ def test_softmax_is_stable_for_large_logits_and_handles_neg_inf():
     _close(p, [0.7311, 0.2689, 0.0])
 
 
-def test_softmax_rejects_bad_temperature():
+def test_softmax_rejects_bad_temperature_and_all_neg_inf():
     for t in (0, -1.0):
         with pytest.raises(ValueError):
             L.softmax(LOGITS_VD1, temperature=t)
+    with pytest.raises(ValueError):
+        L.softmax([-np.inf, -np.inf])
 
 
 def test_top_k_keeps_k_largest_and_masks_rest():
@@ -49,9 +51,11 @@ def test_top_k_keeps_k_largest_and_masks_rest():
     _close(L.softmax(z), [0.6285, 0.2312, 0.1402, 0.0, 0.0])
 
 
-def test_top_k_zero_none_or_large_k_means_no_filter():
+def test_top_k_zero_none_or_large_k_means_no_filter_and_negative_k_rejected():
     for k in (None, 0, 5, 10):
         _close(L.top_k_filter(LOGITS_VD1, k), LOGITS_VD1)
+    with pytest.raises(ValueError):
+        L.top_k_filter(LOGITS_VD1, -1)
 
 
 def test_top_k_keeps_ties_at_threshold():
@@ -69,6 +73,9 @@ def test_top_k_does_not_modify_input():
 def test_top_p_nucleus_matches_lecture():
     _close(L.softmax(L.top_p_filter(LOGITS_VD1, 0.75)), [0.7311, 0.2689, 0.0, 0.0, 0.0])
     _close(L.softmax(L.top_p_filter(LOGITS_C3, 0.8)), [0.7311, 0.2689, 0.0, 0.0])
+    # Ranh giới: loại token có tổng tích luỹ <= 1 - p (dấu bằng cũng loại).
+    # [0,5; 0,5] với p = 0,5: tổng tích luỹ của token đầu đúng bằng 0,5 = 1 - p, nên chỉ giữ 1 token.
+    assert np.isfinite(L.top_p_filter([0.0, 0.0], 0.5)).sum() == 1
 
 
 def test_top_p_adapts_to_peaked_and_flat_distributions():
@@ -78,9 +85,14 @@ def test_top_p_adapts_to_peaked_and_flat_distributions():
     assert np.isfinite(phang).sum() == 5
 
 
-def test_top_p_keeps_at_least_one_token_and_validates_p():
+def test_top_p_keeps_min_tokens_validates_p_and_does_not_modify_input():
     z = L.top_p_filter([10.0, 0.0, -5.0], 0.01)
     assert np.isfinite(z).sum() == 1 and np.isfinite(z[0])
+    z2 = L.top_p_filter([10.0, 0.0, -5.0], 0.01, min_tokens_to_keep=2)
+    assert list(np.isfinite(z2)) == [True, True, False]
+    x = np.array(LOGITS_VD1)
+    L.top_p_filter(x, 0.5)
+    _close(x, LOGITS_VD1)
     for p in (0.0, -0.1, 1.5):
         with pytest.raises(ValueError):
             L.top_p_filter(LOGITS_VD1, p)
@@ -91,7 +103,7 @@ def test_greedy_pick_argmax_and_tie_breaks_to_smallest_index():
     assert L.greedy_pick([0.1, 2.0, 2.0, -1.0]) == 1
 
 
-# ---------- Nhiệm vụ 2 (vận dụng): repetition penalty, phân phối kết hợp, lấy mẫu — 11 test ----------
+# ---------- Nhiệm vụ 2 (vận dụng): repetition penalty, phân phối kết hợp, lấy mẫu — 12 test ----------
 
 def test_repetition_penalty_divides_positive_multiplies_negative():
     z = L.apply_repetition_penalty(LOGITS_VD1, [0, 4], 1.2)
@@ -134,13 +146,29 @@ def test_distribution_top_p_is_computed_after_top_k_renormalisation():
     _close(L.decoding_distribution(LOGITS_C3, top_k=3, top_p=0.9), [0.7311, 0.2689, 0.0, 0.0])
 
 
-def test_distribution_penalty_is_applied_before_temperature():
-    # Câu ôn tập 4 với T = 0,5: phạt trước rồi mới chia temperature
+def test_distribution_combines_penalty_and_temperature():
+    # Câu ôn tập 4 với T = 0,5: cả phạt lặp và temperature cùng được áp.
+    # Lưu ý: hai phép này giao hoán ((z/θ)/T = (z/T)/θ, (z·θ)/T = (z/T)·θ), nên test này
+    # KHÔNG kiểm được thứ tự giữa chúng; thứ tự được kiểm ở test ngay sau (phạt trước top-k/top-p).
     q = L.decoding_distribution(LOGITS_C3, temperature=0.5, repetition_penalty=1.2, prev_ids=[0, 3])
     expected = L.softmax(np.array([2.0 / 1.2, 1.0, 0.0, -1.2]) / 0.5)
     _close(q, expected, tol=1e-9)
     _close(L.decoding_distribution(LOGITS_C3, repetition_penalty=1.2, prev_ids=[0, 3]),
            [0.5684, 0.2919, 0.1074, 0.0323])
+
+
+def test_distribution_penalty_is_applied_before_top_k_and_top_p():
+    # Phạt 2,0 cho token 0: logit 3,0 -> 1,5 < 2,0, nên token 1 lên hạng nhất TRƯỚC khi lọc
+    # (logits sau phạt [1,5; 2,0; 1,5; 0,5; -1,0], softmax [0,2440; 0,4023; 0,2440; 0,0898; 0,0200]).
+    # Nếu lọc trước rồi mới phạt, top-k/top-p đã giữ token 0 (xác suất 0,5912) và loại token 1.
+    _close(L.decoding_distribution(LOGITS_VD1, top_k=1, repetition_penalty=2.0, prev_ids=[0]),
+           [0.0, 1.0, 0.0, 0.0, 0.0])
+    _close(L.decoding_distribution(LOGITS_VD1, top_p=0.3, repetition_penalty=2.0, prev_ids=[0]),
+           [0.0, 1.0, 0.0, 0.0, 0.0])
+    # top_k = 2 sau phạt: ngưỡng 1,5 có hai token đồng hạng (0 và 2) nên giữ 3 token;
+    # lọc trước rồi phạt sẽ chỉ giữ token 0, 1 và ra [0,3775; 0,6225; 0; 0; 0].
+    _close(L.decoding_distribution(LOGITS_VD1, top_k=2, repetition_penalty=2.0, prev_ids=[0]),
+           [0.2741, 0.4519, 0.2741, 0.0, 0.0])
 
 
 def test_sample_tokens_reproducible_with_seed():
@@ -168,9 +196,17 @@ def test_sample_tokens_rejects_invalid_distribution():
 
 # ---------- Nhiệm vụ 3 (vận dụng): vòng lặp tự hồi quy và Beam Search — 9 test ----------
 
-def test_generate_greedy_loops_without_penalty():
-    out = L.generate_greedy(M.bigram_next_logits, [1], max_new_tokens=7, eos_id=M.EOS)
+def test_generate_greedy_loops_without_penalty_and_sees_full_sequence():
+    da_thay = []
+
+    def ghi_lai(ids):                             # ghi lại chuỗi mà vòng lặp đưa cho "mô hình"
+        da_thay.append(list(ids))
+        return M.bigram_next_logits(ids)
+
+    out = L.generate_greedy(ghi_lai, [1], max_new_tokens=7, eos_id=M.EOS)
     assert out == [2, 3, 1, 2, 3, 1, 2]           # "đẹp và biển đẹp và biển đẹp"
+    # Mỗi bước mô hình nhận TOÀN BỘ chuỗi hiện có: prompt + các token đã sinh
+    assert da_thay == [[1] + out[:i] for i in range(7)]
 
 
 def test_generate_greedy_penalty_breaks_loop_and_stops_at_eos():
@@ -193,6 +229,8 @@ def test_generate_greedy_respects_max_new_tokens_and_keeps_prompt():
     assert prompt == [1]
     with pytest.raises(ValueError):
         L.generate_greedy(M.bigram_next_logits, prompt, max_new_tokens=-1)
+    with pytest.raises(ValueError):
+        L.generate_greedy(M.bigram_next_logits, [], max_new_tokens=2)
 
 
 def test_beam_search_example_2_finds_bx():
@@ -230,3 +268,5 @@ def test_beam_search_wide_beam_equals_brute_force_and_validates():
     _close([v for _, v in rong], [v for _, v in du], tol=1e-9)
     with pytest.raises(ValueError):
         L.beam_search(M.tree2_logprobs, num_beams=0, num_steps=2)
+    with pytest.raises(ValueError):
+        L.beam_search(M.tree2_logprobs, num_beams=2, num_steps=0)

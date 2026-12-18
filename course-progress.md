@@ -598,3 +598,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: không.
 - Vấn đề: 11 góp ý không bắt buộc, đáng chú ý: số liệu bảng câu 1 và 3 của báo cáo lộ qua test và README dòng 184; chưa có test bắt lỗi thiếu strip() cho y_chinh; URL W53 bị chuyển hướng; tiêu chí B chưa chấm rõ CoT; LEC-06 dòng 409 còn ghi LAB-06 "chưa biên soạn".
 - Gợi ý cho phiên sau: câu hỏi giảng viên: dùng mock_llm làm minh chứng gọi LLM tuần 6; chấm theo cặp hay cá nhân, kênh và hạn nộp; bảng phiên bản thư viện; đo thử 100 phút; tên mô hình Gemini và chạy thử gemini_llm.py.
+
+## 2026-12-18 13:55 — LEC-15 → done
+- Đã làm: maker lượt 2 sửa 2 blocking (điều kiện giải trình Điều 15 khoản 1, 2 trong sơ đồ và mục 3.8; trích nguyên văn Điều 7 khoản 2 điểm b với đủ yếu tố cấu thành, Ví dụ 4 không còn kết luận vi phạm) và 10 góp ý; checker lượt 2 đối chiếu W148 tr.8, tr.13, VERDICT PASS (4/5/4/4/4).
+- Nguồn mới: không.
+- Vấn đề: góp ý mới chưa sửa: Điều 38 khoản 2 Luật 91 còn thiếu ngoại lệ ở tr.37 (doanh nghiệp dịch vụ xử lý dữ liệu, dữ liệu nhạy cảm, số lượng lớn chủ thể); Ví dụ 3 bước 4 và câu 6 thiếu Điều 15 khoản 1 điểm c cho bên triển khai; Điều 20 khoản 6 điểm b thiếu cụm "thuộc cơ quan, tổ chức đó". Checker chỉ đối chiếu qua trích đoạn ngắn (Công báo bị proxy chặn). Lượt LAB-07 trước có ghi nhận lại tiến độ: maker lượt 2 thêm test thứ tự phạt trước top-k/top-p.
+- Gợi ý cho phiên sau: sửa 3 góp ý luật trong FIN-01; nhờ người có chuyên môn pháp lý rà mục 3 trước khi dạy.

@@ -1,0 +1,13 @@
+{
+  "mo_ta": "Bộ câu hỏi vàng nhỏ cho kho quy định giả lập du_lieu/kho/ (bản tuần 11). Một đoạn (chunk) được coi là liên quan tới câu hỏi khi metadata 'source' của nó bằng 'nguon' VÀ nội dung chứa đủ mọi chuỗi trong 'can_chua'. Câu có 'nguon' = null là câu ngoài phạm vi: không tính vào Hit@k/MRR, dùng để thử ngưỡng từ chối. Dữ liệu do người biên soạn lab soạn, không phải số liệu thật.",
+  "cau_hoi": [
+    {"id": "Q1", "cau_hoi": "Nhân viên chính thức được nghỉ phép năm bao nhiêu ngày?", "nguon": "nghi-phep.md", "can_chua": ["12 ngày"]},
+    {"id": "Q2", "cau_hoi": "Làm việc đủ 5 năm thì được nghỉ phép năm bao nhiêu ngày?", "nguon": "nghi-phep.md", "can_chua": ["12 ngày", "cộng thêm 1 ngày"]},
+    {"id": "Q3", "cau_hoi": "Ngày phép chưa dùng hết trong năm được chuyển sang khi nào?", "nguon": "nghi-phep.md", "can_chua": ["quý I năm sau"]},
+    {"id": "Q4", "cau_hoi": "Phụ cấp lưu trú khi đi công tác trong nước là bao nhiêu?", "nguon": "cong-tac-phi.md", "can_chua": ["200.000 đồng"]},
+    {"id": "Q5", "cau_hoi": "Hồ sơ thanh toán công tác phí phải nộp trong thời hạn nào?", "nguon": "cong-tac-phi.md", "can_chua": ["10 ngày làm việc"]},
+    {"id": "Q6", "cau_hoi": "Mật khẩu tài khoản công ty phải dài ít nhất bao nhiêu ký tự?", "nguon": "bao-mat.md", "can_chua": ["12 ký tự"]},
+    {"id": "Q7", "cau_hoi": "Công ty có hỗ trợ học phí cao học không?", "nguon": null, "can_chua": []},
+    {"id": "Q8", "cau_hoi": "Nhân viên có được làm việc từ xa vào thứ Sáu không?", "nguon": null, "can_chua": []}
+  ]
+}
