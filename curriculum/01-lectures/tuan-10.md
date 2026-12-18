@@ -38,7 +38,7 @@ Giáo trình đặt nội dung "Triển khai & Thử nghiệm mô hình cục b�
 Ba thành phần cần phân biệt:
 - **llama.cpp**: dự án C/C++ có mục tiêu suy luận LLM với thiết lập tối thiểu trên nhiều loại phần cứng; hỗ trợ lượng tử hoá số nguyên 1,5/2/3/4/5/6/8-bit và suy luận lai CPU+GPU để chạy một phần mô hình lớn hơn dung lượng VRAM [W77].
 - **GGUF**: định dạng tệp nhị phân "optimized for quick loading and saving of models, making it highly efficient for inference purposes", do @ggerganov (tác giả llama.cpp) phát triển; khác safetensors (chỉ chứa tensor), GGUF chứa cả tensor lẫn một bộ metadata chuẩn hoá; mô hình từ PyTorch có thể chuyển sang GGUF [W75]. Trên Hugging Face Hub có thể lọc mô hình GGUF bằng `hf.co/models?library=gguf` [W75].
-- **LM Studio**: ứng dụng máy tính để bàn chạy mô hình GGUF; ví dụ phản hồi trong tài liệu API của LM Studio ghi `model_info` có `format` là `gguf`, `quantization` là `Q4_K_M` và `runtime` là một bản dựng llama.cpp [W87]. LM Studio có thể chạy hoàn toàn ngoại tuyến khi đã có tệp mô hình; nội dung chat "không rời thiết bị"; chỉ các thao tác tìm, tải mô hình, tải runtime và cập nhật ứng dụng mới cần mạng [W84].
+- **LM Studio**: ứng dụng máy tính để bàn chạy mô hình GGUF; ví dụ phản hồi trong tài liệu API của LM Studio ghi `model_info` có `format` là `gguf`, `quant` là `Q4_K_M` (danh sách mô hình `GET /api/v0/models` dùng tên khoá `quantization`) và `runtime` là một bản dựng llama.cpp [W87]. LM Studio có thể chạy hoàn toàn ngoại tuyến khi đã có tệp mô hình; nội dung chat "không rời thiết bị"; chỉ các thao tác tìm, tải mô hình, tải runtime và cập nhật ứng dụng mới cần mạng [W84].
 
 Đổi lại, giới hạn lớn nhất của LLM cục bộ qua LM Studio là **cấu hình phần cứng (RAM/VRAM/GPU) của máy cá nhân** (đáp án câu trắc nghiệm 4, Chương 3) [S01, Chương 3, Câu hỏi ôn tập]. Yêu cầu hệ thống của LM Studio: trên Windows x64 cần CPU hỗ trợ AVX2, khuyến nghị ít nhất 16 GB RAM và GPU ít nhất 4 GB VRAM; trên macOS cần Apple Silicon, khuyến nghị 16 GB RAM trở lên [W85].
 
@@ -76,7 +76,7 @@ $$
 
 Trong đó $N$ là số tham số của mô hình, $b_{\text{hd}}$ là bit/trọng số hiệu dụng. Ngược lại, từ kích thước tệp thật $M$ suy ra $b_{\text{hd}} = 8M/N$ (Ví dụ 1). Chú ý đơn vị: README llama.cpp dùng GiB ($2^{30}$ byte) [W76]; trang tệp của Hugging Face hiển thị "GB" (Ví dụ 1 cho thấy số F16 khớp với 1 GB $= 10^9$ byte).
 
-Ví dụ quy mô: README llama.cpp ghi Llama 3.1 8B gốc 32,1 GB, bản Q4_K_M 4,9 GB; 70B: 280,9 GB xuống 43,1 GB [W76]. Mô hình lớn có thể được chia thành nhiều tệp `-0000k-of-0000n.gguf` do giới hạn tải lên, và phải ghép bằng `llama-gguf-split --merge` trước khi dùng với llama.cpp [W78].
+Ví dụ quy mô: README llama.cpp ghi Llama 3.1 8B gốc 32,1 GB, bản Q4_K_M 4,9 GB; 70B: 280,9 GB xuống 43,1 GB [W76]. Mô hình lớn có thể được chia thành nhiều tệp `-0000k-of-0000n.gguf` do giới hạn tải lên, và model card ghi bước ghép bằng `llama-gguf-split --merge` là tuỳ chọn ("(Optional) Merge") [W78].
 
 **Phân biệt với QLoRA ở Tuần 9.** 4-bit NF4 của bitsandbytes dùng để **huấn luyện** adapter trên mô hình nạp 4-bit [W71]; GGUF/llama.cpp dùng để **suy luận** hiệu quả [W75]. Hai hệ thống dùng kiểu dữ liệu khác nhau; số bit/tham số của Tuần 9 (4,5 hoặc 4,127) không áp trực tiếp cho tệp GGUF. Quy trình thường gặp (khung của giảng viên): fine-tune bằng QLoRA → gộp adapter vào mô hình BF16 (Tuần 9, mục 3.6) → chuyển sang GGUF và lượng tử hoá [W75][W76] → chạy cục bộ. Gộp LoRA không thêm độ trễ suy luận [W65].
 
@@ -95,7 +95,7 @@ $$
 M_{KV} = 2 \cdot n_{ctx} \cdot L \cdot n_{kv} \cdot d_{head} \cdot b_{KV}
 $$
 
-Trong đó: hệ số 2 ứng với K và V; $n_{ctx}$ là độ dài ngữ cảnh (số token prompt cộng token sinh); $L$ là số lớp; $n_{kv}$ là số head K/V; $d_{head}$ là số chiều mỗi head (thường $= $ `hidden_size` / số head Q); $b_{KV}$ là số byte mỗi giá trị (giả định 2 byte, tức lưu 16-bit; runtime có thể lưu kiểu khác). $M_{KV}$ **tăng tuyến tính theo độ dài ngữ cảnh**: cùng một mô hình, đặt `--context-length` 32.768 thay vì 4.096 làm KV cache lớn gấp 8 lần (Ví dụ 2). Tài liệu Hugging Face minh hoạ: ở 16.000 token, KV cache tính theo công thức trên (đủ mọi head) khoảng 15 GB ở float16 [W96].
+Trong đó: hệ số 2 ứng với K và V; $n_{ctx}$ là độ dài ngữ cảnh (số token prompt cộng token sinh); $L$ là số lớp; $n_{kv}$ là số head K/V; $d_{head}$ là số chiều mỗi head (thường $= $ `hidden_size` / số head Q); $b_{KV}$ là số byte mỗi giá trị (giả định 2 byte, tức lưu 16-bit; runtime có thể lưu kiểu khác). $M_{KV}$ **tăng tuyến tính theo độ dài ngữ cảnh**: cùng một mô hình, đặt `--context-length` 32.768 thay vì 4.096 làm KV cache lớn gấp 8 lần (Ví dụ 2). Tài liệu Hugging Face minh hoạ cho mô hình `bigcode/octocoder` (dùng đủ mọi head, không GQA): ở 16.000 token, KV cache khoảng 15 GB ở float16 [W96]; đây là con số của riêng mô hình đó, không phải con số chung cho mọi LLM (so với Qwen2.5-7B có GQA ở Ví dụ 2).
 
 **Bộ đệm tính toán** ($M_{\text{đệm}}$) phụ thuộc runtime và cấu hình, bài giảng không có công thức có nguồn; giá trị thật phải đo hoặc xem ước lượng của LM Studio. Lệnh `lms load --estimate-only <model_key>` in ước lượng bộ nhớ rồi thoát mà không nạp; bộ ước lượng tính tới độ dài ngữ cảnh, flash attention, mô hình có thị giác hay không, và phản ánh các cờ `--context-length`, `--gpu` [W86].
 
@@ -144,6 +144,8 @@ for lan in range(6):                                        # lần 0 là khởi
     t0 = time.perf_counter()
     d = httpx.post(URL, json=body, timeout=300).json()
     dau_cuoi = time.perf_counter() - t0
+    if "stats" not in d:                                    # endpoint /v1/... không trả khối stats [W87]
+        raise RuntimeError("Phản hồi không có khối 'stats': kiểm tra URL là /api/v0/..., không phải /v1/...")
     n_out, s = d["usage"]["completion_tokens"], d["stats"]
     if lan == 0:
         continue
@@ -162,7 +164,7 @@ Câu tự luận 2 Chương 3 yêu cầu phân tích đánh đổi giữa gọi 
 
 | Trục | (A) API thương mại | (B) LLM mở chạy cục bộ (GGUF) | (C) Fine-tune (LoRA/QLoRA) rồi chạy nội bộ |
 |---|---|---|---|
-| Chi phí | Biến đổi theo token: trả theo triệu token vào và ra, giá ra cao hơn giá vào (ví dụ Gemini 3.5 Flash 1,50 USD vào, 9,00 USD ra mỗi 1M token) [W95] | Chủ yếu cố định: máy, điện, người vận hành; không trả theo token (khung của giảng viên, Ví dụ 4) | Như (B) cộng chi phí chuẩn bị dữ liệu, huấn luyện; adapter nhỏ, gộp được [W65]; thêm độ phức tạp [S01, Chương 3, Module 3.2] |
+| Chi phí | Biến đổi theo token: trả theo triệu token vào và ra, giá ra cao hơn giá vào (ví dụ Gemini 3.5 Flash 1,50 USD vào, 9,00 USD ra mỗi 1M token; giá ra gồm cả thinking tokens) [W95] | Chủ yếu cố định: máy, điện, người vận hành; không trả theo token (khung của giảng viên, Ví dụ 4) | Như (B) cộng chi phí chuẩn bị dữ liệu, huấn luyện; adapter nhỏ, gộp được [W65]; thêm độ phức tạp [S01, Chương 3, Module 3.2] |
 | Bảo mật | Dữ liệu gửi ra máy chủ ngoài; ở gói miễn phí của Gemini API, nội dung được dùng để cải thiện sản phẩm ("Yes"), ở gói trả phí thì "No" [W95] | Nội dung chat không rời thiết bị, chạy ngoại tuyến được [W84] | Như (B); thêm yêu cầu quản trị dữ liệu huấn luyện (ẩn danh hoá, xem Tuần 9, mục 3.7) |
 | Độ trễ | Phụ thuộc mạng và hàng đợi của nhà cung cấp, nhóm không điều khiển được (phải đo) | Phụ thuộc phần cứng, kiểu lượng tử hoá, ngữ cảnh, offload (mục 3.3, 3.4) [S01, Chương 3, Câu hỏi ôn tập] | Như (B); LoRA đã gộp không thêm độ trễ suy luận [W65] |
 | Chất lượng | Thường dùng được mô hình lớn hơn nhiều so với máy cá nhân chạy nổi (nhận định, phải đo bằng Evals) | Mô hình nhỏ, lượng tử hoá có thể mất độ chính xác (ppl, KL divergence) [W76] | Cải thiện thuật ngữ, định dạng, giọng văn; tri thức mới thì RAG hợp hơn [S01, Chương 3, Module 3.2][W74] |
@@ -177,7 +179,7 @@ C_{cb} = \frac{G_{máy}}{n_{kh}} + P \cdot h \cdot d \cdot g_{điện} + C_{vh}
 Q^{*} = \frac{C_{cb}}{c_{yc}}
 $$
 
-Trong đó: $T_{vào}$, $T_{ra}$ là số token vào và ra mỗi tháng; $p_{vào}$, $p_{ra}$ là giá mỗi 1M token [W95]; $G_{máy}$ là giá máy, $n_{kh}$ là số tháng khấu hao; $P$ là công suất tiêu thụ (kW), $h$ giờ chạy mỗi ngày, $d$ ngày mỗi tháng, $g_{điện}$ giá điện mỗi kWh; $C_{vh}$ là chi phí vận hành (người, bảo trì); $c_{yc}$ là chi phí API cho một yêu cầu; $Q^{*}$ là số yêu cầu mỗi tháng mà tại đó hai phương án tốn ngang nhau (điểm hoà vốn). Đây là mô hình chi phí giản lược của giảng viên: chưa tính khả năng phục vụ đồng thời, dự phòng, chênh lệch chất lượng.
+Trong đó: $T_{vào}$, $T_{ra}$ là số token vào và ra mỗi tháng; $p_{vào}$, $p_{ra}$ là giá mỗi 1M token [W95]; $G_{máy}$ là giá máy, $n_{kh}$ là số tháng khấu hao; $P$ là công suất tiêu thụ (kW), $h$ giờ chạy mỗi ngày, $d$ ngày mỗi tháng, $g_{điện}$ giá điện mỗi kWh; $C_{vh}$ là chi phí vận hành (người, bảo trì); $c_{yc}$ là chi phí API cho một yêu cầu; $Q^{*}$ là số yêu cầu mỗi tháng mà tại đó hai phương án tốn ngang nhau (điểm hoà vốn). Đây là mô hình chi phí giản lược của giảng viên: chưa tính khả năng phục vụ đồng thời, dự phòng, chênh lệch chất lượng. Trang giá ghi giá ra của Gemini gồm cả thinking tokens [W95]; nếu mô hình bật chế độ suy nghĩ, $T_{ra}$ phải cộng cả số token suy nghĩ chứ không chỉ token hiển thị trong câu trả lời.
 
 Khi các phương án không bị loại bởi ràng buộc cứng, có thể so sánh bằng **điểm có trọng số** (khung của giảng viên):
 
@@ -283,7 +285,7 @@ Q4_K_M    4.5000      4.28G     4.68G    -8.5%        4.920
 Q2_K      2.6250      2.50G     3.02G   -17.3%        3.175
 ```
 
-So với bảng của llama.cpp (Llama 3.1 8B): F16 16,0005; Q8_0 8,5008; Q6_K 6,5633; Q5_K_M 5,7036; Q4_K_M 4,8944; Q2_K 3,1593 [W76]. Bit hiệu dụng của Qwen2.5-7B lệch dưới 0,02 bit ở mọi kiểu.
+So với bảng của llama.cpp (Llama 3.1 8B): F16 16,0005; Q8_0 8,5008; Q6_K 6,5633; Q5_K_M 5,7036; Q4_K_M 4,8944; Q2_K 3,1593 [W76]. Bit hiệu dụng của Qwen2.5-7B lệch không quá khoảng 0,03 bit so với Llama 3.1 8B ở mọi kiểu: lớn nhất ở Q4_K_M ($4{,}920 - 4{,}8944 \approx 0{,}025$ bit), các kiểu còn lại lệch 0,007–0,016 bit.
 
 **Trả lời (c):** với 8 GB cho trọng số, tải được Q2_K (3,02), Q4_K_M (4,68), Q5_K_M (5,44), Q6_K (6,25); Q8_0 (8,10 GB) vượt; F16 (15,23 GB) vượt xa. Đây mới là trọng số; còn KV cache và bộ đệm (Ví dụ 2).
 
@@ -399,7 +401,8 @@ Thời gian sinh token mỗi ngày ở 40 token/s: 4.17 giờ; một câu trả 
 - Chi phí: với tải này, (A1) rẻ hơn (B) khoảng một nửa; (A2) đắt gần gấp ba (B). Kết luận "API rẻ hay đắt" **phụ thuộc mô hình được chọn và tải**: điểm hoà vốn của (B) so với A1 là khoảng 4.091 yêu cầu/ngày, so với A2 chỉ khoảng 682 yêu cầu/ngày.
 - Cơ cấu chi phí: 66 triệu token vào chỉ chiếm $16{,}5/36{,}3 = 45\%$ chi phí của A1 dù nhiều gấp 5 lần token ra, vì giá ra cao gấp 6 lần giá vào [W95]. Rút ngắn đoạn tài liệu chèn vào prompt giảm chi phí ít hơn so với giới hạn độ dài câu trả lời.
 - Năng lực: ở 40 token/s, máy (B) cần 4,17 giờ sinh thuần mỗi ngày trên 10 giờ chạy, nhưng tải dồn vào giờ cao điểm thì yêu cầu phải xếp hàng; mỗi câu trả lời mất ít nhất 7,5 s. Cần đo tốc độ thật và thử nhiều yêu cầu đồng thời trước khi kết luận.
-- Phần chưa tính: công vận hành của (B), chi phí khi máy hỏng, khác biệt chất lượng giữa mô hình cục bộ và mô hình API (đo bằng Evals ở Tuần 12), và điều khoản dữ liệu: gói trả phí của Gemini API ghi nội dung không dùng để cải thiện sản phẩm, gói miễn phí thì có [W95].
+- Giả định về token ra: 300 token ra là token hiển thị, chưa tính thinking tokens; trang giá ghi giá ra gồm cả thinking tokens [W95], nên nếu bật suy nghĩ thì $T_{ra}$, chi phí API và điểm hoà vốn đều thay đổi (chi phí API tăng, điểm hoà vốn giảm).
+- Phần chưa tính: công vận hành của (B), chi phí khi máy hỏng, thinking tokens, khác biệt chất lượng giữa mô hình cục bộ và mô hình API (đo bằng Evals ở Tuần 12), và điều khoản dữ liệu: gói trả phí của Gemini API ghi nội dung không dùng để cải thiện sản phẩm, gói miễn phí thì có [W95].
 - Kiểm lại giá: bảng giá API thay đổi theo thời gian; số trong ví dụ lấy từ bản lưu đệm không rõ ngày của trang giá [W95], phải cập nhật trước khi dùng cho báo cáo.
 
 ### Ví dụ 5 — Dịch vụ FastAPI bọc LLM, kiểm thử bằng TestClient [W88][W89][W90][W91][W92][W93][W94][W83][W87] (CLO6 · Bloom 3)
@@ -568,7 +571,7 @@ print(kq)
 **Đề:** Một công ty tài chính (giả lập) cần trợ lý tóm tắt và hỏi đáp trên báo cáo phân tích nội bộ; yêu cầu: **dữ liệu không được rời hạ tầng nội bộ**, dùng đúng thuật ngữ chuyên ngành (cải biên câu tự luận 2, Chương 3 [S01, Chương 3, Câu hỏi ôn tập]). Tải: 300 yêu cầu/ngày, 22 ngày/tháng, mỗi yêu cầu 6.000 token vào (đoạn báo cáo) và 500 token ra. Ba phương án: (A) Gemini 3.5 Flash qua API trả phí; (B) Qwen2.5-7B-Instruct Q4_K_M chạy trên một máy chủ nội bộ có GPU; (C) như (B) nhưng fine-tune QLoRA cho thuật ngữ (Tuần 9) rồi chuyển sang GGUF.
 
 **Lời giải (khung 5 bước):**
-- **Bước 1, ràng buộc cứng.** "Dữ liệu không rời hạ tầng nội bộ" loại (A) ngay, bất kể giá hay chất lượng; điều khoản "không dùng để cải thiện sản phẩm" của gói trả phí [W95] không thay đổi sự thật là dữ liệu vẫn được gửi ra ngoài. Đây là động cơ bảo mật mà giáo trình nêu cho DSLM [S01, Chương 3, Module 3.2]. (Để tham khảo: chi phí (A) là $39{,}6 \times 1{,}50 + 3{,}3 \times 9{,}00 = 89{,}10$ USD/tháng với 39,6 triệu token vào và 3,3 triệu token ra [W95].)
+- **Bước 1, ràng buộc cứng.** "Dữ liệu không rời hạ tầng nội bộ" loại (A) ngay, bất kể giá hay chất lượng; điều khoản "không dùng để cải thiện sản phẩm" của gói trả phí [W95] không thay đổi sự thật là dữ liệu vẫn được gửi ra ngoài. Đây là động cơ bảo mật mà giáo trình nêu cho DSLM [S01, Chương 3, Module 3.2]. (Để tham khảo: chi phí (A) là $39{,}6 \times 1{,}50 + 3{,}3 \times 9{,}00 = 89{,}10$ USD/tháng với 39,6 triệu token vào và 3,3 triệu token ra hiển thị, chưa tính thinking tokens mà trang giá tính vào giá ra [W95].)
 - **Bước 2, bộ nhớ.** Mỗi yêu cầu cần ngữ cảnh $6.000 + 500 = 6.500$ token; KV cache $6.500 \times 57.344 = 0{,}37$ GB; đặt `--context-length 8192` thì KV $0{,}47$ GB, cộng trọng số được $5{,}15$ GB (Ví dụ 2). Máy chủ cần GPU có VRAM trên mức này để offload toàn bộ (`--gpu max` [W86]), còn bộ đệm tính toán phải đo.
 - **Bước 3, độ trễ.** 500 token ra ở tốc độ giả định 40 token/s mất $500/40 = 12{,}5$ s, chưa kể xử lý 6.000 token prompt (phải đo TTFT, mục 3.4). Với tác vụ tóm tắt báo cáo (không phải chat thời gian thực), mức này có thể chấp nhận; cần xác nhận với người dùng nghiệp vụ.
 - **Bước 4, chất lượng.** (B) là mô hình 7B lượng tử hoá 4-bit, có thể mất độ chính xác so với bản gốc [W76]; thuật ngữ chuyên ngành là loại hành vi mà fine-tune ít dữ liệu dạy được [W74], nên (C) có lợi thế nếu (B) sai thuật ngữ. Báo cáo thay đổi theo kỳ là tri thức thay đổi, nên đưa vào prompt (hoặc RAG, Tuần 11), không fine-tune vào trọng số.
@@ -637,7 +640,7 @@ Ví dụ (B): $0{,}4 \times 5 + 0{,}3 \times 3 + 0{,}15 \times 4 + 0{,}15 \times
 - Câu 7 (đã chạy với `dich_vu_llm.py`): (a) 422, `temperature` → `less_than_equal`; (b) 422, `cau_hoi` → `missing`; (c) 200 — chuỗi `"100"` được chuyển thành số nguyên (FastAPI "chuyển kiểu khi cần" [W89]); (d) 503 với `detail` "không kết nối được máy chủ LLM"; (e) 405 `Method Not Allowed` vì đường dẫn chỉ khai báo POST.
 - Câu 8: `httpx.post` không dùng `await` và chặn tới khi LM Studio trả lời; tài liệu FastAPI khuyên dùng `def` cho thư viện giao tiếp không hỗ trợ `await`; hàm `def` được chạy trong threadpool bên ngoài rồi được await, nên máy chủ vẫn phục vụ yêu cầu khác; nếu viết `async def` mà gọi hàm chặn thì sẽ chặn vòng sự kiện [W93].
 - Câu 9: dữ liệu công khai nên ràng buộc bảo mật mềm (vẫn tránh gói miễn phí nếu câu hỏi có thông tin cá nhân của thí sinh, vì nội dung gói miễn phí được dùng để cải thiện sản phẩm [W95]); tải theo mùa hợp với chi phí biến đổi theo token của API hơn chi phí cố định của máy cục bộ (máy nhàn rỗi 10 tháng); độ trễ cao điểm của máy cục bộ là rủi ro (Ví dụ 4, năng lực). Kết luận hợp lý: API (gói trả phí), đổi kết luận nếu có yêu cầu dữ liệu không rời trường hoặc tải đều và lớn vượt điểm hoà vốn. Khác Ví dụ 6 ở chỗ không có ràng buộc cứng về dữ liệu. Chấm theo lập luận.
-- Câu 10: chấm theo rubric T5/T7 của đồ án (đề cương, mục 7.3): có giao diện cố định, lược đồ Pydantic cho yêu cầu và phản hồi, mã lỗi rõ (422, 503), backend chọn qua cấu hình/biến môi trường, không viết khoá vào mã, phản hồi đi qua mô hình phản hồi [W90], có hàm giả lập để kiểm thử.
+- Câu 10: chấm theo tiêu chí T4 "Đóng gói FastAPI/Docker chạy bằng một lệnh, mã nguồn, UX" (CLO6, phần FastAPI) của rubric đồ án A3 (đề cương, mục 7.3); phần chạy một bộ câu hỏi qua nhiều backend chỉ là nguồn số liệu cho báo cáo đánh đổi T5. Yêu cầu: có giao diện cố định, lược đồ Pydantic cho yêu cầu và phản hồi, mã lỗi rõ (422, 503), backend chọn qua cấu hình/biến môi trường, không viết khoá vào mã, phản hồi đi qua mô hình phản hồi [W90], có hàm giả lập để kiểm thử.
 
 Mã kiểm tra đáp án câu 2–5 (đã chạy, kết quả chép nguyên văn):
 
@@ -693,7 +696,7 @@ Chuẩn bị của sinh viên: đọc Module 3.2 (phần LLM cục bộ) và Mod
 
 Chuẩn bị của giảng viên: kiểm lại giá trên trang giá Gemini API [W95] và cập nhật Ví dụ 4, Ví dụ 6 nếu đổi; chuẩn bị một máy chạy LM Studio để trình diễn nạp mô hình, `--estimate-only`, đo tốc độ; đóng gói sẵn `dich_vu_llm.py`, `thu_dich_vu.py` cho sinh viên. [Cần bổ sung tài liệu: bộ số đo tham chiếu (RAM/VRAM, TTFT, tokens/s) do giảng viên đo trên máy phòng lab, dùng làm phương án thay thế khi sinh viên không có máy cài được LM Studio.]
 
-Buổi lý thuyết (100 phút). Dạy mục 3.1–3.5, Ví dụ 1–4 và 6; Quiz 4 cuối buổi (đề thuộc hạng mục ASM-A1, cải biên từ trắc nghiệm S01 theo đề cương).
+Buổi lý thuyết (100 phút). Dạy mục 3.1–3.5, Ví dụ 1–4 và 6; Quiz 4 cuối buổi (đề thuộc hạng mục ASM-A1, cải biên từ trắc nghiệm S01 theo đề cương). Phương án giảm tải nếu lớp chậm (quyết định của giảng viên): chuyển Ví dụ 3 sang đầu buổi thực hành cùng phiếu đo, giao phần so sánh với trường hợp không GQA (28 head K/V) ở Ví dụ 2 thành tự đọc, hoặc chuyển Quiz 4 lên LMS ngoài giờ.
 
 | Thời gian (phút) | Hoạt động giảng viên | Hoạt động sinh viên | CLO |
 |---|---|---|---|

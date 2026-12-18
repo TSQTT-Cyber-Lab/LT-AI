@@ -874,5 +874,293 @@
     "md": null,
     "accessed": "2026-12-18",
     "note": "Đã mở 2026-12-18 qua WebFetch; nạp trọng số X tỷ tham số cần khoảng 4X GB VRAM ở float32, 2X GB ở bfloat16/float16; số giá trị trong KV cache = 2 x độ dài chuỗi x số head x head_dim x số lớp; ví dụ 16000 token ~ 15 GB ở float16; MQA dùng 1 cặp K-V chung, GQA dùng n < n_head cặp, giữ phần lớn lợi ích bộ nhớ/tốc độ; giải mã tự hồi quy: băng thông nạp lại K-V là nút thắt thời gian; đầu vào ngắn (<1024 token) bộ nhớ suy luận chủ yếu do trọng số"
+  },
+  {
+    "id": "W97",
+    "type": "web",
+    "title": "LangChain Docs (Python) - Retrieval (khái niệm RAG, building blocks, 2-step/agentic/hybrid RAG)",
+    "url": "https://docs.langchain.com/oss/python/langchain/retrieval.md",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch; hai giới hạn LLM: finite context, static knowledge; retrieval lấy tri thức ngoài lúc truy vấn; document loaders, text splitters, embedding models, vector stores, retrievers; bảng đánh đổi 2-Step (control High, flexibility Low, latency Fast), Agentic (Low/High/Variable), Hybrid (Medium/Medium/Variable)"
+  },
+  {
+    "id": "W98",
+    "type": "web",
+    "title": "LangChain Docs (Python) - Build a semantic search engine (knowledge base tutorial)",
+    "url": "https://docs.langchain.com/oss/python/langchain/knowledge-base.md",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch; Document có page_content, metadata, id; helper nạp PDF bằng pypdf metadata source/page (107 trang); RecursiveCharacterTextSplitter chunk_size=1000, chunk_overlap=200, add_start_index=True -> 516 chunk; start_index là vị trí ký tự trong tài liệu gốc; GoogleGenerativeAIEmbeddings(model='models/gemini-embedding-001'), khoá GOOGLE_API_KEY; InMemoryVectorStore(embeddings).add_documents; similarity_search, similarity_search_with_score (nhà cung cấp cài điểm khác nhau); as_retriever(search_type='similarity', search_kwargs={'k':1}), mmr, similarity_score_threshold"
+  },
+  {
+    "id": "W99",
+    "type": "web",
+    "title": "LangChain Docs (Python) - Recursive text splitter (RecursiveCharacterTextSplitter)",
+    "url": "https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter.md",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch; khuyến nghị cho văn bản chung; separators mặc định ['\\n\\n','\\n',' ',''], tách theo thứ tự tới khi đủ nhỏ, giữ đoạn-câu-từ; chunk_size đo bằng length_function (mặc định số ký tự); chunk_overlap là overlap mục tiêu; ví dụ chunk_size=100, chunk_overlap=20; split_text trả chuỗi, create_documents trả Document; ngôn ngữ không có ranh giới từ thêm separators"
+  },
+  {
+    "id": "W100",
+    "type": "web",
+    "title": "LangChain Docs (Python) - Vector stores (integrations index)",
+    "url": "https://docs.langchain.com/oss/python/integrations/vectorstores",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch; vector store lưu dữ liệu đã embed và tìm kiếm tương đồng; giao diện add_documents, delete, similarity_search; độ tương đồng: cosine, Euclid, dot product; lọc metadata tuỳ cài đặt, ví dụ filter={'source': 'tweets'}; InMemoryVectorStore; GoogleGenerativeAIEmbeddings models/gemini-embedding-001"
+  },
+  {
+    "id": "W101",
+    "type": "web",
+    "title": "LangChain Docs (Python) - Document loaders (integrations index)",
+    "url": "https://docs.langchain.com/oss/python/integrations/document_loaders",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch (bản lưu đệm 2026-10-27); giao diện chuẩn đọc dữ liệu từ nhiều nguồn; load() và lazy_load(); bảng PDF ghi PyPDFLoader 'Load PDF files with pypdf (langchain-community)' loại Community; trang ghi 'Community document loaders are user-contributed and unverified' và 'Hosted partner guides are listed first' (Unstructured, Upstage Document Parse Loader, Docling xếp trước). Trang không có câu 'should no longer be used' (bản ghi chú trước sai, đã sửa sau phản biện LEC-11)."
+  },
+  {
+    "id": "W102",
+    "type": "web",
+    "title": "LangChain Docs (Python) - Agents (create_agent)",
+    "url": "https://docs.langchain.com/oss/python/langchain/agents.md",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch; 'An agent is a model calling tools in a loop until a given task is complete'; from langchain.agents import create_agent; model là chuỗi 'provider:model' hoặc đối tượng mô hình; tools là hàm Python, tool LangChain hoặc dict; system_prompt chuỗi hoặc SystemMessage; agent.invoke({'messages': [...]})"
+  },
+  {
+    "id": "W103",
+    "type": "web",
+    "title": "LangChain Docs (Python) - What's new in LangChain v1 (release notes)",
+    "url": "https://docs.langchain.com/oss/python/releases/langchain-v1.md",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch (bản lưu đệm 2026-10-28); create_agent là cách chuẩn xây agent ở 1.0, thay langgraph.prebuilt.create_react_agent; xây trên LangGraph (persistence, streaming, human-in-the-loop); middleware; content_blocks; namespace gọn, chức năng cũ chuyển sang langchain-classic (legacy chains, retrievers, indexing API, hub, langchain-community exports); pip install langchain-classic"
+  },
+  {
+    "id": "W104",
+    "type": "web",
+    "title": "Gemini API - Embeddings (gemini-embedding-001, gemini-embedding-2, task types, dimensions)",
+    "url": "https://ai.google.dev/gemini-api/docs/embeddings.md.txt",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch (bản lưu đệm 2026-11-02); client.models.embed_content(model, contents, config=types.EmbedContentConfig(task_type, output_dimensionality)); task_type RETRIEVAL_DOCUMENT/RETRIEVAL_QUERY/QUESTION_ANSWERING...; task_type không hỗ trợ ở gemini-embedding-2; mặc định 3072 chiều, khuyến nghị 768/1536/3072; gemini-embedding-001 phải tự chuẩn hoá khi khác 3072; cosine tập trung hướng; không gian embedding hai mô hình không tương thích, nâng cấp phải embed lại"
+  },
+  {
+    "id": "W105",
+    "type": "web",
+    "title": "Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (arXiv:2005.11401, bản HTML ar5iv)",
+    "url": "https://ar5iv.labs.arxiv.org/html/2005.11401",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 (cả trang abstract arxiv.org/abs/2005.11401, NeurIPS 2020, v4 12/4/2021); bộ nhớ tham số (BART-large ~400M) + phi tham số (chỉ mục vector dày Wikipedia 12/2018, đoạn 100 từ, ~21M tài liệu); retriever DPR p(z|x) ~ exp(d(z)^T q(x)), MIPS, FAISS HNSW; RAG-Sequence, RAG-Token; k in {5,10} khi huấn luyện; mục 4.5 thay chỉ mục để cập nhật tri thức: 2016 index 70%, 2018 index 68%, lệch 12% và 4%"
+  },
+  {
+    "id": "W106",
+    "type": "web",
+    "title": "LangChain Docs (Python) - Build a RAG agent with Deep Agents (mục bảo mật indirect prompt injection)",
+    "url": "https://docs.langchain.com/oss/python/langchain/rag",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch; trang hiện là hướng dẫn Deep Agents (create_deep_agent), RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200), similarity_search(query, k=4), gắn '# Source:' vào mỗi đoạn; 'RAG applications are susceptible to indirect prompt injection'; không có chiến lược prompt/delimiter nào ngăn hoàn toàn; kiểm tra đầu ra trước khi hiển thị"
+  },
+  {
+    "id": "W107",
+    "type": "web",
+    "title": "LangChain Reference (Python) - langchain_classic.chains.retrieval.create_retrieval_chain",
+    "url": "https://reference.langchain.com/python/langchain-classic/chains/retrieval/create_retrieval_chain",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch (trang chỉ có chữ ký rút gọn); create_retrieval_chain(retriever, combine_docs_chain) nằm trong gói langchain_classic, tệp libs/langchain/langchain_classic/chains/retrieval.py; trang không có ví dụ, không có thông báo deprecated"
+  },
+  {
+    "id": "W108",
+    "type": "web",
+    "title": "LangChain Docs (Python) - ChatGoogleGenerativeAI integration (langchain-google-genai)",
+    "url": "https://docs.langchain.com/oss/python/integrations/chat/google_generative_ai.md",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch; pip install -U langchain-google-genai; kiểm GOOGLE_API_KEY trước rồi GEMINI_API_KEY; ChatGoogleGenerativeAI(model=...); init_chat_model('google_genai:<tên mô hình>'); từ langchain-google-genai 4.0.0 dùng SDK google-genai hợp nhất"
+  },
+  {
+    "id": "W109",
+    "type": "web",
+    "title": "LangChain Docs (Python) - Short-term memory (checkpointer, thread_id, trim/delete/summarize messages)",
+    "url": "https://docs.langchain.com/oss/python/langchain/short-term-memory",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-12; mở trang gốc qua WebFetch 2026-12-18"
+  },
+  {
+    "id": "W110",
+    "type": "web",
+    "title": "Gemini API - Image understanding (Generate Content API, Legacy)",
+    "url": "https://ai.google.dev/gemini-api/docs/generate-content/image-understanding",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-12; công cụ trả bản lưu đệm 2026-11-01"
+  },
+  {
+    "id": "W111",
+    "type": "web",
+    "title": "Gemini API - Document understanding (Generate Content API, Legacy)",
+    "url": "https://ai.google.dev/gemini-api/docs/generate-content/document-processing",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-12; công cụ trả bản lưu đệm 2026-11-01; trang cập nhật 2026-10-09"
+  },
+  {
+    "id": "W112",
+    "type": "web",
+    "title": "Gemini API - Audio understanding (Generate Content API, Legacy)",
+    "url": "https://ai.google.dev/gemini-api/docs/generate-content/audio",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-12; công cụ trả bản lưu đệm 2026-11-02; trang cập nhật 2026-10-19"
+  },
+  {
+    "id": "W113",
+    "type": "web",
+    "title": "Es et al., RAGAS: Automated Evaluation of Retrieval Augmented Generation (arXiv:2309.15217v2, toàn văn HTML)",
+    "url": "https://arxiv.org/html/2309.15217v2",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-12; EACL 2024 demo"
+  },
+  {
+    "id": "W114",
+    "type": "web",
+    "title": "Zheng et al., Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (arXiv:2306.05685v4, toàn văn HTML)",
+    "url": "https://arxiv.org/html/2306.05685v4",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-12; NeurIPS 2023 Datasets and Benchmarks"
+  },
+  {
+    "id": "W115",
+    "type": "web",
+    "title": "LangSmith Docs - Evaluate a RAG application (correctness, relevance, groundedness, retrieval relevance)",
+    "url": "https://docs.langchain.com/langsmith/evaluate-rag-tutorial",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-12"
+  },
+  {
+    "id": "W116",
+    "type": "web",
+    "title": "LangSmith Docs - Evaluation concepts (dataset, evaluator types, offline/online, regression testing)",
+    "url": "https://docs.langchain.com/langsmith/evaluation-concepts",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-12"
+  },
+  {
+    "id": "W117",
+    "type": "web",
+    "title": "NIST TREC-9 QA Track - slide QA Track Scoring Metric (Mean reciprocal rank)",
+    "url": "https://trec.nist.gov/presentations/TREC9/qa/tsld005.htm",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-12; định nghĩa MRR"
+  },
+  {
+    "id": "W118",
+    "type": "web",
+    "title": "PyPI - langchain (trang gói, trường Requires-Python)",
+    "url": "https://pypi.org/project/langchain/",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở qua WebFetch 2026-12-18 (bản lưu đệm 2026-12-18): phiên bản mới nhất 1.7.0 phát hành 15/12/2026; Requires: Python <4.0.0, >=3.11.0"
+  },
+  {
+    "id": "W119",
+    "type": "web",
+    "title": "PyPI - langchain-core (trang gói, trường Requires-Python)",
+    "url": "https://pypi.org/project/langchain-core/",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở qua WebFetch 2026-12-18 (bản lưu đệm 2026-12-16): phiên bản mới nhất 1.9.5 phát hành 14/12/2026; Requires: Python <4.0.0, >=3.11.0"
+  },
+  {
+    "id": "W120",
+    "type": "web",
+    "title": "Gemini API - Function calling (Generate Content API, Legacy)",
+    "url": "https://ai.google.dev/gemini-api/docs/generate-content/function-calling.md.txt",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-13; đã mở trang gốc 2026-12-18 (bản lưu đệm 2026-11-02): 3 use case; 4 bước (khai báo, gọi mô hình, ứng dụng tự thực thi, gửi kết quả kèm id); types.Tool(function_declarations), Part.from_function_response; automatic function calling (Python); chế độ AUTO/ANY/NONE/VALIDATED; best practices: tên không dấu cách, mô tả rõ, enum, required, active set tối đa 10-20, temperature thấp, xác nhận với người dùng trước hành động hệ quả, mô tả tính vào token đầu vào; song song/compositional; tập con OpenAPI schema; hỗ trợ MCP thử nghiệm"
+  },
+  {
+    "id": "W121",
+    "type": "web",
+    "title": "MCP specification 2026-07-28 - Server features: Tools",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools.md",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-13; đã mở trang gốc 2026-12-18: model-controlled; human in the loop SHOULD; capability tools/listChanged; tools/list, tools/call (ví dụ JSON); Tool: name, title, description, inputSchema, outputSchema, annotations (untrusted); quy tắc tên 1-128 ký tự A-Z a-z 0-9 _ - .; content text/image/audio/resource_link/resource, structuredContent; stateful tools dùng handle; lỗi giao thức vs lỗi thực thi isError; security: server MUST validate/access control/rate limit/sanitize, client SHOULD confirm, show inputs, validate, timeout, log"
+  },
+  {
+    "id": "W122",
+    "type": "web",
+    "title": "MCP specification 2026-07-28 - Transports overview (stdio, Streamable HTTP)",
+    "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports.md",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-13; đã mở trang gốc 2026-12-18: hai transport chuẩn stdio (JSON-RPC phân tách bằng dòng mới qua stdin/stdout của tiến trình con do client khởi chạy) và Streamable HTTP (mỗi message là HTTP POST tới một endpoint); metadata nằm trong _meta mỗi request; bản cũ có initialize handshake, tương thích ngược"
+  },
+  {
+    "id": "W123",
+    "type": "web",
+    "title": "MCP Python SDK - README (GitHub modelcontextprotocol/python-sdk)",
+    "url": "https://github.com/modelcontextprotocol/python-sdk/blob/main/README.md",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-13; đã mở trang gốc 2026-12-18 (bản lưu đệm 2026-12-10): from mcp.server import MCPServer; @mcp.tool(); pip install 'mcp[cli]'; mcp dev server.py (Inspector); mcp run --transport streamable-http; Client('http://localhost:8000/mcp'), call_tool, structured_content; Python >= 3.11"
+  },
+  {
+    "id": "W124",
+    "type": "web",
+    "title": "MCP Python SDK - What's new in v2 (docs/whats-new.md)",
+    "url": "https://github.com/modelcontextprotocol/python-sdk/blob/main/docs/whats-new.md",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-13; đã mở trang gốc 2026-12-18 (bản lưu đệm 2026-11-25): FastMCP đổi thành MCPServer, đường import mcp.server.fastmcp bị gỡ; lớp Client mới (URL, StdioServerParameters, hoặc đối tượng server trong bộ nhớ cho kiểm thử); giao thức 2026-07-28 stateless; tương thích client/server 2025; McpError -> MCPError"
+  },
+  {
+    "id": "W125",
+    "type": "web",
+    "title": "LangChain Docs (Python) - Multi-agent (patterns, tradeoffs)",
+    "url": "https://docs.langchain.com/oss/python/langchain/multi-agent",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-13; đã mở trang gốc 2026-12-18 (bản lưu đệm 2026-10-27): 3 lý do dùng đa tác tử (context management, distributed development, parallelization); một agent với tool/prompt phù hợp thường đạt kết quả tương tự; 5 mẫu: subagents, handoffs, skills, router, custom workflow; bảng số lượt gọi mô hình (one-shot: subagents 4, handoffs/skills/router 3); context engineering"
+  },
+  {
+    "id": "W126",
+    "type": "web",
+    "title": "LangChain Docs (Python) - Multi-agent: Handoffs",
+    "url": "https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-13; đã mở trang gốc 2026-12-18: hành vi đổi theo state; tool cập nhật biến trạng thái (current_step) qua Command; middleware đổi prompt/tools; dùng khi cần ràng buộc tuần tự (CSKH thu thông tin theo bước); ToolMessage phải khớp tool_call_id kẻo lịch sử hỏng"
+  },
+  {
+    "id": "W127",
+    "type": "web",
+    "title": "LangChain Docs (Python) - Agent Evals (trajectory match, LLM-as-judge, agentevals)",
+    "url": "https://docs.langchain.com/oss/python/langchain/test/evals",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-13; đã mở trang gốc 2026-12-18 (bản lưu đệm 2026-10-26): eval đánh giá quỹ đạo (chuỗi message và tool call); trajectory match 4 chế độ strict/unordered/subset/superset; create_trajectory_match_evaluator, create_trajectory_llm_as_judge (gói agentevals)"
+  },
+  {
+    "id": "W128",
+    "type": "web",
+    "title": "LangChain Docs (Python) - Model Context Protocol (langchain.mcp, MCPAdapter)",
+    "url": "https://docs.langchain.com/oss/python/langchain/mcp",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-13; đã mở trang gốc 2026-12-18: namespace langchain.mcp cần langchain[mcp]>=1.4.0 (beta); MCPAdapter(...) as adapter; await adapter.list_tools(); create_agent(model, tools); langchain-mcp-adapters là cách trước 1.4.0; xây trên FastMCP"
   }
 ]
