@@ -155,7 +155,7 @@ Phần trăm trong cột A2 và A3 là phần đóng góp vào tổng 100% đi�
 
 ### 8.3 Tài nguyên trực tuyến
 Tình trạng kiểm chứng (ngày truy cập 2026-12-15, qua WebSearch/WebFetch theo quyết định của giảng viên):
-- Đã mở trang gốc, dùng được làm căn cứ: [W01], [W03], [W06] (một phần), [W07], [W09] (một phần; URL chuyển sang `aistudio.google.com`), [W10], [W11] (một phần, bản release candidate), [W12], [W15], [W16] (một phần; URL chuyển sang `gemma.ai`), [W17] (Google Colab FAQ). Riêng W10: spec 2026-07-28; W11 nêu đây là release candidate nên bài giảng phải ghi rõ và chốt lại phiên bản spec khi biên soạn.
+- Đã mở trang gốc, dùng được làm căn cứ: [W01], [W03], [W06] (một phần), [W07], [W09] (một phần; URL chuyển sang `aistudio.google.com`), [W43] (trang di trú google-genai, ngày 2026-12-17; căn cứ cho mục 3.5 tuần 6), [W44] (trang bắt đầu Gemini API, ngày 2026-12-17; chỉ dùng để ghi nhận Interactions API, bài không dạy), [W10], [W11] (một phần, bản release candidate), [W12], [W15], [W16] (một phần; URL chuyển sang `gemma.ai`), [W17] (Google Colab FAQ). Riêng W10: spec 2026-07-28; W11 nêu đây là release candidate nên bài giảng phải ghi rõ và chốt lại phiên bản spec khi biên soạn.
 - Chưa xác minh, chỉ gợi ý tham khảo, không dùng làm căn cứ kiến thức: [W02], [W04], [W05], [W08], [W13], [W14]. Riêng W14 (Luật Trí tuệ nhân tạo): trang trả lỗi truy cập, ngày thông qua/hiệu lực chỉ từ đoạn trích; không đưa vào bài giảng trước khi đối chiếu công báo.
 
 ### 8.4 Nguồn đối sánh đề cương (không phải tài liệu học tập của sinh viên)
@@ -175,7 +175,7 @@ Tình trạng kiểm chứng (ngày truy cập 2026-12-15, qua WebSearch/WebFetc
 | 2026-12-15 | (giảng viên điền sau) | | |
 
 ### Các điểm cần giảng viên xác nhận khi duyệt
-1. Danh sách PLO thật của CTĐT (đang dùng PLO1–PLO5 giả định), loại học phần, khối kiến thức, quy ước giờ tự học và đơn vị "giờ" (đang giả định tiết 50 phút; nếu là 60 phút thì A2 có thể dài tới 110 phút).
+1. Danh sách PLO thật của CTĐT (đang dùng PLO1–PLO5 giả định), loại học phần, khối kiến thức, quy ước giờ tự học. Đơn vị tiết 50 phút đã được giảng viên xác nhận ngày 2026-12-17.
 2. Điều kiện đồ án A3: nhóm 2–3 người, chấm cá nhân bằng vấn đáp; yêu cầu ≥1 tool qua MCP; lịch bảo vệ khi lớp đông.
 3. Tuần 4–5 và tuần 14 là các tuần nặng; chấp nhận phương án cắt giảm ở 5.1 hay điều chỉnh.
 4. Khoá API LLM (Gemini hoặc tương đương) cho lab tuần 6 và 11–14, cấu hình phòng máy, bộ dữ liệu mở cho lab: chưa có tài liệu xác nhận. A2 không phụ thuộc khoá API (dùng `mock_llm` cục bộ).
