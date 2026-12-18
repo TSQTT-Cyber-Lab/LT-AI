@@ -1,0 +1,15 @@
+{
+  "_ghi_chu": "Dữ liệu GIẢ LẬP cho LAB-13 (không phải dữ liệu thật). DH1001, DH1002 giống bài giảng tuần 13, Ví dụ 2. Với đơn 'đã giao', trường du_kien là ngày đã giao. Chính sách đổi trả do người biên soạn lab đặt ra.",
+  "don_hang": {
+    "DH1001": {"trang_thai": "đang giao", "du_kien": "2026-12-20", "tong_tien": 450000},
+    "DH1002": {"trang_thai": "đã giao", "du_kien": "2026-12-15", "tong_tien": 1200000},
+    "DH1003": {"trang_thai": "đã giao", "du_kien": "2026-12-05", "tong_tien": 320000},
+    "DH1004": {"trang_thai": "đã huỷ", "du_kien": "2026-12-10", "tong_tien": 89000},
+    "DH1005": {"trang_thai": "đã giao", "du_kien": "2026-12-11", "tong_tien": 2150000}
+  },
+  "chinh_sach_doi_tra": {
+    "ngay_hom_nay": "2026-12-18",
+    "so_ngay": 7,
+    "phi": {"loi_san_pham": 0, "giao_sai": 0, "doi_y": 30000}
+  }
+}

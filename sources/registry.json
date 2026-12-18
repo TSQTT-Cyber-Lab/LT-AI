@@ -1468,5 +1468,14 @@
     "md": null,
     "accessed": "2026-12-18",
     "note": "LAB-11; mở trang gốc 2026-12-18 qua WebFetch (không ghi ngày cập nhật): Hit@k là chỉ báo nhị phân, = 1 nếu có tài liệu liên quan trong top k, ngược lại 0; Recall@k = số tài liệu liên quan trong top k / tổng số tài liệu liên quan; MRR@k = trung bình của 1/hạng của tài liệu liên quan đầu tiên (nếu hạng <= k, ngược lại 0)"
+  },
+  {
+    "id": "W163",
+    "type": "web",
+    "title": "LangChain Docs (Python) - Built-in middleware (ModelCallLimitMiddleware, ToolCallLimitMiddleware, HumanInTheLoopMiddleware)",
+    "url": "https://docs.langchain.com/oss/python/langchain/middleware/built-in",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LAB-13; mở trang qua WebFetch 2026-12-18 (đọc 100000/105465 ký tự đầu): ModelCallLimitMiddleware 'Limit the number of model calls to prevent infinite loops or excessive costs'; import from langchain.agents.middleware; thread_limit, run_limit (mặc định không giới hạn), exit_behavior 'end' (graceful termination) hoặc 'error'; 'Preventing runaway agents from making too many API calls'"
   }
 ]

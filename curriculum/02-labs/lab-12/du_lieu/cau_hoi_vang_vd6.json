@@ -1,0 +1,119 @@
+{
+ "mo_ta": "10 câu hỏi vàng của Ví dụ 6, bài giảng tuần 12 (chép nguyên văn từ evals_rag.py); kho: du_lieu/kho-tuan12/; dữ liệu giả lập",
+ "cau_hoi": [
+  {
+   "id": "Q01",
+   "loai": "truc_tiep",
+   "lich_su": [],
+   "cau_hoi": "Nhân viên chính thức được nghỉ phép năm bao nhiêu ngày?",
+   "tu_khoa": [
+    "12 ngày"
+   ],
+   "bang_chung": [
+    "nghỉ phép năm 12 ngày"
+   ]
+  },
+  {
+   "id": "Q02",
+   "loai": "truc_tiep",
+   "lich_su": [],
+   "cau_hoi": "Phụ cấp lưu trú khi đi công tác trong nước là bao nhiêu?",
+   "tu_khoa": [
+    "200.000 đồng"
+   ],
+   "bang_chung": [
+    "200.000 đồng"
+   ]
+  },
+  {
+   "id": "Q03",
+   "loai": "noi_tiep",
+   "lich_su": [
+    "Mật khẩu tài khoản công ty dài tối thiểu bao nhiêu ký tự?"
+   ],
+   "cau_hoi": "Còn phải đổi sau bao lâu?",
+   "tu_khoa": [
+    "90 ngày"
+   ],
+   "bang_chung": [
+    "90 ngày"
+   ]
+  },
+  {
+   "id": "Q04",
+   "loai": "dien_dat_khac",
+   "lich_su": [],
+   "cau_hoi": "Phép tồn cuối năm có được quy đổi thành tiền không?",
+   "tu_khoa": [
+    "không được thanh toán bằng tiền"
+   ],
+   "bang_chung": [
+    "không được thanh toán bằng tiền"
+   ]
+  },
+  {
+   "id": "Q05",
+   "loai": "dien_dat_khac",
+   "lich_su": [],
+   "cau_hoi": "Xin nghỉ cần báo trước mấy hôm?",
+   "tu_khoa": [
+    "3 ngày làm việc"
+   ],
+   "bang_chung": [
+    "3 ngày làm việc"
+   ]
+  },
+  {
+   "id": "Q06",
+   "loai": "dien_dat_khac",
+   "lich_su": [],
+   "cau_hoi": "Hạn chót gửi chứng từ đi công tác là khi nào?",
+   "tu_khoa": [
+    "10 ngày làm việc"
+   ],
+   "bang_chung": [
+    "10 ngày làm việc"
+   ]
+  },
+  {
+   "id": "Q07",
+   "loai": "dien_dat_khac",
+   "lich_su": [],
+   "cau_hoi": "Bao lâu thì phải thay password?",
+   "tu_khoa": [
+    "90 ngày"
+   ],
+   "bang_chung": [
+    "90 ngày"
+   ]
+  },
+  {
+   "id": "Q08",
+   "loai": "suy_luan",
+   "lich_su": [],
+   "cau_hoi": "Tôi đã làm việc đủ 5 năm thì được nghỉ phép năm bao nhiêu ngày?",
+   "tu_khoa": [
+    "13 ngày"
+   ],
+   "bang_chung": [
+    "cộng thêm 1 ngày"
+   ]
+  },
+  {
+   "id": "Q09",
+   "loai": "ngoai_pham_vi",
+   "lich_su": [],
+   "cau_hoi": "Công ty có hỗ trợ học phí thạc sĩ không?",
+   "tu_khoa": [],
+   "bang_chung": []
+  },
+  {
+   "id": "Q10",
+   "loai": "ngoai_pham_vi",
+   "lich_su": [],
+   "cau_hoi": "Bao giờ thì được thưởng Tết?",
+   "tu_khoa": [],
+   "bang_chung": []
+  }
+ ]
+}

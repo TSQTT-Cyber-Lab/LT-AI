@@ -1,0 +1,141 @@
+{
+ "mo_ta": "Bộ câu hỏi vàng MẪU của lời giải tham khảo (người biên soạn tự viết) trên du_lieu/kho-tuan12/; sinh viên phải tự viết bộ của mình",
+ "cau_hoi": [
+  {
+   "id": "M01",
+   "loai": "truc_tiep",
+   "lich_su": [],
+   "cau_hoi": "Tiền phòng khách sạn khi đi công tác được thanh toán tối đa bao nhiêu mỗi đêm?",
+   "tu_khoa": [
+    "1.000.000 đồng"
+   ],
+   "bang_chung": [
+    "tối đa 1.000.000 đồng mỗi đêm"
+   ]
+  },
+  {
+   "id": "M02",
+   "loai": "truc_tiep",
+   "lich_su": [],
+   "cau_hoi": "Mật khẩu tài khoản công ty phải dài ít nhất bao nhiêu ký tự?",
+   "tu_khoa": [
+    "12 ký tự"
+   ],
+   "bang_chung": [
+    "ít nhất 12 ký tự"
+   ]
+  },
+  {
+   "id": "M03",
+   "loai": "truc_tiep",
+   "lich_su": [],
+   "cau_hoi": "Khi phát hiện sự cố lộ lọt dữ liệu thì báo cho bộ phận nào?",
+   "tu_khoa": [
+    "An ninh thông tin"
+   ],
+   "bang_chung": [
+    "bộ phận An ninh thông tin"
+   ]
+  },
+  {
+   "id": "M04",
+   "loai": "dien_dat_khac",
+   "lich_su": [],
+   "cau_hoi": "Gặp chuyện rò rỉ dữ liệu thì gọi số máy lẻ mấy?",
+   "tu_khoa": [
+    "115"
+   ],
+   "bang_chung": [
+    "số máy lẻ 115"
+   ]
+  },
+  {
+   "id": "M05",
+   "loai": "dien_dat_khac",
+   "lich_su": [],
+   "cau_hoi": "Ai lo việc đặt vé bay khi đi công tác?",
+   "tu_khoa": [
+    "phòng hành chính"
+   ],
+   "bang_chung": [
+    "do phòng hành chính đặt"
+   ]
+  },
+  {
+   "id": "M06",
+   "loai": "noi_tiep",
+   "lich_su": [
+    "Đơn nghỉ phép phải gửi trước bao lâu?"
+   ],
+   "cau_hoi": "Thế còn ốm đột xuất thì sao?",
+   "tu_khoa": [
+    "báo cho quản lý trực tiếp"
+   ],
+   "bang_chung": [
+    "báo cho quản lý trực tiếp trong ngày"
+   ]
+  },
+  {
+   "id": "M07",
+   "loai": "noi_tiep",
+   "lich_su": [
+    "Bao lâu phải đổi mật khẩu một lần?"
+   ],
+   "cau_hoi": "Có được dùng lại mật khẩu cũ không?",
+   "tu_khoa": [
+    "5 mật khẩu gần nhất"
+   ],
+   "bang_chung": [
+    "Không dùng lại 5 mật khẩu gần nhất"
+   ]
+  },
+  {
+   "id": "M08",
+   "loai": "suy_luan",
+   "lich_su": [],
+   "cau_hoi": "Đi công tác 3 ngày thì được phụ cấp lưu trú tổng cộng bao nhiêu?",
+   "tu_khoa": [
+    "600.000 đồng"
+   ],
+   "bang_chung": [
+    "200.000 đồng mỗi ngày"
+   ]
+  },
+  {
+   "id": "M09",
+   "loai": "suy_luan",
+   "lich_su": [],
+   "cau_hoi": "Ngày phép năm nay chưa dùng hết thì phải dùng trước khi nào để không mất?",
+   "tu_khoa": [
+    "hết quý I"
+   ],
+   "bang_chung": [
+    "chuyển sang quý I năm sau"
+   ]
+  },
+  {
+   "id": "M10",
+   "loai": "ngoai_pham_vi",
+   "lich_su": [],
+   "cau_hoi": "Công ty có cho làm việc từ xa không?",
+   "tu_khoa": [],
+   "bang_chung": []
+  },
+  {
+   "id": "M11",
+   "loai": "ngoai_pham_vi",
+   "lich_su": [],
+   "cau_hoi": "Mức đóng bảo hiểm xã hội của nhân viên là bao nhiêu?",
+   "tu_khoa": [],
+   "bang_chung": []
+  },
+  {
+   "id": "M12",
+   "loai": "ngoai_pham_vi",
+   "lich_su": [],
+   "cau_hoi": "Có được mang laptop cá nhân vào văn phòng không?",
+   "tu_khoa": [],
+   "bang_chung": []
+  }
+ ]
+}

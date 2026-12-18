@@ -108,6 +108,24 @@ def kiem_tra_mau(mau):
 
     Mã: SAI_KIEU, THIEU_KHOA, VAI_TRO, NOI_DUNG_RONG, CUOI_PROMPT, COMPLETION (README mục 3).
     Mỗi mã xuất hiện tối đa một lần. Không sửa đầu vào; khoá thừa được bỏ qua.
+
+    Nguyên tắc: một kiểm tra chỉ chạy khi giá trị nó đọc CÓ MẶT và ĐÚNG KIỂU; nếu thiếu hoặc
+    sai kiểu thì chỉ ghi THIEU_KHOA / SAI_KIEU và bỏ qua các kiểm tra phụ thuộc vào giá trị đó.
+      1. Bản ghi không phải dict -> trả đúng ["SAI_KIEU"], dừng.
+      2. prompt: thiếu -> THIEU_KHOA; không phải list -> SAI_KIEU (hai trường hợp này KHÔNG xét
+         CUOI_PROMPT). List rỗng -> CUOI_PROMPT. Ngược lại: (b) kiểm từng tin nhắn theo bước 4;
+         (c) tin nhắn từ vị trí thứ 2 có role "system" -> VAI_TRO; (d) tin nhắn cuối có khoá
+         "role" mà role != "user" -> CUOI_PROMPT (tin nhắn cuối không phải dict hoặc thiếu "role":
+         không xét).
+      3. completion: thiếu -> THIEU_KHOA; không phải list -> SAI_KIEU (hai trường hợp này KHÔNG
+         xét COMPLETION). Ngược lại: (a) kiểm từng tin nhắn theo bước 4; (b) số tin nhắn khác 1
+         (kể cả list rỗng) -> COMPLETION; (c) đúng 1 tin nhắn, có khoá "role" mà role !=
+         "assistant" -> COMPLETION (không phải dict hoặc thiếu "role": không xét).
+      4. Một tin nhắn: không phải dict -> SAI_KIEU, không xét gì thêm. Là dict: thiếu "role"
+         và/hoặc "content" -> THIEU_KHOA; có "role" ngoài system/user/assistant -> VAI_TRO;
+         có "content" không phải chuỗi -> SAI_KIEU; "content" là chuỗi rỗng/khoảng trắng ->
+         NOI_DUNG_RONG. Khoá nào có mặt thì vẫn được xét dù khoá kia thiếu.
+    Thứ tự mã trong danh sách không được chấm (test so theo tập). Ví dụ biên: bảng README.
     """
     # TODO: hoàn thiện kiem_tra_mau
     raise NotImplementedError("TODO: kiem_tra_mau")

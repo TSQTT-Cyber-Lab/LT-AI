@@ -628,3 +628,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: W161 (HashingVectorizer), W162 (Hit@k/MRR).
 - Vấn đề: LEC-11 không in nội dung cong-tac-phi.md, bao-mat.md; cần giảng viên chọn kho chuẩn.
 - Gợi ý cho phiên sau: checker.
+
+## 2026-12-18 14:18 — LAB-07 → done
+- Đã làm: checker lượt 2 tự tính lại test thứ tự, đột biến phạt sau/giữa top-k, top-p đều bị bắt; VERDICT PASS (5/5/4/5/4). Solution 40/40, starter fail 33/33 bắt buộc.
+- Nguồn mới: không.
+- Vấn đề: góp ý N8 (tuan-07.md dòng 28, 163 còn lỗi N2/N4/N6), N9 (test thứ tự phụ thuộc quy ước đồng hạng), N10 (README chưa nêu ValueError khi min_tokens_to_keep < 1); N3, N5, N7 chờ giảng viên.
+- Gợi ý cho phiên sau: sửa LEC-07 trong FIN-01.

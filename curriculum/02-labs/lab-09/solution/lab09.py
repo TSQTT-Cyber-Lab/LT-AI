@@ -205,53 +205,64 @@ VAI_TRO_HOP_LE = ("system", "user", "assistant")
 
 
 def _kiem_tra_tin_nhan(tn, loi):
+    """Bước 4 (README): kiểm một tin nhắn, ghi mã vào loi.
+
+    Trả `role` nếu tin nhắn là dict có khoá "role", ngược lại trả _KHONG_RO để các kiểm tra
+    đọc vai trò (system giữa prompt, CUOI_PROMPT, COMPLETION) bỏ qua tin nhắn này.
+    """
     if not isinstance(tn, dict):
-        loi.append("SAI_KIEU")
-        return None
+        loi.append("SAI_KIEU")              # không xét gì thêm ở tin nhắn này
+        return _KHONG_RO
     if "role" not in tn or "content" not in tn:
-        loi.append("THIEU_KHOA")
-        return tn.get("role")
-    if not isinstance(tn["content"], str):
-        loi.append("SAI_KIEU")
-    elif not tn["content"].strip():
-        loi.append("NOI_DUNG_RONG")
-    if tn["role"] not in VAI_TRO_HOP_LE:
+        loi.append("THIEU_KHOA")            # khoá còn lại (nếu có) vẫn được xét bên dưới
+    if "role" in tn and tn["role"] not in VAI_TRO_HOP_LE:
         loi.append("VAI_TRO")
-    return tn["role"]
+    if "content" in tn:
+        if not isinstance(tn["content"], str):
+            loi.append("SAI_KIEU")
+        elif not tn["content"].strip():
+            loi.append("NOI_DUNG_RONG")
+    return tn["role"] if "role" in tn else _KHONG_RO
+
+
+_KHONG_RO = object()       # vai trò không xác định: tin nhắn không phải dict hoặc thiếu "role"
 
 
 def kiem_tra_mau(mau):
     """Danh sách mã lỗi của một bản ghi prompt-completion hội thoại (rỗng = hợp lệ) [W69].
 
-    Mã lỗi (mỗi mã xuất hiện tối đa một lần, theo thứ tự phát hiện):
-      SAI_KIEU, THIEU_KHOA, VAI_TRO, NOI_DUNG_RONG, CUOI_PROMPT, COMPLETION (xem README).
+    Theo đúng quy tắc README mục 3, nhiệm vụ 3 (bước 1–4): một kiểm tra chỉ chạy khi giá trị
+    nó đọc có mặt và đúng kiểu; thiếu hoặc sai kiểu thì chỉ ghi THIEU_KHOA/SAI_KIEU và bỏ qua
+    các kiểm tra phụ thuộc. Mỗi mã tối đa một lần, theo thứ tự phát hiện.
     """
-    if not isinstance(mau, dict):
+    if not isinstance(mau, dict):                          # bước 1
         return ["SAI_KIEU"]
     loi = []
-    for khoa in ("prompt", "completion"):
-        if khoa not in mau:
-            loi.append("THIEU_KHOA")
-    prompt, completion = mau.get("prompt"), mau.get("completion")
-    if "prompt" in mau:
-        if not isinstance(prompt, list):
-            loi.append("SAI_KIEU")
-        elif not prompt:
-            loi.append("CUOI_PROMPT")
-        else:
-            vai_tro = [_kiem_tra_tin_nhan(tn, loi) for tn in prompt]
-            if any(v == "system" for v in vai_tro[1:]):
-                loi.append("VAI_TRO")           # system chỉ được đứng đầu prompt
-            if vai_tro[-1] != "user":
-                loi.append("CUOI_PROMPT")
-    if "completion" in mau:
-        if not isinstance(completion, list):
-            loi.append("SAI_KIEU")
-        else:
-            vai_tro = [_kiem_tra_tin_nhan(tn, loi) for tn in completion]
-            if vai_tro != ["assistant"]:
-                loi.append("COMPLETION")
-    return list(dict.fromkeys(loi))         # bỏ trùng, giữ thứ tự
+    # Bước 2: prompt
+    if "prompt" not in mau:
+        loi.append("THIEU_KHOA")
+    elif not isinstance(mau["prompt"], list):
+        loi.append("SAI_KIEU")
+    elif not mau["prompt"]:
+        loi.append("CUOI_PROMPT")                          # 2a: không có tin nhắn user cuối
+    else:
+        vai_tro = [_kiem_tra_tin_nhan(tn, loi) for tn in mau["prompt"]]          # 2b
+        if any(v is not _KHONG_RO and v == "system" for v in vai_tro[1:]):
+            loi.append("VAI_TRO")                          # 2c: system chỉ được đứng đầu
+        if vai_tro[-1] is not _KHONG_RO and vai_tro[-1] != "user":
+            loi.append("CUOI_PROMPT")                      # 2d
+    # Bước 3: completion
+    if "completion" not in mau:
+        loi.append("THIEU_KHOA")
+    elif not isinstance(mau["completion"], list):
+        loi.append("SAI_KIEU")
+    else:
+        vai_tro = [_kiem_tra_tin_nhan(tn, loi) for tn in mau["completion"]]      # 3a
+        if len(vai_tro) != 1:
+            loi.append("COMPLETION")                       # 3b: phải đúng 1 tin nhắn
+        elif vai_tro[0] is not _KHONG_RO and vai_tro[0] != "assistant":
+            loi.append("COMPLETION")                       # 3c
+    return list(dict.fromkeys(loi))         # bỏ trùng, giữ thứ tự phát hiện
 
 
 def chuan_hoa_cau_hoi(s):

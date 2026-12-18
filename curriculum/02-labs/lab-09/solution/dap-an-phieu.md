@@ -71,7 +71,7 @@ Loss từng mẫu với $\beta = 0{,}1$: mẫu 1: 0,5981; mẫu 2: 0,5981; mẫu
 | 11 | VAI_TRO, COMPLETION | `role` là `bot`; đổi thành `assistant` |
 | 12 | VAI_TRO | Tin nhắn `system` nằm giữa `prompt`; đưa lên đầu |
 | 13 | SAI_KIEU | Dòng là một list, không phải object có `prompt`/`completion` |
-| 17 | TRUNG | Trùng dòng 2 nhưng viết ở dạng Unicode tổ hợp (NFD); chỉ phát hiện được sau chuẩn hoá NFC |
+| 17 | TRUNG | Trùng câu hỏi dòng 2; dòng 17 lưu ở dạng NFD (dấu tách thành ký tự tổ hợp), dòng 2 ở dạng dựng sẵn NFC; chỉ phát hiện được sau chuẩn hoá NFC |
 | 20 | SAI_KIEU | `prompt` là chuỗi; định dạng hội thoại cần danh sách tin nhắn [W69] |
 
 Dòng 22 ("Có đón khách tại khách sạn không?" → "Có.") hợp lệ về cú pháp nhưng **cụt**: không dẫn mã chính sách, khác định dạng các mẫu còn lại; `thong_ke` phát hiện qua `so_completion_ngan = 1` (và `ky_tu_completion_min = 3`). Thống kê 12 mẫu hợp lệ: `so_mau` 12, `so_co_system` 3, `so_luot_prompt_tb` 1,4167, `ky_tu_completion_tb` 85,5, min 3, max 150, `so_completion_ngan` 1; `chia_train_val(seed=42)`: 11 train, 1 val. Ý cần có: kiểm tra máy bắt lỗi cú pháp và cấu trúc, không bắt lỗi chất lượng; chất lượng quan trọng hơn số lượng [W74][W66, mục 1].

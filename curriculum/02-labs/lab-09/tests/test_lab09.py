@@ -1,4 +1,4 @@
-"""Kiểm tra hành vi của LAB-09 — phần BẮT BUỘC (nhiệm vụ 1–3, 32 test, tính điểm).
+"""Kiểm tra hành vi của LAB-09 — phần BẮT BUỘC (nhiệm vụ 1–3, 33 test, tính điểm).
 
 Test chỉ kiểm tra kết quả và trường hợp biên, không kiểm tra cách cài đặt.
 Số liệu kỳ vọng lấy từ các ví dụ đã chạy của bài giảng tuần 9 (Ví dụ 1–5, câu ôn tập 3, 7),
@@ -257,7 +257,7 @@ def test_dpo_on_dinh_so_va_kiem_tra_tham_so():
 
 
 # ---------------------------------------------------------------------------
-# Nhiệm vụ 3 — kiểm tra, đọc, thống kê, chia bộ dữ liệu chỉ dẫn (10 test)
+# Nhiệm vụ 3 — kiểm tra, đọc, thống kê, chia bộ dữ liệu chỉ dẫn (11 test)
 # ---------------------------------------------------------------------------
 
 
@@ -286,6 +286,41 @@ def test_kiem_tra_mau_vai_tro_cuoi_prompt_completion():
     assert "NOI_DUNG_RONG" in L.kiem_tra_mau(mau([u("Hỏi")], [a("   ")]))
     ma = L.kiem_tra_mau(mau([u("  ")], [{"role": "bot", "content": ""}]))
     assert len(ma) == len(set(ma))                            # mỗi mã tối đa một lần
+
+
+# Bảng "dòng -> tập mã lỗi kỳ vọng" ở README mục 3, nhiệm vụ 3 (các dòng giả lập, khác tệp du_lieu/).
+BANG_QUY_TAC = [
+    ('{"prompt": [{"role": "user", "content": "Hỏi"}]}', {"THIEU_KHOA"}),
+    ('{"completion": [{"role": "assistant", "content": "Đáp"}]}', {"THIEU_KHOA"}),
+    ('{"prompt": "Hỏi", "completion": "Đáp"}', {"SAI_KIEU"}),
+    ('{"prompt": {"role": "user", "content": "Hỏi"}, "completion": []}', {"SAI_KIEU", "COMPLETION"}),
+    ('{"prompt": [], "completion": [{"role": "assistant", "content": "Đáp"}]}', {"CUOI_PROMPT"}),
+    ('{"prompt": [{"role": "system", "content": "Trợ lý."}], "completion": [{"role": "assistant", "content": "Đáp"}]}',
+     {"CUOI_PROMPT"}),
+    ('{"prompt": ["Hỏi"], "completion": [{"role": "assistant", "content": "Đáp"}]}', {"SAI_KIEU"}),
+    ('{"prompt": [{"content": "Hỏi"}], "completion": [{"role": "assistant"}]}', {"THIEU_KHOA"}),
+    ('{"prompt": [{"role": "user", "content": "Hỏi"}], "completion": [{"role": "user"}]}',
+     {"THIEU_KHOA", "COMPLETION"}),
+    ('{"prompt": [{"role": "khach", "content": " "}], "completion": [{"role": "assistant", "content": 7}]}',
+     {"VAI_TRO", "NOI_DUNG_RONG", "CUOI_PROMPT", "SAI_KIEU"}),
+    ('{"prompt": [{"role": "user", "content": "Hỏi"}], "completion": [{"role": "assistant", "content": "Đáp"}, "Thêm"]}',
+     {"SAI_KIEU", "COMPLETION"}),
+    ('[{"role": "user", "content": "Hỏi"}]', {"SAI_KIEU"}),
+    ('{"prompt": [{"role": "user", "content": "Hỏi"}], "completion": [{"role": "assistant", "content": "Đáp"}], "id": 5}',
+     set()),
+]
+
+
+def test_kiem_tra_mau_bang_quy_tac_readme():
+    for dong, ky_vong in BANG_QUY_TAC:
+        ma = L.kiem_tra_mau(json.loads(dong))
+        assert set(ma) == ky_vong, f"{dong} -> {ma}, kỳ vọng {sorted(ky_vong)}"
+        assert len(ma) == len(set(ma))
+    # doc_jsonl: TRUNG chỉ so với bản ghi hợp lệ trước đó; dòng lỗi không "giữ chỗ" cho câu hỏi.
+    van_ban = "\n".join([BANG_QUY_TAC[8][0], BANG_QUY_TAC[12][0], BANG_QUY_TAC[12][0], "{"])
+    hop_le, loi = L.doc_jsonl(van_ban)
+    assert len(hop_le) == 1
+    assert {dong: set(ma) for dong, ma in loi} == {1: {"THIEU_KHOA", "COMPLETION"}, 3: {"TRUNG"}, 4: {"JSON_LOI"}}
 
 
 def test_kiem_tra_mau_cho_phep_khoa_thua_va_khong_sua_dau_vao():
@@ -332,6 +367,9 @@ def test_thong_ke_bo_nho():
     assert t["ky_tu_completion_min"] == 3 and t["ky_tu_completion_max"] == 40
     assert t["so_completion_ngan"] == 2
     assert L.thong_ke(ds, nguong_ngan=5)["so_completion_ngan"] == 1
+    assert L.thong_ke(ds, nguong_ngan=10)["so_completion_ngan"] == 1         # đúng bằng ngưỡng: không tính
+    assert L.thong_ke([mau([u("Hỏi")], [a("z" * 20)])])["so_completion_ngan"] == 0
+    assert L.thong_ke([mau([u("Hỏi")], [a("z" * 19)])])["so_completion_ngan"] == 1
     with pytest.raises(ValueError):
         L.thong_ke([])
 
@@ -364,10 +402,41 @@ def test_chia_train_val_seed_va_kiem_tra_tham_so():
         L.chia_train_val(ds[:2], ti_le_val=0.9)                     # train sẽ rỗng
 
 
+def _mau_dung_chuan(m):
+    """Kiểm tra độc lập (không dùng mã của sinh viên): True nếu bản ghi đúng định dạng
+    prompt-completion hội thoại của bài. Chỉ trả đúng/sai, không gán mã lỗi."""
+    def tn_dung(t, vai_tro):
+        return (isinstance(t, dict) and t.get("role") in vai_tro
+                and isinstance(t.get("content"), str) and t["content"].strip() != "")
+    if not isinstance(m, dict):
+        return False
+    p, c = m.get("prompt"), m.get("completion")
+    if not isinstance(p, list) or not p or not isinstance(c, list) or len(c) != 1:
+        return False
+    return (tn_dung(p[0], ("system", "user", "assistant"))
+            and all(tn_dung(t, ("user", "assistant")) for t in p[1:])
+            and p[-1]["role"] == "user" and tn_dung(c[0], ("assistant",)))
+
+
 def test_bo_20_mau_cua_sinh_vien_hop_le():
-    """Bộ 20 mẫu chỉ dẫn nộp kèm (bo_20_mau.jsonl trong thư mục đang chấm) phải qua doc_jsonl."""
+    """Bộ 20 mẫu nộp kèm (bo_20_mau.jsonl trong thư mục đang chấm): kiểm bằng hàm độc lập
+    _mau_dung_chuan (mọi dòng khác rỗng là JSON đúng định dạng, không trùng câu hỏi, >= 20 mẫu),
+    rồi kiểm thêm doc_jsonl của bạn trên chính tệp đó cũng không báo lỗi."""
     tep = TARGET_DIR / "bo_20_mau.jsonl"
     assert tep.exists(), f"Thiếu {tep}"
-    hop_le, loi = L.doc_jsonl(tep.read_text(encoding="utf-8"))
-    assert loi == [], f"Các dòng lỗi: {loi}"
-    assert len(hop_le) >= 20
+    van_ban = tep.read_text(encoding="utf-8")
+    cau_hoi = []
+    for so_dong, dong in enumerate(van_ban.splitlines(), start=1):
+        if not dong.strip():
+            continue
+        try:
+            m = json.loads(dong)
+        except json.JSONDecodeError:
+            pytest.fail(f"Dòng {so_dong}: không phải JSON hợp lệ")
+        assert _mau_dung_chuan(m), f"Dòng {so_dong}: sai định dạng prompt-completion hội thoại"
+        cau_hoi.append(" ".join(unicodedata.normalize("NFC", m["prompt"][-1]["content"]).casefold().split()))
+    assert len(cau_hoi) >= 20, f"Chỉ có {len(cau_hoi)} mẫu"
+    assert len(set(cau_hoi)) == len(cau_hoi), "Có câu hỏi trùng sau chuẩn hoá"
+    hop_le, loi = L.doc_jsonl(van_ban)
+    assert loi == [], f"Các dòng lỗi theo doc_jsonl: {loi}"
+    assert len(hop_le) == len(cau_hoi)

@@ -53,3 +53,24 @@ Hợp với chữ của đề cương mục 7.3 ("chạy đúng test tự độn
 2. Khối lượng 12 hàm có test có vượt mức "chỉ demo" của tuần 9 không, hay giữ và coi nhiệm vụ 2 là bài về nhà như README đề xuất?
 3. Ba điểm `[Cần bổ sung tài liệu]`: phiên bản `transformers`/`trl`/`peft`/`bitsandbytes` + GPU của lớp; đầu ra notebook demo đã lưu (cho câu 1d, 2c); cách nộp và hạn nộp.
 4. Thang A chấm theo dải hay tỉ lệ số test (non-blocking 4)?
+
+## Phản hồi của tác giả
+Lượt sửa 2 (maker `lab-designer`, 2026-12-18). Không sửa nội dung phản biện ở trên.
+
+**Blocking 1 — đặc tả `kiem_tra_mau`.** Đã xử lý.
+- README mục 3, nhiệm vụ 3: thêm "Quy tắc xét" một nghĩa. Nguyên tắc chung: một kiểm tra chỉ chạy khi giá trị nó đọc có mặt và đúng kiểu; thiếu hoặc sai kiểu thì chỉ ghi `THIEU_KHOA`/`SAI_KIEU` và bỏ qua kiểm tra phụ thuộc. Bước 1 (bản ghi không phải dict → `["SAI_KIEU"]`, dừng), bước 2 (`prompt` thiếu/sai kiểu → không xét `CUOI_PROMPT`; rỗng → `CUOI_PROMPT`; tin nhắn cuối không phải dict hoặc thiếu `role` → bỏ qua `CUOI_PROMPT`), bước 3 (`completion` thiếu/sai kiểu → không xét `COMPLETION`; số tin nhắn khác 1 → `COMPLETION`; tin nhắn duy nhất không phải dict hoặc thiếu `role` → bỏ qua so khớp vai trò), bước 4 (từng tin nhắn; khoá nào có mặt vẫn được xét). Ghi rõ thứ tự mã không được chấm (test so theo tập). Với `doc_jsonl`: thứ tự ưu tiên `JSON_LOI` → mã `kiem_tra_mau` → `TRUNG`; `TRUNG` không trộn với mã khác và chỉ so với bản ghi hợp lệ trước đó.
+- Thêm bảng 13 ví dụ biên "bản ghi → tập mã kỳ vọng → lý do" (dữ liệu giả lập, không lấy dòng nào của `du_lieu/chinh_sach_tour.jsonl`, không lộ mã từng dòng của câu 4(a)); gồm đúng hai cách hiểu (a), (b) phản biện nêu.
+- Docstring `kiem_tra_mau` trong `starter/lab09.py` chép đủ bước 1–4. README mục 4.2 bước 4 trỏ về quy tắc.
+- `solution/lab09.py`: viết lại `kiem_tra_mau`/`_kiem_tra_tin_nhan` theo đúng quy tắc (trước đây tin nhắn thiếu `content` thì không xét `role`, và tin nhắn cuối/duy nhất thiếu `role` vẫn sinh `CUOI_PROMPT`/`COMPLETION`). Kết quả trên tệp dữ liệu, đáp án câu 4(a) và 7 test tuỳ chọn không đổi.
+- Test mới `test_kiem_tra_mau_bang_quy_tac_readme`: so khớp đúng tập mã cho cả 13 dòng của bảng, và kiểm `doc_jsonl` (TRUNG chỉ so với bản ghi hợp lệ; `JSON_LOI`). Đột biến trong /tmp: (a) ghi thêm `COMPLETION` khi thiếu `completion`, (b) ghi thêm `CUOI_PROMPT` khi `prompt` sai kiểu — mỗi bản giờ trượt 2 test (test mới + `test_doc_jsonl_tep_du_lieu`), lỗi hiện ngay ở test đơn vị. Lời giải lượt 1 trượt test mới (đúng như dự kiến vì quy tắc đã được làm rõ).
+
+**Non-blocking.**
+1. Mục "Câu hỏi cho giảng viên": đã thêm mục 8 cuối README (trọng số phiếu, khối lượng, thang dải hay tỉ lệ, 3 điểm thiếu tài liệu); câu trỏ ở mục 6 sửa thành "mục 8".
+2. Biên `nguong_ngan`: thêm 3 assert vào `test_thong_ke_bo_nho` (ngưỡng 10 với câu dài đúng 10; câu 20 ký tự với ngưỡng mặc định → 0; câu 19 ký tự → 1). README ghi rõ `len < nguong_ngan`, đúng bằng ngưỡng không tính. Đột biến `<` → `<=` trong /tmp: bị bắt (`test_thong_ke_bo_nho` trượt).
+3. `test_bo_20_mau_cua_sinh_vien_hop_le`: kiểm trước bằng hàm độc lập `_mau_dung_chuan` trong `tests/` (chỉ trả đúng/sai, không gán mã nên không lộ lời giải `kiem_tra_mau`), cộng kiểm trùng câu hỏi sau chuẩn hoá và ≥ 20 mẫu; sau đó mới kiểm `doc_jsonl` của sinh viên. Đột biến `doc_jsonl` lỏng (luôn trả `loi = []`) với một dòng `role: "bot"` trong bộ 20 mẫu: bị bắt. README mục 3 và ghi chú mục 6 nêu cách chấm này.
+4. Thang A: giữ theo dải, chuyển thành câu hỏi 3 ở mục 8. Trọng số phiếu: câu hỏi 1 ở mục 8. Giữ A 6,0 / B 2,0 / C 2,0.
+5. Câu "dòng 3 và 17 trùng": viết lại "dòng 3 trùng câu hỏi của dòng 1, dòng 17 trùng câu hỏi của dòng 2"; giải thích NFC (dựng sẵn) và NFD (dấu tách thành ký tự tổ hợp) kèm ví dụ `ẻ`. Đã kiểm `unicodedata.is_normalized("NFD", ...)` trên câu hỏi dòng 17: `True` (chữ `đ` U+0111 không có dạng tách), nên dòng 17 là NFD hoàn toàn; README và `solution/dap-an-phieu.md` ghi "dạng NFD".
+6. Ước lượng thời gian làm ở nhà: thêm bảng ở README mục 4.1 (khoảng 3,8–5,5 giờ, chưa đo), đối chiếu ngân sách tự học dự kiến của đề cương (90 giờ/15 tuần).
+
+**Số đếm sau sửa:** `test_lab09.py` 33 test bắt buộc (nhiệm vụ 1: 11, nhiệm vụ 2: 11, nhiệm vụ 3: 11), `test_optional_lab09.py` 7. Đã cập nhật bảng mục 3, tiêu đề nhiệm vụ 3, mục 4.1, mục 5, mục 6 và mốc thang A (33/33 → 6,0; 25–32 → 4,5; 17–24 → 3,0; 0–16 → 0–1,5).
+**Kết quả:** `LAB_TARGET=solution`: 40 passed; `LAB_TARGET=starter`: 33/33 test bắt buộc FAIL (32 do `NotImplementedError`, test bộ 20 mẫu do khung chỉ có 1 mẫu), 7/7 tuỳ chọn FAIL; `python scripts/verify.py LAB-09`: PASS (0 lỗi, 1 cảnh báo về 3 đánh dấu `[Cần bổ sung tài liệu]` hợp lệ).

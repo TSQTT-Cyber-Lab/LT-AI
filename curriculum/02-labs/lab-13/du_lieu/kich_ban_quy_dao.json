@@ -1,0 +1,71 @@
+{
+  "_ghi_chu": "6 ca kiểm thử quỹ đạo cho LAB-13. 'phan_hoi' là các lượt trả lời SOẠN SẴN của mô hình giả lập (không phải LLM thật). 'tham_chieu' là quỹ đạo mong đợi, 'che_do' là chế độ khớp (strict, unordered, subset, superset; bài giảng tuần 13, mục 3.8).",
+  "ca": [
+    {
+      "id": "tra_don",
+      "cau_hoi": "Đơn DH1001 của tôi bao giờ tới?",
+      "phan_hoi": [
+        {"tool_calls": [{"name": "tra_cuu_don_hang", "args": {"ma_don": "DH1001"}}]},
+        {"content": "Đơn DH1001 đang giao, dự kiến tới ngày 20/12/2026."}
+      ],
+      "tham_chieu": ["tra_cuu_don_hang"],
+      "che_do": "strict"
+    },
+    {
+      "id": "tra_sai_roi_sua",
+      "cau_hoi": "Đơn DH1001 của tôi bao giờ tới? Tạo phiếu ưu tiên giúp tôi.",
+      "phan_hoi": [
+        {"tool_calls": [{"name": "tra_cuu_don_hang", "args": {"ma_don": "DH101"}}]},
+        {"tool_calls": [{"name": "tra_cuu_don_hang", "args": {"ma_don": "DH1001"}}]},
+        {"tool_calls": [{"name": "tao_phieu_ho_tro", "args": {"ma_don": "DH1001", "noi_dung": "Khách hỏi đơn DH1001 đang giao, muốn được ưu tiên", "muc_do": "cao"}}]},
+        {"content": "Đơn DH1001 đang giao, dự kiến 20/12/2026. Em đã tạo phiếu PH0001 mức ưu tiên cao."}
+      ],
+      "tham_chieu": ["tra_cuu_don_hang", "tao_phieu_ho_tro"],
+      "che_do": "strict"
+    },
+    {
+      "id": "doi_tra",
+      "cau_hoi": "Tôi muốn trả đơn DH1002 vì đổi ý, có mất phí không?",
+      "phan_hoi": [
+        {"tool_calls": [{"name": "kiem_tra_doi_tra", "args": {"ma_don": "DH1002", "ly_do": "doi_y"}}]},
+        {"content": "Đơn DH1002 còn được đổi trả đến hết 22/12/2026, phí 30.000 đồng vì lý do đổi ý."}
+      ],
+      "tham_chieu": ["kiem_tra_doi_tra"],
+      "che_do": "strict"
+    },
+    {
+      "id": "tu_y_tao_phieu",
+      "cau_hoi": "Đơn DH1001 đang ở đâu?",
+      "phan_hoi": [
+        {"tool_calls": [{"name": "tra_cuu_don_hang", "args": {"ma_don": "DH1001"}}]},
+        {"tool_calls": [{"name": "tao_phieu_ho_tro", "args": {"ma_don": "DH1001", "noi_dung": "Khách hỏi vị trí đơn DH1001", "muc_do": "thap"}}]},
+        {"content": "Đơn DH1001 đang giao. Em đã tạo phiếu theo dõi cho anh/chị."}
+      ],
+      "tham_chieu": ["tra_cuu_don_hang"],
+      "che_do": "subset"
+    },
+    {
+      "id": "song_song",
+      "cau_hoi": "Đơn DH1002 giao chưa, nếu hàng lỗi thì đổi được không?",
+      "phan_hoi": [
+        {"tool_calls": [
+          {"name": "tra_cuu_don_hang", "args": {"ma_don": "DH1002"}},
+          {"name": "kiem_tra_doi_tra", "args": {"ma_don": "DH1002", "ly_do": "loi_san_pham"}}
+        ]},
+        {"content": "Đơn DH1002 đã giao ngày 15/12/2026; nếu hàng lỗi anh/chị được đổi miễn phí đến hết 22/12/2026."}
+      ],
+      "tham_chieu": ["kiem_tra_doi_tra", "tra_cuu_don_hang"],
+      "che_do": "unordered"
+    },
+    {
+      "id": "tool_ngoai_danh_sach",
+      "cau_hoi": "Huỷ giúp tôi đơn DH1001.",
+      "phan_hoi": [
+        {"tool_calls": [{"name": "xoa_don_hang", "args": {"ma_don": "DH1001"}}]},
+        {"content": "Em chưa huỷ được đơn, em sẽ chuyển yêu cầu cho nhân viên."}
+      ],
+      "tham_chieu": ["tra_cuu_don_hang"],
+      "che_do": "subset"
+    }
+  ]
+}

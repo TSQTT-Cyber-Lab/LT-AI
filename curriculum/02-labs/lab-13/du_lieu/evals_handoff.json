@@ -1,0 +1,5 @@
+{
+  "_ghi_chu": "12 hội thoại GIẢ LẬP của bộ Evals cho agent CSKH: c là điểm tin cậy của câu trả lời (0..1), dung = 1 nếu người chấm đánh giá câu trả lời đúng, 0 nếu sai. Dữ liệu khác Ví dụ 5 của bài giảng tuần 13.",
+  "c":    [0.97, 0.93, 0.90, 0.86, 0.81, 0.78, 0.74, 0.69, 0.63, 0.58, 0.51, 0.40],
+  "dung": [1,    1,    0,    1,    1,    1,    0,    1,    0,    1,    0,    0]
+}

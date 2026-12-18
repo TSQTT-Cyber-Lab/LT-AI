@@ -24,7 +24,7 @@ Bạn hoàn thiện `starter/lab09.py` gồm 14 hàm, chia 4 nhiệm vụ; viế
 
 | Phần | Nội dung | Số hàm | Test | Tính điểm |
 |---|---|---|---|---|
-| Bắt buộc | Nhiệm vụ 1–3 và bộ 20 mẫu (`tests/test_lab09.py`) | 12 | 32 | Tiêu chí A (6,0) và B (2,0) |
+| Bắt buộc | Nhiệm vụ 1–3 và bộ 20 mẫu (`tests/test_lab09.py`) | 12 | 33 | Tiêu chí A (6,0) và B (2,0) |
 | Tuỳ chọn | Nhiệm vụ 4 (`tests/test_optional_lab09.py`) | 2 | 7 | Không |
 | Bắt buộc, không chấm tự động | Phiếu phân tích câu 1–5 (`starter/phieu-phan-tich.md`) và chất lượng nội dung bộ 20 mẫu | — | — | Tiêu chí C (2,0) |
 | Mở rộng, không bắt buộc | `starter/mo_rong_qlora_sft.py` (cần GPU, PyTorch) | — | — | Không |
@@ -56,7 +56,7 @@ Kiểm tay: Qwen2.5-0.5B-Instruct có tổng $494.032.768$ tham số, không tí
 
 Kiểm tay: Ví dụ 1 bài giảng ($W_0$, $B = [1; 0; 2]$, $A = [0{,}5; -1; 0]$, `lora_alpha=2`, $x = [1; 2; 3]$) cho $h = [4; 5; -3]$; Qwen 0,5B: BF16 $0{,}9881$ GB, 4-bit có DQ $0{,}2549$ GB, giữ embedding 16-bit $0{,}4569$ GB (Ví dụ 3); DPO trường hợp (2) của Ví dụ 4 ($\beta = 0{,}1$): loss $0{,}5544$, margin $+0{,}3$.
 
-### Nhiệm vụ 3 (vận dụng) — `kiem_tra_mau`, `doc_jsonl`, `thong_ke`, `chia_train_val` và bộ 20 mẫu *(CLO4 · Bloom 3)* — bắt buộc, 10 test
+### Nhiệm vụ 3 (vận dụng) — `kiem_tra_mau`, `doc_jsonl`, `thong_ke`, `chia_train_val` và bộ 20 mẫu *(CLO4 · Bloom 3)* — bắt buộc, 11 test
 Bài dùng định dạng **prompt-completion hội thoại** của `SFTTrainer`: `{"prompt": [tin nhắn...], "completion": [tin nhắn assistant]}`, mỗi tin nhắn là `{"role": ..., "content": ...}`. Với định dạng này loss chỉ tính trên phần completion (mặc định `completion_only_loss=None`), còn với dữ liệu `messages` phải bật `assistant_only_loss=True` [W69] (bài giảng, mục 3.5, 3.7).
 - `kiem_tra_mau(mau)`: trả **danh sách mã lỗi** (rỗng = hợp lệ), mỗi mã tối đa một lần, khoá thừa được bỏ qua, không sửa đầu vào. Bộ mã là quy ước của bài này:
 
@@ -68,12 +68,36 @@ Bài dùng định dạng **prompt-completion hội thoại** của `SFTTrainer`
   | `NOI_DUNG_RONG` | `content` rỗng hoặc chỉ có khoảng trắng |
   | `CUOI_PROMPT` | `prompt` rỗng hoặc tin nhắn cuối của `prompt` không phải `user` |
   | `COMPLETION` | `completion` không gồm đúng 1 tin nhắn có `role` là `assistant` |
-- `doc_jsonl(van_ban)`: đọc từng dòng bằng `json.loads`; dòng không phải JSON hợp lệ gây `json.JSONDecodeError` [W51] và được ghi mã `JSON_LOI`. Trả `(hop_le, loi)`: `hop_le` là danh sách bản ghi hợp lệ theo thứ tự; `loi` là danh sách `(số_dòng, [mã])` theo thứ tự dòng. Số dòng là dòng vật lý, đếm từ 1, tính cả dòng trống; dòng trống hoặc chỉ khoảng trắng bị bỏ qua. Bản ghi hợp lệ có câu `user` cuối **trùng** với một bản ghi hợp lệ trước đó sau khi chuẩn hoá bằng `chuan_hoa_cau_hoi` (NFC, `casefold`, gộp khoảng trắng; đã cài sẵn) ghi mã `TRUNG` và bị loại, bản đầu tiên được giữ. Chuẩn hoá NFC cần thiết vì cùng một chữ tiếng Việt có dấu có thể được lưu ở dạng dựng sẵn hoặc tổ hợp.
-- `thong_ke(danh_sach_mau, nguong_ngan=20)`: với danh sách bản ghi hợp lệ, trả dict `so_mau`, `so_co_system` (số mẫu có tin nhắn đầu là `system`), `so_luot_prompt_tb` (số tin nhắn trung bình trong `prompt`), `ky_tu_completion_tb`, `ky_tu_completion_min`, `ky_tu_completion_max` (độ dài nội dung câu trả lời tính bằng ký tự, vì bài không dùng tokenizer), `so_completion_ngan` (số câu trả lời ngắn hơn `nguong_ngan` ký tự, để phát hiện câu trả lời cụt như dòng 3 của Ví dụ 5). Danh sách rỗng: `ValueError`.
-- `chia_train_val(danh_sach_mau, ti_le_val=0.1, seed=42)`: trộn bằng `np.random.default_rng(seed)` rồi tách `(train, val)` với `n_val = max(1, round(ti_le_val * n))` (hàm `round` của Python); hướng dẫn Gemma chia 90/10 với `seed=42` [W16]. Cùng seed phải cho cùng kết quả; hai tập rời nhau và đủ phần tử; không sửa danh sách gốc. `ti_le_val` ngoài $(0; 1)$, $n < 2$ hoặc `n_val >= n`: `ValueError`.
-- **Bộ 20 mẫu** (`bo_20_mau.jsonl`, nộp kèm): ít nhất 20 mẫu prompt-completion hội thoại cho đề tài đồ án dự kiến của bạn, qua `doc_jsonl` không có lỗi (test `test_bo_20_mau_cua_sinh_vien_hop_le` đọc tệp này trong thư mục đang chấm). Yêu cầu nội dung (chấm ở tiêu chí C, không chấm tự động), theo quy trình mục 3.7 bài giảng: ≥ 3 nhóm tình huống, ≥ 2 mẫu từ chối (ngoài phạm vi hoặc yêu cầu lộ thông tin cá nhân), cùng loại câu hỏi trả lời cùng định dạng, **chỉ dùng dữ liệu giả lập hoặc đã ẩn danh** (đề cương mục 9). Chất lượng và tính nhất quán quan trọng hơn số lượng [W74][W66, mục 1]. Tệp mẫu trong khung có 1 dòng ví dụ, thay bằng dữ liệu của bạn.
 
-Kiểm tay: `doc_jsonl` trên `du_lieu/chinh_sach_tour.jsonl` (24 dòng, 1 dòng trống) cho 12 bản ghi hợp lệ và 11 dòng lỗi; dòng 3 và dòng 17 là câu hỏi trùng (dòng 17 viết ở dạng Unicode tổ hợp).
+  **Quy tắc xét** (test so khớp đúng tập mã của từng bản ghi, nên phải theo đúng quy tắc này). Nguyên tắc chung: *một kiểm tra chỉ chạy khi giá trị nó đọc có mặt và đúng kiểu*. Nếu giá trị đó thiếu hoặc sai kiểu thì chỉ ghi `THIEU_KHOA` hoặc `SAI_KIEU`, các kiểm tra phụ thuộc vào giá trị đó bị bỏ qua; các kiểm tra không phụ thuộc vẫn chạy đủ (không dừng ở lỗi đầu tiên, trừ bước 1).
+  1. Bản ghi không phải dict → trả đúng `["SAI_KIEU"]`, dừng.
+  2. `prompt`: thiếu khoá → `THIEU_KHOA`; không phải list → `SAI_KIEU`. Trong hai trường hợp này **không** xét `CUOI_PROMPT` và không xét tin nhắn nào của `prompt`. Là list rỗng → `CUOI_PROMPT`. Là list không rỗng: (b) xét từng tin nhắn theo bước 4; (c) tin nhắn từ vị trí thứ 2 trở đi có `role` là `system` → `VAI_TRO`; (d) tin nhắn cuối là dict có khoá `role` và `role` khác `user` → `CUOI_PROMPT`. Tin nhắn cuối không phải dict hoặc thiếu `role` thì bỏ qua (d).
+  3. `completion`: thiếu khoá → `THIEU_KHOA`; không phải list → `SAI_KIEU`. Trong hai trường hợp này **không** xét `COMPLETION`. Là list: (a) xét từng tin nhắn theo bước 4; (b) số tin nhắn khác 1, kể cả list rỗng → `COMPLETION`; (c) đúng 1 tin nhắn, là dict có khoá `role` và `role` khác `assistant` → `COMPLETION`. Tin nhắn duy nhất không phải dict hoặc thiếu `role` thì bỏ qua (c).
+  4. Một tin nhắn: không phải dict → `SAI_KIEU`, không xét gì thêm ở tin nhắn đó. Là dict: thiếu `role` và/hoặc `content` → `THIEU_KHOA`; khoá nào có mặt vẫn được xét: `role` có mặt mà ngoài 3 giá trị hợp lệ → `VAI_TRO`; `content` có mặt mà không phải chuỗi → `SAI_KIEU`; `content` là chuỗi rỗng hoặc chỉ khoảng trắng → `NOI_DUNG_RONG`.
+
+  Thứ tự các mã trong danh sách **không** được chấm (test so sánh theo tập); nên giữ thứ tự phát hiện theo các bước trên. Ví dụ biên (dữ liệu giả lập, khác tệp `du_lieu/`; các dòng này được kiểm trong `test_kiem_tra_mau_bang_quy_tac_readme`):
+
+  | Bản ghi (một dòng JSONL) | Tập mã kỳ vọng | Lý do |
+  |---|---|---|
+  | `{"prompt": [{"role": "user", "content": "Hỏi"}]}` | `THIEU_KHOA` | thiếu `completion`: không xét `COMPLETION` (bước 3) |
+  | `{"completion": [{"role": "assistant", "content": "Đáp"}]}` | `THIEU_KHOA` | thiếu `prompt`: không xét `CUOI_PROMPT` (bước 2) |
+  | `{"prompt": "Hỏi", "completion": "Đáp"}` | `SAI_KIEU` | cả hai sai kiểu: không xét `CUOI_PROMPT`, `COMPLETION` |
+  | `{"prompt": {"role": "user", "content": "Hỏi"}, "completion": []}` | `SAI_KIEU`, `COMPLETION` | `prompt` là dict, không phải list; `completion` rỗng (3b) |
+  | `{"prompt": [], "completion": [{"role": "assistant", "content": "Đáp"}]}` | `CUOI_PROMPT` | `prompt` rỗng |
+  | `{"prompt": [{"role": "system", "content": "Trợ lý."}], "completion": [{"role": "assistant", "content": "Đáp"}]}` | `CUOI_PROMPT` | `system` đứng đầu là hợp lệ, nhưng tin nhắn cuối không phải `user` |
+  | `{"prompt": ["Hỏi"], "completion": [{"role": "assistant", "content": "Đáp"}]}` | `SAI_KIEU` | tin nhắn cuối không phải dict: bỏ qua (2d) |
+  | `{"prompt": [{"content": "Hỏi"}], "completion": [{"role": "assistant"}]}` | `THIEU_KHOA` | tin nhắn cuối thiếu `role`: bỏ qua (2d); `completion` thiếu `content` nhưng `role` đúng |
+  | `{"prompt": [{"role": "user", "content": "Hỏi"}], "completion": [{"role": "user"}]}` | `THIEU_KHOA`, `COMPLETION` | thiếu `content`, nhưng `role` có mặt nên vẫn xét (3c) |
+  | `{"prompt": [{"role": "khach", "content": " "}], "completion": [{"role": "assistant", "content": 7}]}` | `VAI_TRO`, `NOI_DUNG_RONG`, `CUOI_PROMPT`, `SAI_KIEU` | các kiểm tra độc lập đều chạy |
+  | `{"prompt": [{"role": "user", "content": "Hỏi"}], "completion": [{"role": "assistant", "content": "Đáp"}, "Thêm"]}` | `SAI_KIEU`, `COMPLETION` | phần tử thứ 2 không phải dict; `completion` có 2 phần tử (3b) |
+  | `[{"role": "user", "content": "Hỏi"}]` | `SAI_KIEU` | bản ghi là list (bước 1) |
+  | `{"prompt": [{"role": "user", "content": "Hỏi"}], "completion": [{"role": "assistant", "content": "Đáp"}], "id": 5}` | (rỗng) | khoá thừa `id` được bỏ qua |
+- `doc_jsonl(van_ban)`: đọc từng dòng bằng `json.loads`; dòng không phải JSON hợp lệ gây `json.JSONDecodeError` [W51] và được ghi mã `JSON_LOI`. Trả `(hop_le, loi)`: `hop_le` là danh sách bản ghi hợp lệ theo thứ tự; `loi` là danh sách `(số_dòng, [mã])` theo thứ tự dòng. Số dòng là dòng vật lý, đếm từ 1, tính cả dòng trống; dòng trống hoặc chỉ khoảng trắng bị bỏ qua. Bản ghi hợp lệ có câu `user` cuối **trùng** với một bản ghi hợp lệ trước đó sau khi chuẩn hoá bằng `chuan_hoa_cau_hoi` (NFC, `casefold`, gộp khoảng trắng; đã cài sẵn) ghi mã `TRUNG` và bị loại, bản đầu tiên được giữ. Thứ tự ưu tiên trên một dòng: `JSON_LOI` (dừng) → mã của `kiem_tra_mau` (nếu có thì dừng) → `TRUNG`. Vì vậy mỗi dòng lỗi chỉ mang `["JSON_LOI"]`, hoặc các mã của `kiem_tra_mau`, hoặc `["TRUNG"]`, không bao giờ trộn `TRUNG` với mã khác; `TRUNG` chỉ so với các bản ghi **hợp lệ** trước đó, dòng lỗi không "giữ chỗ" cho câu hỏi của nó. Chuẩn hoá NFC cần thiết vì cùng một chữ tiếng Việt có dấu có thể được lưu ở hai dạng Unicode: dạng dựng sẵn (NFC, ví dụ `ẻ` là một ký tự U+1EBB) hoặc dạng tách (NFD, `e` + dấu hỏi tổ hợp U+0309); hai chuỗi trông giống hệt nhau nhưng phép so sánh `==` cho `False`.
+- `thong_ke(danh_sach_mau, nguong_ngan=20)`: với danh sách bản ghi hợp lệ, trả dict `so_mau`, `so_co_system` (số mẫu có tin nhắn đầu là `system`), `so_luot_prompt_tb` (số tin nhắn trung bình trong `prompt`), `ky_tu_completion_tb`, `ky_tu_completion_min`, `ky_tu_completion_max` (độ dài nội dung câu trả lời tính bằng ký tự, vì bài không dùng tokenizer), `so_completion_ngan` (số câu trả lời có độ dài **nhỏ hơn hẳn** `nguong_ngan` ký tự, tức `len < nguong_ngan`, câu dài đúng bằng ngưỡng không tính; để phát hiện câu trả lời cụt như dòng 3 của Ví dụ 5). Danh sách rỗng: `ValueError`.
+- `chia_train_val(danh_sach_mau, ti_le_val=0.1, seed=42)`: trộn bằng `np.random.default_rng(seed)` rồi tách `(train, val)` với `n_val = max(1, round(ti_le_val * n))` (hàm `round` của Python); hướng dẫn Gemma chia 90/10 với `seed=42` [W16]. Cùng seed phải cho cùng kết quả; hai tập rời nhau và đủ phần tử; không sửa danh sách gốc. `ti_le_val` ngoài $(0; 1)$, $n < 2$ hoặc `n_val >= n`: `ValueError`.
+- **Bộ 20 mẫu** (`bo_20_mau.jsonl`, nộp kèm): ít nhất 20 mẫu prompt-completion hội thoại cho đề tài đồ án dự kiến của bạn, qua `doc_jsonl` không có lỗi. Test `test_bo_20_mau_cua_sinh_vien_hop_le` đọc tệp này trong thư mục đang chấm, kiểm bằng một hàm kiểm tra độc lập viết sẵn trong `tests/` (không dùng mã của bạn: mọi dòng khác rỗng là JSON đúng định dạng, không trùng câu hỏi sau chuẩn hoá, ≥ 20 mẫu), rồi kiểm thêm `doc_jsonl` của bạn trên chính tệp đó cũng không báo lỗi. Yêu cầu nội dung (chấm ở tiêu chí C, không chấm tự động), theo quy trình mục 3.7 bài giảng: ≥ 3 nhóm tình huống, ≥ 2 mẫu từ chối (ngoài phạm vi hoặc yêu cầu lộ thông tin cá nhân), cùng loại câu hỏi trả lời cùng định dạng, **chỉ dùng dữ liệu giả lập hoặc đã ẩn danh** (đề cương mục 9). Chất lượng và tính nhất quán quan trọng hơn số lượng [W74][W66, mục 1]. Tệp mẫu trong khung có 1 dòng ví dụ, thay bằng dữ liệu của bạn.
+
+Kiểm tay: `doc_jsonl` trên `du_lieu/chinh_sach_tour.jsonl` (24 dòng, 1 dòng trống) cho 12 bản ghi hợp lệ và 11 dòng lỗi. Trong 11 dòng lỗi có 2 dòng mang mã `TRUNG`: dòng 3 trùng câu hỏi của dòng 1 (chỉ khác hoa thường và khoảng trắng); dòng 17 trùng câu hỏi của dòng 2 (dòng 17 lưu ở dạng NFD, dấu tách thành ký tự tổ hợp, còn dòng 2 ở dạng dựng sẵn NFC, nên chỉ phát hiện được sau chuẩn hoá). Mã của từng dòng lỗi không cho sẵn vì là đáp án câu 4(a); dùng bảng ví dụ biên ở trên để đối chiếu cách hiểu quy tắc.
 
 ### Nhiệm vụ 4 (mở rộng, tuỳ chọn) — `tach_messages`, `kiem_tra_mau_uu_tien` *(CLO4 · Bloom 3)* — 7 test, không tính điểm
 - `tach_messages(mau)`: chuyển bản ghi `{"messages": [...]}` (dạng language modeling hội thoại [W69]) thành prompt-completion: `completion` là tin nhắn cuối (phải là `assistant`), `prompt` là mọi tin nhắn trước nó. Kết quả phải qua `kiem_tra_mau`, nếu không ném `ValueError`; không sửa đầu vào.
@@ -106,20 +130,33 @@ Buổi thực hành 100 phút theo kế hoạch mục 9 của bài giảng tuầ
 
 | Thời gian (phút) | Hoạt động | Mốc cần đạt |
 |---|---|---|
-| 0–10 | Kiểm tra môi trường (`numpy`, `pytest`); chạy `LAB_TARGET=starter python -m pytest tests/test_lab09.py -q`; nhận đầu ra notebook demo (nếu có) | Thấy 32 test FAIL do `NotImplementedError` |
+| 0–10 | Kiểm tra môi trường (`numpy`, `pytest`); chạy `LAB_TARGET=starter python -m pytest tests/test_lab09.py -q`; nhận đầu ra notebook demo (nếu có) | Thấy 33 test FAIL do `NotImplementedError` |
 | 10–35 | Giảng viên chiếu đầu ra notebook demo; sinh viên làm nhiệm vụ 1 (cải biên hàm của Ví dụ 2) và câu 1 phiếu | Các test nhiệm vụ 1 đạt; có bảng câu 1(a) |
 | 35–50 | `kiem_tra_mau`, `doc_jsonl` (cải biên hàm của Ví dụ 5); chạy trên `du_lieu/chinh_sach_tour.jsonl`; câu 4(a) | Có danh sách 11 dòng lỗi |
 | 50–85 | Viết bộ 20 mẫu cho đề tài đồ án; kiểm tra bằng `doc_jsonl`; `thong_ke`, `chia_train_val` | `test_bo_20_mau_cua_sinh_vien_hop_le` đạt |
 | 85–95 | 2–3 nhóm trình bày nhanh 2 mẫu tốt và 1 mẫu đã loại | — |
 | 95–100 | Ghi lại số test đạt, nhận việc về nhà | — |
 
-**Phần làm ở nhà** (trước hạn nộp): nhiệm vụ 2 cho đủ 32/32 test bắt buộc; câu 2, 3, 4(b)(c), 5 của phiếu; nhiệm vụ 4 và phần mở rộng nếu muốn.
+**Phần làm ở nhà** (trước hạn nộp): nhiệm vụ 2 cho đủ 33/33 test bắt buộc; câu 2, 3, 4(b)(c), 5 của phiếu; nhiệm vụ 4 và phần mở rộng nếu muốn.
+
+Ước lượng thời gian làm ở nhà (ước lượng của người biên soạn, **chưa đo** trên sinh viên; không tính nhiệm vụ 4 và phần mở rộng):
+
+| Việc | Ước lượng |
+|---|---|
+| Nhiệm vụ 2 (4 hàm, 11 test) | 90–120 phút |
+| Hoàn thiện nhiệm vụ 1, 3 và bộ 20 mẫu nếu chưa xong trên lớp | 30–60 phút |
+| Phiếu câu 2 và câu 3 (chạy hàm, lập bảng, giải thích) | 40–60 phút |
+| Phiếu câu 4(b)(c) | 20–30 phút |
+| Phiếu câu 5 (bảng 4 phương án × 4 tiêu chí, kết luận có điều kiện) | 45–60 phút |
+| **Tổng** | **khoảng 3,8–5,5 giờ** |
+
+Đề cương dự kiến 90 giờ tự học cho 15 tuần, khoảng 6 giờ mỗi tuần (bảng Thông tin chung của đề cương; con số còn chờ quy chế giờ tự học của trường). Khối lượng trên nằm trong ngân sách một tuần nếu không có bài khác cùng hạn; xem câu hỏi 2 ở mục 8.
 
 ### 4.2 Các bước
 1. **Lấy khung mã.** Sửa trực tiếp `starter/lab09.py`. Không đổi tên hàm, chữ ký, không thêm thư viện ngoài NumPy và thư viện chuẩn.
 2. **Nhiệm vụ 1.** Đọc cấu hình bằng `json.load(open("../du_lieu/config_qwen2.5-0.5b-instruct.json", encoding="utf-8"))`. Viết `kich_thuoc_lop` trước, rồi dùng lại trong `so_tham_so_lora` và `tong_tham_so_mo_hinh`. Đối chiếu với bảng kết quả của Ví dụ 2.
 3. **Nhiệm vụ 2.** Trong `lora_forward`, tính `A @ x` trước (vector $r$ chiều) rồi mới nhân `B`; viết hàm kiểm tra kích thước dùng chung cho hai hàm LoRA. Với `dpo_metrics`, đưa đầu vào về mảng bằng `np.atleast_1d` để xử lý cả số lẫn dãy. Đối chiếu Ví dụ 3, Ví dụ 4 và câu ôn tập 7.
-4. **Nhiệm vụ 3.** Trong `kiem_tra_mau`, kiểm tra theo thứ tự: kiểu bản ghi → khoá → từng tin nhắn → vị trí `system` → tin nhắn cuối của `prompt` → `completion`; bỏ mã trùng bằng `list(dict.fromkeys(loi))`. Trong `doc_jsonl`, dùng `enumerate(van_ban.splitlines(), start=1)` để có số dòng vật lý.
+4. **Nhiệm vụ 3.** Viết `kiem_tra_mau` theo đúng bước 1–4 của quy tắc xét ở mục 3 (bản ghi → `prompt` → `completion`, mỗi tin nhắn theo bước 4); trước mỗi kiểm tra, hỏi "giá trị mình sắp đọc có mặt và đúng kiểu chưa?". Chạy thử các dòng trong bảng ví dụ biên (`-k bang_quy_tac`) trước khi chạy trên tệp dữ liệu. Bỏ mã trùng bằng `list(dict.fromkeys(loi))`. Trong `doc_jsonl`, dùng `enumerate(van_ban.splitlines(), start=1)` để có số dòng vật lý.
 5. **Kiểm tra bản của bạn** sau mỗi nhiệm vụ, từ thư mục bài lab:
    - Linux/macOS/Git Bash/Colab: `LAB_TARGET=starter python -m pytest tests/test_lab09.py -q`
    - PowerShell: `$env:LAB_TARGET="starter"; python -m pytest tests/test_lab09.py -q`
@@ -137,21 +174,22 @@ Buổi thực hành 100 phút theo kế hoạch mục 9 của bài giảng tuầ
 - `phieu-phan-tich.md`: trả lời câu 1–5; phụ lục đầu ra phần mở rộng nếu có làm.
 - Không nộp thư mục `tests/`.
 - Cách nộp và hạn nộp: [Cần bổ sung tài liệu: giảng viên xác nhận cách nộp (file riêng hay nén `LAB09-<MaSV>.zip`) và hạn nộp].
-- Tự kiểm tra trước khi nộp: `LAB_TARGET=starter python -m pytest tests/test_lab09.py -q` (mục tiêu 32/32).
+- Tự kiểm tra trước khi nộp: `LAB_TARGET=starter python -m pytest tests/test_lab09.py -q` (mục tiêu 33/33).
 
 ## 6. Tiêu chí chấm (Rubric — tổng 10 điểm)
 
-Theo đề cương mục 7.3, mỗi lab chấm 10 điểm: test tự động 60%, chất lượng mã và nhận xét 40%. Đề cương mục 5.1 ghi sản phẩm chấm được của tuần 9 là phiếu phân tích và bộ 20 mẫu chỉ dẫn. Bài này ghép hai yêu cầu như sau (cần giảng viên xác nhận, mục "Câu hỏi cho giảng viên"): 60% là 32 test tự động, gồm 31 test trên các phép tính của Ví dụ 1–5 và 1 test kiểm tra máy bộ 20 mẫu; 40% là chất lượng mã (B) và phiếu phân tích cùng chất lượng nội dung bộ 20 mẫu (C). CLO4 vẫn được đánh giá bằng tình huống (câu 5), không bằng kết quả huấn luyện. Thang chỉ tính phần bắt buộc; nhiệm vụ 4 và phần mở rộng không tính điểm. Tiêu chí A chấm theo **số test đạt trên 32 test bắt buộc**; phần trăm ở tiêu đề cột là tỉ lệ điểm của tiêu chí, không phải tỉ lệ test.
+Theo đề cương mục 7.3, mỗi lab chấm 10 điểm: test tự động 60%, chất lượng mã và nhận xét 40%. Đề cương mục 5.1 ghi sản phẩm chấm được của tuần 9 là phiếu phân tích và bộ 20 mẫu chỉ dẫn. Bài này ghép hai yêu cầu như sau (cần giảng viên xác nhận, mục 8 "Câu hỏi cho giảng viên"): 60% là 33 test tự động, gồm 32 test cho 12 hàm (phép tính của Ví dụ 1–5 và quy tắc kiểm tra dữ liệu) và 1 test kiểm tra máy bộ 20 mẫu; 40% là chất lượng mã (B) và phiếu phân tích cùng chất lượng nội dung bộ 20 mẫu (C). CLO4 vẫn được đánh giá bằng tình huống (câu 5), không bằng kết quả huấn luyện. Thang chỉ tính phần bắt buộc; nhiệm vụ 4 và phần mở rộng không tính điểm. Tiêu chí A chấm theo **số test đạt trên 33 test bắt buộc**, thang theo dải (chấm theo dải hay theo tỉ lệ là câu hỏi 3 ở mục 8); phần trăm ở tiêu đề cột là tỉ lệ điểm của tiêu chí, không phải tỉ lệ test.
 
 | Tiêu chí | Giỏi (100% điểm) | Khá (75% điểm) | Đạt (50% điểm) | Chưa đạt (0–25% điểm) | Điểm |
 |---|---|---|---|---|---|
-| **A. Tính đúng đắn** (32 test bắt buộc; 6,0 điểm) | 32/32 test đạt | 24–31 test đạt | 16–23 test đạt | 0–15 test đạt | 6,0 / 4,5 / 3,0 / 0–1,5 |
+| **A. Tính đúng đắn** (33 test bắt buộc; 6,0 điểm) | 33/33 test đạt | 25–32 test đạt | 17–24 test đạt | 0–16 test đạt | 6,0 / 4,5 / 3,0 / 0–1,5 |
 | **B. Chất lượng mã** (2,0 điểm) | Dùng lại `kich_thuoc_lop` thay vì chép công thức; không sửa đầu vào; loss DPO ổn định số; kiểm tra tham số sai bằng `ValueError`; chú thích rõ, ghi phần cải biên từ bài giảng | Đúng nhưng thiếu chú thích hoặc thiếu ghi nguồn cải biên | Chạy được nhưng có đoạn chép lặp, khó đọc, hoặc sửa đầu vào ở một hàm | Lỗi khi import hoặc không chạy được | 2,0 / 1,5 / 1,0 / 0–0,5 |
 | **C. Phiếu phân tích và nội dung bộ 20 mẫu** (2,0 điểm) | Đủ 5 câu; số liệu câu 1–4 đúng và do mã tính; câu 3 giải thích đúng mẫu 2 và mẫu 3; câu 5 có bảng 4 phương án × 4 tiêu chí, dùng số liệu, kết luận có điều kiện và tách được phần nên giải bằng cách khác; bộ 20 mẫu có ≥ 3 nhóm, ≥ 2 mẫu từ chối, nhất quán định dạng, dữ liệu giả lập | Đủ 5 câu nhưng một câu thiếu căn cứ, hoặc bộ 20 mẫu thiếu một yêu cầu nội dung | Làm được 3–4 câu, hoặc câu 5 chỉ nêu kết luận không có số liệu, hoặc bộ 20 mẫu lặp một kiểu câu hỏi | Thiếu từ 3 câu trở lên, không nộp bộ 20 mẫu, hoặc dùng dữ liệu cá nhân thật | 2,0 / 1,5 / 1,0 / 0–0,5 |
 
 Ghi chú:
 - Tổng điểm = A + B + C, làm tròn đến 0,5.
 - Câu 1(d) và 2(c) chỉ chấm khi lớp có đầu ra notebook demo; nếu không, câu 1–2 chấm trên các ý còn lại.
+- Khi chấm tiêu chí A, giảng viên chạy `tests/test_lab09.py` với `LAB_TARGET` trỏ tới thư mục bài nộp. Test bộ 20 mẫu dùng hàm kiểm tra độc lập trong `tests/`, nên một `doc_jsonl` lỏng của sinh viên không làm tệp sai định dạng qua được; nội dung bộ 20 mẫu (nhóm tình huống, mẫu từ chối, tính nhất quán) chấm ở tiêu chí C.
 - Đáp án và hướng dẫn chấm phiếu cho giảng viên: `solution/dap-an-phieu.md`; bộ 20 mẫu tham khảo: `solution/bo_20_mau.jsonl`. Thư mục `solution/` không phát cho sinh viên.
 
 ## 7. Tài liệu tham khảo
@@ -161,3 +199,10 @@ Ghi chú:
 - [W68] PEFT, `LoraConfig`. [W69] TRL, "SFT Trainer". [W70] TRL, "DPO Trainer". [W71] Transformers, "bitsandbytes".
 - [W72] `config.json` của `Qwen/Qwen2.5-0.5B-Instruct`. [W73] Model card `Qwen/Qwen2.5-0.5B-Instruct`. [W74] Zhou và cộng sự, LIMA (arXiv:2305.11206).
 - URL và ngày truy cập: `sources/registry.json`; bài giảng tuần 9, mục 8.
+
+## 8. Câu hỏi cho giảng viên
+Các điểm dưới đây người biên soạn không tự quyết; bài đang dùng phương án ghi trong ngoặc.
+1. **Trọng số phiếu phân tích.** Đề cương mục 5.1 và 7.2 coi phiếu phân tích đánh đổi là minh chứng CLO4 chính của tuần 9, nhưng ở đây phiếu (gồm câu 5, minh chứng Bloom 4 duy nhất) chỉ nằm trong tiêu chí C (2,0 điểm) cùng bộ 20 mẫu, còn 6,0 điểm dành cho test (phép tính Bloom 3). Giữ A 6,0 / B 2,0 / C 2,0 theo đề cương mục 7.3, hay tăng trọng số phiếu (ví dụ tách C thành phiếu 1,5 và bộ 20 mẫu 0,5, hoặc giảm A)? (Đang giữ A 6,0 / B 2,0 / C 2,0.)
+2. **Khối lượng.** 12 hàm có test, bộ 20 mẫu và 5 câu phiếu có vượt mức "giảng viên chạy demo, sinh viên đọc, điền phiếu, chạy lại tuỳ chọn" của tuần 9 trong đề cương không? Phần ở nhà ước lượng khoảng 3,8–5,5 giờ (mục 4.1). (Đang giữ, nhiệm vụ 2 làm ở nhà.)
+3. **Thang tiêu chí A theo dải hay theo tỉ lệ.** Theo dải (33/33 → 6,0; 25–32 → 4,5; ...) thì một test trượt mất 1,5 điểm; theo tỉ lệ $6{,}0 \times \text{số test đạt}/33$ (làm tròn 0,25) phân biệt mịn hơn. (Đang dùng theo dải như các lab trước.)
+4. **Ba điểm còn thiếu tài liệu:** phiên bản `transformers`/`trl`/`peft`/`bitsandbytes` và GPU của lớp (mục 2); đầu ra đã lưu của notebook demo cho câu 1(d), 2(c) (mục 2); cách nộp và hạn nộp (mục 5).

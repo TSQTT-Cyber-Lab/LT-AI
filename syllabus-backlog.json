@@ -408,11 +408,11 @@
       "LEC-07"
     ],
     "output": "curriculum/02-labs/lab-07/",
-    "status": "review",
-    "verified": false,
+    "status": "done",
+    "verified": true,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-18 06:10] Maker lượt 1\n[2026-12-18 06:21] Maker lượt 1 xong, solution 39/39, starter fail 39/39, verify PASS\n[2026-12-18 06:37] Checker REVISE: thiếu test thứ tự phạt trước top-k/top-p\n[2026-12-18 06:55] Maker lượt 2 thêm test thứ tự, 40/40"
+    "notes": "[2026-12-18 06:10] Maker lượt 1\n[2026-12-18 06:21] Maker lượt 1 xong, solution 39/39, starter fail 39/39, verify PASS\n[2026-12-18 06:37] Checker REVISE: thiếu test thứ tự phạt trước top-k/top-p\n[2026-12-18 06:55] Maker lượt 2 thêm test thứ tự, 40/40\n[2026-12-18 07:18] Checker PASS"
   },
   {
     "id": "SLD-07",

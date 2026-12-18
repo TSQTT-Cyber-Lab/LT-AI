@@ -1,5 +1,61 @@
+# Phản biện LAB-07 — lần 2
+VERDICT: PASS
+Điểm: chính xác 5/5 · căn chỉnh 5/5 · sư phạm 4/5 · đánh giá 5/5 · hình thức 4/5
+
+Phạm vi đọc (không sửa sản phẩm): `diff -r /tmp/lab-07.bak curriculum/02-labs/lab-07` (README.md, starter/phan_b_generate.py, tests/test_lab07.py; các tệp khác không đổi); `solution/lab07.py`, `tests/conftest.py`, `tests/test_lab07.py` đầy đủ; mã `transformers` 5.27.1 đã cài (`generation/utils.py`, `generation/logits_process.py`, `generation/configuration_utils.py`); `curriculum/01-lectures/tuan-07.md` (dòng 28, 146, 163); lượt 1 và phản hồi tác giả bên dưới.
+
+## Kết quả chạy độc lập
+- `python -m pytest tests -q` (solution): **40 passed** (33 bắt buộc + 7 tuỳ chọn).
+- `LAB_TARGET=starter python -m pytest tests/test_lab07.py -q`: **33 failed**, cả 33 do `NotImplementedError: TODO ...` (đếm qua `--tb=line`); toàn bộ `tests/`: 40 failed. Starter vẫn 11 `raise NotImplementedError` cho 11 hàm.
+- Đếm test tĩnh `test_lab07.py`: 33 = 12 (nhiệm vụ 1) + 12 (nhiệm vụ 2) + 9 (nhiệm vụ 3); `test_optional_lab07.py`: 7.
+- `python scripts/verify.py LAB-07`: **PASS (0 lỗi, 1 cảnh báo)**; cảnh báo là 2 chỗ `[Cần bổ sung tài liệu…]` (N7, chỗ giảng viên điền). `.pytest_cache` do lần chạy này tạo trong thư mục lab đã xoá.
+
+## Kiểm blocking 1 (lượt 1) — đã xử lý đúng
+**Kỳ vọng của test mới tính lại bằng NumPy (khớp hết):** phạt 2,0 cho token 0 → logits `[1.5, 2.0, 1.5, 0.5, -1.0]`, softmax `[0.2440, 0.4023, 0.2440, 0.0898, 0.0200]`.
+- `top_k=1` → `[0, 1, 0, 0, 0]`.
+- `top_p=0.3`: sắp tăng dần (ổn định) thứ tự token 4, 3, 0, 2, 1, cộng dồn `0.0200 → 0.1098 → 0.3538 → 0.5977 → 1`, loại `<= 0,7` nên chỉ giữ token 1 → `[0, 1, 0, 0, 0]`.
+- `top_k=2`: ngưỡng là logit lớn thứ 2 = 1,5; token 0 và 2 cùng bằng ngưỡng nên giữ 3 token → `[0.2741, 0.4519, 0.2741, 0, 0]`. Lọc trước rồi phạt cho `[0.3775, 0.6225, 0, 0, 0]` (khớp chú thích test); với `top_k=1` hoặc `top_p=0.3` lọc trước rồi phạt cho one-hot ở token 0 (top-p trên phân phối gốc: `0.0108 → 0.0593 → 0.1912 → 0.4088 <= 0,7`, chỉ còn token 0).
+
+**Khớp transformers 5.27.1 đã cài:** `_get_logits_processor` thêm `RepetitionPenaltyLogitsProcessor` (utils.py dòng 1507) trước khối `if generation_config.do_sample:` (dòng 1632), trong đó lần lượt Temperature (1648) → TopH (nếu đặt) → Top-k (1653) → Top-p (1657). `TopKLogitsWarper.__call__` dùng `scores < torch.topk(scores, top_k)[0][..., -1, None]` (logits_process.py dòng 622) nên giữ token đồng hạng, đúng như trường hợp `top_k=2` giữ 3 token. `TopPLogitsWarper.__call__` sắp tăng dần, `cumulative_probs <= (1 - self.top_p)`, giữ `min_tokens_to_keep` phần tử cuối (dòng 557–563). Tên và chú thích test cũ `test_distribution_combines_penalty_and_temperature` nêu đúng rằng phạt và temperature giao hoán.
+
+**Đột biến tự viết trong `/tmp` (đã xoá), chạy `tests/test_lab07.py`:**
+| Đột biến | Kết quả |
+|---|---|
+| Phạt sau cả top-k và top-p | 32/33, trượt đúng `test_distribution_penalty_is_applied_before_top_k_and_top_p` |
+| Phạt sau top-k, trước top-p | 32/33, trượt cùng test trên |
+| Đảo top-p trước top-k | 32/33, trượt `test_distribution_top_p_is_computed_after_top_k_renormalisation` |
+| Top-k giữ đúng k token (bỏ đồng hạng) | 31/33, trượt `test_top_k_keeps_ties_at_threshold` và test thứ tự mới |
+
+## Kiểm các góp ý N1, N2, N4, N6
+- **N1 — đã sửa đúng.** 8 đột biến tự viết, mỗi bản trượt đúng 1 test: softmax không ném lỗi khi mọi phần tử `-inf`; `top_k_filter` nhận `k < 0`; `top_p_filter` bỏ qua `min_tokens_to_keep`; `top_p_filter` sửa tại chỗ mảng NumPy; ranh giới `< 1 - p` thay cho `<= 1 - p`; `generate_greedy` chỉ truyền `[ids[-1]]`; `generate_greedy` nhận prompt rỗng; `beam_search` nhận `num_steps=0`. Từng assert gộp thêm đều đúng: `[0, 0]` với p 0,5 cho cộng dồn đúng 0,5 = 1 − p nên giữ 1 token (phép tính chính xác trong số thực dấu phẩy động); `[10, 0, −5]` với p 0,01 và `min_tokens_to_keep=2` giữ `[True, True, False]`; ghi lại lời gọi `ghi_lai` cho 7 lần gọi bằng `[[1] + out[:i] for i in range(7)]`, dùng `list(ids)` nên không phụ thuộc kiểu (list/tuple/mảng) sinh viên truyền vào. Các assert mới đứng sau assert cũ trong cùng hàm, không che kết quả cũ.
+- **N2 — đã sửa đúng.** README Phần B bước 1 và chú thích bước B2 của `starter/phan_b_generate.py` khớp mã (`top_k=0` chỉ ở cấu hình Sampling) và khớp utils.py dòng 1632.
+- **N4 — đã sửa đúng** trong README mục 2 (Tuần 4 mục 3.1; Tuần 5 mục 3.3).
+- **N6 — đã sửa đúng:** câu về mô hình gợi ý chỉ còn [W54].
+
+## Số đếm và thang điểm
+33 test (12/12/9) khớp ở: docstring và 3 tiêu đề khối trong `tests/test_lab07.py`; README dòng 25 (bảng), 31, 39, 46 (tiêu đề nhiệm vụ), 87, 94, 116, 120, 124. Thang A `33/33 · 25–32 · 17–24 · 0–16` giữ đúng tỉ lệ 75% (24,75 → 25) và 50% (16,5 → 17) như lượt 1. Không còn chỗ nào ghi 32 hay 11 test.
+
+## Vấn đề bắt buộc sửa (blocking)
+Không có.
+
+## Góp ý nên sửa (non-blocking)
+N8. **[curriculum/01-lectures/tuan-07.md — ngoài phạm vi lab, cần hạng mục sửa LEC-07]** README nay đúng hơn bài giảng ở ba chỗ, nên hai tài liệu lệch nhau: dòng 28 vẫn ghi "xem Tuần 4 và Tuần 5, mục 3.2" (N4); dòng 163 vẫn ghi "mọi cấu hình dưới đây đều đặt tường minh `do_sample`, `top_k` và `repetition_penalty`" (N2) và trích [W54][W55] cho mô hình Qwen (N6). Nên mở một lượt sửa LEC-07 cùng lúc với N3 (mục 9).
+
+N9. **[tests/test_lab07.py `test_distribution_penalty_is_applied_before_top_k_and_top_p`]** Trường hợp `top_k=2` phụ thuộc quy ước giữ đồng hạng của `top_k_filter`, nên một lỗi đồng hạng bị trừ 2 test (xem bảng đột biến). Chấp nhận được vì đó là hành vi của Transformers và README nêu rõ; giảng viên có thể lưu ý khi chấm tiêu chí A.
+
+N10. **[README nhiệm vụ 1, `top_p_filter`]** Lời giải ném `ValueError` khi `min_tokens_to_keep < 1` nhưng README không nêu và không có test. Nên thêm nửa câu vào README hoặc bỏ yêu cầu khỏi docstring lời giải.
+
+N3, N5, N7 của lượt 1 vẫn chờ giảng viên quyết (lịch thực hành và LEC-07 mục 9; chạy thật Phần B và notebook dự phòng; hai placeholder). Không chặn PASS.
+
+## Câu hỏi cho giảng viên (cần con người quyết)
+1. Môi trường Phần B và việc chạy trước script, lưu notebook dự phòng (N5).
+2. Lịch 100 phút và cập nhật LEC-07 mục 9, kèm các chỗ ở N8 (N3).
+3. Cách nộp và hạn nộp (N7).
+
+---
+
 # Phản biện LAB-07 — lần 1
-VERDICT: REVISE
+Kết luận lượt 1: REVISE (dòng kết luận cũ đã bỏ để file chỉ còn một kết luận, ở lượt 2).
 Điểm: chính xác 5/5 · căn chỉnh 5/5 · sư phạm 4/5 · đánh giá 3/5 · hình thức 4/5
 
 Phạm vi đọc (không sửa sản phẩm): `curriculum/02-labs/lab-07/` (README, starter/lab07.py, starter/phan_b_generate.py, starter/bao-cao.md, solution/lab07.py, solution/dap-an-bao-cao.md, tests/conftest.py, tests/test_lab07.py, tests/test_optional_lab07.py, tests/toy_models.py); `curriculum/00-syllabus/clo.json` (CLO3, tuần 7); đề cương dòng 65 (tuần 7) và mục 7.3 (rubric lab); `curriculum/01-lectures/tuan-07.md`; `reviews/LAB-05.md`; `sources/registry.json` (S01, W17, W47, W54–W63); `sources/md/S01-giao-trinh-lap-trinh-ai.md`; mã `transformers` 5.27.1 đã cài (`generation/logits_process.py`, `generation/utils.py`).
