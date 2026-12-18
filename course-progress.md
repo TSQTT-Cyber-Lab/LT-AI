@@ -634,3 +634,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: không.
 - Vấn đề: góp ý N8 (tuan-07.md dòng 28, 163 còn lỗi N2/N4/N6), N9 (test thứ tự phụ thuộc quy ước đồng hạng), N10 (README chưa nêu ValueError khi min_tokens_to_keep < 1); N3, N5, N7 chờ giảng viên.
 - Gợi ý cho phiên sau: sửa LEC-07 trong FIN-01.
+
+## 2026-12-18 14:18 — LAB-11 → done
+- Đã làm: checker lượt 1 tái tạo đúng các số bài giảng tuần 11 và 12, kiểm API thư viện, VERDICT PASS (5/5/4/4/4). Solution 39/39, starter fail 35/35 bắt buộc.
+- Nguồn mới: không (W161, W162 đã thêm ở lượt maker).
+- Vấn đề: 8 góp ý, chính: 2 đột biến còn lọt (thứ tự nguồn trong tra_loi_rag, số trích dẫn hai chữ số); một test dựa vào NhungHashing của sinh viên; README cần nói ai viết cong-tac-phi.md, bao-mat.md (không in trong bài giảng); scikit-learn 1.10.0 cần Python ≥3.12, README ghi 3.11.
+- Gợi ý cho phiên sau: xử lý góp ý trong FIN-01.

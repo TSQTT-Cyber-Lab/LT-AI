@@ -613,11 +613,11 @@
       "LEC-11"
     ],
     "output": "curriculum/02-labs/lab-11/",
-    "status": "review",
-    "verified": false,
+    "status": "done",
+    "verified": true,
     "attempts": 0,
     "artifact_url": null,
-    "notes": "[2026-12-18 06:55] Maker lượt 1 xong"
+    "notes": "[2026-12-18 06:55] Maker lượt 1 xong\n[2026-12-18 07:18] Checker PASS"
   },
   {
     "id": "SLD-11",
