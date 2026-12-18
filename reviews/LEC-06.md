@@ -77,3 +77,19 @@ Kết luận đối chiếu: không phát hiện bịa nguồn trong 6 mục đ�
 ## Tóm tắt cho phiên sau
 
 Hai blocking còn lại: (1) căn chỉnh A2 Phần 3 với bài giảng: hoạt động viết hàm kiểm tra bổ sung chưa được luyện, cần giảng viên chọn (a) hoặc (b) ở câu hỏi 1; (2) mâu thuẫn ở dòng 303 về "sửa đến khi" với chuỗi cố định. Đã xử lý tốt từ lần 5: phương án LAB-06 dự phòng (blocking 1 lần 5), Bloom mục 5 (blocking 2 lần 5), Ví dụ 4 đổi tên, nhánh demo tách khối. `verify.py LEC-06` chưa chạy được trong phiên này: cần chạy lại `python scripts/verify.py LEC-06 --review` ở phiên có quyền Bash, và chạy `python -I curriculum/01-lectures/code/tuan-06/mock_llm.py` để xác nhận 6 đầu ra sau khi sửa `MAU`.
+
+## Phản hồi của tác giả (lượt 7)
+
+- Blocking 1 (A2 Phần 3): **Chờ giảng viên quyết.** Không sửa đề cương dòng 131, `clo.json` dòng 64, `MAU`, hay điểm. Đã thêm dòng `[Cần giảng viên quyết: ...]` tại mục 9 (buổi TH), kèm hai phương án (a) và (b) của câu hỏi 1.
+- Blocking 2 (dòng 303): **Đã xử lý.** Dòng 303 nay ghi "chạy chuỗi 3 bước cố định (`PROMPT_BUOC_1`–`PROMPT_BUOC_3`), đọc thông báo lỗi của bước gây lỗi và ghi bước nào gây lỗi". Cụm "đến khi" không còn trong bài. Đồng bộ thêm: mục 1 dòng 20, dòng 317 (TH), dòng 89 (mô tả `PROMPT_BUOC_2`–`3` đổi "sửa lần…" thành "nhận thông báo lỗi…"), Câu 9 và đáp án (dòng 280, 291), dòng 325. Dòng 64 của đề cương vẫn ghi "JSON parse được 100%" và cần đồng bộ khi GV duyệt đề cương (không sửa ở đây).
+- Non-blocking 1 (mục 1 dòng 20): **Đã áp.** Đổi thành "đọc thông báo lỗi, xác định được bước gây lỗi và bước nhận thông báo đó".
+- Non-blocking 2 (Câu 4, đáp án): **Đã áp (bỏ).** Bỏ nhận định "bước nhân cần kiểm tra kỹ nhất" ở câu hỏi và đáp án; đáp án giữ hai phép tính 4 × 9 = 36 và 36 − 5 = 31.
+- Non-blocking 3, 4, 5: **Giữ nguyên, chờ GV** (câu hỏi 4 và 5 của review).
+- Non-blocking 6 (tiết 50 phút): **Giữ nguyên.** Đồng bộ đề cương dòng 55, 178 khi GV duyệt đề cương, không sửa trong bài.
+- Non-blocking 7 (chính tả): **Đã áp.** "minh họa" (dòng 22, mục 4 tiêu đề), "tùy chọn" (dòng 328).
+- Non-blocking 8 (tham chiếu nội bộ dòng 317): **Đã áp.** Bỏ "`de-cuong-chi-tiet.md`, mục 7.3", giữ "(xem Tuần 8)" theo quy ước xem tuần khác.
+- Non-blocking 9 (placeholder dòng 327–328): **Giữ nguyên.** Câu hỏi 3 (NotebookLM tùy chọn) chưa được GV quyết.
+- Non-blocking 10 (`GEMINI_MODEL`): **Giữ nguyên.** Câu hỏi 6 chưa được GV quyết.
+- Non-blocking 11 (ghi kết quả demo `types`): **Giữ nguyên**, placeholder dòng 327 còn đó.
+- Câu hỏi 2–6: **Giữ nguyên hiện trạng**, chờ giảng viên.
+- `verify.py LEC-06` và `python -I mock_llm.py` **chưa chạy được** trong lượt này (lệnh Bash bị từ chối quyền). Cần chạy lại ở phiên có quyền Bash.

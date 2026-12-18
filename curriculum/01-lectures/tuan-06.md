@@ -17,9 +17,9 @@ Quy ước trích dẫn: `[S01, Chương 2, Module 2.3]` trỏ tới giáo trìn
 Sau buổi học, sinh viên có thể:
 - Viết một prompt đủ 4 thành phần Goal, Context/Role, Input, Output format cho một tác vụ cho trước, và giải thích vai trò từng thành phần [S01, Chương 2, Module 2.3] — *CLO3, Bloom 3*
 - Giải thích khác biệt giữa few-shot và zero-shot, rồi áp dụng Chain-of-Thought (CoT) để yêu cầu mô hình trình bày các bước suy luận trung gian [S01, Chương 2, Module 2.3] — *CLO3, Bloom 3*
-- Chạy chuỗi prompt cố định gồm ba bước (prompt chaining), trong đó đầu ra bước trước là đầu vào bước sau; đọc thông báo lỗi và sửa theo đúng thông báo, xác định được bước gây lỗi và nêu điểm đặt vòng phản hồi (feedback loop) kiểm tra chất lượng [S01, Chương 2, Module 2.3] — *CLO3, Bloom 2*
+- Chạy chuỗi prompt cố định gồm ba bước (prompt chaining), trong đó đầu ra bước trước là đầu vào bước sau; đọc thông báo lỗi, xác định được bước gây lỗi và bước nhận thông báo đó, và nêu điểm đặt vòng phản hồi (feedback loop) kiểm tra chất lượng [S01, Chương 2, Module 2.3] — *CLO3, Bloom 2*
 - Sử dụng và giải thích hàm Python kiểm tra một chuỗi đầu ra có phải JSON hợp lệ và đúng kiểu dữ liệu hay không; dự đoán được lỗi xảy ra ở đâu với đầu vào mới [S01, Chương 2, Bài thực hành] — *CLO3, Bloom 3*
-- Gọi hàm `mock_llm(prompt)` với một prompt đã khai báo trong `MAU`, kiểm tra đầu ra bằng hàm kiểm tra JSON ở trên; nêu (không bắt buộc chạy) cách SDK `google-genai` gọi mô hình thật ở mức minh hoạ của giảng viên [W43] — *CLO3, Bloom 2*
+- Gọi hàm `mock_llm(prompt)` với một prompt đã khai báo trong `MAU`, kiểm tra đầu ra bằng hàm kiểm tra JSON ở trên; nêu (không bắt buộc chạy) cách SDK `google-genai` gọi mô hình thật ở mức minh họa của giảng viên [W43] — *CLO3, Bloom 2*
 - Nhận diện ToT và ReAct ở mức khái niệm, nêu được mỗi kỹ thuật khác CoT ở đâu [S01, Chương 2, Module 2.3] — *CLO3, Bloom 2*
 
 ## 2. Kiến thức tiên quyết
@@ -86,14 +86,14 @@ Chưa kiểm chứng đầy đủ:
 - Các mẫu được hỗ trợ (khai báo trong `MAU`, mô tả chi tiết trong docstring của tệp):
   - `PROMPT_GIAO_DICH`: JSON đúng, dùng cho Ví dụ 5 và thử đầu vào đúng.
   - `PROMPT_GIAO_DICH_SAI` (số tiền là chuỗi, lỗi kiểu) và `PROMPT_GIAO_DICH_THIEU_KHOA` (thiếu khóa `noi_dung`, lỗi cấu trúc): dùng để thử hàm kiểm tra.
-  - Chuỗi 3 bước cố định, mỗi bước có một lỗi có chủ đích: `PROMPT_BUOC_1` (trích xuất; JSON bọc khối markdown, lỗi cú pháp), `PROMPT_BUOC_2` (sửa lần 1 theo thông báo lỗi của bước 1; `so_tien_vnd` là chuỗi, lỗi kiểu), `PROMPT_BUOC_3` (sửa lần 2 theo thông báo lỗi của bước 2; JSON đúng).
+  - Chuỗi 3 bước cố định, mỗi bước có một lỗi có chủ đích: `PROMPT_BUOC_1` (trích xuất; JSON bọc khối markdown, lỗi cú pháp), `PROMPT_BUOC_2` (nhận thông báo lỗi của bước 1; `so_tien_vnd` là chuỗi, lỗi kiểu), `PROMPT_BUOC_3` (nhận thông báo lỗi của bước 2; JSON đúng).
 - Sinh viên dùng đúng các chuỗi này, không sửa nội dung prompt. Muốn thêm mẫu, giảng viên sửa `MAU` trong tệp.
 
 **Giới hạn của `mock_llm`:** tệp chỉ phục vụ các chuỗi khai báo trong `MAU`. Tệp không nhận prompt tự viết: mọi prompt không khớp từng ký tự với một khóa trong `MAU` đều trả chuỗi `[mock_llm]`. Vì vậy tuần này sinh viên không thiết kế prompt mới để chạy với `mock_llm`; prompt tự viết chỉ viết trên giấy (Câu 3, Câu 5 mục 7). Tệp `mock_llm` của đề thi A2 (tuần 8) là tệp riêng, không phải tệp này.
 
 Khóa API không đưa vào mã nguồn hay kho công khai [Đề cương học phần, mục 9]. Ví dụ 5 gọi `mock_llm` trực tiếp. Nhánh gọi Gemini trong Ví dụ 5 là demo của giảng viên, không phải bài tập của sinh viên.
 
-## 4. Ví dụ minh hoạ
+## 4. Ví dụ minh họa
 
 ### Ví dụ 1 — Biến một prompt mơ hồ thành prompt 4 thành phần (CLO3 · Bloom 3)
 **Đề:** Một nhân viên muốn tóm tắt báo cáo doanh thu quý để trình ban giám đốc. Prompt ban đầu là: "Tóm tắt báo cáo này."
@@ -272,23 +272,23 @@ def goi_gemini_demo(prompt: str) -> str:
 1. Nêu 4 thành phần của một prompt chuẩn và vai trò của từng thành phần. *(CLO3 · Bloom 2)* [S01, Chương 2, Module 2.3]
 2. Phân biệt zero-shot và few-shot prompting. Nêu một tình huống mà few-shot hữu ích hơn. *(CLO3 · Bloom 2)* [S01, Chương 2, Module 2.3]
 3. Viết lại prompt "Phân loại các phản hồi khách hàng này" thành prompt đủ 4 thành phần, với đầu ra là JSON có khóa `nhan` (tích cực, tiêu cực hoặc trung lập). Nêu ràng buộc khẳng định bạn đã dùng. *(CLO3 · Bloom 3)* [S01, Chương 2, Module 2.3]
-4. Với bài toán "Một lớp có 4 tổ, mỗi tổ 9 học sinh, 5 học sinh nghỉ. Còn bao nhiêu học sinh?", viết prompt dùng CoT. Đáp số là bao nhiêu và bước nào cần kiểm tra kỹ nhất? *(CLO3 · Bloom 3)* [S01, Chương 2, Module 2.3]
+4. Với bài toán "Một lớp có 4 tổ, mỗi tổ 9 học sinh, 5 học sinh nghỉ. Còn bao nhiêu học sinh?", viết prompt dùng CoT. Đáp số là bao nhiêu, và mỗi bước tính là phép tính nào? *(CLO3 · Bloom 3)* [S01, Chương 2, Module 2.3]
 5. Trên giấy, viết prompt bước 1 đủ 4 thành phần (Goal, Context/Role, Input, Output format là JSON với ba khóa `so_tien_vnd` (số nguyên), `thoi_gian`, `noi_dung`) để trích xuất thông báo sau: "Quý khách nhận được 500.000 VND lúc 14:05, nội dung: trả tiền điện." Sau đó nêu: nếu đầu ra là JSON bọc trong khối markdown, `json.loads` báo thông báo lỗi nào; thông báo đó đi vào prompt bước 2 ở đâu; và điểm đặt vòng phản hồi nằm ở bước nào. *(CLO3 · Bloom 3)* [S01, Chương 2, Module 2.3]
 6. Dự đoán kết quả của hàm `kiem_tra_json` (Ví dụ 3) khi gọi với `SCHEMA_SAN_PHAM` và đầu vào `{"ten_san_pham": "Sổ", "gia_vnd": 12000}` (thiếu khóa `con_hang`). Viết thông báo lỗi và giải thích vì sao lỗi này thuộc loại cấu trúc chứ không phải cú pháp. *(CLO3 · Bloom 3)* [S01, Chương 2, Bài thực hành]
 7. Hai nhóm sinh viên cùng thiết kế prompt trích xuất JSON. Nhóm A có kiểm tra bằng code và nhóm B chỉ đọc bằng mắt. Phân tích ba rủi ro của nhóm B khi đưa hệ thống vào thực tế và đề xuất cách giảm từng rủi ro. *(CLO3 · Bloom 4)* [S01, Chương 2, Module 2.3]
 8. Vì sao khóa API không được ghi trực tiếp trong mã nguồn khi nộp bài? Nêu cách Ví dụ 5 xử lý vấn đề này. *(CLO3 · Bloom 2)* [W43] (Đề cương học phần, mục 9)
-9. Đọc hằng số `PROMPT_BUOC_1` trong `mock_llm.py` (không chạy mã). Dự đoán: đầu ra của `mock_llm(PROMPT_BUOC_1)` có dạng gì; khi đưa đầu ra đó vào `kiem_tra_json`, thông báo lỗi nào xuất hiện; và bước nào của chuỗi cần sửa trước? *(CLO3 · Bloom 2)* [S01, Chương 2, Bài thực hành, tiêu chí 3]
+9. Đọc hằng số `PROMPT_BUOC_1` trong `mock_llm.py` (không chạy mã). Dự đoán: đầu ra của `mock_llm(PROMPT_BUOC_1)` có dạng gì; khi đưa đầu ra đó vào `kiem_tra_json`, thông báo lỗi nào xuất hiện; và bước nào của chuỗi gây lỗi đầu tiên? *(CLO3 · Bloom 2)* [S01, Chương 2, Bài thực hành, tiêu chí 3]
 
 **Đáp án gợi ý (dành cho giảng viên):**
 - Câu 1: Goal là mục tiêu cần đạt; Context/Role là vai trò và bối cảnh cho mô hình; Input là dữ liệu đầu vào; Output format là định dạng đầu ra (JSON, Markdown hoặc bảng) để code kiểm tra được.
 - Câu 2: Zero-shot không kèm ví dụ mẫu; few-shot kèm một vài cặp đầu vào – đầu ra. Few-shot hữu ích khi định dạng khó mô tả bằng lời, ví dụ nhãn phân loại theo quy ước riêng của doanh nghiệp.
 - Câu 3: Mẫu đạt yêu cầu: Goal "phân loại cảm xúc từng phản hồi"; Context "bạn là nhân viên chăm sóc khách hàng"; Input "[PHẢN HỒI]"; Output JSON `{"nhan": ...}`. Ràng buộc khẳng định: "Chỉ chọn một trong ba nhãn: tích cực, tiêu cực, trung lập."
-- Câu 4: tổng 4 × 9 = 36; còn lại 36 − 5 = 31. Bước cần kiểm tra kỹ nhất là bước nhân, vì đây là bước dễ bỏ qua khi chỉ ghi đáp số.
+- Câu 4: tổng 4 × 9 = 36; còn lại 36 − 5 = 31. Hai bước tính: 4 × 9 = 36 (tổng số học sinh), rồi 36 − 5 = 31 (số học sinh còn lại).
 - Câu 5: Mẫu đạt yêu cầu: Goal "trích xuất giao dịch để đưa vào kế toán"; Context "bạn là trợ lý kế toán, chỉ dùng thông tin trong thông báo"; Input "[THÔNG BÁO]"; Output "JSON với khóa so_tien_vnd (số nguyên), thoi_gian, noi_dung; không bọc khối markdown". Nếu JSON bọc markdown, `json.loads` báo `Expecting value: line 1 column 1 (char 0)` vì dấu backtick đứng đầu chuỗi. Thông báo này (qua `kiem_tra_json`) đi vào prompt bước 2 như phần thông báo lỗi; điểm đặt vòng phản hồi nằm giữa kiểm tra bằng code và prompt bước 2. Bước gây lỗi là bước 1.
 - Câu 6: Kết quả: `ValueError: Thiếu khóa: con_hang`. Lỗi là cấu trúc vì JSON vẫn đúng cú pháp nhưng thiếu khóa bắt buộc.
 - Câu 7: Rủi ro gồm đầu ra sai kiểu gây lỗi hệ thống, dữ liệu không đúng nguồn không bị phát hiện, và không có vòng sửa lỗi. Biện pháp: kiểm tra bằng code, đối chiếu nguồn, và feedback loop.
 - Câu 8: Khóa API là thông tin bảo mật; nếu nằm trong mã nộp sẽ lộ khi chia sẻ bài. Bài tập không cần khóa (Ví dụ 5 gọi `mock_llm`); nhánh Gemini chỉ là demo của giảng viên, đọc khóa từ biến môi trường `GEMINI_API_KEY`.
-- Câu 9: `PROMPT_BUOC_1` khớp mẫu nên `mock_llm` trả `JSON_BOC_MARKDOWN`, tức JSON bọc trong khối ```json ... ```. `kiem_tra_json` báo `ValueError: Không phải JSON hợp lệ: Expecting value: line 1 column 1 (char 0)`, vì ký tự backtick đứng đầu chuỗi. Bước 1 là bước gây lỗi, cần sửa trước; thông báo lỗi này đi vào prompt bước 2 (`PROMPT_BUOC_2`).
+- Câu 9: `PROMPT_BUOC_1` khớp mẫu nên `mock_llm` trả `JSON_BOC_MARKDOWN`, tức JSON bọc trong khối ```json ... ```. `kiem_tra_json` báo `ValueError: Không phải JSON hợp lệ: Expecting value: line 1 column 1 (char 0)`, vì ký tự backtick đứng đầu chuỗi. Bước 1 là bước gây lỗi đầu tiên; thông báo lỗi này đi vào prompt bước 2 (`PROMPT_BUOC_2`).
 
 ## 8. Tài liệu tham khảo
 - [S01] Giáo trình "Làm chủ AI từ cơ bản đến nâng cao", Chương 2, Module 2.3 (Prompt Engineering); Chương 1, Module 1.2; Chương 2, Bài thực hành và tiêu chí chấm điểm.
@@ -300,7 +300,7 @@ def goi_gemini_demo(prompt: str) -> str:
 
 ## 9. Kế hoạch lên lớp
 
-Chuẩn bị của sinh viên (đề cương tuần 6): chạy chuỗi 3 bước cố định, đọc thông báo lỗi của từng bước và ghi bước nào gây lỗi (bài tập về nhà cho buổi thực hành) [Đề cương học phần, mục 5]. Tuần 6 không có lớp học đảo ngược; đề cương chỉ áp dụng lớp đảo ngược cho tuần 4–5 (CLO1) [Đề cương học phần, mục 6]. Đọc Module 2.3 của S01 là gợi ý tự học, không tính vào kế hoạch lên lớp.
+Chuẩn bị của sinh viên (đề cương tuần 6): chạy chuỗi 3 bước cố định (`PROMPT_BUOC_1`–`PROMPT_BUOC_3`), đọc thông báo lỗi của bước gây lỗi và ghi bước nào gây lỗi (bài tập về nhà cho buổi thực hành) [Đề cương học phần, mục 5]. Tuần 6 không có lớp học đảo ngược; đề cương chỉ áp dụng lớp đảo ngược cho tuần 4–5 (CLO1) [Đề cương học phần, mục 6]. Đọc Module 2.3 của S01 là gợi ý tự học, không tính vào kế hoạch lên lớp.
 
 **Buổi lý thuyết (100 phút).** Dạy mục 3.1–3.4 và Ví dụ 1–4. Mục 3.5 và Ví dụ 5 được giới thiệu cuối buổi và thực hiện ở buổi thực hành. Mục 3.3 (ToT, ReAct) chỉ nêu khái niệm. Giảng viên đã cân nhắc và giữ thời lượng này (quyết định ngày 2026-12-17): Ví dụ 3 (dự đoán ba kết quả) chỉ có 20 phút cùng prompt chaining, nên sinh viên dự đoán trước khi chạy.
 
@@ -314,7 +314,7 @@ Chuẩn bị của sinh viên (đề cương tuần 6): chạy chuỗi 3 bước
 | 78–90 | Ví dụ 4 (bối cảnh ngân hàng giả lập) thảo luận 5 phút; nhóm 2 phút: lớp kiểm tra nào bắt lỗi nào | Thảo luận nhóm 2 phút; nêu một lỗi mà code bắt được và prompt không ngăn được | CLO3 |
 | 90–100 | Tóm tắt mục 6; giới thiệu mục 3.5 và Ví dụ 5 (thực hiện ở buổi TH); giao tệp `mock_llm.py`, bài thực hành, và câu hỏi 3, 5, 6, 9 làm trước buổi TH | Ghi câu hỏi cần hỏi khi làm thực hành | CLO3 |
 
-**Buổi thực hành (100 phút).** Theo đề cương, sinh viên làm theo cặp. Sinh viên chạy chuỗi 3 bước cố định của `mock_llm` (`PROMPT_BUOC_1` đến `PROMPT_BUOC_3`), kiểm tra từng đầu ra bằng hàm kiểm tra JSON (Ví dụ 3, Ví dụ 5), đọc thông báo lỗi rồi sửa theo đúng thông báo bằng prompt của bước kế tiếp (đã kèm thông báo lỗi), sau đó thử đầu vào đúng và sai (`PROMPT_GIAO_DICH`, `PROMPT_GIAO_DICH_SAI`, `PROMPT_GIAO_DICH_THIEU_KHOA`). Không cần khóa API. Đây là hoạt động chạy, phân tích và sửa lỗi theo thông báo, không phải thiết kế prompt mới: `mock_llm` chỉ trả lời các prompt khai báo trong `MAU`. Mỗi bước của chuỗi có một lỗi có chủ đích: bước 1 bọc JSON trong markdown (lỗi cú pháp), bước 2 có số tiền dạng chuỗi (lỗi kiểu), bước 3 đúng. Sinh viên quan sát vòng phản hồi qua đầu ra từng bước: thông báo lỗi của bước trước đi vào prompt của bước sau. LAB-06 không phải điều kiện học trước (quyết định giảng viên, 2026-12-18): buổi này chỉ dùng các hằng số đã khai báo trong `MAU` và đề bài nằm trong mục này, không cần đề bài của LAB-06. Tuần này không yêu cầu sinh viên gọi LLM thật và không cần khóa API; nhánh Gemini chỉ là demo của giảng viên. Thao tác thực hành (chạy chuỗi, đọc thông báo lỗi, xác định bước gây lỗi) đo CLO3 ở Bloom 2 và được Câu 9 đo ở dạng dự đoán trên giấy. Bloom 3 của CLO3 tuần này được đo bằng Câu 3, Câu 5 (viết prompt trên giấy) và Câu 6 (dự đoán kết quả kiểm tra), không bằng thao tác chạy chuỗi. A2 Phần 3 (tuần 8, Bloom 3) có một hoạt động bổ sung là viết thêm hàm kiểm tra cho đầu ra lỗi của đề; hoạt động này thuộc đề thi và không được luyện trong buổi tuần 6 (xem Tuần 8; `de-cuong-chi-tiet.md`, mục 7.3).
+**Buổi thực hành (100 phút).** Theo đề cương, sinh viên làm theo cặp. Sinh viên chạy chuỗi 3 bước cố định của `mock_llm` (`PROMPT_BUOC_1` đến `PROMPT_BUOC_3`), kiểm tra từng đầu ra bằng hàm kiểm tra JSON (Ví dụ 3, Ví dụ 5), đọc thông báo lỗi rồi đọc thông báo lỗi và xác định bước gây lỗi; prompt của bước kế tiếp đã viết sẵn và đã kèm thông báo lỗi của bước trước, sau đó thử đầu vào đúng và sai (`PROMPT_GIAO_DICH`, `PROMPT_GIAO_DICH_SAI`, `PROMPT_GIAO_DICH_THIEU_KHOA`). Không cần khóa API. Đây là hoạt động chạy, phân tích và xác định bước gây lỗi theo thông báo, không phải thiết kế prompt mới: `mock_llm` chỉ trả lời các prompt khai báo trong `MAU`. Mỗi bước của chuỗi có một lỗi có chủ đích: bước 1 bọc JSON trong markdown (lỗi cú pháp), bước 2 có số tiền dạng chuỗi (lỗi kiểu), bước 3 đúng. Sinh viên quan sát vòng phản hồi qua đầu ra từng bước: thông báo lỗi của bước trước đi vào prompt của bước sau. LAB-06 không phải điều kiện học trước (quyết định giảng viên, 2026-12-18): buổi này chỉ dùng các hằng số đã khai báo trong `MAU` và đề bài nằm trong mục này, không cần đề bài của LAB-06. Tuần này không yêu cầu sinh viên gọi LLM thật và không cần khóa API; nhánh Gemini chỉ là demo của giảng viên. Thao tác thực hành (chạy chuỗi, đọc thông báo lỗi, xác định bước gây lỗi) đo CLO3 ở Bloom 2 và được Câu 9 đo ở dạng dự đoán trên giấy. Bloom 3 của CLO3 tuần này được đo bằng Câu 3, Câu 5 (viết prompt trên giấy) và Câu 6 (dự đoán kết quả kiểm tra), không bằng thao tác chạy chuỗi. A2 Phần 3 (tuần 8, Bloom 3) có một hoạt động bổ sung là viết thêm hàm kiểm tra cho đầu ra lỗi của đề; hoạt động này thuộc đề thi và không được luyện trong buổi tuần 6 (xem Tuần 8). [Cần giảng viên quyết: A2 Phần 3 (viết hàm kiểm tra bổ sung, Bloom 3) được luyện trong buổi TH tuần 6 (phải thêm mẫu lỗi vào `MAU`) hay bỏ khỏi A2 (đề cương dòng 131, `clo.json` dòng 64)?]
 
 | Thời gian (phút) | Hoạt động giảng viên | Hoạt động sinh viên | CLO |
 |---|---|---|---|
@@ -322,7 +322,7 @@ Chuẩn bị của sinh viên (đề cương tuần 6): chạy chuỗi 3 bước
 | 10–40 | Hướng dẫn chạy chuỗi 3 bước cố định (`PROMPT_BUOC_1`–`3`): đầu vào, đầu ra từng bước, điểm kiểm tra | Chạy bước 1 theo cặp; kiểm tra đầu ra bằng hàm kiểm tra JSON và ghi lỗi (bọc markdown) | CLO3 |
 | 40–70 | Hướng dẫn vòng phản hồi: chuyển sang `PROMPT_BUOC_2` (đã kèm thông báo lỗi của bước 1) và `PROMPT_BUOC_3` (đã kèm thông báo lỗi của bước 2); hướng dẫn thử đầu vào đúng và sai | Chạy bước 2 và 3, kiểm tra JSON bằng hàm kiểm tra (không có vòng lặp sửa); thử `PROMPT_GIAO_DICH`, `PROMPT_GIAO_DICH_SAI`, `PROMPT_GIAO_DICH_THIEU_KHOA` và ghi loại lỗi báo về | CLO3 |
 | 70–90 | Hỗ trợ gỡ lỗi; nhắc ghi kết quả từng bước vào notebook | Hoàn tất chuỗi 3 bước và ghi kết quả từng bước | CLO3 |
-| 90–100 | Nhận xét lỗi thường gặp; nhắc nộp notebook | Viết 5–8 dòng: vì sao bước 3 cho JSON đúng, và thông báo lỗi nào ở bước 2 dẫn đến chỗ sửa đó | CLO3 |
+| 90–100 | Nhận xét lỗi thường gặp; nhắc nộp notebook | Viết 5–8 dòng: vì sao bước 3 cho JSON đúng, và thông báo lỗi nào ở bước 2 đã đi vào prompt bước 3 | CLO3 |
 
 Ghi chú: 100 phút lý thuyết + 100 phút thực hành = 2 tiết + 2 tiết, khớp đề cương tuần 6 (2 LT + 2 TH) [Đề cương học phần, mục 5]. Quyết định giảng viên (2026-12-18): giữ chuỗi 3 bước cố định của `mock_llm` (khai báo sẵn trong `MAU`, có đầu ra lỗi có chủ đích); hoạt động thực hành là chạy, phân tích và sửa lỗi theo thông báo, không phải thiết kế prompt mới; nhánh gọi API là demo của giảng viên, không phải bài tập. Khóa API cho lớp chưa có tài liệu xác nhận [Đề cương học phần, mục 10, điểm 4]. Môi trường đã kiểm tra nhánh API: [Cần bổ sung: ghi máy và phiên bản SDK khi giảng viên chạy demo].
-Hoạt động "nghiên cứu có căn cứ (NotebookLM)" ghi tuỳ chọn ở đề cương tuần 6 chưa được đưa vào buổi học này: [Cần giảng viên quyết: tổ chức hoạt động này hoặc bỏ khỏi đề cương].
+Hoạt động "nghiên cứu có căn cứ (NotebookLM)" ghi tùy chọn ở đề cương tuần 6 chưa được đưa vào buổi học này: [Cần giảng viên quyết: tổ chức hoạt động này hoặc bỏ khỏi đề cương].

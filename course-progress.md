@@ -796,3 +796,17 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
   4. Lưu ý: checker không chạy được verify/mock trong phiên của họ (bị từ chối quyền Bash); phiên điều phối đã chạy verify.py LEC-06 → PASS. Chưa chạy verify.py --review (chỉ cần khi chuyển done).
 - Gợi ý cho phiên sau: GV trả lời 1 (và chọn nơi xử lý), sau đó cấp lượt mới (set needs_revision, attempts hiện 3 nên cần GV cho thêm lượt) rồi /course-next LEC-06. Maker cần sửa dòng 303 ngay.
 - Lưu ý git: commit gồm sản phẩm LEC-06, reviews/LEC-06.md, clo.json, de-cuong-chi-tiet.md, syllabus-backlog.json và course-progress.md.
+
+## 2026-12-18 — LEC-06 → needs_revision (/course-next LEC-06, lượt maker 8, chưa gọi checker)
+- Đã làm: maker lượt 8 sửa blocking 2 (mục 9 dòng 303: bỏ "sửa đến khi JSON parse được 100%", thay bằng đọc thông báo lỗi bước gây lỗi) và non-blocking 1, 2, 7, 8 của VERDICT lần 6. Đặt placeholder "[Cần giảng viên quyết]" tại mục 9 cho blocking 1. verify.py LEC-06: PASS (0 lỗi, 1 cảnh báo: 5 placeholder [Cần bổ sung]).
+- Chưa gọi checker: blocking 1 (A2 Phần 3) chưa có quyết định giảng viên. Ghi chú 09:33 "Tự quyết" đã được coi là chưa được GV phê duyệt; đề cương dòng 131, clo.json dòng 64 và MAU không bị sửa. Gọi checker lúc này sẽ REVISE lại và tiêu hao lượt thử cuối.
+- Nguồn mới: không.
+- Vấn đề / việc cần giảng viên quyết:
+  1. (Blocking) A2 Phần 3 (0,75 điểm, Bloom 3, viết hàm kiểm tra bổ sung + thông báo phản hồi): (a) thêm mẫu lỗi vào MAU để luyện trong TH tuần 6, hoặc (b) bỏ khỏi A2 và sửa đề cương dòng 131, clo.json dòng 64, tiêu chí điểm.
+  2. CLO3 không gọi LLM thật tuần này: chấp nhận, hay cần buổi có khóa API lớp?
+  3. Hoạt động NotebookLM tùy chọn (đề cương dòng 64): tổ chức hay bỏ?
+  4. W43, W44 đưa vào mục 8.3 của đề cương.
+  5. Trích "(Đề cương học phần, mục X)": đăng ký nguồn nội bộ hay thay bằng mã.
+  6. GEMINI_MODEL và ngày xác nhận.
+- Gợi ý cho phiên sau: GV trả lời câu 1 (và chọn cách đồng bộ đề cương dòng 64 "JSON parse được 100%"); sau đó cấp lượt thử nếu cần (attempts hiện 2 — còn 1 lượt) rồi chạy /course-next LEC-06 để gọi checker.
+- Lưu ý git: commit gồm curriculum/01-lectures/tuan-06.md, reviews/LEC-06.md, syllabus-backlog.json, course-progress.md.
