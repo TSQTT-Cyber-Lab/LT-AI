@@ -738,3 +738,15 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Vấn đề / việc cần giảng viên quyết: (1) API và tên model; (2) cập nhật đề cương mục 8.3 để thêm W43, W44; (3) ai viết mock_llm, có cho sinh viên dùng không, có cố định đặc tả trước LAB-06 không; (4) lớp có GEMINI_API_KEY cho Ví dụ 5 không hay chỉ mock_llm; (5) chấp nhận placeholder ToT (mục 3.3) và lỗi JSON bọc markdown (mục 5) không; (6) tiết 50 hay 60 phút (buổi 100 phút đang quá tải theo reviewer); (7) cố định đặc tả mock_llm trước LAB-06.
 - Gợi ý cho phiên sau: GV trả lời (1)–(4) và (7) bằng văn bản vào reviews/LEC-06.md hoặc khối nhật ký này. Sau đó đặt LEC-06 về needs_revision (lượt thử mới, attempts hiện là 1), rồi /course-next LEC-06: maker sửa blocking 1–2 theo reviews/LEC-06.md, verify, checker lần 3. Nếu vẫn REVISE thì chuyển blocked.
 - Lưu ý git: chỉ add course-progress.md; không có thay đổi sản phẩm.
+
+## 2026-12-18 — LEC-06 → blocked (/course-next LEC-06, lượt maker 4 + checker lần 3)
+- Đã làm: áp quyết định GV (reviews/LEC-06.md, mục "Quyết định của giảng viên"): dạy generate_content (W43), viết bản cài đặt mock_llm (curriculum/01-lectures/code/tuan-06/mock_llm.py), đưa kiem_tra_json vào Ví dụ 5, ghi nhánh API là demo GV, giữ bảng thời gian mục 9. verify.py LEC-06: PASS (0 lỗi, 1 cảnh báo: 5 placeholder). Checker lần 3: VERDICT REVISE, 1 blocking.
+- Nguồn mới: không (sources.py không chạy được trong phiên này).
+- Chưa xác minh: chưa chạy mock_llm.py và Ví dụ 5 bằng Python; checker cũng chưa chạy được verify.py.
+- Vấn đề / việc cần giảng viên quyết:
+  1. (Blocking) Buổi thực hành (mục 9) yêu cầu sinh viên thiết kế chuỗi 3 prompt và thử đầu vào đúng/sai bằng mock_llm; mock_llm chỉ có một mẫu nên mọi prompt khác ném ValueError và không luyện được vòng phản hồi. Chọn: mở rộng MAU (chuỗi 3 bước và đầu ra lỗi có chủ đích) hay đổi hoạt động thành kiểm tra kiem_tra_json trên chuỗi mẫu GV cung cấp. Cần đồng bộ với A2 trong clo.json.
+  2. Đề cương mục 8.3 và mục 10 chưa cập nhật (W43, W44 chưa được liệt kê); GV duyệt sau.
+  3. Tên mô hình GEMINI_MODEL khuyến nghị và ngày xác nhận còn [Cần bổ sung].
+  4. Trích zero-shot (mục 3.2) và trích W09/W43 cho khuyến nghị google-genai (checker: nên ghi [W09; W43]).
+- Gợi ý cho phiên sau: GV chọn phương án cho blocking 1. LEC-06 đã hết 3 lần thử; muốn làm tiếp cần GV cho phép thêm lượt.
+- Lưu ý git: commit gồm sản phẩm LEC-06, reviews/LEC-06.md, syllabus-backlog.json và course-progress.md.

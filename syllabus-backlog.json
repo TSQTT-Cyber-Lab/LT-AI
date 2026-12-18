@@ -336,11 +336,11 @@
       "SYL-01"
     ],
     "output": "curriculum/01-lectures/tuan-06.md",
-    "status": "needs_revision",
+    "status": "blocked",
     "verified": false,
-    "attempts": 1,
+    "attempts": 3,
     "artifact_url": null,
-    "notes": "[2026-12-17 10:18] Bắt đầu lượt maker 1\n[2026-12-17 10:21] Verify PASS; chuyển checker\n[2026-12-17 10:24] REVISE lượt 1: W09 chưa đủ nguồn cho chi tiết SDK; Ví dụ 5 lỗi khóa JSON (ten_san_pham vs so_tien_vnd); mock_llm chưa định nghĩa; mục 9 đảo ngược sai theo đề cương; mục 10 ghi chú nội bộ; còn 2 placeholder\n[2026-12-17 10:27] Sửa lượt 2 xong; verify PASS; chuyển checker lượt 2\n[2026-12-17 10:30] REVISE lượt 2: (1) chọn generate_content (W43) hay Interactions API (W44) và tên model — cần giảng viên; (2) mock_llm chưa có bản cài đặt, do giảng viên cung cấp; Ví dụ 5 dùng kiem_tra_json chưa định nghĩa lại; còn 4 placeholder"
+    "notes": "[2026-12-17 10:18] Bắt đầu lượt maker 1\n[2026-12-17 10:21] Verify PASS; chuyển checker\n[2026-12-17 10:24] REVISE lượt 1: W09 chưa đủ nguồn cho chi tiết SDK; Ví dụ 5 lỗi khóa JSON (ten_san_pham vs so_tien_vnd); mock_llm chưa định nghĩa; mục 9 đảo ngược sai theo đề cương; mục 10 ghi chú nội bộ; còn 2 placeholder\n[2026-12-17 10:27] Sửa lượt 2 xong; verify PASS; chuyển checker lượt 2\n[2026-12-17 10:30] REVISE lượt 2: (1) chọn generate_content (W43) hay Interactions API (W44) và tên model — cần giảng viên; (2) mock_llm chưa có bản cài đặt, do giảng viên cung cấp; Ví dụ 5 dùng kiem_tra_json chưa định nghĩa lại; còn 4 placeholder\n[2026-12-17 14:40] Lượt maker 3: áp quyết định GV trong reviews/LEC-06.md (chưa commit)\n[2026-12-17 14:40] Dừng thủ công 2026-12-17; quyết định GV đã ghi vào reviews/LEC-06.md, chưa chạy lại\n[2026-12-18 07:22] Lượt maker 4: áp quyết định GV (reviews/LEC-06.md, mục 'Quyết định của giảng viên')\n[2026-12-18 07:25] Maker lượt 4 xong; verify PASS (1 cảnh báo, 5 placeholder); chuyển checker\n[2026-12-18 07:28] REVISE lượt 3 (hết 3 lần thử): buổi thực hành dùng mock_llm chỉ có 1 mẫu, không luyện được chuỗi 3 prompt và vòng phản hồi; cần GV chọn mở rộng MAU hoặc đổi hoạt động. Xem reviews/LEC-06.md lần 3."
   },
   {
     "id": "LAB-06",

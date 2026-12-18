@@ -19,7 +19,7 @@ Sau buổi học, sinh viên có thể:
 - Phân biệt few-shot với zero-shot và áp dụng Chain-of-Thought (CoT) để yêu cầu mô hình trình bày các bước suy luận trung gian [S01, Chương 2, Module 2.3] — *CLO3, Bloom 3*
 - Thiết kế chuỗi prompt (prompt chaining) gồm nhiều bước, trong đó đầu ra bước trước là đầu vào bước sau, và nêu điểm đặt vòng phản hồi (feedback loop) kiểm tra chất lượng [S01, Chương 2, Module 2.3] — *CLO3, Bloom 3*
 - Viết hàm Python kiểm tra một chuỗi đầu ra có phải JSON hợp lệ và đúng kiểu dữ liệu hay không, rồi xác định được lỗi ở đâu [S01, Chương 2, Bài thực hành] — *CLO3, Bloom 3*
-- Gọi một LLM bằng SDK `google-genai` từ mã Python, truyền prompt và cấu hình, đọc văn bản trả về, hoặc dùng `mock_llm` khi chưa có khóa API [W43] — *CLO3, Bloom 3*
+- Gọi hàm `mock_llm(prompt)` trong tệp học phần để nhận đầu ra mẫu, kiểm tra đầu ra đó bằng hàm Python ở trên; nêu được cách SDK `google-genai` gọi mô hình thật ở mức minh hoạ của giảng viên [W43] — *CLO3, Bloom 3*
 - Nhận diện ToT và ReAct ở mức khái niệm, nêu được mỗi kỹ thuật khác CoT ở đâu [S01, Chương 2, Module 2.3] — *CLO3, Bloom 2*
 
 ## 2. Kiến thức tiên quyết
@@ -49,12 +49,12 @@ flowchart LR
 ```
 
 ### 3.2 Few-shot và Chain-of-Thought (CoT)
-**Few-shot prompting** cung cấp một vài cặp ví dụ đầu vào – đầu ra mẫu để định hướng chuẩn xác phong cách và logic phản hồi của mô hình [S01, Chương 2, Module 2.3]. Prompt không có ví dụ nào được gọi là zero-shot. Giáo trình không đưa số lượng ví dụ tối ưu; sinh viên thử nghiệm và ghi kết quả.
+**Few-shot prompting** cung cấp một vài cặp ví dụ đầu vào – đầu ra mẫu để định hướng chuẩn xác phong cách và logic phản hồi của mô hình [S01, Chương 2, Module 2.3]. Prompt không có ví dụ nào được gọi là zero-shot; cách gọi này là khái niệm phổ thông, chưa có nguồn đăng ký trong học phần, nên chỉ dùng như thuật ngữ đối chiếu. Giáo trình không đưa số lượng ví dụ tối ưu; sinh viên thử nghiệm và ghi kết quả.
 
 **Chain-of-Thought (CoT)** yêu cầu mô hình phân rã và trình bày từng bước suy luận trung gian trước khi chốt kết quả [S01, Chương 2, Module 2.3]. Trong bài thực hành của chương 2, đề chấm điểm ghi rằng áp dụng đúng Few-shot và CoT giúp cải thiện rõ rệt chất lượng lập luận [S01, Chương 2, Bài thực hành, tiêu chí 2].
 
 ### 3.3 Tree of Thoughts (ToT) và ReAct: khái niệm
-- **Tree of Thoughts (ToT):** giáo trình mô tả ToT là kỹ thuật yêu cầu mô hình đánh giá nhiều nhánh giải pháp trước khi chốt kết quả [S01, Chương 2, Module 2.3]. Giáo trình không so sánh trực tiếp ToT với CoT; cách phân biệt "CoT theo một chuỗi, ToT xét nhiều nhánh" trong bài này là cách hiểu khái niệm của người biên soạn. Chi tiết thuật toán tìm kiếm trên cây suy nghĩ chưa có trong nguồn đã đăng ký nên không được trình bày như kiến thức đã kiểm chứng: [Cần bổ sung tài liệu: bài báo hoặc tài liệu gốc về Tree of Thoughts]. Lý do để placeholder: học phần chưa đăng ký nguồn gốc về ToT; không suy diễn thuật toán từ tên gọi.
+- **Tree of Thoughts (ToT):** giáo trình mô tả ToT là kỹ thuật yêu cầu mô hình đánh giá nhiều nhánh giải pháp trước khi chốt kết quả [S01, Chương 2, Module 2.3]. Giáo trình không so sánh trực tiếp ToT với CoT; cách phân biệt "CoT theo một chuỗi, ToT xét nhiều nhánh" trong bài này là cách hiểu khái niệm của người biên soạn. Chi tiết thuật toán tìm kiếm trên cây suy nghĩ chưa có trong nguồn đã đăng ký nên không được trình bày như kiến thức đã kiểm chứng: [Cần bổ sung tài liệu: bài báo hoặc tài liệu gốc về Tree of Thoughts]. Mục này chỉ nêu khái niệm, không kiểm tra chi tiết thuật toán (quyết định giảng viên, 2026-12-17; lý do: học phần chưa đăng ký nguồn gốc về ToT, không suy diễn thuật toán từ tên gọi).
 - **ReAct (Reason + Act):** kết hợp lập luận logic với hành động truy xuất thông tin bên ngoài [S01, Chương 2, Module 2.3]. Ở tuần này chỉ nêu khái niệm; cơ chế gọi công cụ (Function Calling) được dạy ở tuần 13 (xem Tuần 13, chưa biên soạn).
 
 ### 3.4 Prompt Chaining và feedback loop
@@ -64,26 +64,27 @@ Khi đầu ra là JSON, kiểm tra bằng Python gồm 3 bước: (1) `json.load
 
 ### 3.5 Gọi LLM bằng SDK google-genai, và hàm mock_llm
 
-**Cài đặt và gọi API.** Trang di trú chính thức của Google khuyến nghị mạnh chuyển từ thư viện cũ sang `google-genai` [W43]. Các bước cơ bản theo trang này:
+**Quyết định về API của học phần.** Tuần này chỉ dạy một API là `generate_content`, theo trang di trú chính thức [W43]. Trang bắt đầu nhanh [W44] (mở 2026-12-17) hiện giới thiệu Interactions API (`client.interactions.create`, `output_text`); bài này không dạy hai API song song, nên sinh viên không cần học Interactions API ở tuần này.
+
+**Cài đặt và gọi API (demo của giảng viên).** Trang di trú khuyến nghị mạnh chuyển từ thư viện cũ sang `google-genai` [W43]. Các bước theo trang này:
 - Cài đặt: `pip install -U -q "google-genai"` [W43].
 - Khởi tạo: `from google import genai` rồi `client = genai.Client()`. SDK đọc khóa từ biến môi trường `GEMINI_API_KEY`; khóa được đặt ở shell bằng `export GEMINI_API_KEY="..."`, không ghi trong mã nguồn [W43].
 - Gọi mô hình: `client.models.generate_content(model=..., contents=..., config=...)`; cấu hình đặt bằng `types.GenerateContentConfig(temperature=..., response_mime_type="application/json")` [W43].
 - Đọc kết quả: `response.text` [W43].
+- Tên mô hình: trang W43 không ghi tên mô hình cố định để dùng. Bài đọc tên từ biến môi trường `GEMINI_MODEL` và chưa có giá trị khuyến nghị đã xác nhận: [Cần bổ sung: tên mô hình hiện hành do giảng viên xác nhận, kèm ngày kiểm tra].
 
-Chưa xác minh đầy đủ và cần kiểm chứng trước khi lớp chạy:
-- Dòng `from google.genai import types` chưa thấy trong đoạn mã đã trích từ [W43]. [Cần kiểm chứng: dòng import `types` trên trang W43 hoặc tài liệu API hiện hành.]
-- Tên mô hình: trang không cung cấp tên mô hình cố định để dùng; bài này đọc tên từ biến môi trường `GEMINI_MODEL`. [Cần bổ sung tài liệu: tên mô hình hiện hành do giảng viên xác nhận, kèm ngày kiểm tra.]
-- Trang bắt đầu nhanh [W44] (mở 2026-12-17) hiện mô tả Interactions API (`client.interactions.create`, `output_text`), không phải `generate_content`. Bài này dùng `generate_content` theo trang di trú [W43]. [Cần kiểm chứng: API nào sẽ dùng trong học phần; nếu đổi, cập nhật Ví dụ 5.]
+Chưa kiểm chứng đầy đủ:
+- Dòng `from google.genai import types` không có trong đoạn mã đã đối chiếu từ [W43] (bản ghi registry ghi nhận điều này). Dòng import này còn nhãn [Cần kiểm chứng] trong khối mã Ví dụ 5 cho đến khi đối chiếu được với tài liệu hiện hành.
 
-**Hàm `mock_llm` (dùng khi chưa có khóa API).** Đây là hàm cục bộ, không gọi mạng, do giảng viên cung cấp theo đề cương mục 5 (A2). Giao diện:
+**Hàm `mock_llm` (dùng cho bài tập và buổi thực hành).** Đây là bản cài đặt tối thiểu, không gọi mạng và không cần khóa API. Đây là công cụ duy nhất sinh viên dùng trong tuần này. Tệp: `curriculum/01-lectures/code/tuan-06/mock_llm.py`; sinh viên nhận tệp này và LAB-06 dùng đúng tệp đó. Giao diện:
 - Tên và chữ ký: `mock_llm(prompt: str) -> str`.
 - Đầu vào `prompt`: chuỗi prompt đã ghép đầy đủ (gồm chỉ dẫn và dữ liệu đầu vào).
-- Đầu ra: chuỗi văn bản, tương đương trường `text` của một LLM; có thể là JSON hoặc văn bản thường.
+- Đầu ra: chuỗi văn bản, tương đương trường `text` của một LLM. Với các prompt mẫu, đầu ra là chuỗi JSON.
+- Cấu trúc: dict `MAU` ánh xạ prompt mẫu sang chuỗi JSON. Prompt không có trong `MAU` ném `ValueError("Không có mẫu cho prompt này")`.
 - Tính xác định: cùng một prompt luôn cho cùng một đầu ra.
-- Phạm vi: chỉ trả lời các mẫu prompt mà giảng viên đã định nghĩa. Với prompt của Ví dụ 5, `mock_llm` trả về `{"so_tien_vnd": 1250000, "thoi_gian": "09:30", "noi_dung": "thanh toán học phí"}`. Prompt ngoài mẫu ném `ValueError("Không có mẫu cho prompt này")`.
-- Nguồn: [Cần bổ sung tài liệu: tệp `mock_llm` và bảng mẫu prompt do giảng viên cung cấp].
+- Phạm vi: chỉ trả lời các mẫu khai báo trong tệp (hiện có một mẫu: prompt giao dịch của Ví dụ 5). Muốn thêm mẫu, giảng viên sửa `MAU` trong tệp; sinh viên không sửa tệp này trong bài tập.
 
-Khóa API không đưa vào mã nguồn hay kho công khai; nếu lớp chưa có khóa, dùng `mock_llm` cục bộ [Đề cương học phần, mục 9]. Hàm ở Ví dụ 5 chọn nhánh theo việc có khóa hay không.
+Khóa API không đưa vào mã nguồn hay kho công khai [Đề cương học phần, mục 9]. Ví dụ 5 gọi `mock_llm` trực tiếp. Nhánh gọi Gemini trong Ví dụ 5 là demo của giảng viên, không phải bài tập của sinh viên.
 
 ## 4. Ví dụ minh hoạ
 
@@ -146,7 +147,7 @@ def kiem_tra_json(chuoi: str, schema: dict) -> dict:
 - Đầu vào B: `{"ten_san_pham": "Vở", "gia_vnd": "5000", "con_hang": true}`. Giá là chuỗi "5000" chứ không phải số nguyên. Kết quả: `ValueError: Sai kiểu tại gia_vnd`.
 - Đầu vào C: mô hình bọc object JSON trong khối markdown (có dòng mở đầu gồm tên ngôn ngữ json và dòng đóng bằng ba dấu backtick). `json.loads` không parse được vì ký tự backtick đứng ở đầu chuỗi. Kết quả: `ValueError: Không phải JSON hợp lệ: Expecting value: line 1 column 1 (char 0)`.
 
-**Nhận xét:** Hàm phân biệt được ba loại lỗi: lỗi cú pháp, lỗi cấu trúc và lỗi kiểu. Khi đầu ra không đạt, thông báo lỗi trở thành feedback để đưa vào prompt ở bước sau, đúng với vòng phản hồi của prompt chaining [S01, Chương 2, Module 2.3]. Ví dụ C cho thấy vì sao cần xử lý phần văn bản bao quanh JSON; cách xử lý là một nhiệm vụ của bài thực hành.
+**Nhận xét:** Hàm phân biệt được ba loại lỗi: lỗi cú pháp, lỗi cấu trúc và lỗi kiểu. Khi đầu ra không đạt, thông báo lỗi trở thành feedback để đưa vào prompt ở bước sau, đúng với vòng phản hồi của prompt chaining [S01, Chương 2, Module 2.3]. Ví dụ C cho thấy vì sao cần xử lý phần văn bản bao quanh JSON; trong tuần này chỉ nêu khái niệm, cách xử lý không thuộc phạm vi bài.
 
 ### Ví dụ 4 — Trích xuất thông tin giao dịch, bối cảnh Việt Nam giả lập (CLO3 · Bloom 3)
 **Bối cảnh:** Một phòng vận hành của ngân hàng muốn tự động đưa thông báo giao dịch (dữ liệu giả lập, không có thông tin thật) vào hệ thống kế toán. Thông báo mẫu: "Thông báo: Quý khách nhận được 1.250.000 VND lúc 09:30, nội dung: thanh toán học phí."
@@ -161,15 +162,18 @@ def kiem_tra_json(chuoi: str, schema: dict) -> dict:
 
 **Nhận xét:** Ràng buộc kiểu trong prompt và kiểm tra bằng code là hai lớp bảo vệ khác nhau. Prompt cố gắng làm đúng ngay từ đầu; code bắt lỗi khi mô hình vẫn sai. Tình huống này cũng là nền cho kiến trúc an toàn ở tuần 14 (Guardrails, xem Tuần 14, chưa biên soạn). Lưu ý: nội dung giao dịch thật không được đưa vào prompt gửi dịch vụ bên ngoài [Đề cương học phần, mục 9].
 
-### Ví dụ 5 — Gọi LLM và kiểm tra đầu ra bằng kiem_tra_json (CLO3 · Bloom 3)
-**Đề:** Từ Ví dụ 4, viết hàm lấy đầu ra của mô hình cho thông báo giao dịch rồi kiểm tra bằng `kiem_tra_json` với schema giao dịch. Hàm chạy bằng Gemini khi có khóa `GEMINI_API_KEY`, hoặc bằng `mock_llm` khi không có khóa. Dự đoán trước kết quả khi chạy bằng `mock_llm`.
+### Ví dụ 5 — Gọi LLM giả lập và kiểm tra đầu ra bằng kiem_tra_json (CLO3 · Bloom 3)
+**Đề:** Từ Ví dụ 4, lấy đầu ra của mô hình cho thông báo giao dịch rồi kiểm tra bằng `kiem_tra_json` với schema giao dịch. Bài tập dùng `mock_llm` từ tệp `curriculum/01-lectures/code/tuan-06/mock_llm.py` (không cần khóa API). Dự đoán trước kết quả khi chạy.
+
+Đặt tệp `mock_llm.py` cùng thư mục với đoạn mã dưới đây, rồi chạy `python` trên tệp chứa đoạn mã.
 
 ```python
+import json
 import os
-from google import genai
-from google.genai import types  # [Cần kiểm chứng: dòng import này, xem mục 3.5]
 
-SCHEMA_GIAO_DICH = {"so_tien_vnd": int, "thoi_gian": str, "noi_dung": str}  # dùng lại hàm kiem_tra_json của Ví dụ 3
+from mock_llm import mock_llm  # tệp curriculum/01-lectures/code/tuan-06/mock_llm.py, cùng thư mục
+
+SCHEMA_GIAO_DICH = {"so_tien_vnd": int, "thoi_gian": str, "noi_dung": str}
 
 PROMPT = (
     "Bạn là trợ lý kế toán. Chỉ dùng thông tin trong thông báo dưới đây.\n"
@@ -177,12 +181,41 @@ PROMPT = (
     "Thông báo: Quý khách nhận được 1.250.000 VND lúc 09:30, nội dung: thanh toán học phí."
 )
 
-def goi_llm(prompt: str) -> str:
+def kiem_tra_json(chuoi: str, schema: dict) -> dict:
+    try:
+        du_lieu = json.loads(chuoi)
+    except json.JSONDecodeError as e:
+        raise ValueError(f"Không phải JSON hợp lệ: {e}") from e
+    if not isinstance(du_lieu, dict):
+        raise ValueError("Gốc JSON phải là object")
+    for khoa, kieu in schema.items():
+        if khoa not in du_lieu:
+            raise ValueError(f"Thiếu khóa: {khoa}")
+        gia_tri = du_lieu[khoa]
+        # bool là lớp con của int trong Python, nên loại riêng trước khi kiểm tra int
+        if kieu is int and isinstance(gia_tri, bool):
+            raise ValueError(f"Sai kiểu tại {khoa}")
+        if not isinstance(gia_tri, kieu):
+            raise ValueError(f"Sai kiểu tại {khoa}")
+    return du_lieu
+
+du_lieu = kiem_tra_json(mock_llm(PROMPT), SCHEMA_GIAO_DICH)
+print(du_lieu)
+
+
+# --- Nhánh demo của giảng viên: KHÔNG phải bài tập; chỉ chạy khi giảng viên có GEMINI_API_KEY ---
+def goi_gemini_demo(prompt: str) -> str:
+    from google import genai
+    from google.genai import types  # [Cần kiểm chứng: dòng import này, xem mục 3.5]
+
     if not os.environ.get("GEMINI_API_KEY"):
-        return mock_llm(prompt)  # không có khóa: dùng mock_llm cục bộ (mục 3.5)
+        raise RuntimeError("Thiếu GEMINI_API_KEY: nhánh này chỉ dành cho demo của giảng viên")
+    ten_mo_hinh = os.environ.get("GEMINI_MODEL")  # [Cần bổ sung: tên mô hình]
+    if not ten_mo_hinh:
+        raise RuntimeError("Thiếu GEMINI_MODEL: đặt tên mô hình trước khi chạy demo")
     client = genai.Client()  # đọc GEMINI_API_KEY từ môi trường [W43]
     phan_hoi = client.models.generate_content(
-        model=os.environ["GEMINI_MODEL"],  # tên mô hình hiện hành, đặt trong môi trường
+        model=ten_mo_hinh,
         contents=prompt,
         config=types.GenerateContentConfig(
             temperature=0.0,
@@ -191,15 +224,15 @@ def goi_llm(prompt: str) -> str:
     )
     return phan_hoi.text
 
-du_lieu = kiem_tra_json(goi_llm(PROMPT), SCHEMA_GIAO_DICH)
-print(du_lieu)
+# Demo của giảng viên (không chạy trong bài tập):
+# du_lieu = kiem_tra_json(goi_gemini_demo(PROMPT), SCHEMA_GIAO_DICH)
 ```
 
 **Lời giải (đọc từng bước):**
-1. Không có khóa API: `goi_llm` gọi `mock_llm(PROMPT)`, nhận chuỗi `{"so_tien_vnd": 1250000, "thoi_gian": "09:30", "noi_dung": "thanh toán học phí"}` theo mẫu đã định (mục 3.5).
+1. `mock_llm(PROMPT)` tra `PROMPT` trong dict `MAU` của tệp `mock_llm.py` và trả về chuỗi `{"so_tien_vnd": 1250000, "thoi_gian": "09:30", "noi_dung": "thanh toán học phí"}`. Nếu sinh viên sửa dù chỉ một ký tự của `PROMPT`, hàm ném `ValueError: Không có mẫu cho prompt này`; đây là hành vi có chủ đích.
 2. `kiem_tra_json` đọc chuỗi bằng `json.loads`, xác nhận gốc là object, đủ ba khóa trong `SCHEMA_GIAO_DICH`, và `so_tien_vnd` là số nguyên (không phải `bool`). Không có lỗi.
 3. Kết quả in ra: `{'so_tien_vnd': 1250000, 'thoi_gian': '09:30', 'noi_dung': 'thanh toán học phí'}`.
-4. Nhánh có khóa: `genai.Client()` đọc khóa từ môi trường; `generate_content` nhận `model`, `contents`, `config` [W43]; `response.text` là chuỗi đưa vào `kiem_tra_json`. Nếu mô hình trả `"so_tien_vnd": "1250000"` (chuỗi), hàm ném `ValueError: Sai kiểu tại so_tien_vnd`, và thông báo này thành feedback.
+4. Nhánh demo của giảng viên (không chạy trong bài tập): `goi_gemini_demo` đọc khóa từ môi trường, lấy tên mô hình từ `GEMINI_MODEL`, rồi gọi `generate_content` [W43]; `response.text` là chuỗi đưa vào `kiem_tra_json`. Nếu mô hình trả `"so_tien_vnd": "1250000"` (chuỗi), hàm ném `ValueError: Sai kiểu tại so_tien_vnd`, và thông báo này thành feedback.
 
 **Nhận xét:** `response_mime_type="application/json"` giảm lỗi cú pháp nhưng không thay thế bước kiểm tra bằng code; tài liệu không bảo đảm mọi phản hồi đều đúng cấu trúc. Phần cấu hình tham số giải mã sâu hơn được dạy ở tuần 7 (xem Tuần 7).
 
@@ -212,10 +245,10 @@ print(du_lieu)
 | Few-shot luôn cho kết quả tốt hơn zero-shot | Few-shot định hướng định dạng và logic, nhưng chất lượng phụ thuộc vào chất lượng ví dụ | Đối chiếu đầu ra có và không có ví dụ ([S01, Chương 2, Module 2.3]) |
 | CoT là bật "suy nghĩ" của mô hình, không cần kiểm tra | CoT làm bước trung gian hiện ra để kiểm tra, không đảm bảo đáp số đúng | Đối chiếu từng bước với đáp số tính tay (Ví dụ 2) |
 | JSON mô hình trả về luôn parse được | Đầu ra cần `json.loads` và kiểm tra khóa, kiểu trước khi dùng | Chạy Ví dụ 3 với đầu vào lỗi (Ví dụ 3, đầu vào B và C) ([S01, Chương 2, Bài thực hành]) |
-| ToT và CoT giống nhau | Giáo trình mô tả CoT trình bày bước trung gian, ToT đánh giá nhiều nhánh; cách phân biệt chi tiết cần nguồn bổ sung | [S01, Chương 2, Module 2.3]; chi tiết ToT ở mục 3.3 |
+| ToT và CoT giống nhau | Giáo trình mô tả CoT trình bày bước trung gian, ToT đánh giá nhiều nhánh; cách phân biệt chi tiết cần nguồn bổ sung | [S01, Chương 2, Module 2.3]; chi tiết ToT ở mục 3.3 (chỉ nêu khái niệm) |
 | Dùng gói `google-generativeai` là đủ | Trang di trú khuyến nghị mạnh chuyển sang `google-genai` | [W43] |
 
-[Cần bổ sung tài liệu: lỗi phổ biến khi LLM trả JSON kèm văn bản thừa hoặc khối markdown bao quanh. Chưa đưa vào bảng vì học phần chưa có nguồn xác minh cho lỗi này; sẽ bổ sung từ NotebookLM (chủ đề prompt-engineering) hoặc nguồn khác khi có.]
+[Cần bổ sung tài liệu: lỗi phổ biến khi LLM trả JSON kèm văn bản thừa hoặc khối markdown bao quanh. Chưa đưa vào bảng vì học phần chưa có nguồn xác minh cho lỗi này. Theo quyết định giảng viên (2026-12-17), mục này chỉ nêu khái niệm qua Ví dụ 3 (đầu vào C); sẽ bổ sung từ NotebookLM hoặc nguồn khác khi có.]
 
 ## 6. Tóm tắt
 - Prompt chuẩn có 4 thành phần: Goal, Context/Role, Input, Output format; nguyên tắc là ràng buộc rõ và ưu tiên khẳng định [S01, Chương 2, Module 2.3].
@@ -223,7 +256,7 @@ print(du_lieu)
 - ToT đánh giá nhiều nhánh; ReAct kết hợp lập luận với hành động truy xuất thông tin [S01, Chương 2, Module 2.3].
 - Prompt chaining nối đầu ra bước trước với đầu vào bước sau, có vòng phản hồi kiểm tra chất lượng [S01, Chương 2, Module 2.3].
 - Đầu ra JSON được kiểm tra bằng `json.loads`, kiểm tra khóa và kiểu dữ liệu theo schema bằng Python [S01, Chương 2, Bài thực hành].
-- Gọi LLM bằng `google-genai`: `genai.Client()`, `generate_content`, `response.text`; khi không có khóa, dùng `mock_llm(prompt) -> str` [W43].
+- Bài tập dùng `mock_llm(prompt) -> str` từ tệp học phần, không cần khóa API. Gọi Gemini bằng `google-genai` (`genai.Client()`, `generate_content`, `response.text`) chỉ là demo của giảng viên [W43].
 
 ## 7. Câu hỏi ôn tập
 1. Nêu 4 thành phần của một prompt chuẩn và vai trò của từng thành phần. *(CLO3 · Bloom 2)* [S01, Chương 2, Module 2.3]
@@ -243,20 +276,21 @@ print(du_lieu)
 - Câu 5: Bước 1 trích xuất: đầu vào là đoạn báo cáo, đầu ra là JSON thô, vòng phản hồi khi JSON lỗi cú pháp. Bước 2 chuẩn hoá: đầu vào là JSON, đầu ra là JSON đúng schema, vòng phản hồi khi `kiem_tra_json` báo lỗi kiểu hoặc khóa. Bước 3 kiểm tra đối chiếu: so từng trường với đoạn báo cáo gốc.
 - Câu 6: Kết quả: `ValueError: Thiếu khóa: con_hang`. Lỗi là cấu trúc vì JSON vẫn đúng cú pháp nhưng thiếu khóa bắt buộc.
 - Câu 7: Rủi ro gồm đầu ra sai kiểu gây lỗi hệ thống, dữ liệu không đúng nguồn không bị phát hiện, và không có vòng sửa lỗi. Biện pháp: kiểm tra bằng code, đối chiếu nguồn, và feedback loop.
-- Câu 8: Khóa API là thông tin bảo mật; nếu nằm trong mã nộp sẽ lộ khi chia sẻ bài. Ví dụ 5 đọc khóa từ biến môi trường `GEMINI_API_KEY` và chuyển sang `mock_llm` khi không có khóa.
+- Câu 8: Khóa API là thông tin bảo mật; nếu nằm trong mã nộp sẽ lộ khi chia sẻ bài. Bài tập không cần khóa (Ví dụ 5 gọi `mock_llm`); nhánh Gemini chỉ là demo của giảng viên, đọc khóa từ biến môi trường `GEMINI_API_KEY`.
 
 ## 8. Tài liệu tham khảo
 - [S01] Giáo trình "Làm chủ AI từ cơ bản đến nâng cao", Chương 2, Module 2.3 (Prompt Engineering); Chương 1, Module 1.2; Chương 2, Bài thực hành và tiêu chí chấm điểm.
 - [W43] "Migrate to the Google GenAI SDK", trang di trú của Google Gemini API (aistudio.google.com/docs/migrate), mở ngày 2026-12-17. Đây là trang đã đối chiếu các lệnh `genai.Client()`, `generate_content`, `types.GenerateContentConfig`, `response_mime_type`, `response.text`, `GEMINI_API_KEY`.
 - [W09] Cùng chủ đề, đăng ký ban đầu (đường dẫn ai.google.dev/gemini-api/docs/migrate, chuyển hướng sang trang của [W43]); chỉ dùng để trỏ đến trang di trú, các chi tiết SDK trích từ [W43].
-- [W44] "Gemini API - Get started" (aistudio.google.com/docs/get-started), mở ngày 2026-12-17; dùng để ghi chú về Interactions API.
+- [W44] "Gemini API - Get started" (aistudio.google.com/docs/get-started), mở ngày 2026-12-17; dùng để ghi chú về Interactions API (không dạy trong tuần này).
+- Tệp mã học phần `curriculum/01-lectures/code/tuan-06/mock_llm.py`: bản cài đặt tối thiểu của `mock_llm`, theo quyết định giảng viên ngày 2026-12-17.
 - Xem Tuần 4 cho Softmax; Tuần 5 cho token và self-attention; Tuần 7 cho tham số giải mã và `generate()`; Tuần 13 (chưa biên soạn) cho Function Calling và ReAct; Tuần 14 (chưa biên soạn) cho Guardrails và prompt injection.
 
 ## 9. Kế hoạch lên lớp
 
 Chuẩn bị của sinh viên (đề cương tuần 6): hoàn thiện chuỗi prompt để JSON parse được 100% (bài tập về nhà cho buổi thực hành) [Đề cương học phần, mục 5]. Tuần 6 không có lớp học đảo ngược; đề cương chỉ áp dụng lớp đảo ngược cho tuần 4–5 (CLO1) [Đề cương học phần, mục 6]. Đọc Module 2.3 của S01 là gợi ý tự học, không tính vào kế hoạch lên lớp.
 
-**Buổi lý thuyết (100 phút).** Dạy mục 3.1–3.4 và Ví dụ 1–4. Mục 3.5 và Ví dụ 5 được giới thiệu cuối buổi và thực hiện ở buổi thực hành. Mục 3.3 (ToT, ReAct) chỉ nêu khái niệm.
+**Buổi lý thuyết (100 phút).** Dạy mục 3.1–3.4 và Ví dụ 1–4. Mục 3.5 và Ví dụ 5 được giới thiệu cuối buổi và thực hiện ở buổi thực hành. Mục 3.3 (ToT, ReAct) chỉ nêu khái niệm. Giảng viên đã cân nhắc và giữ thời lượng này (quyết định ngày 2026-12-17): Ví dụ 3 (dự đoán ba kết quả) chỉ có 20 phút cùng prompt chaining, nên sinh viên dự đoán trước khi chạy.
 
 | Thời gian (phút) | Hoạt động giảng viên | Hoạt động sinh viên | CLO |
 |---|---|---|---|
@@ -268,14 +302,14 @@ Chuẩn bị của sinh viên (đề cương tuần 6): hoàn thiện chuỗi pr
 | 78–90 | Ví dụ 4 (bối cảnh ngân hàng giả lập) thảo luận 5 phút; nhóm 2 phút: lớp kiểm tra nào bắt lỗi nào | Thảo luận nhóm 2 phút; nêu một lỗi mà code bắt được và prompt không ngăn được | CLO3 |
 | 90–100 | Tóm tắt mục 6; giới thiệu mục 3.5 và Ví dụ 5 (thực hiện ở buổi TH); giao bài thực hành và câu hỏi 3, 6 làm trước buổi TH | Ghi câu hỏi cần hỏi khi làm thực hành | CLO3 |
 
-**Buổi thực hành (100 phút).** Theo đề cương, sinh viên làm theo cặp, thiết kế chuỗi 3 prompt trích xuất JSON. Bài thực hành dự kiến LAB-06 chưa được biên soạn (đề bài do `lab-designer` biên soạn); nếu chưa có LAB-06, buổi này dùng đề bài tương ứng mục 4 (Ví dụ 4–5) và câu hỏi 3, 6. Hoạt động thực hành ở mức Bloom 3 là phần đánh giá chính của CLO3 tuần này.
+**Buổi thực hành (100 phút).** Theo đề cương, sinh viên làm theo cặp, thiết kế chuỗi 3 prompt trích xuất JSON, dùng `mock_llm` (không cần khóa API). Bài thực hành dự kiến LAB-06 chưa được biên soạn (đề bài do `lab-designer` biên soạn); LAB-06 sẽ dùng đúng tệp `curriculum/01-lectures/code/tuan-06/mock_llm.py`. Nếu chưa có LAB-06, buổi này dùng đề bài tương ứng mục 4 (Ví dụ 4–5) và câu hỏi 3, 6. Hoạt động thực hành ở mức Bloom 3 là phần đánh giá chính của CLO3 tuần này.
 
 | Thời gian (phút) | Hoạt động giảng viên | Hoạt động sinh viên | CLO |
 |---|---|---|---|
-| 0–10 | Hướng dẫn môi trường (Python; `google-genai` nếu có khóa, hoặc `mock_llm` nếu chưa có); không đưa khóa API vào mã nguồn | Cài đặt và chạy Ví dụ 5 bằng `mock_llm` | CLO3 |
+| 0–10 | Hướng dẫn môi trường Python; sinh viên dùng `mock_llm` (không cần khóa API); không đưa khóa API vào mã nguồn; nhánh Gemini chỉ để giảng viên demo | Nhận tệp `mock_llm.py`, đặt cùng thư mục với mã Ví dụ 5 và chạy; so kết quả với mục 4 (Ví dụ 5) | CLO3 |
 | 10–40 | Hướng dẫn thiết kế chuỗi 3 prompt: đầu vào, đầu ra JSON, điểm kiểm tra | Thiết kế chuỗi 3 prompt theo cặp | CLO3 |
 | 40–70 | Hướng dẫn hàm kiểm tra JSON với schema và vòng phản hồi | Viết hàm kiểm tra; thử với đầu vào đúng và sai | CLO3 |
 | 70–90 | Hỗ trợ gỡ lỗi; nhắc ghi kết quả từng bước vào notebook | Hoàn thiện chuỗi và ghi kết quả | CLO3 |
 | 90–100 | Nhận xét lỗi thường gặp; nhắc nộp notebook | Viết 5–8 dòng giải thích vì sao prompt cuối tốt hơn prompt đầu | CLO3 |
 
-Ghi chú: 100 phút lý thuyết + 100 phút thực hành = 2 tiết + 2 tiết, khớp đề cương tuần 6 (2 LT + 2 TH) [Đề cương học phần, mục 5]. Khóa API cho lab tuần 6 chưa có tài liệu xác nhận; mọi hoạt động trong tuần chạy được bằng `mock_llm` [Đề cương học phần, mục 10, điểm 4]. Việc lớp có khóa API hay không quyết định Ví dụ 5 là demo của giảng viên hay bài tập của sinh viên.
+Ghi chú: 100 phút lý thuyết + 100 phút thực hành = 2 tiết + 2 tiết, khớp đề cương tuần 6 (2 LT + 2 TH) [Đề cương học phần, mục 5]. Quyết định giảng viên (2026-12-17): toàn bộ hoạt động sinh viên trong tuần dùng `mock_llm`; nhánh gọi API là demo của giảng viên, không phải bài tập. Khóa API cho lớp chưa có tài liệu xác nhận [Đề cương học phần, mục 10, điểm 4]. Môi trường đã kiểm tra nhánh API: [Cần bổ sung: ghi máy và phiên bản SDK khi giảng viên chạy demo].
