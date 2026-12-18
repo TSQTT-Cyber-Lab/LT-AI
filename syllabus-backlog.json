@@ -354,11 +354,11 @@
       "LEC-06"
     ],
     "output": "curriculum/02-labs/lab-06/",
-    "status": "todo",
+    "status": "in_progress",
     "verified": false,
-    "attempts": 0,
+    "attempts": 1,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-18 06:10] Maker lượt 1"
   },
   {
     "id": "SLD-06",
@@ -408,11 +408,11 @@
       "LEC-07"
     ],
     "output": "curriculum/02-labs/lab-07/",
-    "status": "todo",
+    "status": "in_progress",
     "verified": false,
-    "attempts": 0,
+    "attempts": 1,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-18 06:10] Maker lượt 1"
   },
   {
     "id": "SLD-07",
@@ -707,11 +707,11 @@
       "SYL-01"
     ],
     "output": "curriculum/01-lectures/tuan-13.md",
-    "status": "needs_revision",
-    "verified": false,
+    "status": "done",
+    "verified": true,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-18 05:20] Maker lượt 1\n[2026-12-18 05:34] Maker lượt 1 xong, verify PASS\n[2026-12-18 05:54] Checker lượt 1 REVISE: đáp án câu 9/Ví dụ 5 sai (τ liên tục); thiếu sơ đồ Mermaid"
+    "notes": "[2026-12-18 05:20] Maker lượt 1\n[2026-12-18 05:34] Maker lượt 1 xong, verify PASS\n[2026-12-18 05:54] Checker lượt 1 REVISE: đáp án câu 9/Ví dụ 5 sai (τ liên tục); thiếu sơ đồ Mermaid\n[2026-12-18 06:10] Maker lượt 2 sửa 2 blocking + 10 non-blocking, verify PASS\n[2026-12-18 06:21] Checker PASS"
   },
   {
     "id": "LAB-13",
@@ -764,11 +764,11 @@
       "SYL-01"
     ],
     "output": "curriculum/01-lectures/tuan-14.md",
-    "status": "review",
+    "status": "needs_revision",
     "verified": false,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-18 05:34] Maker lượt 1\n[2026-12-18 05:54] Maker lượt 1 xong, verify PASS"
+    "notes": "[2026-12-18 05:34] Maker lượt 1\n[2026-12-18 05:54] Maker lượt 1 xong, verify PASS\n[2026-12-18 06:10] Checker lượt 1 REVISE: Ví dụ 6 lỗi import guard khi nạp app.main"
   },
   {
     "id": "LAB-14",
@@ -821,11 +821,11 @@
       "SYL-01"
     ],
     "output": "curriculum/01-lectures/tuan-15.md",
-    "status": "in_progress",
+    "status": "review",
     "verified": false,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-18 05:54] Maker lượt 1"
+    "notes": "[2026-12-18 05:54] Maker lượt 1\n[2026-12-18 06:10] Maker lượt 1 xong, verify PASS"
   },
   {
     "id": "SLD-15",

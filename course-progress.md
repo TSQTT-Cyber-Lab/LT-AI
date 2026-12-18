@@ -580,3 +580,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: W109–W117 (LangChain short-term memory, Gemini image/document/audio, RAGAS, Zheng et al. 2023, LangSmith evaluation, TREC MRR).
 - Vấn đề: không còn [Cần bổ sung]. Mã gọi Gemini thật chưa chạy (không có khoá API). Kho tuần 12 có 9 chunk, tuần 11 có 7.
 - Gợi ý cho phiên sau: thống nhất kho/ dùng cho LAB-11 và LAB-12. Câu hỏi giảng viên: (1) LAB-11/12 dùng bản kho nào làm chuẩn; (2) giải thích ngưỡng 0,35 (tuần 11) so với 0,25/0,27 (tuần 12); (3) kappa judge–người chấm là bắt buộc hay khuyến khích trong T3 của A3; (4) phiếu peer review có tính điểm lab không; (5) generate_content hay Interactions API; tên MODEL/MODEL_JUDGE và khoá API.
+
+## 2026-12-18 18:10 — LEC-13 → done
+- Đã làm: Bài giảng tuần 13 (Agent so với chatbot, Function Calling, MCP với SDK Python mcp 2.3.0, đánh giá quỹ đạo agent, handoff theo ngưỡng). Mã chạy thật: MCP server mẫu (bộ nhớ và stdio), thêm tool, create_agent với mô hình giả lập. Checker lượt 1 REVISE (Ví dụ 5/Câu 9 chỉ xét τ rời rạc; thiếu sơ đồ Mermaid); maker lượt 2 sửa; checker lượt 2 PASS (5/5/5/5/4).
+- Nguồn mới: W120–W128 (Gemini function calling, MCP spec 2026-07-28 Tools và Transports, README và whats-new SDK Python MCP, LangChain multi-agent, handoffs, agent evals, MCP).
+- Vấn đề: còn 1 chỗ [Cần bổ sung tài liệu] (định nghĩa chuẩn LAM). Ví dụ 3 chưa chép script thử. SDK mcp 2.3.0 có hai điểm khác đặc tả (ToolError; tool không tồn tại trả isError), đã ghi trong bài. Mermaid chỉ kiểm bằng mắt.
+- Gợi ý cho phiên sau: LAB-13 ghim mcp 2.x. Câu hỏi giảng viên: (1) ≥1 tool qua MCP là "đề xuất" (mục 7.3) hay "yêu cầu" (mục 10); (2) xử lý thuật ngữ LAM; (3) chốt phiên bản mcp trên máy lab; (4) giữ mô hình chi phí chọn ngưỡng handoff ở Ví dụ 5 không.

@@ -1432,5 +1432,14 @@
     "md": null,
     "accessed": "2026-12-18",
     "note": "LEC-15; mở trang gốc 2026-12-18: hmac cài đặt thuật toán HMAC theo RFC 2104; hmac.new(key, msg, digestmod), key là khoá bí mật dạng bytes; compare_digest"
+  },
+  {
+    "id": "W159",
+    "type": "web",
+    "title": "FastAPI docs - FastAPI CLI",
+    "url": "https://fastapi.tiangolo.com/fastapi-cli/",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-14 lượt sửa 2; mở 2026-12-18 qua WebFetch (bản lưu đệm 2026-12-17 13:00 UTC; trang không ghi ngày cập nhật): CLI 'Searching for package file structure from directories with __init__.py files'; entrypoint 'backend.main:app' với backend/__init__.py, backend/main.py tương đương 'from backend.main import app'; tự đoán đối tượng app trong main.py. Trang không nói về sys.path và chỉ minh hoạ dạng đường dẫn với fastapi dev"
   }
 ]

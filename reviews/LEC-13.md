@@ -1,5 +1,49 @@
+# Phản biện LEC-13 — lần 2
+VERDICT: PASS
+Điểm: chính xác 5/5 · căn chỉnh 5/5 · sư phạm 5/5 · đánh giá 5/5 · hình thức 4/5
+
+Phạm vi lượt 2: `diff /tmp/tuan-13.bak curriculum/01-lectures/tuan-13.md` (bài nay 653 dòng); đọc lại toàn bộ mục 3.3, 3.5–3.7, Ví dụ 2–5, mục 7 (câu hỏi + đáp án), mục 8, mục 9; đối chiếu S01 dòng 398–410. Chạy lại mã bằng Python 3.13, `mcp` 2.3.0, `langchain` 1.7.0 (không khoá API).
+
+`python scripts/verify.py LEC-13`: PASS, 0 lỗi, 1 cảnh báo (vẫn 1 `[Cần bổ sung tài liệu: ... Large Action Model ...]` ở mục 3.1, chờ giảng viên quyết, xem câu hỏi 2 của lượt 1).
+
+## Kiểm từng vấn đề blocking của lượt 1
+1. **Ví dụ 5 và đáp án Câu 9 (τ liên tục): ĐÃ SỬA ĐÚNG.**
+   - Tính độc lập (quét τ trên [0; 1] bước 0,0005, và theo từng khoảng giữa hai giá trị $c$): $C_e = 5$ → CP nhỏ nhất 7 với τ ∈ (0,82; 0,88]; $C_e = 2$ → CP nhỏ nhất 6 với τ ∈ (0,62; 0,70]; thêm ràng buộc $N_h \le 4$ với $C_e = 5$ → CP 9 với τ ∈ (0,62; 0,70], $N_e = 1$. Bảng 11 khoảng ở Bước 3 khớp **từng ô** ($N_h$, $N_e$, tỷ lệ sai 40,0/33,3/37,5/28,6/16,7/20,0/25,0/0/0/0/—, CP với $C_e = 5$ và $C_e = 2$).
+   - Trích nguyên văn khối `nguong_handoff.py` ra thư mục tạm và chạy: 2 dòng in ra **khớp từng ký tự** khối `text` trong bài. Gọi `tot_nhat(5, 4)` → `(9, (0.62, 0.7), 4, 1)`, đúng như đáp án Câu 9 ghi. Ngữ nghĩa khoảng nửa mở $(a; b]$ đúng với luật "chuyển khi $c < \tau$" (tại τ = b, hội thoại có $c = b$ không bị chuyển).
+   - Bước 1 nêu đúng nguyên tắc điểm gãy; Bước 4 kết luận đúng hai trường hợp và gợi ý đặt τ giữa khoảng (0,66); đáp án Câu 9 sửa đúng và giải thích vì sao τ = 0,6 sai. Dòng "(Câu 3, 7, 9 đã kiểm bằng Python…)" đã cập nhật.
+2. **Sơ đồ Mermaid: ĐÃ SỬA ĐÚNG.** Hai `sequenceDiagram` (mục 3.3 dòng 68–83; mục 3.5 dòng 149–171).
+   - Cú pháp (kiểm bằng mắt, không có trình dựng Mermaid trên máy và không được cài): dòng đầu `sequenceDiagram`; khai báo `actor`/`participant ... as ...` hợp lệ, bí danh chỉ có chữ, số, dấu gạch nối, gạch dưới; mọi thông điệp dạng `X->>Y: ...` hoặc `X-->>Y: ...` với X, Y đã khai báo; `Note over UD:` và `Note over H,S:` hợp lệ; khối `opt tool ghi dữ liệu` … `end` đóng đúng; quét bằng grep không có `;`, `#`, tab hay ký tự lạ ngoài chữ có dấu trong cả hai khối; không có từ khoá `end` lọt vào văn bản thông điệp. verify.py báo khối code/mermaid cân bằng.
+   - Nội dung so nguồn: sơ đồ 1 đúng bốn bước của [W120] (khai báo → mô hình trả `function_call` kèm `id` → ứng dụng tự thực thi → `function_response` cùng `id` → văn bản), khớp mã minh hoạ mục 3.3. Sơ đồ 2 đúng luồng khám phá `tools/list` → chọn tool → `tools/call` → kết quả → đưa cho LLM của [W121], vai trò host chứa client và server của [W10], bước xác nhận cho tool ghi đặt trong `opt` (SHOULD của [W121]); kết quả `content`/`structuredContent`/`isError` đúng [W121]. Khớp mã: Ví dụ 2 gọi `list_tools` rồi `call_tool` (phần host – server); Ví dụ 4 gọi `list_tools` trước khi nhận câu hỏi, kết quả quay lại dưới dạng `ToolMessage`, không có bước xác nhận — đúng như câu dẫn trước sơ đồ.
+   - Mục 9 hàng 18–30 và 38–56 nay trỏ đúng tới hai sơ đồ.
+
+## Kiểm 10 góp ý non-blocking của lượt 1
+1. `outputSchema`: ĐÃ SỬA. Chạy thử: `-> str` và `-> dict[str, int]` sinh schema, `-> dict` trơn trả `None` — đúng câu mới.
+2. `ToolError`/`MCPError`: ĐÃ SỬA, thêm [W124]. Chạy thử: tool ném `MCPError` → client nhận ngoại lệ `MCPError` (lỗi giao thức), đúng.
+3. `ClientSession` vẫn còn: ĐÃ SỬA ở bảng v1 → v2 và đáp án Câu 6.
+4. Ví dụ 3: SỬA MỘT PHẦN. Đã ghi rõ tên trường annotations theo `ToolAnnotations` của SDK và [W121] không định nghĩa từng trường. Vẫn chưa chép script thử và chưa nêu `noi_dung` của lời gọi đúng. Tự viết script theo mô tả (`noi_dung` 10–500 ký tự hợp lệ, `muc_do="cao"`) → 6 dòng kết quả khớp bài; `required` = `['ma_don', 'noi_dung']`. Xem non-blocking 1 dưới.
+5. Kế hoạch lên lớp: ĐÃ SỬA. Dòng đầu ghi Ví dụ 1, 2, 4, 5; Ví dụ 3 chuyển sang buổi thực hành (hàng 15–50); mục 3.7 có đủ 15 phút (66–81) như đề cương; Ví dụ 5 có 10 phút riêng; hàng MCP nới lên 18 phút; tổng 100 phút.
+6. Tên tiêu chí: ĐÃ SỬA. Dòng 12 dùng "T2 'Agent: lập kế hoạch, tool use, MCP, handoff'"; mục 3.7 ghi "Yêu cầu 3 của đề bài đồ án S01"; mục 8 ghi "rubric tiêu chí 2 'AI Agent & Tool Use'" — khớp S01 dòng 407 (tiêu chí 2).
+7. `ToolMessage` có điều kiện: ĐÃ SỬA ("khi tool chuyển giao cập nhật danh sách thông điệp").
+8. Câu 5: ĐÃ SỬA ("ba kết quả `isError: True`").
+9. Đường dẫn tương đối stdio: ĐÃ SỬA (ghi chú cuối "Đọc kết quả" Ví dụ 2).
+10. `VALIDATED` mặc định khi kèm built-in tools/structured outputs: ĐÃ SỬA, đúng [W120].
+
+Chạy lại toàn bộ mã sau khi sửa (trích nguyên văn 6 tệp từ bài): Ví dụ 2 `thu_server.py` 9 dòng khớp từng ký tự (cả nhánh stdio); Ví dụ 4 `danh_gia_quy_dao.py` 15 dòng khớp từng ký tự; Ví dụ 5 khớp như trên. Các câu rút gọn văn trong diff (mục 3.1–3.7) không làm đổi nghĩa hay mất trích dẫn; đã đối chiếu từng cặp dòng trong diff.
+
+## Vấn đề bắt buộc sửa (blocking)
+Không có.
+
+## Góp ý nên sửa (non-blocking)
+1. [Ví dụ 3] Vẫn nên chép script thử ngắn (khoảng 10 dòng) và nêu `noi_dung` của lời gọi đúng để tái lập được — nhất là khi Ví dụ 3 nay là mẫu chính của buổi thực hành (mục 9, hàng 15–50). Dòng 14 ghi "Ví dụ 2–5 đã chạy" nhưng chỉ Ví dụ 3 không có mã thử để sinh viên chạy lại.
+2. [Sơ đồ mục 3.3] Participant `F as Hàm tra_cuu_don_hang` trong khi mã minh hoạ thực thi `tra_cuu_cuc_bo(**fc.args)` (tên khai báo là `tra_cuu_don_hang`). Có thể ghi "Hàm cục bộ (tra_cuu_cuc_bo)" để sinh viên thấy tên khai báo cho mô hình và hàm thật của ứng dụng là hai thứ khác nhau.
+3. [Ví dụ 5, mã] Vòng `for c_e, gioi_han in [(5, 10), (2, 10)]` không dùng tới ràng buộc; có thể thêm `(5, 4)` để in luôn đáp án Câu 9 — hoặc giữ nguyên nếu muốn không lộ đáp án trong bài (khi đó giữ như hiện tại là hợp lý).
+
+## Câu hỏi cho giảng viên (cần con người quyết)
+Ba câu hỏi của lượt 1 (MCP bắt buộc hay đề xuất trong A3; xử lý thuật ngữ LAM; chốt phiên bản `mcp` cho máy lab) vẫn còn nguyên, chưa có quyết định.
+
+---
+
 # Phản biện LEC-13 — lần 1
-VERDICT: REVISE
 Điểm: chính xác 3/5 · căn chỉnh 5/5 · sư phạm 4/5 · đánh giá 3/5 · hình thức 3/5
 
 Phạm vi kiểm tra: `curriculum/01-lectures/tuan-13.md` (579 dòng, 52.857 ký tự); `curriculum/00-syllabus/clo.json` (CLO5, CLO6, tuần 13, A1 quiz tuần 13, A3 component "Agent, tool use, MCP, handoff"); `curriculum/00-syllabus/de-cuong-chi-tiet.md` (dòng tuần 13 mục 5, mục 5.1 giảm tải, mục 7.3 rubric A3 T2, mục 10 dòng 179); bài tuần 11 (mục 3.8, Ví dụ 4b, Ví dụ 6) và tuần 12 (mục 3.4–3.6) để kiểm tham chiếu chéo; tuần 6 (mục 3.3, 3.5), tuần 10 (mục 3.6); `sources/registry.json` (S01, W07, W10, W11, W50, W102, W116, W120–W128); `sources/md/S01-giao-trinh-lap-trinh-ai.md` (dòng 322–328, 397–408); `templates/lecture.md`.
