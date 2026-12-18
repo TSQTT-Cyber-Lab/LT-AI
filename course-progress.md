@@ -640,3 +640,11 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: không (W161, W162 đã thêm ở lượt maker).
 - Vấn đề: 8 góp ý, chính: 2 đột biến còn lọt (thứ tự nguồn trong tra_loi_rag, số trích dẫn hai chữ số); một test dựa vào NhungHashing của sinh viên; README cần nói ai viết cong-tac-phi.md, bao-mat.md (không in trong bài giảng); scikit-learn 1.10.0 cần Python ≥3.12, README ghi 3.11.
 - Gợi ý cho phiên sau: xử lý góp ý trong FIN-01.
+
+## 2026-12-18 14:18 — Tạm dừng theo yêu cầu giảng viên (đạt mức tín dụng tuần)
+- LAB-09 → review: maker lượt 2 viết quy tắc mã lỗi một nghĩa + bảng 13 ví dụ biên, 33 bắt buộc + 7 tuỳ chọn, solution 40/40, starter fail; chờ checker lượt 2 (so với /tmp/lab-09.bak nếu còn, nếu không dùng git diff 756b852).
+- LAB-10 → needs_revision: checker lượt 1 REVISE (3/5 đánh giá). Blocking: (1) test_client_loi_ket_noi_va_ma_loi_http không bắt đột biến bỏ raise_for_status(): thêm ca 503 với thân hợp lệ phải ném LLMKhongSanSang; (2) trung_vi_lan_do: mọi lần đo đều 200 token, thêm (120; 4,0), (180; 3,0), (200; 5,0) kỳ vọng 40,0. Cần maker lượt 2 (lượt 2/3).
+- LAB-12 → review: maker lượt 1, 45 bắt buộc + 4 tuỳ chọn, solution 49/49, 44 đột biến bị bắt; 5 chỗ Cần bổ sung (quy ước MB, PDF inline trong 20 MB, giới hạn Files API). Chờ checker.
+- LAB-13 → review: maker lượt 1, requirements.txt ghim mcp>=2.3,<3, 33 bắt buộc + 4 tuỳ chọn, solution 37/37, 25 đột biến bị bắt; nguồn mới W163. Chờ checker.
+- Còn lại: LAB-14, ASM-A1, ASM-A2, ASM-A3, FIN-01.
+- Gợi ý cho phiên sau: chạy song song checker LAB-09 lượt 2, LAB-12, LAB-13 và maker LAB-10 lượt 2; sau đó LAB-14, A1–A3, FIN-01.

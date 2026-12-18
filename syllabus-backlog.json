@@ -502,11 +502,11 @@
       "LEC-09"
     ],
     "output": "curriculum/02-labs/lab-09/",
-    "status": "needs_revision",
+    "status": "review",
     "verified": false,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-18 06:21] Maker lượt 1\n[2026-12-18 06:37] Maker lượt 1 xong, verify PASS\n[2026-12-18 06:55] Checker REVISE: README thiếu quy tắc mã lỗi khi thiếu khoá/sai kiểu"
+    "notes": "[2026-12-18 06:21] Maker lượt 1\n[2026-12-18 06:37] Maker lượt 1 xong, verify PASS\n[2026-12-18 06:55] Checker REVISE: README thiếu quy tắc mã lỗi khi thiếu khoá/sai kiểu\n[2026-12-18 07:18] Maker lượt 2 xong, 40/40, chờ checker lượt 2"
   },
   {
     "id": "SLD-09",
@@ -558,11 +558,11 @@
       "LEC-10"
     ],
     "output": "curriculum/02-labs/lab-10/",
-    "status": "review",
+    "status": "needs_revision",
     "verified": false,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-18 06:37] Bắt đầu maker\n[2026-12-18 06:55] Maker lượt 1 xong"
+    "notes": "[2026-12-18 06:37] Bắt đầu maker\n[2026-12-18 06:55] Maker lượt 1 xong\n[2026-12-18 07:18] Checker REVISE: test mã lỗi HTTP và trung vị không bắt đột biến"
   },
   {
     "id": "SLD-10",
@@ -669,11 +669,11 @@
       "LEC-12"
     ],
     "output": "curriculum/02-labs/lab-12/",
-    "status": "in_progress",
+    "status": "review",
     "verified": false,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-18 06:55] Bắt đầu maker"
+    "notes": "[2026-12-18 06:55] Bắt đầu maker\n[2026-12-18 07:18] Maker lượt 1 xong, 49/49, chờ checker"
   },
   {
     "id": "SLD-12",
@@ -726,11 +726,11 @@
       "LEC-13"
     ],
     "output": "curriculum/02-labs/lab-13/",
-    "status": "in_progress",
+    "status": "review",
     "verified": false,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-18 06:55] Bắt đầu maker"
+    "notes": "[2026-12-18 06:55] Bắt đầu maker\n[2026-12-18 07:18] Maker lượt 1 xong, 37/37, chờ checker"
   },
   {
     "id": "SLD-13",
