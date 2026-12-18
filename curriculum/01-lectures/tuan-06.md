@@ -300,7 +300,7 @@ def goi_gemini_demo(prompt: str) -> str:
 
 ## 9. Kế hoạch lên lớp
 
-Chuẩn bị của sinh viên (đề cương tuần 6): chạy chuỗi 3 bước cố định, sửa theo thông báo lỗi đến khi JSON parse được 100% (bài tập về nhà cho buổi thực hành) [Đề cương học phần, mục 5]. Tuần 6 không có lớp học đảo ngược; đề cương chỉ áp dụng lớp đảo ngược cho tuần 4–5 (CLO1) [Đề cương học phần, mục 6]. Đọc Module 2.3 của S01 là gợi ý tự học, không tính vào kế hoạch lên lớp.
+Chuẩn bị của sinh viên (đề cương tuần 6): chạy chuỗi 3 bước cố định, đọc thông báo lỗi của từng bước và ghi bước nào gây lỗi (bài tập về nhà cho buổi thực hành) [Đề cương học phần, mục 5]. Tuần 6 không có lớp học đảo ngược; đề cương chỉ áp dụng lớp đảo ngược cho tuần 4–5 (CLO1) [Đề cương học phần, mục 6]. Đọc Module 2.3 của S01 là gợi ý tự học, không tính vào kế hoạch lên lớp.
 
 **Buổi lý thuyết (100 phút).** Dạy mục 3.1–3.4 và Ví dụ 1–4. Mục 3.5 và Ví dụ 5 được giới thiệu cuối buổi và thực hiện ở buổi thực hành. Mục 3.3 (ToT, ReAct) chỉ nêu khái niệm. Giảng viên đã cân nhắc và giữ thời lượng này (quyết định ngày 2026-12-17): Ví dụ 3 (dự đoán ba kết quả) chỉ có 20 phút cùng prompt chaining, nên sinh viên dự đoán trước khi chạy.
 

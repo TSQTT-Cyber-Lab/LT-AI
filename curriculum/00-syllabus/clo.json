@@ -61,7 +61,7 @@
            "form": "Đánh giá quá trình: chuyên cần, bài thực hành hằng tuần (có test tự động), quiz ngắn",
            "components": [{"name": "Chuyên cần", "weight": 2}, {"name": "Bài thực hành", "weight": 12}, {"name": "Quiz (tuần 3, 5, 7, 10, 13)", "weight": 6}]},
     "A2": {"weight": 30, "clos": ["CLO1", "CLO2", "CLO3"], "weeks": [1, 2, 3, 4, 5, 6, 7],
-           "form": "Bài thực hành giữa kỳ ngoại tuyến tại phòng máy, tuần 8, 90 phút làm bài (+10 phút phát/nộp, vừa 2 giờ TH): nhận diện overfitting, pipeline ML với cross-validation trên dữ liệu mới, chẩn đoán chuỗi 3 bước JSON bằng mock_llm của đề thi (tìm bước lỗi bằng kiểm tra JSON, viết thêm hàm kiểm tra bổ sung và phản hồi cho bước lỗi) và áp dụng 2 cấu hình giải mã trên logits mẫu; không gọi LLM thật, không cần khoá API",
+           "form": "Bài thực hành giữa kỳ ngoại tuyến tại phòng máy, tuần 8, 90 phút làm bài (+10 phút phát/nộp, vừa 2 giờ TH): nhận diện overfitting, pipeline ML với cross-validation trên dữ liệu mới, chẩn đoán chuỗi 3 bước JSON bằng mock_llm của đề thi (tìm bước lỗi bằng kiểm tra JSON, chạy hàm kiểm tra đã học trên một đầu ra mới và viết phản hồi cho bước lỗi) và áp dụng 2 cấu hình giải mã trên logits mẫu; không gọi LLM thật, không cần khoá API",
            "components": [{"name": "Phần 1 - Chẩn đoán và giải thích (CLO1)", "weight": 9}, {"name": "Phần 2 - Pipeline ML/DL (CLO2)", "weight": 12}, {"name": "Phần 3 - Prompt và giải mã (CLO3)", "weight": 9}]},
     "A3": {"weight": 50, "clos": ["CLO3", "CLO4", "CLO5", "CLO6"], "weeks": [],
            "form": "Đồ án trợ lý AI doanh nghiệp (RAG + Agent/MCP + Guardrails + FastAPI/Docker + Evals), giao tuần 9, bảo vệ tuần 15",

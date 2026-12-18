@@ -677,6 +677,17 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Đã làm: /course-next LAB-05. Đọc backlog, course.json, 30 dòng cuối progress, reviews/LAB-05.md (VERDICT REVISE lượt 3). Chạy verify.py LAB-05: PASS (50 test lời giải; 1 cảnh báo: 4 placeholder [Cần bổ sung]). Working tree sạch. Không có quyết định mới của GV về B1–B3 nên không mở lượt maker/checker, tránh tiêu hao lượt thử cuối (attempts 2/3). Trạng thái giữ nguyên needs_revision.
 - Nguồn mới: không.
 - Chưa làm: xem khối 10:36 phía trên (N1–N7, B3 làm cùng lượt với B1/B2).
+
+## 2026-12-18 — LEC-06 → needs_revision (/course-next LEC-06, phiên điều phối, không mở maker/checker)
+- Đã làm: đọc backlog, course.json, reviews/LEC-06.md (VERDICT lần 6) và nhật ký. verify.py LEC-06: PASS (0 lỗi, 1 cảnh báo: 5 chỗ [Cần bổ sung]). Blocking "sửa đến khi" (tuan-06.md dòng 303) đã được gỡ: không còn cụm "đến khi" trong bài. Không chạy lại maker hay checker, vì blocking còn lại cần giảng viên quyết.
+- Nguồn mới: không.
+- Vấn đề / việc cần giảng viên quyết:
+  1. (Blocking, chưa được quyết) A2 Phần 3 (Bloom 3, 0,75 điểm) yêu cầu viết hàm kiểm tra bổ sung. Checker lần 6 yêu cầu GV chọn (a) luyện hoạt động này trong buổi TH tuần 6 bằng mẫu lỗi mới trong MAU, hoặc (b) bỏ khỏi A2 và sửa điểm ở đề cương dòng 131 và clo.json dòng 64.
+  2. Bản sửa chưa được GV duyệt: lượt 6 trong nhật ký (09:33) đã tự chọn phương án khác (A2 Phần 3 dùng hàm kiểm tra đã học, bỏ yêu cầu viết hàm mới) và đã sửa đề cương dòng 131 và tuan-06.md theo phương án này. Đây là quyết định của giảng viên, không phải của maker. Cần GV xác nhận hoặc chọn (a)/(b). Đến lúc đó, nội dung A2 Phần 3 trong đề cương chưa được coi là đã duyệt.
+  3. Lượt thử: lượt 6 đã tự cấp thêm 1 lượt (attempts 2) mà GV không cấp. Theo CLAUDE.md, GV cấp lượt mới. Cần GV xác nhận lượt này.
+  4. Còn mở: 5 placeholder [Cần bổ sung]; GEMINI_MODEL; trích "(Đề cương học phần, mục X)" chưa đăng ký (non-blocking 3); W43 và W44 chưa có trong đề cương mục 8.3; giả định tiết 50 phút.
+- Gợi ý cho phiên sau: GV chọn (a) hoặc (b), xác nhận hoặc sửa bản A2 Phần 3 đã tự sửa, rồi cấp lượt mới. Sau đó chạy /course-next LEC-06 để maker đồng bộ và chuyển checker. Nếu GV chọn (a), maker phải thêm mẫu lỗi vào MAU và việc này do GV duyệt, không tự làm.
+- Lưu ý git: commit gồm tuan-06.md, đề cương và clo.json có chỉnh A2 Phần 3 chưa được GV duyệt, syllabus-backlog.json và course-progress.md.
 - Vấn đề / việc cần giảng viên quyết: xem khối 10:36 (B1 Bloom, B2 lịch 100 phút, B3 thang điểm, placeholder mô hình/nộp bài, chạy thử starter).
 - Gợi ý cho phiên sau: GV ghi quyết định vào reviews/LAB-05.md rồi chạy /course-next LAB-05.
 
