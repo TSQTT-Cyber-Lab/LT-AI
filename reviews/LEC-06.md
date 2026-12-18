@@ -65,3 +65,84 @@ Góp ý lượt 2 đã xử lý: đáp án gợi ý đủ 8 câu; `os.environ.ge
 ## Tóm tắt cho phiên sau
 
 Sửa blocking 1 (chọn một trong hai hướng, cần GV quyết câu 1), rồi đồng bộ mục 9 và mục 3.5. Gỡ hoặc giữ có chủ ý nhãn import theo câu 2. Sửa frontmatter và trích dẫn W43/W09 và Softmax. Chạy `python scripts/verify.py LEC-06` (chưa có kết quả trong phiên này) và chạy thử `mock_llm.py` bằng `python -I` trước khi phản biện lần 4.
+
+## Phản hồi của tác giả
+
+Lượt 4 (maker, 2026-12-18), theo quyết định GV phương án (a) cho blocking 1.
+
+- **Blocking 1 (phạm vi `mock_llm`): Đã xử lý theo phương án (a).** `mock_llm.py` có thêm mẫu cho chuỗi 3 bước cố định (`PROMPT_BUOC_1`–`3`) và các đầu ra lỗi có chủ đích: `PROMPT_BUOC_1` bọc JSON trong markdown, `PROMPT_BUOC_2` có `so_tien_vnd` dạng chuỗi, `PROMPT_BUOC_3` đúng; thêm `PROMPT_GIAO_DICH_THIEU_KHOA` (thiếu `noi_dung`). Chữ ký `mock_llm(prompt: str) -> str` giữ nguyên. Prompt ngoài mẫu không còn ném `ValueError` mà trả chuỗi bắt đầu bằng `[mock_llm]` (theo yêu cầu GV). Docstring liệt kê các mẫu. Mục 3.5, lời giải Ví dụ 5 (bước 1), mục 9 (đoạn mô tả và bảng thời gian 0–100 phút, tổng vẫn 100) đã đồng bộ. A2 trong `clo.json` chỉ đọc, không đổi.
+- **Frontmatter `duration`: Đã xử lý.** Ghi "1 tiết = 50 phút (GV xác nhận 2026-12-17)".
+- **Mục 8 mô tả `mock_llm` "bản cài đặt tối thiểu": Đã xử lý** (đổi thành mô tả mẫu mở rộng).
+- **Chưa xử lý trong lượt này (không chặn, để lượt sau hoặc GV quyết):** nhãn import `types` (câu 2 GV); tên mô hình (câu 3); trích W09/W43 cho khuyến nghị `google-genai`; Softmax [S01, Module 2.1]; zero-shot (câu 5); mã trích dẫn cho "(Đề cương học phần, mục X)"; mục 8.3 đề cương (câu 4).
+- **Chưa xác minh:** chưa chạy được `scripts/verify.py LEC-06` và chưa chạy được `mock_llm.py` (lệnh Bash bị từ chối quyền trong phiên). Cần chạy `python curriculum/01-lectures/code/tuan-06/mock_llm.py` và `python scripts/verify.py LEC-06` trước khi phản biện lần 4.
+
+---
+
+# Phản biện LEC-06 — lần 4
+
+VERDICT: REVISE
+Điểm: chính xác 4/5 · căn chỉnh 3/5 · sư phạm 3/5 · đánh giá 4/5 · hình thức 4/5
+
+Phạm vi đọc: `curriculum/01-lectures/tuan-06.md` (bản lượt 4); `curriculum/01-lectures/code/tuan-06/mock_llm.py`; `course.json`; `curriculum/00-syllabus/clo.json` (CLO3, A2); `curriculum/00-syllabus/de-cuong-chi-tiet.md` (mục 5 tuần 6, 6, 7.3, 8, 10); `sources/registry.json` (S01, W09, W43, W44); `sources/md/S01-giao-trinh-lap-trinh-ai.md`; mục "Phản hồi của tác giả" lượt 4 trong file này.
+
+Kết quả verify: `python scripts/verify.py LEC-06 --review` CHƯA CHẠY ĐƯỢC. Lệnh Bash bị từ chối quyền trong phiên này (cùng tình trạng lượt 3). Không chạy được `mock_llm.py` hay Ví dụ 5 bằng `python -I`. Phần kiểm tra mã bên dưới là đọc và suy luận thủ công. Theo tiêu chí PASS, thiếu kết quả verify là đủ để không đặt PASS. Người điều phối cần chạy `python scripts/verify.py LEC-06 --review` và `python -I curriculum/01-lectures/code/tuan-06/mock_llm.py` trên máy có quyền Python.
+
+## Đối chiếu blocking lượt 3
+
+| # | Nội dung lượt 3 | Trạng thái lượt 4 |
+|---|---|---|
+| 1 | `mock_llm` chỉ nhận một prompt, không đủ cho hoạt động TH | Đã xử lý theo phương án (a): `MAU` có 6 mẫu (`PROMPT_BUOC_1`–`3`, `PROMPT_GIAO_DICH_SAI`, `PROMPT_GIAO_DICH_THIEU_KHOA`); prompt lạ trả chuỗi `[mock_llm]` không ném lỗi (mock dòng 71–84); mục 3.5, Ví dụ 5 và mục 9 đã đồng bộ về tên mẫu. Tuy nhiên phương án (a) làm lộ vấn đề mới, xem blocking 1 bên dưới. |
+
+Các mục khác đã xử lý: frontmatter ghi 1 tiết = 50 phút (GV xác nhận 2026-12-17); mục 8 mô tả mock đúng; mục 9 bảng thời gian lý thuyết 0–100 và thực hành 0–100 đều đủ 100 phút; mục 7 đáp án câu 4 (31), câu 6 (`Thiếu khóa: con_hang`) và Ví dụ 2–4 tính đúng khi đối chiếu code.
+
+## Kiểm tra trích dẫn ngẫu nhiên (đối chiếu trực tiếp, 7 mục)
+
+- [S01, Chương 2, Module 2.3]: 4 thành phần prompt, Few-shot, CoT & ToT, ReAct, Prompt Chaining (S01 dòng 151–154): khớp.
+- [S01, Chương 2, Bài thực hành, tiêu chí 2 và 3] (S01 dòng 218–219): khớp, gồm "JSON hợp lệ 100%, parse được bằng code Python".
+- [S01, Chương 2, Câu hỏi ôn tập] "Zero-shot": S01 dòng 183 có "A. Zero-shot Prompting". Bài giảng dòng 52 vẫn ghi "chưa có nguồn đăng ký" (non-blocking).
+- [S01, Chương 2, Module 2.1] Softmax: S01 dòng 131 chỉ nêu Softmax là hàm kích hoạt; vế "sinh xác suất cho token tiếp theo" (bài giảng dòng 27) chưa có nguồn (non-blocking).
+- [W43] `genai.Client()`, `generate_content`, `GenerateContentConfig(temperature, response_mime_type)`, `response.text`, `GEMINI_API_KEY`: khớp registry dòng 392–400.
+- [W44] Interactions API, không dạy `generate_content` (bài dòng 67): khớp registry dòng 401–408.
+
+## Kiểm tra mã (đọc thủ công)
+
+- `mock_llm.py`: không có khoảng trắng cuối dòng (kiểm tra bằng Grep). Các khóa `MAU` đều là chuỗi phân biệt, không có khóa trùng. `JSON_BOC_MARKDOWN` và `PROMPT_BUOC_2` đúng ý đồ: bước 1 cho JSON bọc markdown (json.loads lỗi "Expecting value"), bước 2 cho `so_tien_vnd` là chuỗi, bước 3 đúng.
+- Ví dụ 5 `PROMPT` và `PROMPT_GIAO_DICH` (mock dòng 27–31): dòng 186 của bài và mock dòng 30 trùng nhau theo kiểm tra Grep. Hai dòng còn lại khớp bằng đối chiếu mắt, chưa xác nhận từng byte. `verify.py` hoặc chạy thử cần xác nhận.
+- Thông báo `[mock_llm] Không có mẫu cho prompt này...` khớp mô tả ở Ví dụ 5 bước 1 (dòng 237).
+- Nhánh `goi_gemini_demo` không được gọi trong đoạn chạy được; đúng với quyết định demo của GV.
+
+## Vấn đề bắt buộc sửa (blocking)
+
+1. **[§9 Buổi thực hành, dòng 310, 315–316; §1 dòng 20; đề cương mục 5 tuần 6 dòng 64] Hoạt động thực hành đã đổi từ "thiết kế chuỗi 3 prompt" sang "chạy chuỗi 3 bước cố định", nhưng đề cương chưa đổi, mục tiêu CLO3 Bloom 3 không còn được đo bằng thực hành, và A2 phụ thuộc vào cùng cơ chế.**
+   - Bằng chứng (1): dòng 310 "Sinh viên chạy chuỗi 3 bước cố định của `mock_llm` (`PROMPT_BUOC_1` đến `PROMPT_BUOC_3`)"; dòng 315 "Chạy bước 1 theo cặp ... ghi lỗi (bọc markdown)"; dòng 90 "Sinh viên dùng đúng các chuỗi này, không sửa nội dung prompt". Mỗi bước có lỗi được công bố trước trong bảng và docstring, nên thao tác là đọc và sao chép.
+   - Bằng chứng (2): đề cương mục 5 tuần 6 (dòng 64) ghi hoạt động "Thực hành theo cặp, thiết kế chuỗi 3 prompt trích xuất JSON", chuẩn bị "Hoàn thiện chuỗi prompt, JSON parse được 100%". Bài giảng dòng 296 kế thừa cụm này. Mục tiêu dòng 20 vẫn là "Thiết kế chuỗi prompt ... CLO3, Bloom 3", nhưng chỉ được đo bằng Câu 5 (bài tập về nhà, dòng 271) mà không có hoạt động TH tương ứng.
+   - Bằng chứng (3): mock trả đúng `MAU[prompt]` theo khóa là toàn bộ prompt. Thông báo lỗi nằm trong khóa, nên thay đổi nội dung feedback sẽ trả `[mock_llm]`. Vòng phản hồi thực tế chỉ là sao chép chuỗi do GV viết sẵn, không phải sinh viên thiết kế. Dòng 310 gọi đây là "luyện được vòng phản hồi" là nói quá. Thao tác này đo được ở mức Bloom 2 (áp dụng thao tác đã hướng dẫn), không phải Bloom 3 như dòng 310 nêu.
+   - Bằng chứng (4): A2 (`clo.json`, A2; đề cương mục 7.3 Phần 3, dòng 131) yêu cầu "chạy chuỗi prompt trích xuất JSON hợp lệ bằng mock_llm cục bộ". Với `MAU` cố định, prompt nào sinh viên tự viết cũng trả `[mock_llm]`, nên A2 chỉ giải được bằng sao chép hằng số. Bài giảng dòng 310 nêu A2 dùng `mock_llm` nhưng không nói hạn chế này.
+   - Đề xuất sửa (cần GV quyết, xem câu hỏi 1–2): (i) Giữ chuỗi cố định: viết lại §9 dòng 296, 310, 315–318 theo hướng "chạy, phân tích và sửa lỗi theo thông báo", bỏ "thiết kế" khỏi mục tiêu dòng 20 và đề cương mục 5 tuần 6; ghi rõ trong mục 3.5 rằng `mock_llm` chỉ phục vụ chuỗi khai báo. Câu 5 giữ làm bài thiết kế trên giấy. Đồng bộ đề cương mục 7.3 Phần 3 và LAB-06. Hoặc (ii) Mở rộng `mock_llm` để chấp nhận prompt do sinh viên viết theo một quy tắc được đặc tả (ví dụ khớp theo khóa thay vì khớp từng ký tự). Phương án này thay đổi tính xác định đã công bố ở dòng 84 và cần đặc tả mới trước khi sửa bài.
+
+## Góp ý nên sửa (non-blocking)
+
+- **[Dòng 76–77 và 214] Nhãn `[Cần kiểm chứng]` cho `from google.genai import types`** (còn từ lượt 3). Registry W43 không hiện dòng import này (W43 dòng 399). GV quyết câu 2.
+- **[Dòng 74 và 218] `[Cần bổ sung: tên mô hình]`** (còn từ lượt 3). Chấp nhận theo quyết định GV; khi có giá trị, đăng ký bằng `python scripts/sources.py`. GV quyết câu 3.
+- **[Dòng 69] "Trang di trú khuyến nghị mạnh chuyển ... [W43]".** Ghi chú W43 (registry dòng 399) không nêu khuyến nghị này; nội dung nằm ở W09 (dòng 93). Nên trích [W09; W43].
+- **[Dòng 27] Softmax** (còn từ lượt 3). S01 dòng 131 chỉ nêu là hàm kích hoạt. Trích thêm nguồn khác hoặc diễn đạt lại vế "sinh xác suất token".
+- **[Dòng 52] Zero-shot** (còn từ lượt 3). S01 dòng 183 có "A. Zero-shot Prompting" trong Câu hỏi ôn tập; trích [S01, Chương 2, Câu hỏi ôn tập] và bỏ cụm "chưa có nguồn đăng ký".
+- **[Dòng 21] Mục tiêu "Viết hàm Python kiểm tra..."** (mới). Ví dụ 3 và 5 đưa sẵn hàm `kiem_tra_json`; sinh viên chỉ dự đoán và chạy. Đổi động từ thành "Sử dụng và giải thích" hoặc bổ sung bài viết hàm.
+- **[Dòng 62, 298] Tham số giải mã thuộc CLO3** (mới, nhỏ). CLO3 nêu temperature, top-k, top-p, beam search, nhưng bài giảng để tuần 7. Nên ghi rõ CLO3 đạt đủ qua tuần 6–7 để tránh hiểu nhầm khi đối chiếu tuần.
+- **Trích "(Đề cương học phần, mục X)" chưa đăng ký mã** (còn từ lượt 2–3; dòng 92, 168, 296, 320). CLAUDE.md §1 yêu cầu mã trong ngoặc vuông. Đăng ký tài liệu nội bộ qua `sources.py`.
+- **Đề cương mục 1 (dòng 10 "giả định") và mục 10 điểm 1 (dòng 178)** vẫn ghi "giả định tiết 50 phút", trong khi bài giảng đã ghi GV xác nhận 2026-12-17. Cập nhật khi duyệt đề cương.
+- **Đề cương tuần 6 (dòng 64) ghi hoạt động "nghiên cứu có căn cứ (NotebookLM, hoạt động tuỳ chọn)"** nhưng bài giảng không có. Nếu bỏ, ghi lý do vào nhật ký.
+
+## Câu hỏi cho giảng viên (cần con người quyết)
+
+1. **(Blocking 1) Hoạt động thực hành.** Chọn (i) giữ chuỗi cố định và cập nhật §9, mục tiêu dòng 20, đề cương mục 5 tuần 6 và mục 7.3 Phần 3, hay (ii) cho sinh viên tự viết prompt và mở rộng quy tắc khớp của `mock_llm` (thay đổi đặc tả công khai)?
+2. **A2 (`clo.json`).** Chấp nhận việc A2 "chạy chuỗi prompt bằng mock_llm" chỉ khả thi bằng cách sao chép hằng số? Nếu không, `assessment-designer` cần đề bài khác hoặc mock mở rộng. Quyết định này vượt phạm vi LEC-06; checker không tự quyết.
+3. **Nhãn import `types` và nhánh demo** (còn từ lượt 3): gỡ nhãn sau khi GV chạy demo, hay giữ nhãn có chủ ý?
+4. **Tên mô hình `GEMINI_MODEL`** (còn từ lượt 3): có giá trị đã kiểm tra và ngày xác nhận không? Nếu có, đăng ký registry.
+5. **Đề cương mục 5 tuần 6 và mục 10 điểm 1**: cập nhật ngay hay khi duyệt đề cương?
+
+## Tóm tắt cho phiên sau
+
+Sửa blocking 1 theo quyết định GV câu 1–2 và đồng bộ đề cương mục 5 tuần 6, mục 7.3 và `clo.json` nếu cần. Xử lý non-blocking về trích dẫn (W09/W43, Softmax, Zero-shot, mục tiêu "Viết hàm"). Trước lượt 5, chạy `python scripts/verify.py LEC-06 --review` và `python -I curriculum/01-lectures/code/tuan-06/mock_llm.py` trên máy có quyền Python.
+
+Phản hồi của tác giả: (chưa có, chờ lượt 5)

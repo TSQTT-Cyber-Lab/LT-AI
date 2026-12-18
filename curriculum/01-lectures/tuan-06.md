@@ -3,7 +3,7 @@ id: LEC-06
 week: 6
 title: "Bài giảng tuần 6: Prompt Engineering và đầu ra có cấu trúc"
 clos: [CLO3]
-duration: "LT 2 tiết (100 phút) + TH 2 tiết (100 phút); 1 tiết = 50 phút (giả định, đề cương mục 5 đang chờ xác nhận)"
+duration: "LT 2 tiết (100 phút) + TH 2 tiết (100 phút); 1 tiết = 50 phút (GV xác nhận 2026-12-17)"
 sources: [S01, W09, W43, W44]
 ---
 
@@ -76,13 +76,18 @@ Khi đầu ra là JSON, kiểm tra bằng Python gồm 3 bước: (1) `json.load
 Chưa kiểm chứng đầy đủ:
 - Dòng `from google.genai import types` không có trong đoạn mã đã đối chiếu từ [W43] (bản ghi registry ghi nhận điều này). Dòng import này còn nhãn [Cần kiểm chứng] trong khối mã Ví dụ 5 cho đến khi đối chiếu được với tài liệu hiện hành.
 
-**Hàm `mock_llm` (dùng cho bài tập và buổi thực hành).** Đây là bản cài đặt tối thiểu, không gọi mạng và không cần khóa API. Đây là công cụ duy nhất sinh viên dùng trong tuần này. Tệp: `curriculum/01-lectures/code/tuan-06/mock_llm.py`; sinh viên nhận tệp này và LAB-06 dùng đúng tệp đó. Giao diện:
+**Hàm `mock_llm` (dùng cho bài tập và buổi thực hành).** Đây là bản cài đặt cục bộ, không gọi mạng và không cần khóa API. Đây là công cụ duy nhất sinh viên dùng trong tuần này. Tệp: `curriculum/01-lectures/code/tuan-06/mock_llm.py`; sinh viên nhận tệp này và LAB-06 dùng đúng tệp đó. Giao diện (đặc tả công khai, giữ ổn định):
 - Tên và chữ ký: `mock_llm(prompt: str) -> str`.
 - Đầu vào `prompt`: chuỗi prompt đã ghép đầy đủ (gồm chỉ dẫn và dữ liệu đầu vào).
-- Đầu ra: chuỗi văn bản, tương đương trường `text` của một LLM. Với các prompt mẫu, đầu ra là chuỗi JSON.
-- Cấu trúc: dict `MAU` ánh xạ prompt mẫu sang chuỗi JSON. Prompt không có trong `MAU` ném `ValueError("Không có mẫu cho prompt này")`.
+- Đầu ra: chuỗi văn bản, tương đương trường `text` của một LLM. Với các prompt mẫu, đầu ra là chuỗi JSON; riêng `PROMPT_BUOC_1` cố ý trả JSON bọc trong khối markdown.
+- Cấu trúc: dict `MAU` ánh xạ từng prompt mẫu sang đầu ra đã khai báo.
 - Tính xác định: cùng một prompt luôn cho cùng một đầu ra.
-- Phạm vi: chỉ trả lời các mẫu khai báo trong tệp (hiện có một mẫu: prompt giao dịch của Ví dụ 5). Muốn thêm mẫu, giảng viên sửa `MAU` trong tệp; sinh viên không sửa tệp này trong bài tập.
+- Prompt không khớp từng ký tự với mẫu: hàm không ném lỗi mà trả chuỗi bắt đầu bằng `[mock_llm]`, không phải JSON. Vì vậy hàm kiểm tra JSON báo lỗi cú pháp; sinh viên in chuỗi này ra để đọc thông báo đầy đủ.
+- Các mẫu được hỗ trợ (khai báo trong `MAU`, mô tả chi tiết trong docstring của tệp):
+  - `PROMPT_GIAO_DICH`: JSON đúng, dùng cho Ví dụ 5 và thử đầu vào đúng.
+  - `PROMPT_GIAO_DICH_SAI` (số tiền là chuỗi, lỗi kiểu) và `PROMPT_GIAO_DICH_THIEU_KHOA` (thiếu khóa `noi_dung`, lỗi cấu trúc): dùng để thử hàm kiểm tra.
+  - Chuỗi 3 bước cố định, mỗi bước có một lỗi có chủ đích: `PROMPT_BUOC_1` (trích xuất; JSON bọc khối markdown, lỗi cú pháp), `PROMPT_BUOC_2` (sửa lần 1 theo thông báo lỗi của bước 1; `so_tien_vnd` là chuỗi, lỗi kiểu), `PROMPT_BUOC_3` (sửa lần 2 theo thông báo lỗi của bước 2; JSON đúng).
+- Sinh viên dùng đúng các chuỗi này, không sửa nội dung prompt. Muốn thêm mẫu, giảng viên sửa `MAU` trong tệp.
 
 Khóa API không đưa vào mã nguồn hay kho công khai [Đề cương học phần, mục 9]. Ví dụ 5 gọi `mock_llm` trực tiếp. Nhánh gọi Gemini trong Ví dụ 5 là demo của giảng viên, không phải bài tập của sinh viên.
 
@@ -229,7 +234,7 @@ def goi_gemini_demo(prompt: str) -> str:
 ```
 
 **Lời giải (đọc từng bước):**
-1. `mock_llm(PROMPT)` tra `PROMPT` trong dict `MAU` của tệp `mock_llm.py` và trả về chuỗi `{"so_tien_vnd": 1250000, "thoi_gian": "09:30", "noi_dung": "thanh toán học phí"}`. Nếu sinh viên sửa dù chỉ một ký tự của `PROMPT`, hàm ném `ValueError: Không có mẫu cho prompt này`; đây là hành vi có chủ đích.
+1. `mock_llm(PROMPT)` tra `PROMPT` trong dict `MAU` của tệp `mock_llm.py` và trả về chuỗi `{"so_tien_vnd": 1250000, "thoi_gian": "09:30", "noi_dung": "thanh toán học phí"}`. Nếu sinh viên sửa dù chỉ một ký tự của `PROMPT`, hàm trả chuỗi bắt đầu bằng `[mock_llm] Không có mẫu cho prompt này...` (không ném lỗi); chuỗi đó không phải JSON nên bước 2 sẽ báo lỗi cú pháp. Đây là hành vi có chủ đích, để sinh viên thấy vì sao prompt phải khớp đúng từng ký tự.
 2. `kiem_tra_json` đọc chuỗi bằng `json.loads`, xác nhận gốc là object, đủ ba khóa trong `SCHEMA_GIAO_DICH`, và `so_tien_vnd` là số nguyên (không phải `bool`). Không có lỗi.
 3. Kết quả in ra: `{'so_tien_vnd': 1250000, 'thoi_gian': '09:30', 'noi_dung': 'thanh toán học phí'}`.
 4. Nhánh demo của giảng viên (không chạy trong bài tập): `goi_gemini_demo` đọc khóa từ môi trường, lấy tên mô hình từ `GEMINI_MODEL`, rồi gọi `generate_content` [W43]; `response.text` là chuỗi đưa vào `kiem_tra_json`. Nếu mô hình trả `"so_tien_vnd": "1250000"` (chuỗi), hàm ném `ValueError: Sai kiểu tại so_tien_vnd`, và thông báo này thành feedback.
@@ -283,7 +288,7 @@ def goi_gemini_demo(prompt: str) -> str:
 - [W43] "Migrate to the Google GenAI SDK", trang di trú của Google Gemini API (aistudio.google.com/docs/migrate), mở ngày 2026-12-17. Đây là trang đã đối chiếu các lệnh `genai.Client()`, `generate_content`, `types.GenerateContentConfig`, `response_mime_type`, `response.text`, `GEMINI_API_KEY`.
 - [W09] Cùng chủ đề, đăng ký ban đầu (đường dẫn ai.google.dev/gemini-api/docs/migrate, chuyển hướng sang trang của [W43]); chỉ dùng để trỏ đến trang di trú, các chi tiết SDK trích từ [W43].
 - [W44] "Gemini API - Get started" (aistudio.google.com/docs/get-started), mở ngày 2026-12-17; dùng để ghi chú về Interactions API (không dạy trong tuần này).
-- Tệp mã học phần `curriculum/01-lectures/code/tuan-06/mock_llm.py`: bản cài đặt tối thiểu của `mock_llm`, theo quyết định giảng viên ngày 2026-12-17.
+- Tệp mã học phần `curriculum/01-lectures/code/tuan-06/mock_llm.py`: bản cài đặt cục bộ của `mock_llm` với chuỗi 3 bước và đầu ra lỗi có chủ đích, theo quyết định giảng viên ngày 2026-12-18 (phương án (a)).
 - Xem Tuần 4 cho Softmax; Tuần 5 cho token và self-attention; Tuần 7 cho tham số giải mã và `generate()`; Tuần 13 (chưa biên soạn) cho Function Calling và ReAct; Tuần 14 (chưa biên soạn) cho Guardrails và prompt injection.
 
 ## 9. Kế hoạch lên lớp
@@ -302,14 +307,14 @@ Chuẩn bị của sinh viên (đề cương tuần 6): hoàn thiện chuỗi pr
 | 78–90 | Ví dụ 4 (bối cảnh ngân hàng giả lập) thảo luận 5 phút; nhóm 2 phút: lớp kiểm tra nào bắt lỗi nào | Thảo luận nhóm 2 phút; nêu một lỗi mà code bắt được và prompt không ngăn được | CLO3 |
 | 90–100 | Tóm tắt mục 6; giới thiệu mục 3.5 và Ví dụ 5 (thực hiện ở buổi TH); giao bài thực hành và câu hỏi 3, 6 làm trước buổi TH | Ghi câu hỏi cần hỏi khi làm thực hành | CLO3 |
 
-**Buổi thực hành (100 phút).** Theo đề cương, sinh viên làm theo cặp, thiết kế chuỗi 3 prompt trích xuất JSON, dùng `mock_llm` (không cần khóa API). Bài thực hành dự kiến LAB-06 chưa được biên soạn (đề bài do `lab-designer` biên soạn); LAB-06 sẽ dùng đúng tệp `curriculum/01-lectures/code/tuan-06/mock_llm.py`. Nếu chưa có LAB-06, buổi này dùng đề bài tương ứng mục 4 (Ví dụ 4–5) và câu hỏi 3, 6. Hoạt động thực hành ở mức Bloom 3 là phần đánh giá chính của CLO3 tuần này.
+**Buổi thực hành (100 phút).** Theo đề cương, sinh viên làm theo cặp. Sinh viên chạy chuỗi 3 bước cố định của `mock_llm` (`PROMPT_BUOC_1` đến `PROMPT_BUOC_3`), kiểm tra từng đầu ra bằng hàm kiểm tra JSON (Ví dụ 3, Ví dụ 5), rồi thử đầu vào đúng và sai (`PROMPT_GIAO_DICH`, `PROMPT_GIAO_DICH_SAI`, `PROMPT_GIAO_DICH_THIEU_KHOA`). Không cần khóa API. Mỗi bước của chuỗi có một lỗi có chủ đích: bước 1 bọc JSON trong markdown (lỗi cú pháp), bước 2 có số tiền dạng chuỗi (lỗi kiểu), bước 3 đúng. Nhờ vậy sinh viên luyện được vòng phản hồi: thông báo lỗi của bước trước được đưa vào prompt của bước sau. Bài thực hành dự kiến LAB-06 chưa được biên soạn (đề bài do `lab-designer` biên soạn); LAB-06 sẽ dùng đúng tệp `curriculum/01-lectures/code/tuan-06/mock_llm.py`. Nếu chưa có LAB-06, buổi này dùng đề bài tương ứng mục 4 (Ví dụ 4–5) và câu hỏi 3, 6. Hoạt động thực hành ở mức Bloom 3 là phần đánh giá chính của CLO3 tuần này. Chuỗi prompt JSON cũng xuất hiện trong A2 (tuần 8, dùng `mock_llm` cục bộ; xem `clo.json`); tuần này không đổi CLO hay Bloom của A2.
 
 | Thời gian (phút) | Hoạt động giảng viên | Hoạt động sinh viên | CLO |
 |---|---|---|---|
-| 0–10 | Hướng dẫn môi trường Python; sinh viên dùng `mock_llm` (không cần khóa API); không đưa khóa API vào mã nguồn; nhánh Gemini chỉ để giảng viên demo | Nhận tệp `mock_llm.py`, đặt cùng thư mục với mã Ví dụ 5 và chạy; so kết quả với mục 4 (Ví dụ 5) | CLO3 |
-| 10–40 | Hướng dẫn thiết kế chuỗi 3 prompt: đầu vào, đầu ra JSON, điểm kiểm tra | Thiết kế chuỗi 3 prompt theo cặp | CLO3 |
-| 40–70 | Hướng dẫn hàm kiểm tra JSON với schema và vòng phản hồi | Viết hàm kiểm tra; thử với đầu vào đúng và sai | CLO3 |
+| 0–10 | Hướng dẫn môi trường Python; sinh viên nhận `mock_llm.py`, đặt cùng thư mục với mã Ví dụ 5; không đưa khóa API vào mã nguồn; nhánh Gemini chỉ để giảng viên demo | Chạy Ví dụ 5 và so kết quả với mục 4; in thử một prompt không khớp để đọc thông báo `[mock_llm]` | CLO3 |
+| 10–40 | Hướng dẫn chạy chuỗi 3 bước cố định (`PROMPT_BUOC_1`–`3`): đầu vào, đầu ra từng bước, điểm kiểm tra | Chạy bước 1 theo cặp; kiểm tra đầu ra bằng hàm kiểm tra JSON và ghi lỗi (bọc markdown) | CLO3 |
+| 40–70 | Hướng dẫn vòng phản hồi: đưa thông báo lỗi của bước trước vào prompt bước sau (`PROMPT_BUOC_2`, `PROMPT_BUOC_3`); hướng dẫn thử đầu vào đúng và sai | Chạy bước 2 và 3 đến khi JSON qua kiểm tra; thử `PROMPT_GIAO_DICH`, `PROMPT_GIAO_DICH_SAI`, `PROMPT_GIAO_DICH_THIEU_KHOA` và ghi loại lỗi báo về | CLO3 |
 | 70–90 | Hỗ trợ gỡ lỗi; nhắc ghi kết quả từng bước vào notebook | Hoàn thiện chuỗi và ghi kết quả | CLO3 |
 | 90–100 | Nhận xét lỗi thường gặp; nhắc nộp notebook | Viết 5–8 dòng giải thích vì sao prompt cuối tốt hơn prompt đầu | CLO3 |
 
-Ghi chú: 100 phút lý thuyết + 100 phút thực hành = 2 tiết + 2 tiết, khớp đề cương tuần 6 (2 LT + 2 TH) [Đề cương học phần, mục 5]. Quyết định giảng viên (2026-12-17): toàn bộ hoạt động sinh viên trong tuần dùng `mock_llm`; nhánh gọi API là demo của giảng viên, không phải bài tập. Khóa API cho lớp chưa có tài liệu xác nhận [Đề cương học phần, mục 10, điểm 4]. Môi trường đã kiểm tra nhánh API: [Cần bổ sung: ghi máy và phiên bản SDK khi giảng viên chạy demo].
+Ghi chú: 100 phút lý thuyết + 100 phút thực hành = 2 tiết + 2 tiết, khớp đề cương tuần 6 (2 LT + 2 TH) [Đề cương học phần, mục 5]. Quyết định giảng viên (2026-12-18, phương án (a)): mở rộng `MAU` của `mock_llm` cho chuỗi 3 bước và các đầu ra lỗi có chủ đích; toàn bộ hoạt động sinh viên trong tuần dùng `mock_llm`; nhánh gọi API là demo của giảng viên, không phải bài tập. Khóa API cho lớp chưa có tài liệu xác nhận [Đề cương học phần, mục 10, điểm 4]. Môi trường đã kiểm tra nhánh API: [Cần bổ sung: ghi máy và phiên bản SDK khi giảng viên chạy demo].

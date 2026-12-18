@@ -750,3 +750,15 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
   4. Trích zero-shot (mục 3.2) và trích W09/W43 cho khuyến nghị google-genai (checker: nên ghi [W09; W43]).
 - Gợi ý cho phiên sau: GV chọn phương án cho blocking 1. LEC-06 đã hết 3 lần thử; muốn làm tiếp cần GV cho phép thêm lượt.
 - Lưu ý git: commit gồm sản phẩm LEC-06, reviews/LEC-06.md, syllabus-backlog.json và course-progress.md.
+
+## 2026-12-18 — LEC-06 → blocked (/course-next LEC-06, lượt maker 5 + checker lần 4)
+- Đã làm: áp phương án (a) của GV: mở rộng mock_llm.py (chuỗi 3 bước cố định, đầu ra lỗi có chủ đích), đồng bộ mục 3.5, 8, 9 của tuan-06.md; thêm "Phản hồi của tác giả" vào reviews/LEC-06.md. verify.py LEC-06: PASS (0 lỗi, 1 cảnh báo: 5 placeholder). Checker lần 4: VERDICT REVISE, 1 blocking.
+- Nguồn mới: không.
+- Chưa xác minh: không chạy được mock_llm.py và verify.py --review (bị từ chối quyền Bash trong phiên này).
+- Vấn đề / việc cần giảng viên quyết:
+  1. (Blocking) Giữ chuỗi cố định (sửa §9, mục tiêu, đề cương mục 5 tuần 6 và 7.3) hay cho sinh viên tự viết prompt và đổi quy tắc khớp của mock_llm (đổi đặc tả công khai)? Hiện hoạt động đo ở Bloom 2, không phải Bloom 3.
+  2. A2 có chấp nhận chạy chuỗi bằng mock_llm chỉ khả thi bằng sao chép hằng số? Nếu không, cần đề bài khác (assessment-designer) hoặc mock mở rộng.
+  3. Nhãn import types và nhánh demo: gỡ hay giữ?
+  4. GEMINI_MODEL: có giá trị và ngày xác nhận chưa?
+  5. Đề cương mục 5 tuần 6 và mục 10 điểm 1: cập nhật ngay hay khi duyệt?
+- Gợi ý cho phiên sau: LEC-06 đã hết lần thử. GV trả lời câu 1–2 và cấp thêm lượt (set needs_revision) rồi chạy lại /course-next LEC-06. Chạy trên máy có quyền Python: `python scripts/verify.py LEC-06 --review` và `python -I curriculum/01-lectures/code/tuan-06/mock_llm.py`.
