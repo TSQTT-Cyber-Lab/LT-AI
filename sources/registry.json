@@ -487,5 +487,95 @@
     "md": null,
     "accessed": "2026-12-18",
     "note": "Đã mở trang gốc 2026-12-18; few-shot/multishot 3-5 ví dụ, liên quan, đa dạng, có cấu trúc; prompt chaining còn hữu ích khi cần kiểm tra đầu ra trung gian; mẫu self-correction: nháp -> rà soát theo tiêu chí -> sửa, mỗi bước một lời gọi API; CoT thủ công: yêu cầu đặt đáp án cuối trong thẻ <answer> để tách"
+  },
+  {
+    "id": "W54",
+    "type": "web",
+    "title": "Hugging Face Transformers - Generation strategies (greedy, sampling, beam search)",
+    "url": "https://huggingface.co/docs/transformers/en/generation_strategies",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch (trang hiển thị v5.24.1); greedy mặc định, tối đa 20 token mới nếu GenerationConfig không đặt, lặp khi chuỗi dài; do_sample=True + num_beams=1 là multinomial sampling; num_beams>1 là beam search, chọn chuỗi xác suất tổng thể cao nhất"
+  },
+  {
+    "id": "W55",
+    "type": "web",
+    "title": "Hugging Face Transformers - Text generation (LLM tutorial: max_new_tokens, padding side, pitfalls)",
+    "url": "https://huggingface.co/docs/transformers/llm_tutorial",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch (docs main, liên kết API v5.23.0); sinh đến max hoặc EOS; mặc định 20 token và greedy; khuyên đặt max_new_tokens; decoder-only cần padding_side=left khi chạy lô; do_sample, temperature (>0.8 sáng tạo, <0.4 cần chính xác), repetition_penalty>1.0, eos_token_id; chat template"
+  },
+  {
+    "id": "W56",
+    "type": "web",
+    "title": "Hugging Face Transformers - Generation (GenerationConfig parameters)",
+    "url": "https://huggingface.co/docs/transformers/main_classes/text_generation",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch (v5.27.0); temperature mặc định 1.0, top_k mặc định 50, top_p mặc định 1.0 nếu generation_config.json không đặt; num_beams=1 là không beam; repetition_penalty 1.0 là không phạt; max_new_tokens; eos_token_id; length_penalty; early_stopping; no_repeat_ngram_size"
+  },
+  {
+    "id": "W57",
+    "type": "web",
+    "title": "Hugging Face Transformers - Utilities for Generation (RepetitionPenaltyLogitsProcessor)",
+    "url": "https://huggingface.co/docs/transformers/internal/generation_utils",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch (v5.27.0); phạt tối đa một lần mỗi token; với decoder-only, token xét gồm cả prompt; bài báo gốc gợi ý khoảng 1.2; >1.0 phạt, 0-1 thưởng"
+  },
+  {
+    "id": "W58",
+    "type": "web",
+    "title": "Hugging Face transformers v5.27.0 - mã nguồn generation/logits_process.py (GitHub)",
+    "url": "https://github.com/huggingface/transformers/blob/v5.27.0/src/transformers/generation/logits_process.py",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch; RepetitionPenalty: score<0 nhân penalty, ngược lại chia; TopP: loại token có cumulative_probs <= 1-top_p (sắp tăng dần), giữ tối thiểu min_tokens_to_keep; Temperature: scores/temperature"
+  },
+  {
+    "id": "W59",
+    "type": "web",
+    "title": "Holtzman et al., The Curious Case of Neural Text Degeneration (arXiv:1904.09751, bản HTML ar5iv)",
+    "url": "https://ar5iv.labs.arxiv.org/html/1904.09751",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 (cả trang abstract arxiv.org/abs/1904.09751); mục 3.1 nucleus V^(p) tập nhỏ nhất có tổng >= p, chuẩn hoá lại; mục 3.2 k cố định không tối ưu theo ngữ cảnh phẳng/nhọn; mục 3.3 temperature exp(u/t)/sum; beam search/maximization gây văn bản nhạt, lặp; Bảng 1 p=0.95, k=40/640"
+  },
+  {
+    "id": "W60",
+    "type": "web",
+    "title": "Fan, Lewis, Dauphin, Hierarchical Neural Story Generation (arXiv:1805.04833, bản HTML ar5iv)",
+    "url": "https://ar5iv.labs.arxiv.org/html/1805.04833",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 (cả trang abstract); mục 5.4 top-k random sampling k=10; beam search có xu hướng sinh cụm từ phổ biến và văn bản lặp"
+  },
+  {
+    "id": "W61",
+    "type": "web",
+    "title": "Keskar et al., CTRL: A Conditional Transformer Language Model for Controllable Generation (arXiv:1909.05858, bản HTML ar5iv)",
+    "url": "https://ar5iv.labs.arxiv.org/html/1909.05858",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 (cả trang abstract); mục 4.1 penalized sampling chia logit token đã sinh cho theta; greedy + theta~1.2 cân bằng trung thực và không lặp; theta=1 trở về sampling chuẩn"
+  },
+  {
+    "id": "W62",
+    "type": "web",
+    "title": "Qwen/Qwen2.5-0.5B-Instruct - tệp generation_config.json (Hugging Face Hub)",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/main/generation_config.json",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Truy cập 2026-12-18 qua WebFetch (công cụ báo trả bản lưu đệm lấy ngày 2026-12-03); nội dung: do_sample true, temperature 0.7, top_p 0.8, top_k 20, repetition_penalty 1.1, eos_token_id [151645, 151643], pad_token_id 151643, bos_token_id 151643, transformers_version 4.37.0; không đặt max_new_tokens/max_length"
+  },
+  {
+    "id": "W63",
+    "type": "web",
+    "title": "Hugging Face transformers v5.27.1 - mã nguồn generation/utils.py (GitHub), GenerationMixin._get_logits_processor",
+    "url": "https://github.com/huggingface/transformers/blob/v5.27.1/src/transformers/generation/utils.py",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Truy cập 2026-12-18: WebFetch xác nhận trang tồn tại, tag v5.27.1, 4572 dòng, nhưng chỉ hiển thị phần đầu tệp; khối _get_logits_processor được đọc trên tệp cùng phiên bản của gói transformers 5.27.1 cài trên máy biên soạn (generation/utils.py, 4572 dòng, dòng 1501-1658): RepetitionPenaltyLogitsProcessor thêm trước; khối warper chỉ khi do_sample: Temperature (nếu != 1.0) -> TopK (nếu top_k khác None và != 0) -> TopP (nếu top_p < 1.0) -> MinP...; TopKLogitsWarper gán -inf cho token có logit nhỏ hơn logit thứ k"
   }
 ]

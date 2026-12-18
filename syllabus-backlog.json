@@ -390,11 +390,11 @@
       "SYL-01"
     ],
     "output": "curriculum/01-lectures/tuan-07.md",
-    "status": "todo",
-    "verified": false,
-    "attempts": 0,
+    "status": "done",
+    "verified": true,
+    "attempts": 2,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-18 03:34] Bắt đầu lượt maker 1\n[2026-12-18 03:43] Maker lượt 1 xong, verify PASS\n[2026-12-18 03:47] Checker lần 1 REVISE: 2 blocking (top-k+top-p không chuẩn hoá lại; generation_config mặc định của Qwen)\n[2026-12-18 03:47] Maker lượt 2\n[2026-12-18 03:54] Maker lượt 2 xong, verify PASS\n[2026-12-18 03:57] Checker PASS"
   },
   {
     "id": "LAB-07",
