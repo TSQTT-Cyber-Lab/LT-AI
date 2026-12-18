@@ -774,3 +774,14 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
   4. Còn mở từ các lượt trước: nhãn [Cần kiểm chứng] ở from google.genai import types; GEMINI_MODEL; trích "(Đề cương học phần, mục X)" chưa đăng ký (5 chỗ); hoạt động NotebookLM ở đề cương dòng 64; đề cương mục 1, 8.3, 10 (giả định 50 phút).
 - Gợi ý cho phiên sau: GV trả lời 1–3 và cấp lượt mới (set needs_revision, attempts hiện 3 → cần GV cho thêm lượt); sau đó /course-next LEC-06. Nếu cần, dùng bản bài giảng hiện tại làm nền.
 - Lưu ý git: commit gồm sản phẩm LEC-06, reviews/LEC-06.md, clo.json, de-cuong-chi-tiet.md, syllabus-backlog.json và course-progress.md.
+
+## 2026-12-18 — LEC-06 → blocked (/course-next LEC-06, lượt maker 7 + checker lần 6)
+- Đã làm: maker lượt 7 áp quyết định GV (09:24): §9 bỏ phương án dự phòng LAB-06, mục tiêu 5 Bloom 2, thêm Câu 9, Ví dụ 4 đổi thành phân tích chuỗi có sẵn, nhiều chỉnh sửa non-blocking. verify.py LEC-06: PASS (0 lỗi, 1 cảnh báo: 5 placeholder). Checker lần 6: VERDICT REVISE, 2 blocking. Hết 3 lần thử → blocked.
+- Nguồn mới: không.
+- Vấn đề / việc cần giảng viên quyết:
+  1. (Blocking) A2 Phần 3 (0,75 điểm, Bloom 3) yêu cầu viết hàm kiểm tra bổ sung và thông báo phản hồi, nhưng tuần 6 không luyện hoạt động này. Chọn: thêm mẫu lỗi vào MAU để luyện trong tuần 6, hoặc bỏ khỏi A2 / chuyển sang tuần 7–8.
+  2. (Blocking, lỗi biên tập) tuan-06.md §9 đoạn chuẩn bị (dòng 303) còn "sửa đến khi JSON parse được 100%", mâu thuẫn chuỗi cố định không có vòng sửa. Đã nêu từ lượt 5; cần sửa khi có lượt mới.
+  3. Còn mở: 5 placeholder [Cần bổ sung…]; GEMINI_MODEL; trích "(Đề cương học phần, mục X)" chưa đăng ký registry; hoạt động NotebookLM tuỳ chọn ở đề cương dòng 328.
+  4. Lưu ý: checker không chạy được verify/mock trong phiên của họ (bị từ chối quyền Bash); phiên điều phối đã chạy verify.py LEC-06 → PASS. Chưa chạy verify.py --review (chỉ cần khi chuyển done).
+- Gợi ý cho phiên sau: GV trả lời 1 (và chọn nơi xử lý), sau đó cấp lượt mới (set needs_revision, attempts hiện 3 nên cần GV cho thêm lượt) rồi /course-next LEC-06. Maker cần sửa dòng 303 ngay.
+- Lưu ý git: commit gồm sản phẩm LEC-06, reviews/LEC-06.md, clo.json, de-cuong-chi-tiet.md, syllabus-backlog.json và course-progress.md.
