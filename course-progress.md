@@ -762,3 +762,15 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
   4. GEMINI_MODEL: có giá trị và ngày xác nhận chưa?
   5. Đề cương mục 5 tuần 6 và mục 10 điểm 1: cập nhật ngay hay khi duyệt?
 - Gợi ý cho phiên sau: LEC-06 đã hết lần thử. GV trả lời câu 1–2 và cấp thêm lượt (set needs_revision) rồi chạy lại /course-next LEC-06. Chạy trên máy có quyền Python: `python scripts/verify.py LEC-06 --review` và `python -I curriculum/01-lectures/code/tuan-06/mock_llm.py`.
+
+## 2026-12-18 — LEC-06 → blocked (/course-next LEC-06, lượt maker 6 + checker lần 5)
+- Đã làm: maker lượt 6 đồng bộ bài giảng với phương án (i) chuỗi 3 bước cố định (mục tiêu 3–4, §3.5, §8, §9, Câu 5) và đề cương mục 7.3 Phần 3 (A2); điền "Phản hồi của tác giả" trong reviews/LEC-06.md. verify.py LEC-06: PASS (0 lỗi, 1 cảnh báo: 5 chỗ [Cần bổ sung]). Checker lần 5: VERDICT REVISE, 2 blocking. Đã chạy được mock_llm.py (đúng 6 kết quả kỳ vọng) và Ví dụ 5 với mock.
+- Nguồn mới: không.
+- Lỗi thao tác phiên này: đã khởi chạy checker trước khi đặt trạng thái review (lệnh gộp bị từ chối quyền, phải chạy lại riêng). Trạng thái cuối đúng quy trình.
+- Vấn đề / việc cần giảng viên quyết:
+  1. (Blocking) §312 dự phòng sang Ví dụ 4–5 nếu chưa có LAB-06, nhưng Ví dụ 4 tên "Thiết kế chuỗi 2 bước" mâu thuẫn quyết định chuỗi cố định. Cần chốt: LAB-06 phải có trước, hay bài giảng tự đủ?
+  2. (Blocking) Mục tiêu 4–5 gắn Bloom 3 cho thao tác thực hành, §312 nói Bloom 2. Đề cương dòng 131 cũng đặt A2 Phần 3 ở Bloom 3 cho cùng thao tác chạy chuỗi. GV chọn: hạ A2 xuống Bloom 2 hay thêm hoạt động Bloom 3?
+  3. CLO3 (clo.json) ghi "gọi LLM bằng mã Python", nhưng với chuỗi cố định không sinh viên nào gọi LLM thật tuần này; nhánh Gemini chỉ là demo. GV chấp nhận hay cần phương án khác?
+  4. Còn mở từ các lượt trước: nhãn [Cần kiểm chứng] ở from google.genai import types; GEMINI_MODEL; trích "(Đề cương học phần, mục X)" chưa đăng ký (5 chỗ); hoạt động NotebookLM ở đề cương dòng 64; đề cương mục 1, 8.3, 10 (giả định 50 phút).
+- Gợi ý cho phiên sau: GV trả lời 1–3 và cấp lượt mới (set needs_revision, attempts hiện 3 → cần GV cho thêm lượt); sau đó /course-next LEC-06. Nếu cần, dùng bản bài giảng hiện tại làm nền.
+- Lưu ý git: commit gồm sản phẩm LEC-06, reviews/LEC-06.md, clo.json, de-cuong-chi-tiet.md, syllabus-backlog.json và course-progress.md.
