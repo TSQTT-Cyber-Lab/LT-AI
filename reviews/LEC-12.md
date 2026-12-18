@@ -1,5 +1,44 @@
+# Phản biện LEC-12 — lần 2
+VERDICT: PASS
+Điểm: chính xác 5/5 · căn chỉnh 5/5 · sư phạm 5/5 · đánh giá 4/5 · hình thức 5/5
+
+Phạm vi kiểm tra lượt 2: `diff /tmp/tuan-12.bak curriculum/01-lectures/tuan-12.md` (19 khối thay đổi, dòng 14, 74–78, 128, 131, 191, 230, 356, 437, 549, 559, 565, 593, 599, 605, 607–613, 619). Kiểm bằng script: **không dòng nào thay đổi nằm trong khối mã**, nên không cần chạy lại các ví dụ; kết quả chạy lại ở lượt 1 vẫn giữ nguyên giá trị. `sources/registry.json` (W26, W110, W111, W112, W114, W116).
+
+`python scripts/verify.py LEC-12`: PASS, 0 lỗi, 0 cảnh báo (205 trích dẫn, mọi mã có trong registry; 59.309 ký tự).
+
+Đối chiếu lại nguồn (WebFetch ngày 2026-12-18; công cụ trả **bản lưu đệm**, ngày lưu ghi kèm):
+- [W110] (lưu đệm 2026-11-01, cập nhật 2026-10-09): "Inline image data limits your total request size (text prompts, system instructions, and inline bytes) to 20MB"; "For larger requests, upload image files using the File API"; "Files API is also more efficient for scenarios that use the same image repeatedly". Khớp dòng 75.
+- [W112] (lưu đệm 2026-11-02, cập nhật 2026-10-19): "The maximum request size is 20 MB, which includes text prompts, system instructions, and files provided inline"; yêu cầu lớn hơn dùng Files API; dùng lại mẫu âm thanh thì tải lên hiệu quả hơn. Khớp dòng 75.
+- [W111] (lưu đệm 2026-11-01, cập nhật 2026-10-09): "up to 50MB or 1000 pages", áp dụng cho cả inline lẫn Files API; inline "best suited for smaller documents or temporary processing"; "We recommend you use Files API for larger files or when you intend to reuse a document across multiple requests" và cho "larger documents that you need to refer to in multi-turn interactions"; trang **không** nêu 20 MB. Khớp dòng 76.
+- [W114] (lưu đệm 2026-11-22): Bảng 5, S1 gồm phiếu không hoà, hoà và không nhất quán (tính là hoà); S2 chỉ phiếu không hoà; GPT-4 pairwise–người S2 85%, người–người S2 81%, S1 66% và 63% (lượt 1). Mục 3.3: "Due to limited data and small differences, our study cannot determine whether the models exhibit a self-enhancement bias." Khớp dòng 191, 230, 437, 559.
+- [W116] (không hiển thị ngày lưu): năm kỹ thuật "Human", "Code", "LLM-as-judge", "Decision model", "Pairwise"; "Create 5-10 examples of what "good" looks like for each critical component"; "Create 10–20 high-quality examples covering common scenarios and edge cases". Khớp dòng 128, 131.
+
+## Kiểm từng ý của lượt 1
+- **Blocking 1 — đã xử lý.** Dòng 74–76 tách giới hạn theo loại dữ liệu: ảnh và âm thanh nhúng trực tiếp ≤ 20 MB tổng yêu cầu [W110][W112]; PDF 50 MB/1000 trang cho cả nhúng lẫn Files API [W111]. Con số 20 MB không còn gắn [W111]. Tóm tắt dòng 565 sửa tương ứng. Bảng dòng 83 (PDF "tối đa 50 MB hoặc 1000 trang") nay **không còn mâu thuẫn** với đoạn văn; `grep` không còn chỗ nào khác ghi 20 MB cho PDF.
+- Non-blocking 1 (ghi chú bản lưu đệm) — đã xử lý: dòng 14 nói rõ; mục 8 ghi ngày lưu đệm cho W109, W111, W112, W113, W114, W117 và "không hiển thị ngày lưu" cho W115, W116; ngày khớp lần kiểm này và registry (W111, W112).
+- Non-blocking 2 (mốc 80% trên phiếu không hoà; tự đề cao chưa kết luận) — đã xử lý ở dòng 191, 230, 437, 559; số liệu khớp Bảng 5 và mục 3.3.
+- Non-blocking 3 (W116 năm loại evaluator) — đã xử lý ở dòng 128; thêm gợi ý 5–10 ví dụ ở dòng 131, đúng nguồn.
+- Non-blocking 4 (Q03 ở cấu hình B) — đã xử lý ở dòng 549. Câu trích "Mật khẩu tài khoản công ty dài ít nhất 12 ký tự và phải đổi sau mỗi 90 ngày." có nguyên văn trong `bao-mat.md` (dòng 273) và khớp kết quả tự in thêm ở lượt 1.
+- Non-blocking 5 (so sánh xấp xỉ với ngưỡng 4000 token) — đã xử lý ở dòng 356.
+- Non-blocking 6 (ngày W26) — đã xử lý: mục 8 dòng 599 ghi "truy cập 2026-12-17", khớp registry.
+- Non-blocking 7 (đáp án câu 10) — đã xử lý ở dòng 593 ("phiếu peer review ở mục 9 của bài này").
+- Non-blocking 8 (lịch buổi chặt) — đã xử lý ở dòng 619 (giao tự đọc RAGAS mục 3.5 và Ví dụ 2(c), kiểm qua câu hỏi 3).
+
+Không phát hiện lỗi mới do các thay đổi gây ra.
+
+## Vấn đề bắt buộc sửa (blocking)
+Không có.
+
+## Góp ý nên sửa (non-blocking)
+1. [Dòng 191, 437] Bảng 5 của [W114] còn có dòng GPT-4 **chấm đơn** (single-answer) với người: S2 85%/84%. Câu "con số này là của so sánh cặp" đúng với nhãn người (luôn là phiếu so cặp) nhưng có thể nói rõ hơn: "nhãn người là phiếu so cặp; cả judge so cặp lẫn chấm đơn đều đạt khoảng 85% ở S2". Con số S1 63% của người–người là lượt 1 (lượt 2 là 67%); chữ "khoảng" chấp nhận được, có thể ghi "lượt 1".
+2. [Registry W26] Ghi chú registry vẫn chỉ liệt kê §3.4.4.2, §3.4.4.6, §3.4.4.9, chưa nhắc §3.4.4.5 Cohen's kappa mà bài trích (lượt 1 đã xác nhận trang có nội dung này). Nên cập nhật ghi chú qua `scripts/sources.py` nếu script hỗ trợ; không ảnh hưởng tính đúng của bài.
+
+## Câu hỏi cho giảng viên (cần con người quyết)
+Ba câu hỏi của lượt 1 (kho dùng chung LAB-11/LAB-12; ngưỡng từ chối 0,35 so với 0,25/0,27; kappa bắt buộc hay khuyến khích trong T3) vẫn chờ thầy quyết; không chặn PASS.
+
+---
+
 # Phản biện LEC-12 — lần 1
-VERDICT: REVISE
 Điểm: chính xác 4/5 · căn chỉnh 5/5 · sư phạm 4/5 · đánh giá 4/5 · hình thức 4/5
 
 Phạm vi kiểm tra: `curriculum/01-lectures/tuan-12.md` (648 dòng, 56.858 ký tự); `curriculum/00-syllabus/clo.json` (CLO5, CLO6, tuần 12); `curriculum/00-syllabus/de-cuong-chi-tiet.md` (dòng tuần 12 mục 5, mục 7.2–7.3 rubric A3 T3, mục 8.3); bài tuần 6 (mục 3.5–3.6: `chats.create`, `response_json_schema`), tuần 10 (mục 3.5), tuần 11 (mục 3.5–3.7, `nhung_gia.py`, `kho_rag.py`, `kho/nghi-phep.md`, Ví dụ 4b, 6); `sources/registry.json` (S01, W09, W23, W26, W43, W46, W97, W98, W104, W109–W117); `sources/md/S01-giao-trinh-lap-trinh-ai.md` (dòng 313–320, 330–337, 358, 401, 408).

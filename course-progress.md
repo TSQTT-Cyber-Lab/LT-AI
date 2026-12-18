@@ -568,3 +568,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: W97–W108 (tài liệu LangChain v1, embeddings Gemini, bài RAG gốc), W118–W119 (PyPI langchain, langchain-core). Note W101 trong registry đã sửa bỏ câu trích không có trong trang.
 - Vấn đề: còn 2 chỗ [Cần bổ sung tài liệu] (OCR PDF scan tiếng Việt; vector store lưu bền cho đồ án). Checker lượt 2 đính chính: bản W07 hiện hành có nêu mốc Python 3.11 từ langchain 1.5/core 1.8 (lượt 1 dựa trên bản lưu đệm cũ). Bài dài ~61k ký tự.
 - Gợi ý cho phiên sau: LAB-11 phải cấp nguyên văn hai tệp kho/ để tái lập Ví dụ 3–6; cân nhắc cập nhật note W07. Câu hỏi giảng viên: (1) lab dùng Gemini embedding thật hay giả lập; (2) phòng máy có Python ≥3.11 không; (3) vector store lưu bền cho đồ án; (4) nạp PDF bằng pypdf hay gói đối tác.
+
+## 2026-12-18 17:20 — LEC-10 → done
+- Đã làm: Bài giảng tuần 10 (LLM cục bộ: GGUF, lượng tử hoá, LM Studio; khung đánh đổi API - local - fine-tune; FastAPI bọc LLM thành dịch vụ). Checker lượt 1 REVISE (độ lệch bit Q4_K_M; rubric T7 không tồn tại); lượt 2 REVISE (lỗi mới về octocoder dùng MQA); maker lượt 3 sửa; checker lượt 3 PASS (5/5/5/5/5).
+- Nguồn mới: W75–W96 (GGUF, llama.cpp, Qwen2.5 GGUF, LM Studio docs, FastAPI docs, Pydantic Field, giá Gemini, HF LLM optimization).
+- Vấn đề: còn 3 chỗ [Cần bổ sung tài liệu] (phòng máy và LM Studio; pháp lý dữ liệu cá nhân Việt Nam ở mục 3.5, nay LEC-15 mục 3.3 đã có Luật 91/2025/QH15 Điều 20 có thể dẫn chéo; số đo tham chiếu trên máy lab). Giá Gemini (W95) cần kiểm lại trước buổi học.
+- Gợi ý cho phiên sau: cập nhật mục 3.5 tuần 10 dẫn chéo sang tuần 15. Câu hỏi giảng viên: (1) phòng lab có chạy được LM Studio không; (2) giả định chi phí Ví dụ 4 (máy 60 triệu, điện 3.000 đ/kWh, tỷ giá 26.000); (3) chốt Qwen2.5-0.5B-Instruct GGUF Q4_K_M cho lab; (4) Quiz 4 giữ 10 phút trong buổi lý thuyết hay chuyển LMS.

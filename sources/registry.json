@@ -1324,5 +1324,113 @@
     "md": null,
     "accessed": "2026-12-18",
     "note": "LEC-14; mở trang gốc 2026-12-18 (bản lưu đệm 2026-11-02): với mô hình Gemini một token tương đương khoảng 4 ký tự, 100 token khoảng 60-80 từ tiếng Anh; count_tokens chỉ đếm đầu vào; interaction.usage có total_input_tokens, total_output_tokens, total_tokens"
+  },
+  {
+    "id": "W147",
+    "type": "web",
+    "title": "Cổng TTĐT Chính phủ - Hệ thống văn bản: Luật số 134/2025/QH15 Luật Trí tuệ nhân tạo (thuộc tính văn bản)",
+    "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=216334&classid=1&typegroupid=3",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-15; mở trang gốc 2026-12-18: Quốc hội ban hành 10-12-2025, hiệu lực 01-03-2026, người ký Trần Thanh Mẫn"
+  },
+  {
+    "id": "W148",
+    "type": "web",
+    "title": "Công báo số 40 ngày 22-01-2026 - Luật Trí tuệ nhân tạo số 134/2025/QH15 (PDF toàn văn, congbaocdn.chinhphu.vn)",
+    "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/1/26/l134signed-176941401701024378539.pdf",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-15; mở bản PDF công báo 2026-12-18: 8 chương 35 điều; Đ.3 định nghĩa, Đ.4 nguyên tắc, Đ.7 hành vi cấm, Đ.9-11 phân loại rủi ro, thông báo, minh bạch (tr.9-10), Đ.26 khung đạo đức (tr.20), Đ.34-35 hiệu lực, chuyển tiếp (tr.23-24)"
+  },
+  {
+    "id": "W149",
+    "type": "web",
+    "title": "Cổng TTĐT Chính phủ - Hệ thống văn bản: Luật số 91/2025/QH15 Luật Bảo vệ dữ liệu cá nhân (thuộc tính văn bản)",
+    "url": "https://vanban.chinhphu.vn/?amp=&amp=&classid=1&docid=214590&pageid=27160",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-15; mở trang gốc 2026-12-18: Quốc hội ban hành 26-06-2025, hiệu lực 01-01-2026"
+  },
+  {
+    "id": "W150",
+    "type": "web",
+    "title": "Công báo số 971+972 ngày 24-7-2025 - Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (PDF toàn văn)",
+    "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/6/45578/57730-1-2025971-97291-2025-qh15.pdf",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-15; mở bản PDF công báo 2026-12-18: Đ.2 định nghĩa (tr.13-14), Đ.8 mức phạt, Đ.9 sự đồng ý (tr.18-19), Đ.14 khử nhận dạng, Đ.20 chuyển dữ liệu xuyên biên giới (tr.24-25), Đ.30 dữ liệu lớn/AI/điện toán đám mây (tr.32), Đ.38-39 hiệu lực"
+  },
+  {
+    "id": "W151",
+    "type": "web",
+    "title": "Cổng TTĐT Chính phủ - Hệ thống văn bản: Luật số 131/2025/QH15 sửa đổi, bổ sung một số điều của Luật Sở hữu trí tuệ (thuộc tính văn bản)",
+    "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=216511&classid=1&typegroupid=3",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-15; mở trang gốc 2026-12-18: ban hành 10-12-2025, hiệu lực 01-04-2026"
+  },
+  {
+    "id": "W152",
+    "type": "web",
+    "title": "Cổng TTĐT Chính phủ (Xây dựng chính sách) - Những nội dung chủ yếu trong Luật sửa đổi, bổ sung một số điều của Luật Sở hữu trí tuệ",
+    "url": "https://xaydungchinhsach.chinhphu.vn/nhung-noi-dung-chu-yeu-trong-luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-so-huu-tri-tue-119260127143503456.htm",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-15; mở trang gốc 2026-12-18; bài tóm tắt của Cổng TTĐT Chính phủ, không nêu số điều: cho phép khai thác dữ liệu để huấn luyện AI có điều kiện; chỉ bảo hộ đối tượng do con người tạo ra; Chính phủ quy định với đối tượng tạo ra có sử dụng AI"
+  },
+  {
+    "id": "W153",
+    "type": "web",
+    "title": "EUR-Lex - Summary: Rules for trustworthy artificial intelligence in the EU (Regulation (EU) 2024/1689, last update 7.9.2026)",
+    "url": "https://eur-lex.europa.eu/EN/legal-content/summary/rules-for-trustworthy-artificial-intelligence-in-the-eu.html",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-15; mở trang gốc 2026-12-18: tiếp cận theo rủi ro, ví dụ hành vi bị cấm, nghĩa vụ minh bạch (chatbot, đánh dấu máy đọc được, deepfake), các mốc áp dụng; bản tóm tắt chính thức, không phải toàn văn"
+  },
+  {
+    "id": "W154",
+    "type": "web",
+    "title": "NIST AI 100-1 - Artificial Intelligence Risk Management Framework (AI RMF 1.0), January 2023 (PDF)",
+    "url": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-15; mở bản PDF 2026-12-18: tr.2 tự nguyện; tr.12 đặc tính AI đáng tin cậy; tr.18 ba nhóm thiên kiến; tr.20 bốn chức năng GOVERN, MAP, MEASURE, MANAGE"
+  },
+  {
+    "id": "W155",
+    "type": "web",
+    "title": "UNESCO - Recommendation on the Ethics of Artificial Intelligence (trang giới thiệu chính thức)",
+    "url": "https://www.unesco.org/en/artificial-intelligence/recommendation-ethics",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-15; mở trang gốc 2026-12-18: thông qua 11/2021 bởi 193 quốc gia thành viên; 4 giá trị, 10 nguyên tắc, 11 lĩnh vực chính sách"
+  },
+  {
+    "id": "W156",
+    "type": "web",
+    "title": "Fairlearn User Guide - Common fairness metrics (demographic parity, equalized odds)",
+    "url": "https://fairlearn.org/main/user_guide/assessment/common_fairness_metrics.html",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-15; mở trang gốc 2026-12-18: demographic_parity_difference = chênh lệch tỷ lệ chọn cao nhất - thấp nhất; demographic_parity_ratio = thấp nhất / cao nhất; cảnh báo ngưỡng 4/5 sai trong nhiều bối cảnh; fairness là bài toán xã hội - kỹ thuật"
+  },
+  {
+    "id": "W157",
+    "type": "web",
+    "title": "EEOC Newsroom - EEOC Approves Final Rule Rescinding Uniform Guidelines on Employee Selection Procedures",
+    "url": "https://www.eeoc.gov/newsroom/eeoc-approves-final-rule-rescinding-uniform-guidelines-employee-selection-procedures",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-15; mở trang gốc 2026-12-18: bỏ phiếu 2-1 thông qua quy tắc cuối cùng huỷ các tiêu chuẩn lựa chọn của 29 C.F.R. Part 1607 (vốn dùng quy tắc bốn phần năm); hiệu lực 30 ngày sau khi đăng Federal Register; ngày thông cáo ghi 12-08-2026"
+  },
+  {
+    "id": "W158",
+    "type": "web",
+    "title": "Python 3 documentation - hmac: Keyed-Hashing for Message Authentication",
+    "url": "https://docs.python.org/3/library/hmac.html",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "LEC-15; mở trang gốc 2026-12-18: hmac cài đặt thuật toán HMAC theo RFC 2104; hmac.new(key, msg, digestmod), key là khoá bí mật dạng bytes; compare_digest"
   }
 ]

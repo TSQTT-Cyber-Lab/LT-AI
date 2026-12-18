@@ -1,5 +1,33 @@
-# Phản biện LEC-10 — lần 2
-VERDICT: REVISE
+# Phản biện LEC-10 — lần 3
+VERDICT: PASS
+Điểm: chính xác 5/5 · căn chỉnh 5/5 · sư phạm 5/5 · đánh giá 5/5 · hình thức 5/5
+
+Phạm vi lượt 3: `diff /tmp/tuan-10.lec10r3.bak curriculum/01-lectures/tuan-10.md` (4 vùng sửa: dòng 98, 111, 147–149, 289 — dòng 288 cũ dời xuống 289 do khối mã thêm một dòng). Mở lại W96 bằng WebFetch ngày 2026-12-18; đối chiếu ghi chú W87 trong `sources/registry.json` và nội dung W87 đã mở ở lượt 2.
+
+`python scripts/verify.py LEC-10`: PASS, 0 lỗi, 1 cảnh báo (3 đánh dấu `[Cần bổ sung…]`, không đổi, hợp lệ, chờ giảng viên).
+
+## Kiểm tra các ý của lượt 2
+- **Blocking 1 (mục 3.3, dòng 98, bigcode/octocoder) — ĐÃ SỬA, đúng W96.** Câu mới: "nếu mỗi head có K/V riêng thì ở 16.000 token KV cache cần khoảng 15 GB ở float16; vì mô hình này thực tế dùng Multi-Query Attention (MQA, một cặp K/V chung cho mọi head), con số giảm xuống dưới 400 MB [W96]". W96 ghi nguyên văn phép tính `2 * 16_000 * config.n_layer * config.n_head * config.n_embd // config.n_head` = 7.864.320.000, "around 15 GB" ở float16 cho độ dài "hypothetical" 16000; "the checkpoint used in this notebook - `bigcode/octocoder` - makes use of MQA"; "reduce the required memory consumption from 15 GB to less than 400 MB at an input sequence length of 16000". Khớp cả ba ý (giả định đủ mọi head, MQA, dưới 400 MB). Câu nối "ví dụ cùng chiều với Ví dụ 2: chia sẻ K/V (MQA, GQA) làm KV cache nhỏ đi nhiều lần" đúng và không còn gán sai GQA/không-GQA cho octocoder.
+- **Non-blocking 1 (stats, endpoint /v1) — ĐÃ SỬA.** Chú thích dòng 147 nay viết "khối stats là phần mở rộng của REST API riêng của LM Studio [W87]" — sát nguồn (W87: REST API riêng "in addition to OpenAI-compatible endpoints", có "enhanced stats"). Thông báo lỗi dòng 148–149 nêu rõ `/api/v0/chat/completions` so với "endpoint tương thích OpenAI `/v1/chat/completions`". Dòng 111 thêm chú thích phân biệt REST API v1 riêng của LM Studio với endpoint `/v1/...` tương thích OpenAI — đúng như góp ý, không thêm khẳng định mới ngoài nguồn. Khối mã vẫn ghi "chưa chạy"; chuỗi Python ghép hai dòng hợp lệ cú pháp.
+- **Non-blocking 2 (Ví dụ 1, dòng 289) — ĐÃ SỬA.** $4{,}920 - 4{,}8944 = 0{,}0256 \approx 0{,}026$; khớp. Câu "không quá khoảng 0,03 bit" và khoảng 0,007–0,016 vẫn đúng.
+
+Không phát hiện lỗi mới trong các vùng sửa; phần còn lại của bài không đổi so với bản đã kiểm ở lượt 1–2.
+
+## Vấn đề bắt buộc sửa (blocking)
+Không có.
+
+## Góp ý nên sửa (non-blocking)
+Không có góp ý mới. Ghi chú registry W96 có thể bổ sung ý "octocoder dùng MQA; 15 GB là phép tính đủ mọi head, thực tế < 400 MB" cho khớp bài (việc của maker/curator, không ảnh hưởng PASS).
+
+## Câu hỏi cho giảng viên (cần con người quyết)
+Giữ nguyên bốn câu hỏi của lượt 1 (phòng máy/LM Studio cho tiêu chí 3 của S01; văn bản pháp lý về dữ liệu cá nhân; xác nhận giá Gemini và có tính thinking tokens hay không; vị trí Quiz 4).
+
+---
+
+## Lịch sử — phản biện lần 2 (giữ nguyên văn, trừ dòng kết luận)
+
+### Phản biện LEC-10 — lần 2
+Kết luận lần 2: REVISE
 Điểm: chính xác 4/5 · căn chỉnh 5/5 · sư phạm 5/5 · đánh giá 5/5 · hình thức 5/5
 
 Phạm vi lượt 2: `diff /tmp/tuan-10.bak curriculum/01-lectures/tuan-10.md` (10 vùng sửa: dòng 41, 79, 98, 147–148, 167, 182, 288, 404–405, 574, 643, 699); đối chiếu lại `curriculum/00-syllabus/de-cuong-chi-tiet.md` mục 7.3 (dòng 141–142); `sources/registry.json` (W78, W87, W95, W96). Mở trang gốc bằng WebFetch ngày 2026-12-18: W87 (bản lưu đệm 2026-12-17), W78 (bản lưu đệm 2026-12-11), W96. W95 không mở lại (lượt 1 đã xác nhận "including thinking tokens" trên bản lưu đệm cùng ngày).

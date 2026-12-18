@@ -539,11 +539,11 @@
       "SYL-01"
     ],
     "output": "curriculum/01-lectures/tuan-10.md",
-    "status": "needs_revision",
-    "verified": false,
+    "status": "done",
+    "verified": true,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-18 04:20] Maker lượt 1\n[2026-12-18 04:42] Maker lượt 1 xong, verify PASS\n[2026-12-18 05:03] Checker lượt 1 REVISE: 2 blocking (Q4_K_M lệch 0,025 bit; rubric T7 không tồn tại)\n[2026-12-18 05:20] Maker lượt 2 sửa 2 blocking + 6 non-blocking, verify PASS\n[2026-12-18 05:34] Checker lượt 2 REVISE: 1 blocking mới (octocoder dùng MQA, 15 GB là phép tính giả định)"
+    "notes": "[2026-12-18 04:20] Maker lượt 1\n[2026-12-18 04:42] Maker lượt 1 xong, verify PASS\n[2026-12-18 05:03] Checker lượt 1 REVISE: 2 blocking (Q4_K_M lệch 0,025 bit; rubric T7 không tồn tại)\n[2026-12-18 05:20] Maker lượt 2 sửa 2 blocking + 6 non-blocking, verify PASS\n[2026-12-18 05:34] Checker lượt 2 REVISE: 1 blocking mới (octocoder dùng MQA, 15 GB là phép tính giả định)\n[2026-12-18 05:54] Maker lượt 3 sửa blocking octocoder MQA, verify PASS\n[2026-12-18 06:10] Checker PASS"
   },
   {
     "id": "LAB-10",
@@ -650,11 +650,11 @@
       "SYL-01"
     ],
     "output": "curriculum/01-lectures/tuan-12.md",
-    "status": "needs_revision",
+    "status": "review",
     "verified": false,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-18 05:03] Maker lượt 1\n[2026-12-18 05:20] Maker lượt 1 xong, verify PASS\n[2026-12-18 05:34] Checker lượt 1 REVISE: giới hạn PDF 20 MB không có trong W111"
+    "notes": "[2026-12-18 05:03] Maker lượt 1\n[2026-12-18 05:20] Maker lượt 1 xong, verify PASS\n[2026-12-18 05:34] Checker lượt 1 REVISE: giới hạn PDF 20 MB không có trong W111\n[2026-12-18 05:54] Maker lượt 2 sửa blocking giới hạn tệp + 8 non-blocking, verify PASS"
   },
   {
     "id": "LAB-12",
@@ -707,11 +707,11 @@
       "SYL-01"
     ],
     "output": "curriculum/01-lectures/tuan-13.md",
-    "status": "review",
+    "status": "needs_revision",
     "verified": false,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-18 05:20] Maker lượt 1\n[2026-12-18 05:34] Maker lượt 1 xong, verify PASS"
+    "notes": "[2026-12-18 05:20] Maker lượt 1\n[2026-12-18 05:34] Maker lượt 1 xong, verify PASS\n[2026-12-18 05:54] Checker lượt 1 REVISE: đáp án câu 9/Ví dụ 5 sai (τ liên tục); thiếu sơ đồ Mermaid"
   },
   {
     "id": "LAB-13",
@@ -764,11 +764,11 @@
       "SYL-01"
     ],
     "output": "curriculum/01-lectures/tuan-14.md",
-    "status": "in_progress",
+    "status": "review",
     "verified": false,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-18 05:34] Maker lượt 1"
+    "notes": "[2026-12-18 05:34] Maker lượt 1\n[2026-12-18 05:54] Maker lượt 1 xong, verify PASS"
   },
   {
     "id": "LAB-14",
@@ -821,11 +821,11 @@
       "SYL-01"
     ],
     "output": "curriculum/01-lectures/tuan-15.md",
-    "status": "todo",
+    "status": "in_progress",
     "verified": false,
-    "attempts": 0,
+    "attempts": 1,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-18 05:54] Maker lượt 1"
   },
   {
     "id": "SLD-15",

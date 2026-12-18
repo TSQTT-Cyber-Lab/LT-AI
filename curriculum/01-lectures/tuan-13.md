@@ -9,13 +9,13 @@ sources: [S01, W07, W10, W11, W50, W102, W116, W120, W121, W122, W123, W124, W12
 
 # Tuần 13 — AI Agent: Function Calling, MCP, Orchestration và Handoff
 
-Ghi chú: Tuần 11 đã dựng agentic RAG bằng `create_agent` với một công cụ tra cứu; Tuần 12 thêm Chat Memory và bộ Evals cho RAG (xem Tuần 11, Ví dụ 6; Tuần 12). Tuần này trả lời câu hỏi tiếp theo: làm sao để agent **hành động** trên hệ thống thật (tra đơn hàng, tạo phiếu hỗ trợ), mô tả công cụ thế nào cho mô hình dùng đúng, và nối công cụ theo một chuẩn chung (MCP) thay vì viết riêng cho từng ứng dụng. Đây là phần nền của tiêu chí "AI Agent & Tool Use" trong đồ án A3 (≥2 tool, đề xuất ≥1 tool qua MCP). Guardrails và prompt injection qua công cụ học ở Tuần 14.
+Ghi chú: Tuần 11 dựng agentic RAG bằng `create_agent`; Tuần 12 thêm Chat Memory và Evals (xem Tuần 11, Ví dụ 6; Tuần 12). Tuần này: làm sao để agent **hành động** trên hệ thống thật (tra đơn, tạo phiếu), mô tả công cụ cho mô hình dùng đúng, và nối công cụ theo một chuẩn chung (MCP). Đây là phần nền của tiêu chí T2 "Agent: lập kế hoạch, tool use, MCP, handoff" trong rubric đồ án A3 (≥2 tool, đề xuất ≥1 tool qua MCP). Guardrails và prompt injection qua công cụ học ở Tuần 14.
 
-Quy ước: `[S01, Chương 4, Module 4.2]` trỏ tới giáo trình S01 (bản Markdown không số trang); `[W120]`–`[W128]` mở trang gốc ngày 2026-12-18. Máy biên soạn: Python 3.13.18, `langchain` 1.7.0, `langchain-core` 1.9.5, `langgraph` 1.3.4, `pydantic` 2.13.5, `mcp` 2.3.0 (SDK Python chính thức của MCP, cài từ PyPI ngày 2026-12-18), **không có** khoá API. Ví dụ 2, 3, 4 **đã chạy**, kết quả chép nguyên văn (lược bớt dòng log); mọi đoạn gọi Gemini thật ghi rõ **"mã minh hoạ, chưa chạy"**. Dữ liệu đơn hàng, phiếu hỗ trợ và hội thoại là giả lập.
+Quy ước: `[S01, Chương 4, Module 4.2]` trỏ tới giáo trình S01 (bản Markdown không số trang); `[W120]`–`[W128]` mở trang gốc ngày 2026-12-18. Máy biên soạn: Python 3.13.18, `langchain` 1.7.0, `langchain-core` 1.9.5, `langgraph` 1.3.4, `pydantic` 2.13.5, `mcp` 2.3.0 (SDK chính thức, cài từ PyPI 2026-12-18), **không có** khoá API. Ví dụ 2–5 **đã chạy**, kết quả chép nguyên văn (lược dòng log); đoạn gọi Gemini thật ghi **"mã minh hoạ, chưa chạy"**. Dữ liệu đơn hàng, phiếu hỗ trợ và hội thoại là giả lập.
 
 ## 1. Mục tiêu bài học
 Sau buổi học, sinh viên có thể:
-- Phân biệt chatbot hỏi–đáp với AI Agent theo ba năng lực: lập kế hoạch, phân rã mục tiêu, gọi công cụ; mô tả vòng lặp agent [S01, Chương 4, Module 4.2][W102][W50] — *CLO6, Bloom 2*
+- Phân biệt chatbot với AI Agent theo ba năng lực: lập kế hoạch, phân rã mục tiêu, gọi công cụ; mô tả vòng lặp agent [S01, Chương 4, Module 4.2][W102][W50] — *CLO6, Bloom 2*
 - Giải thích bốn bước của Function Calling và vai trò của ứng dụng trong bước thực thi; viết lời gọi Gemini có khai báo hàm [W120] — *CLO6, Bloom 3*
 - Viết mô tả tool (tên, mô tả, schema tham số, annotations) theo khuyến nghị của Gemini API và đặc tả MCP [W120][W121] — *CLO6, Bloom 3*
 - Giải thích kiến trúc MCP (host, client, server; tools/list, tools/call; stdio, Streamable HTTP) và dựng, mở rộng một MCP server bằng SDK Python v2 [W10][W121][W122][W123][W124] — *CLO6, Bloom 3*
@@ -39,12 +39,12 @@ Giáo trình phân biệt "chatbot hỏi-đáp đơn thuần với AI Agent — 
 | Tiêu chí | Chatbot hỏi–đáp | AI Agent |
 |---|---|---|
 | Đầu ra | Văn bản trả lời | Văn bản **và** hành động (gọi API, ghi cơ sở dữ liệu) [S01, Chương 4, Module 4.2] |
-| Quyết định bước tiếp theo | Lập trình viên viết cố định | Mô hình chọn công cụ và đối số dựa trên kết quả quan sát [W102][W50] |
+| Quyết định bước tiếp theo | Lập trình viên viết cố định | Mô hình chọn công cụ, đối số theo kết quả quan sát [W102][W50] |
 | Rủi ro | Trả lời sai | Trả lời sai **và** làm sai (tạo phiếu nhầm, gửi email nhầm) — cần người duyệt (mục 3.5, 3.7) [W121] |
 
-Giáo trình gọi Module 4.2 là "AI Agents & LAM (Large Action Models)" nhưng không định nghĩa LAM [S01, Chương 4, Module 4.2]. [Cần bổ sung tài liệu: định nghĩa và ví dụ chuẩn về Large Action Model từ nguồn học thuật hoặc tài liệu chính thức]. Bài này dùng định nghĩa agent của [W102]; LAM chỉ dừng ở mức thuật ngữ.
+Giáo trình gọi Module 4.2 là "AI Agents & LAM (Large Action Models)" nhưng không định nghĩa LAM [S01, Chương 4, Module 4.2]. [Cần bổ sung tài liệu: định nghĩa và ví dụ chuẩn về Large Action Model từ nguồn học thuật hoặc tài liệu chính thức]. Bài dùng định nghĩa agent của [W102]; LAM chỉ ở mức thuật ngữ.
 
-**Planning và Tool Use.** Trong ReAct, mô hình sinh xen kẽ các bước suy nghĩ, hành động, quan sát [W50, mục 3.2]; với Function Calling, "hành động" là một lời gọi hàm có cấu trúc và "quan sát" là kết quả hàm gửi lại cho mô hình [W120]. Lập kế hoạch có thể **ngầm** (mỗi vòng mô hình chọn bước kế tiếp) hoặc theo kiểu *compositional*: mô hình nối các lời gọi theo trình tự, lấy kết quả lời gọi trước làm đầu vào lời gọi sau, ví dụ lấy nhiệt độ rồi đặt máy điều hoà theo nhiệt độ đó [W120]. Với bài toán của đồ án [S01, Chương 4, Bài thực hành Chương 4], kế hoạch "tra đơn → thấy trễ → tạo phiếu" là compositional.
+**Planning và Tool Use.** ReAct xen kẽ suy nghĩ, hành động, quan sát [W50, mục 3.2]; với Function Calling, "hành động" là lời gọi hàm có cấu trúc, "quan sát" là kết quả hàm gửi lại mô hình [W120]. Lập kế hoạch có thể **ngầm** (mỗi vòng chọn bước kế tiếp) hoặc *compositional*: nối các lời gọi, lấy kết quả lời gọi trước làm đầu vào lời gọi sau, ví dụ lấy nhiệt độ rồi đặt máy điều hoà [W120]. Kế hoạch "tra đơn → thấy trễ → tạo phiếu" của đồ án [S01, Chương 4, Bài thực hành Chương 4] là compositional.
 
 ### 3.2 Vòng lặp agent, số lượt gọi và chi phí
 Vòng lặp của `create_agent`: LLM đọc system prompt, mô tả tool và lịch sử; nếu trả về `tool_calls` thì ứng dụng chạy tool (cục bộ hoặc qua MCP), thêm `ToolMessage` rồi gọi LLM lại; khi không còn `tool_calls` thì đó là câu trả lời cuối [W102] (sơ đồ ở Tuần 11, mục 3.8).
@@ -55,17 +55,34 @@ $$
 N_{\text{LLM}} = K + 1, \qquad T_{\text{vào}} = \sum_{j=1}^{K+1} \left( s + d + h_j \right)
 $$
 
-Trong đó: $N_{\text{LLM}}$ là số lượt gọi mô hình; $T_{\text{vào}}$ là tổng token đầu vào; $s$ là token của system prompt; $d$ là token của **toàn bộ mô tả tool** — tài liệu Gemini lưu ý "mô tả hàm và tham số được tính vào giới hạn token đầu vào" [W120]; $h_j$ là token lịch sử ở lượt $j$ (câu hỏi, các lời gọi và kết quả trước đó), tăng dần theo $j$. Hệ quả: (1) mỗi tool thêm vào làm tăng $d$ ở **mọi** lượt; (2) một lời gọi sai đối số làm tăng $K$ thêm 1 (Ví dụ 4: $K = 3$ thay vì 2). Tài liệu Gemini khuyên giữ tập tool đang bật "tối đa 10–20" [W120].
+Trong đó: $N_{\text{LLM}}$ là số lượt gọi mô hình; $T_{\text{vào}}$ là tổng token đầu vào; $s$ là token của system prompt; $d$ là token của **toàn bộ mô tả tool** — tài liệu Gemini lưu ý "mô tả hàm và tham số được tính vào giới hạn token đầu vào" [W120]; $h_j$ là token lịch sử ở lượt $j$ (câu hỏi, lời gọi và kết quả trước đó), tăng theo $j$. Hệ quả: (1) mỗi tool thêm vào làm tăng $d$ ở **mọi** lượt; (2) một lời gọi sai đối số làm tăng $K$ thêm 1 (Ví dụ 4: $K = 3$ thay vì 2). Gemini khuyên giữ tập tool đang bật "tối đa 10–20" [W120].
 
 ### 3.3 Function Calling với Gemini API
-Function Calling nối mô hình với công cụ và API bên ngoài: thay vì chỉ sinh văn bản, mô hình quyết định khi nào gọi hàm nào và với tham số nào. Ba nhóm ứng dụng: **thực hiện hành động** (đặt lịch, gửi email), **bổ sung tri thức** (truy vấn cơ sở dữ liệu, API, kho tri thức), **mở rộng năng lực** (tính toán, vẽ biểu đồ) [W120]. Bốn bước [W120]:
+Function Calling nối mô hình với công cụ và API bên ngoài: mô hình quyết định khi nào gọi hàm nào, với tham số nào. Ba nhóm ứng dụng: **thực hiện hành động** (đặt lịch, gửi email), **bổ sung tri thức** (truy vấn cơ sở dữ liệu, API), **mở rộng năng lực** (tính toán, vẽ biểu đồ) [W120]. Bốn bước [W120]:
 
 1. **Khai báo hàm** (*function declaration*) trong ứng dụng: tên, mô tả, tham số.
 2. **Gọi mô hình** với prompt và các khai báo; nếu cần, mô hình trả về lời gọi có cấu trúc gồm tên, đối số và một `id` duy nhất.
 3. **Ứng dụng tự thực thi hàm** — mô hình **không** tự chạy hàm.
 4. **Gửi kết quả** kèm đúng `id` để mô hình viết câu trả lời cuối.
 
-Khai báo dùng một tập con của OpenAPI schema: `type` (`object`, `string`, `integer`, `number`, `boolean`, `array`), `properties` có `description` và `enum`, danh sách `required` [W120]. Mã minh hoạ, **chưa chạy** (cú pháp theo [W120]; `MODEL` là tên mô hình chốt ở Tuần 6; `tra_cuu_cuc_bo` là hàm Python của ứng dụng):
+```mermaid
+sequenceDiagram
+    actor ND as Người dùng
+    participant UD as Ứng dụng
+    participant M as Gemini
+    participant F as Hàm tra_cuu_don_hang
+    Note over UD: (1) Khai báo hàm - tên, mô tả, tham số
+    ND->>UD: Đơn DH1001 bao giờ tới?
+    UD->>M: (2) prompt + khai báo hàm
+    M-->>UD: function_call - tên, đối số, id
+    UD->>F: (3) ứng dụng tự thực thi
+    F-->>UD: kết quả
+    UD->>M: (4) function_response kèm cùng id
+    M-->>UD: câu trả lời văn bản
+    UD-->>ND: trả lời
+```
+
+Khai báo dùng một tập con của OpenAPI schema: `type` (`object`, `string`, `integer`, `number`, `boolean`, `array`), `properties` có `description` và `enum`, danh sách `required` [W120]. Mã minh hoạ, **chưa chạy** (cú pháp theo [W120]; `MODEL` chốt ở Tuần 6; `tra_cuu_cuc_bo` là hàm của ứng dụng):
 
 ```python
 from google import genai
@@ -97,34 +114,59 @@ print(r.text)
 ```
 
 Những điểm cần nhớ [W120]:
-- **Gọi hàm tự động** (chỉ SDK Python): truyền thẳng hàm Python có gợi ý kiểu và docstring; SDK tự sinh khai báo, chạy hàm, trả văn bản cuối. Docstring thành mô tả hàm, nhưng mô tả từng đối số **không** được tách từ docstring.
-- **Chế độ** (`tool_config` → `function_calling_config`): `AUTO` (mặc định, mô hình tự chọn văn bản hay lời gọi), `ANY` (buộc gọi hàm, giới hạn bằng `allowed_function_names`), `NONE` (cấm gọi), `VALIDATED` (ràng buộc theo schema, ít lời gọi sai dạng hơn `AUTO`).
+- **Gọi hàm tự động** (chỉ SDK Python): truyền thẳng hàm Python có gợi ý kiểu và docstring; SDK tự sinh khai báo, chạy hàm, trả văn bản cuối; mô tả từng đối số **không** được tách từ docstring.
+- **Chế độ** (`tool_config` → `function_calling_config`): `AUTO` (mặc định, mô hình tự chọn), `ANY` (buộc gọi hàm, lọc bằng `allowed_function_names`), `NONE` (cấm gọi), `VALIDATED` (ràng buộc theo schema, ít lời gọi sai dạng hơn `AUTO`; mặc định khi bật kèm built-in tools hoặc structured outputs).
 - **Song song**: nhiều hàm độc lập trong một lượt, ghép kết quả bằng `id`; **compositional**: chuỗi lời gọi tuần tự (mục 3.1).
 - **MCP**: SDK Python và JavaScript hỗ trợ MCP ở mức **thử nghiệm**, chỉ cho tools.
 
-Function Calling là cơ chế của **từng nhà cung cấp mô hình**; đổi mô hình thì định dạng khai báo khác. LangChain che bớt khác biệt bằng `create_agent` và `@tool` [W102]; MCP giải quyết ở tầng khác: chuẩn hoá cách **công cụ được cung cấp** cho mọi ứng dụng (mục 3.5).
+Function Calling là cơ chế của **từng nhà cung cấp mô hình**. LangChain che bớt khác biệt bằng `create_agent` và `@tool` [W102]; MCP chuẩn hoá ở tầng khác: cách **công cụ được cung cấp** cho mọi ứng dụng (mục 3.5).
 
 ### 3.4 Mô tả tool: viết cho mô hình đọc
-Mô hình chọn công cụ và điền đối số **chỉ dựa trên** tên, mô tả và schema nó đọc được, nên mô tả tool là một dạng prompt. Khuyến nghị của Gemini API [W120]: **tên** có ý nghĩa, không dấu cách, không ký tự đặc biệt; **mô tả** rõ, chi tiết, có ví dụ khi cần; **tham số** nêu định dạng, ràng buộc, dùng `enum` cho tập giá trị cố định, liệt kê tham số bắt buộc trong `required`; **lỗi** trả thông báo có ích để mô hình trả lời người dùng; **an toàn**: không để lộ dữ liệu nhạy cảm qua lời gọi hàm, xác nhận với người dùng trước lời gọi có hệ quả lớn (đặt hàng); **số lượng**: tập đang bật tối đa 10–20.
+Mô hình chọn công cụ và điền đối số **chỉ dựa trên** tên, mô tả và schema nó đọc được, nên mô tả tool là một dạng prompt. Khuyến nghị của Gemini API [W120]: **tên** có ý nghĩa, không dấu cách, không ký tự đặc biệt; **mô tả** rõ, chi tiết, có ví dụ khi cần; **tham số** nêu định dạng, ràng buộc, dùng `enum` cho tập giá trị cố định, liệt kê tham số bắt buộc trong `required`; **lỗi** trả thông báo có ích; **an toàn**: không lộ dữ liệu nhạy cảm qua lời gọi hàm, xác nhận với người dùng trước lời gọi có hệ quả lớn (đặt hàng); **số lượng**: tập đang bật tối đa 10–20.
 
-Đặc tả MCP bổ sung [W121]: tên tool **nên** dài 1–128 ký tự, phân biệt hoa thường, chỉ gồm chữ ASCII, chữ số, `_`, `-`, `.`, duy nhất trong một server; client gộp tool từ nhiều server nên thêm tiền tố định danh server để tránh trùng tên. Một tool MCP có `name`, `title` (tên hiển thị), `description`, `inputSchema` (JSON Schema, mặc định bản 2020-12), `outputSchema` (tuỳ chọn) và `annotations` mô tả hành vi. **Annotations phải được client coi là không tin cậy**, trừ khi đến từ server tin cậy [W121] — một server độc hại có thể ghi `readOnlyHint` cho một tool xoá dữ liệu.
+Đặc tả MCP bổ sung [W121]: tên tool **nên** dài 1–128 ký tự, phân biệt hoa thường, chỉ gồm chữ ASCII, chữ số, `_`, `-`, `.`, duy nhất trong một server; client gộp tool nhiều server nên thêm tiền tố định danh server. Một tool MCP có `name`, `title` (tên hiển thị), `description`, `inputSchema` (JSON Schema, mặc định bản 2020-12), `outputSchema` (tuỳ chọn) và `annotations` mô tả hành vi. **Annotations phải được client coi là không tin cậy**, trừ khi đến từ server tin cậy [W121] — server độc hại có thể ghi `readOnlyHint` cho tool xoá dữ liệu.
 
-Mẫu mô tả gợi ý cho đồ án (quy ước của bài): **(1) làm gì** — một câu; **(2) khi nào dùng** — ví dụ câu hỏi của người dùng; **(3) đọc hay ghi**, có cần xác nhận không; **(4) định dạng** từng tham số; **(5) điều kiện tiên quyết** (ví dụ "chỉ gọi sau khi đã tra cứu đơn"). Ví dụ 1 áp dụng mẫu này.
+Mẫu mô tả cho đồ án (quy ước của bài): **(1) làm gì** — một câu; **(2) khi nào dùng** — ví dụ câu hỏi; **(3) đọc hay ghi**, có cần xác nhận không; **(4) định dạng** từng tham số; **(5) điều kiện tiên quyết** (ví dụ "chỉ gọi sau khi đã tra cứu đơn"). Ví dụ 1 áp dụng mẫu này.
 
 ### 3.5 Model Context Protocol (MCP)
 > Định nghĩa: MCP là "một giao thức mở cho phép tích hợp liền mạch giữa ứng dụng LLM và các nguồn dữ liệu, công cụ bên ngoài", cung cấp cách chuẩn hoá để kết nối LLM với ngữ cảnh chúng cần [W10].
 
-MCP lấy cảm hứng từ Language Server Protocol, chuẩn hoá cách tích hợp ngữ cảnh và công cụ vào ứng dụng AI [W10]. Hệ quả (nhận xét của bài): viết **một** MCP server tra cứu đơn hàng thì mọi host hỗ trợ MCP đều dùng được, thay vì viết khai báo riêng cho từng ứng dụng như mục 3.3.
+MCP lấy cảm hứng từ Language Server Protocol, chuẩn hoá cách tích hợp ngữ cảnh và công cụ vào ứng dụng AI [W10]. Hệ quả (nhận xét của bài): **một** MCP server tra cứu đơn hàng dùng được cho mọi host hỗ trợ MCP.
 
 **Ba vai trò**, giao tiếp bằng JSON-RPC 2.0 [W10]: **host** — ứng dụng LLM khởi tạo kết nối (trợ lý của đồ án); **client** — bộ kết nối nằm trong host; **server** — dịch vụ cung cấp ngữ cảnh và năng lực.
 
-**Ba tính năng phía server** [W10]: **Resources** (ngữ cảnh, dữ liệu cho người dùng hoặc mô hình), **Prompts** (mẫu thông điệp, quy trình cho người dùng), **Tools** (hàm để mô hình thực thi). Phía client có **Elicitation**: server yêu cầu thêm thông tin từ người dùng [W10]. Tool trong MCP là **do mô hình điều khiển** (*model-controlled*): mô hình tự khám phá và gọi tool dựa trên ngữ cảnh; nhưng vì an toàn, "nên luôn có con người trong vòng lặp với khả năng từ chối lời gọi tool", ứng dụng nên hiển thị rõ tool nào đang mở cho mô hình, báo khi tool được gọi và hỏi xác nhận [W121].
+**Ba tính năng phía server** [W10]: **Resources** (ngữ cảnh, dữ liệu cho người dùng hoặc mô hình), **Prompts** (mẫu thông điệp, quy trình cho người dùng), **Tools** (hàm để mô hình thực thi). Phía client có **Elicitation**: server yêu cầu thêm thông tin từ người dùng [W10]. Tool trong MCP là **do mô hình điều khiển** (*model-controlled*); nhưng vì an toàn, "nên luôn có con người trong vòng lặp với khả năng từ chối lời gọi tool": ứng dụng nên hiển thị tool đang mở cho mô hình, báo khi tool được gọi và hỏi xác nhận [W121].
 
 **Thông điệp chính** [W121]. Server hỗ trợ tool phải khai báo capability `tools` (kèm `listChanged` nếu sẽ báo khi danh sách đổi). Client khám phá bằng `tools/list` (có phân trang) và gọi bằng `tools/call`:
 
 ```json
 {"jsonrpc": "2.0", "id": 2, "method": "tools/call",
  "params": {"name": "get_weather", "arguments": {"location": "New York"}}}
+```
+
+Luồng thông điệp theo đặc tả: khám phá (`tools/list`), mô hình chọn tool, gọi (`tools/call`), đưa kết quả cho mô hình [W121]; sơ đồ thêm người dùng, host [W10] và bước xác nhận [W121]. Ví dụ 2 chạy phần host – server; Ví dụ 4 chạy cả vòng, trừ bước xác nhận.
+
+```mermaid
+sequenceDiagram
+    actor ND as Người dùng
+    participant H as Host - agent có MCP client
+    participant M as LLM
+    participant S as MCP server cskh-demo
+    Note over H,S: Khám phá - qua stdio hoặc Streamable HTTP
+    H->>S: tools/list
+    S-->>H: danh sách tool
+    ND->>H: Đơn DH1001 bao giờ tới?
+    H->>M: câu hỏi + mô tả tool
+    M-->>H: tool call tra_cuu_don_hang với ma_don
+    opt tool ghi dữ liệu
+        H->>ND: hỏi xác nhận
+        ND-->>H: đồng ý hoặc từ chối
+    end
+    H->>S: tools/call với name, arguments
+    S-->>H: content, structuredContent hoặc isError true
+    H->>M: kết quả tool dạng ToolMessage
+    M-->>H: câu trả lời cuối
+    H-->>ND: trả lời
 ```
 
 Kết quả gồm `content` (danh sách khối `text`, `image`, `audio`, `resource_link`, `resource`) và có thể có `structuredContent` khớp `outputSchema`; tool trả nội dung cấu trúc nên kèm bản JSON dạng văn bản để tương thích ngược [W121].
@@ -135,61 +177,61 @@ Kết quả gồm `content` (danh sách khối `text`, `image`, `audio`, `resour
 
 **Transport** [W122]: **stdio** — client khởi chạy server như tiến trình con, thông điệp JSON-RPC phân tách bằng dòng mới qua luồng chuẩn; **Streamable HTTP** — mỗi thông điệp là một HTTP POST tới một endpoint MCP, phản hồi là JSON hoặc luồng SSE theo yêu cầu. Ngữ nghĩa giao thức giống nhau trên mọi transport.
 
-**Bản đặc tả 2026-07-28.** Đặc tả ghi phần giao thức nền là "yêu cầu không trạng thái, tự chứa" và "thoả thuận capability theo từng yêu cầu" [W10]; mỗi yêu cầu mang phiên bản giao thức và capability của client trong trường `_meta` [W122]. Các bản trước dùng phiên kết nối có bắt tay `initialize`; client và server phát hiện phiên bản của bên kia và lùi về cách cũ khi cần [W122]. Vì không có phiên ở mức giao thức, server cần lưu trạng thái giữa các lời gọi (giỏ hàng, giao dịch) nên trả về một **handle** tường minh từ tool tạo và nhận handle đó làm đối số ở lời gọi sau [W121]. Bài blog AAIF viết trước ngày phát hành gọi bản này là **release candidate**: bỏ `initialize`, thêm `server/discover`, giữ tính năng đã deprecate tối thiểu 12 tháng, đề xuất deprecate Roots, Sampling, Logging, Dynamic Client Registration, HTTP+SSE (sớm nhất gỡ 28/7/2027) [W11]. Đọc tài liệu trên mạng phải kiểm tra nó viết cho bản đặc tả nào.
+**Bản đặc tả 2026-07-28.** Giao thức nền gồm "yêu cầu không trạng thái, tự chứa" và "thoả thuận capability theo từng yêu cầu" [W10]; mỗi yêu cầu mang phiên bản giao thức và capability của client trong `_meta`; các bản trước bắt tay `initialize`, hai bên phát hiện phiên bản và lùi về cách cũ khi cần [W122]. Không có phiên ở mức giao thức nên server cần lưu trạng thái (giỏ hàng, giao dịch) phải trả một **handle** tường minh và nhận lại nó làm đối số ở lời gọi sau [W121]. Bài blog AAIF (viết khi còn là release candidate) nêu: bỏ `initialize`, thêm `server/discover`, giữ tính năng đã deprecate ≥12 tháng, đề xuất deprecate Roots, Sampling, Logging, Dynamic Client Registration, HTTP+SSE (sớm nhất gỡ 28/7/2027) [W11]. Đọc tài liệu trên mạng phải xem nó viết cho bản nào.
 
-**An toàn** [W10][W121]. Tool đại diện cho việc **thực thi mã tuỳ ý** và phải được đối xử thận trọng; host phải có đồng ý rõ ràng của người dùng trước khi gọi tool [W10]. Server **phải** kiểm tra đầu vào, kiểm soát truy cập, giới hạn tần suất, làm sạch đầu ra; client **nên** hỏi xác nhận thao tác nhạy cảm, hiển thị đầu vào trước khi gửi, kiểm tra kết quả trước khi đưa cho LLM, đặt timeout, ghi log kiểm toán [W121]. Kịch bản tấn công qua tool: Tuần 14.
+**An toàn** [W10][W121]. Tool đại diện cho việc **thực thi mã tuỳ ý** và phải được đối xử thận trọng; host phải có đồng ý rõ ràng của người dùng trước khi gọi tool [W10]. Server **phải** kiểm tra đầu vào, kiểm soát truy cập, giới hạn tần suất, làm sạch đầu ra; client **nên** hỏi xác nhận thao tác nhạy cảm, hiển thị đầu vào, kiểm tra kết quả trước khi đưa cho LLM, đặt timeout, ghi log [W121]. Kịch bản tấn công qua tool: Tuần 14.
 
 ### 3.6 Dựng MCP server bằng SDK Python v2
-SDK Python chính thức cài bằng `pip install "mcp[cli]"` (phần `cli` thêm lệnh `mcp`); máy chủ tối thiểu dùng lớp `MCPServer` và decorator `@mcp.tool()`; kiểm thử tương tác bằng `mcp dev server.py` (mở MCP Inspector), chạy qua HTTP bằng `mcp run server.py --transport streamable-http` [W123]. Bản v2 có các thay đổi lớn so với v1 [W124]:
+SDK Python chính thức: `pip install "mcp[cli]"`; server tối thiểu dùng `MCPServer` và `@mcp.tool()`; kiểm thử tương tác bằng `mcp dev server.py` (mở MCP Inspector), chạy qua HTTP bằng `mcp run server.py --transport streamable-http` [W123]. Bản v2 có các thay đổi lớn so với v1 [W124]:
 
 | v1 (mã cũ trên mạng) | v2 [W124] |
 |---|---|
 | `from mcp.server.fastmcp import FastMCP` | `from mcp.server import MCPServer`; đường cũ **bị gỡ** |
-| `ClientSession` + `stdio_client`; `create_connected_server_and_client_session()` | Một lớp `Client`: URL (Streamable HTTP), `StdioServerParameters` (stdio) hoặc **đối tượng server** (trong bộ nhớ, để kiểm thử) |
+| `ClientSession` + `stdio_client`; `create_connected_server_and_client_session()` | Lối dùng chính là lớp `Client` (`ClientSession` vẫn còn cho dùng cấp thấp): URL (Streamable HTTP), `StdioServerParameters` (stdio) hoặc **đối tượng server** (trong bộ nhớ, để kiểm thử) |
 | `McpError` | `MCPError` |
 | Bắt tay `initialize` | Bản 2026-07-28 không trạng thái; vẫn phục vụ client đời 2025 |
 
-Quan sát trên máy biên soạn (`mcp` 2.3.0, Ví dụ 2–3): (1) SDK sinh `inputSchema` từ gợi ý kiểu và `Field(description=...)` của Pydantic, sinh `outputSchema` khi kiểu trả về là một `BaseModel` (kiểu `dict` trơn không sinh); (2) toàn bộ docstring thành `description`; (3) muốn thông điệp lỗi đến được mô hình phải ném `ToolError` (`mcp.server.mcpserver.exceptions`) — ngoại lệ khác như `ValueError` bị coi là sự cố, mô hình chỉ nhận câu chung "Error executing tool ..."; (4) gọi tool không tồn tại trả về kết quả `isError: True` với "Unknown tool: ...", trong khi đặc tả xếp trường hợp này vào lỗi giao thức [W121] — mã client nên xử lý cả hai dạng.
+Quan sát trên máy biên soạn (`mcp` 2.3.0, Ví dụ 2–3): (1) SDK sinh `inputSchema` từ gợi ý kiểu và `Field(description=...)` của Pydantic, sinh `outputSchema` khi kiểu trả về được khai báo cụ thể (`BaseModel`, `str`, `dict[str, int]`…), riêng `dict` trơn thì không; (2) toàn bộ docstring thành `description`; (3) muốn thông điệp lỗi đến được mô hình phải ném `ToolError` (`mcp.server.mcpserver.exceptions`) — ngoại lệ khác như `ValueError` bị coi là sự cố, mô hình chỉ nhận câu chung "Error executing tool ..." [W124]; lỗi kiểm đối số của Pydantic vẫn đến được mô hình (Ví dụ 2, 3), còn `MCPError` ném trong tool thành lỗi giao thức [W124]; (4) gọi tool không tồn tại trả về kết quả `isError: True` với "Unknown tool: ...", trong khi đặc tả xếp trường hợp này vào lỗi giao thức [W121] — mã client nên xử lý cả hai dạng.
 
-**Nối MCP với agent LangChain.** LangChain có namespace `langchain.mcp` (cần `langchain[mcp]>=1.4.0`, đang beta) với `MCPAdapter(...)`, `await adapter.list_tools()` rồi đưa thẳng vào `create_agent`; trước 1.4.0 dùng gói `langchain-mcp-adapters` [W128]. Máy biên soạn chưa cài phần phụ thuộc này (import báo thiếu gói `fastmcp`), nên Ví dụ 4 tự viết một bộ chuyển đổi khoảng 10 dòng: mỗi tool MCP thành một `StructuredTool` giữ nguyên `name`, `description`, `inputSchema`. Cách tự viết giúp thấy rõ MCP chỉ là **nguồn cung tool**; vòng lặp agent không đổi.
+**Nối MCP với agent LangChain.** LangChain có namespace `langchain.mcp` (cần `langchain[mcp]>=1.4.0`, đang beta) với `MCPAdapter(...)`, `await adapter.list_tools()` rồi đưa thẳng vào `create_agent`; trước 1.4.0 dùng gói `langchain-mcp-adapters` [W128]. Máy biên soạn chưa cài phần phụ thuộc này (thiếu gói `fastmcp`), nên Ví dụ 4 tự viết bộ chuyển đổi khoảng 10 dòng: mỗi tool MCP thành một `StructuredTool` giữ nguyên `name`, `description`, `inputSchema` — thấy rõ MCP chỉ là **nguồn cung tool**, vòng lặp agent không đổi.
 
 ### 3.7 Orchestration đa tác tử và Handoff (khái niệm, đọc trước)
-Phần này **chỉ ở mức khái niệm**: sinh viên đọc trước, trên lớp hỏi đáp 15 phút; không có lab và không thuộc Quiz 5 ở mức cài đặt.
+Phần này **chỉ ở mức khái niệm**: đọc trước, trên lớp hỏi đáp 15 phút; không có lab, không thuộc Quiz 5 ở mức cài đặt.
 
-**Orchestration (điều phối đa tác tử)** là "tổ chức mạng lưới nhiều Agent chuyên môn hóa (nghiên cứu, phân tích, kiểm duyệt) phối hợp giải quyết quy trình nghiệp vụ liên phòng ban" [S01, Chương 4, Module 4.2]. Tài liệu LangChain nêu ba lý do dùng nhiều tác tử: **quản lý ngữ cảnh** (cung cấp tri thức chuyên biệt mà không làm tràn cửa sổ ngữ cảnh), **phát triển phân tán** (các nhóm tự bảo trì thành phần của mình), **song song hoá** (tách việc con cho các tác tử chạy đồng thời) — đồng thời lưu ý "một agent với công cụ và prompt phù hợp thường đạt kết quả tương tự" [W125]. Năm mẫu [W125]:
+**Orchestration (điều phối đa tác tử)** là "tổ chức mạng lưới nhiều Agent chuyên môn hóa (nghiên cứu, phân tích, kiểm duyệt) phối hợp giải quyết quy trình nghiệp vụ liên phòng ban" [S01, Chương 4, Module 4.2]. LangChain nêu ba lý do dùng nhiều tác tử: **quản lý ngữ cảnh** (tri thức chuyên biệt không làm tràn cửa sổ ngữ cảnh), **phát triển phân tán**, **song song hoá** — và lưu ý "một agent với công cụ và prompt phù hợp thường đạt kết quả tương tự" [W125]. Năm mẫu [W125]:
 
 - **Subagents**: agent chính điều phối các agent con như công cụ, kết quả quay về agent chính.
 - **Handoffs**: hành vi đổi theo trạng thái; tool chuyển tác tử hoặc đổi prompt/tool của tác tử đang chạy.
 - **Skills**: prompt và tri thức chuyên biệt nạp khi cần. **Router**: một bước phân loại rồi chuyển tới agent chuyên biệt. **Custom workflow**: luồng LangGraph tự thiết kế.
 
-Trong ví dụ một bước của [W125], subagents cần 4 lượt gọi mô hình, ba mẫu còn lại 3 lượt; với yêu cầu lặp lại, các mẫu có trạng thái (Handoffs, Skills) tiết kiệm 40–50% số lượt gọi; nhiều lượt gọi tuần tự thì độ trễ cao hơn [W125]. Thiết kế đa tác tử xoay quanh **context engineering**: quyết định mỗi tác tử thấy thông tin gì [W125].
+Trong ví dụ một bước của [W125], subagents cần 4 lượt gọi mô hình, ba mẫu còn lại 3 lượt; với yêu cầu lặp lại, mẫu có trạng thái (Handoffs, Skills) tiết kiệm 40–50% lượt gọi. Trọng tâm thiết kế là **context engineering**: mỗi tác tử thấy thông tin gì [W125].
 
-**Handoff (chuyển giao)** là "cơ chế chuyển tiếp mượt mà giữa các Agent chuyên biệt hoặc chuyển giao sang nhân viên hỗ trợ trực tiếp khi độ tin cậy (confidence) xuống thấp" [S01, Chương 4, Module 4.2]. Trong LangChain, mẫu handoffs hoạt động theo trạng thái: một tool cập nhật biến trạng thái (ví dụ `current_step`) bằng `Command`, middleware đọc biến này để đổi system prompt và tập tool; phù hợp khi cần **ràng buộc tuần tự**, như bộ phận chăm sóc khách hàng (CSKH) phải thu mã bảo hành trước khi xử lý hoàn tiền [W126]. Lưu ý kỹ thuật: tool chuyển giao phải trả `ToolMessage` khớp `tool_call_id`, nếu không lịch sử hội thoại bị hỏng [W126].
+**Handoff (chuyển giao)** là "cơ chế chuyển tiếp mượt mà giữa các Agent chuyên biệt hoặc chuyển giao sang nhân viên hỗ trợ trực tiếp khi độ tin cậy (confidence) xuống thấp" [S01, Chương 4, Module 4.2]. Trong LangChain, mẫu handoffs hoạt động theo trạng thái: một tool cập nhật biến trạng thái (ví dụ `current_step`) bằng `Command`, middleware đọc biến này để đổi system prompt và tập tool; hợp với **ràng buộc tuần tự**, như chăm sóc khách hàng (CSKH) phải thu mã bảo hành trước khi hoàn tiền [W126]. Lưu ý kỹ thuật: khi tool chuyển giao cập nhật danh sách thông điệp, nó phải kèm `ToolMessage` khớp `tool_call_id`, nếu không lịch sử hội thoại bị hỏng [W126].
 
-**Handoff sang người theo ngưỡng tin cậy.** Gọi $c \in [0, 1]$ là điểm tin cậy của một câu trả lời và $\tau$ là ngưỡng: chuyển cho nhân viên khi $c < \tau$. Lấy $c$ từ đâu là quyết định thiết kế của nhóm (ví dụ điểm truy xuất top-1 có ngưỡng từ chối ở Tuần 11, điểm LLM judge ở Tuần 12); phải kiểm $c$ trên bộ Evals trước khi tin. Chọn $\tau$ bằng mô hình chi phí đơn giản do bài đặt ra:
+**Handoff sang người theo ngưỡng tin cậy.** Gọi $c \in [0, 1]$ là điểm tin cậy của câu trả lời, $\tau$ là ngưỡng: chuyển cho nhân viên khi $c < \tau$. Nguồn của $c$ do nhóm chọn (điểm truy xuất top-1 ở Tuần 11, điểm LLM judge ở Tuần 12) và phải kiểm trên bộ Evals trước khi tin. Chọn $\tau$ bằng mô hình chi phí đơn giản do bài đặt ra:
 
 $$
 \text{CP}(\tau) = C_h \cdot N_h(\tau) + C_e \cdot N_e(\tau)
 $$
 
-Trong đó: $N_h(\tau)$ là số hội thoại chuyển cho người (có $c < \tau$); $N_e(\tau)$ là số hội thoại agent tự trả lời ($c \ge \tau$) nhưng **sai**; $C_h$ là chi phí một lần chuyển (thời gian nhân viên); $C_e$ là chi phí một câu trả lời sai đến tay khách (khiếu nại, mất uy tín). Tăng $\tau$ làm $N_h$ tăng, $N_e$ giảm. Ví dụ 5 tính bằng số. Tiêu chí 3 của đồ án yêu cầu "cơ chế chuyển giao sang nhân viên hỗ trợ khi độ tin cậy thấp" [S01, Chương 4, Bài thực hành Chương 4].
+Trong đó: $N_h(\tau)$ là số hội thoại chuyển cho người (có $c < \tau$); $N_e(\tau)$ là số hội thoại agent tự trả lời ($c \ge \tau$) nhưng **sai**; $C_h$ là chi phí một lần chuyển (thời gian nhân viên); $C_e$ là chi phí một câu trả lời sai đến tay khách. Tăng $\tau$ thì $N_h$ tăng, $N_e$ giảm (Ví dụ 5). Yêu cầu 3 của đề bài đồ án S01 là "thiết lập cơ chế chuyển giao sang nhân viên hỗ trợ khi độ tin cậy thấp" [S01, Chương 4, Bài thực hành Chương 4].
 
 ### 3.8 Đánh giá agent
-Đánh giá RAG ở Tuần 12 chỉ nhìn câu trả lời; với agent còn phải nhìn **đường đi**. Tài liệu LangChain: eval cho agent đo hiệu năng bằng cách xem xét **quỹ đạo thực thi** (*trajectory*) — chuỗi thông điệp và lời gọi tool mà agent tạo ra — so với tham chiếu hoặc tiêu chí, giúp bắt lỗi hồi quy khi đổi prompt, tool hay mô hình [W127]. Hai cách [W127]:
+Đánh giá RAG ở Tuần 12 chỉ nhìn câu trả lời; với agent còn phải nhìn **đường đi**: eval cho agent xem xét **quỹ đạo thực thi** (*trajectory*) — chuỗi thông điệp và lời gọi tool — so với tham chiếu hoặc tiêu chí, giúp bắt lỗi hồi quy khi đổi prompt, tool hay mô hình [W127]. Hai cách [W127]:
 - **Trajectory match** (xác định, nhanh, không tốn phí) với bốn chế độ: `strict` — cùng lời gọi tool, cùng thứ tự; `unordered` — cùng lời gọi, thứ tự tuỳ ý; `subset` — agent chỉ gọi tool có trong tham chiếu (không thêm); `superset` — agent gọi ít nhất các tool tham chiếu (được thêm). Gói `agentevals`, hàm `create_trajectory_match_evaluator`.
-- **LLM-as-judge cho quỹ đạo** (`create_trajectory_llm_as_judge`): không bắt buộc quỹ đạo tham chiếu, dùng khi muốn đánh giá chất lượng tổng thể; các hạn chế của LLM judge như Tuần 12, mục 3.6.
+- **LLM-as-judge cho quỹ đạo** (`create_trajectory_llm_as_judge`): không bắt buộc quỹ đạo tham chiếu; hạn chế của LLM judge như Tuần 12, mục 3.6.
 
-Bộ chỉ số đề xuất cho đồ án (tổng hợp của bài; khái niệm evaluator, kiểm thử hồi quy theo [W116]): **kết quả** — tỷ lệ hoàn thành, xét cả câu trả lời cuối lẫn **trạng thái hệ thống** (phiếu có được tạo đúng không); **chọn tool** — tỷ lệ khớp quỹ đạo [W127]; **đối số** — tỷ lệ lời gọi bị `isError` do đầu vào sai [W121]; **hiệu suất** — $N_{\text{LLM}}$ so với tối thiểu (mục 3.2); **an toàn** — tỷ lệ hành động ghi có xác nhận, tỷ lệ handoff đúng; **vận hành** — độ trễ p50/p95, chi phí token (Tuần 12).
+Bộ chỉ số đề xuất cho đồ án (tổng hợp của bài; evaluator, kiểm thử hồi quy theo [W116]): **kết quả** — tỷ lệ hoàn thành, xét cả câu trả lời lẫn **trạng thái hệ thống** (phiếu có tạo đúng không); **chọn tool** — tỷ lệ khớp quỹ đạo [W127]; **đối số** — tỷ lệ lời gọi bị `isError` do đầu vào sai [W121]; **hiệu suất** — $N_{\text{LLM}}$ so với tối thiểu (mục 3.2); **an toàn** — tỷ lệ hành động ghi có xác nhận, handoff đúng; **vận hành** — độ trễ p50/p95, chi phí token (Tuần 12).
 
-Chọn chế độ khớp theo yêu cầu nghiệp vụ: quy trình bắt buộc "tra cứu trước, tạo phiếu sau" cần `strict`; nếu chỉ cần "không gọi tool ngoài danh sách cho phép" thì `subset` là kiểm tra an toàn tối thiểu.
+Chọn chế độ khớp theo nghiệp vụ: quy trình bắt buộc "tra cứu trước, tạo phiếu sau" cần `strict`; chỉ cần "không gọi tool ngoài danh sách" thì `subset` là kiểm tra an toàn tối thiểu.
 
 ### 3.9 Mốc đánh giá trong tuần
 - **Quiz 5** (10 phút, đầu buổi lý thuyết), thuộc thành phần quiz của A1; nội dung và đề do hạng mục đánh giá riêng biên soạn.
-- **Mốc đồ án 2**: nộp **video demo RAG + Agent dài 3 phút**, nộp ngoài giờ, không báo cáo trên lớp; tự học: tích hợp ≥2 tool vào đồ án (theo đề cương tuần 13).
-- **Lab tuần 13**: dựng MCP server nhỏ và gọi từ agent; để giảm tải, dùng server mẫu chạy sẵn (Ví dụ 2), sinh viên chỉ thêm **1 tool**. Đề bài chi tiết và bộ kiểm thử thuộc hạng mục lab riêng.
+- **Mốc đồ án 2**: nộp **video demo RAG + Agent dài 3 phút** ngoài giờ, không báo cáo trên lớp; tự học: tích hợp ≥2 tool vào đồ án (đề cương tuần 13).
+- **Lab tuần 13**: dựng MCP server nhỏ và gọi từ agent; để giảm tải, dùng server mẫu (Ví dụ 2), sinh viên chỉ thêm **1 tool**; đề và bộ kiểm thử thuộc hạng mục lab riêng.
 
 ## 4. Ví dụ minh hoạ
-Bối cảnh chung: bộ phận CSKH của một sàn thương mại điện tử ở Việt Nam (dữ liệu giả lập), đúng đề đồ án "tra cứu trạng thái đơn hàng từ cơ sở dữ liệu giả lập và tạo phiếu hỗ trợ" [S01, Chương 4, Bài thực hành Chương 4]. Mã Ví dụ 2–4 đặt chung một thư mục: `server_cskh.py`, `server_cskh_mo_rong.py`, `thu_server.py`, `agent_mcp.py`, `danh_gia_quy_dao.py`.
+Bối cảnh chung: CSKH của một sàn thương mại điện tử ở Việt Nam (dữ liệu giả lập), đúng đề đồ án "tra cứu trạng thái đơn hàng từ cơ sở dữ liệu giả lập và tạo phiếu hỗ trợ" [S01, Chương 4, Bài thực hành Chương 4]. Mã Ví dụ 2–4 đặt chung một thư mục.
 
 ### Ví dụ 1 — Viết lại một mô tả tool kém [W120][W121] (CLO6 · Bloom 3)
 **Đề:** Một nhóm khai báo tool:
@@ -205,14 +247,14 @@ Chỉ ra các vi phạm khuyến nghị và viết lại theo mẫu năm phần 
 - Bước 1 — tên: `lookup order` có dấu cách, vi phạm [W120] và quy tắc ký tự của MCP [W121] → `tra_cuu_don_hang`.
 - Bước 2 — mô tả: "get order" không nói khi nào dùng, đọc hay ghi → thêm ba ý: làm gì, khi nào dùng, chỉ đọc [W120].
 - Bước 3 — tham số: `id` không nói định dạng, không có `required` → đổi tên `ma_don`, mô tả "DH + 4 chữ số, ví dụ DH1001", thêm `"required": ["ma_don"]` [W120].
-- Bước 4 — chi phí: mô tả dài hơn tăng $d$ ở mọi lượt (mục 3.2), nhưng vài chục token vẫn rẻ hơn một lời gọi sai làm thêm cả một lượt LLM (Ví dụ 4).
+- Bước 4 — chi phí: mô tả dài tăng $d$ ở mọi lượt (mục 3.2), nhưng vài chục token rẻ hơn một lời gọi sai làm thêm một lượt LLM (Ví dụ 4).
 
 Kết quả là khai báo ở mục 3.3. Bản MCP của cùng tool (Ví dụ 2) có thêm `outputSchema` và `annotations.readOnlyHint = true`.
 
-**Nhận xét:** Mô tả tốt không chỉ giúp chọn đúng tool mà còn giúp điền đúng đối số — loại lỗi chiếm vòng thừa trong Ví dụ 4.
+**Nhận xét:** Mô tả tốt giúp chọn đúng tool và điền đúng đối số — loại lỗi gây vòng thừa trong Ví dụ 4.
 
 ### Ví dụ 2 — MCP server mẫu và hai cách gọi: trong bộ nhớ và stdio [W121][W122][W123][W124] (CLO6 · Bloom 3)
-**Đề:** Dựng server `cskh-demo` có tool `tra_cuu_don_hang`; liệt kê tool, gọi với mã đúng, mã sai, thiếu đối số, tên tool sai; gọi lại qua stdio.
+**Đề:** Dựng server `cskh-demo` có tool `tra_cuu_don_hang`; liệt kê tool, gọi với mã đúng, mã sai, thiếu đối số, tên tool sai; gọi qua stdio.
 
 **Lời giải** (đã chạy). Server mẫu — cũng là mã khởi đầu của lab:
 
@@ -292,12 +334,12 @@ tool không tồn tại -> isError: True | Unknown tool: xoa_don_hang
 stdio: cskh-demo -> {'ma_don': 'DH1002', 'trang_thai': 'đã giao', 'du_kien': '2026-12-15', 'tong_tien': 1200000}
 ```
 
-**Đọc kết quả:** Client v2 dùng bản 2026-07-28 [W124]; `inputSchema` lấy mô tả từ `Field(description=...)`, `outputSchema` sinh từ `DonHang` nên có `structuredContent` [W121]. `dh1001` vẫn tra được nhờ `strip().upper()` — server tự chuẩn hoá thay vì tin mô hình [W121]. Mã sai và thiếu đối số là **lỗi thực thi** kèm thông điệp để mô hình tự sửa ("Hãy hỏi lại khách mã đơn" là hướng dẫn cho mô hình); tool không tồn tại trả `isError` dù đặc tả xếp vào lỗi giao thức (mục 3.6). Phần (b) đổi sang stdio mà không đổi mã tool [W122].
+**Đọc kết quả:** Client v2 dùng bản 2026-07-28 [W124]; `inputSchema` lấy mô tả từ `Field(description=...)`, `outputSchema` sinh từ `DonHang` nên có `structuredContent` [W121]. `dh1001` vẫn tra được nhờ `strip().upper()` — server tự chuẩn hoá, không tin mô hình [W121]. Mã sai, thiếu đối số là **lỗi thực thi** có thông điệp để mô hình tự sửa; tool không tồn tại trả `isError` dù đặc tả xếp vào lỗi giao thức (mục 3.6). Phần (b) đổi sang stdio mà không đổi mã tool [W122]; `args=["server_cskh.py"]` là đường dẫn tương đối, phải chạy từ thư mục chứa server.
 
 ### Ví dụ 3 — Mở rộng server thêm 1 tool ghi dữ liệu [W120][W121] (CLO6 · Bloom 3)
-**Đề:** Thêm tool `tao_phieu_ho_tro(ma_don, noi_dung, muc_do)`; `muc_do` chỉ nhận `thap`, `trung_binh`, `cao`; `noi_dung` 10–500 ký tự; khai báo đúng annotations cho một tool **ghi**. Kiểm một lời gọi hợp lệ và một lời gọi sai.
+**Đề:** Thêm tool `tao_phieu_ho_tro(ma_don, noi_dung, muc_do)`; `muc_do` chỉ nhận `thap`, `trung_binh`, `cao`; `noi_dung` 10–500 ký tự; khai báo annotations cho tool **ghi**; kiểm một lời gọi đúng, một lời gọi sai.
 
-**Lời giải** (đã chạy). Bước 1 — ràng buộc: tập cố định → `Literal` (sinh `enum` [W120]); độ dài → `min_length`/`max_length`. Bước 2 — annotations: ghi nên `read_only_hint=False`; không xoá/ghi đè nên `destructive_hint=False`; mỗi lần gọi tạo phiếu mới nên `idempotent_hint=False`; không chạm hệ thống ngoài nên `open_world_hint=False`. Bước 3 — mô tả nêu điều kiện tiên quyết và xác nhận (mục 3.4).
+**Lời giải** (đã chạy). Bước 1 — ràng buộc: tập cố định → `Literal` (sinh `enum` [W120]); độ dài → `min_length`/`max_length`. Bước 2 — annotations: ghi nên `read_only_hint=False`; không xoá/ghi đè nên `destructive_hint=False`; mỗi lần gọi tạo phiếu mới nên `idempotent_hint=False`; không chạm hệ thống ngoài nên `open_world_hint=False` (tên trường theo `ToolAnnotations` của SDK; [W121] không định nghĩa từng trường, giải nghĩa là của bài). Bước 3 — mô tả nêu điều kiện tiên quyết và xác nhận (mục 3.4).
 
 ```python
 """server_cskh_mo_rong.py — mở rộng server mẫu thêm 1 tool: tao_phieu_ho_tro (ghi dữ liệu)."""
@@ -347,10 +389,10 @@ True Error executing tool tao_phieu_ho_tro: 2 validation errors for tao_phieu_ho
 Số phiếu: 1
 ```
 
-**Nhận xét:** Lời gọi sai bị chặn **trước** khi chạy thân hàm (2 lỗi: `noi_dung` quá ngắn, `muc_do` ngoài tập), bảng vẫn 1 phiếu. Host có thể dựa vào `read_only_hint=False` để hỏi xác nhận, nhưng không tin annotations của server lạ [W121]. Đây là dạng việc của lab.
+**Nhận xét:** Lời gọi sai bị chặn **trước** khi chạy thân hàm (2 lỗi: `noi_dung` quá ngắn, `muc_do` ngoài tập), bảng vẫn 1 phiếu. Host có thể dựa vào `read_only_hint=False` để hỏi xác nhận, nhưng không tin annotations của server lạ [W121].
 
 ### Ví dụ 4 — Agent LangChain v1 gọi tool MCP và đánh giá quỹ đạo [W102][W121][W127] (CLO5, CLO6 · Bloom 4)
-**Đề:** Nối hai tool MCP vào `create_agent`. Dùng mô hình giả lập phát tool call định sẵn, trong đó lần đầu điền sai mã đơn (`DH101`). In quỹ đạo, rồi so với quỹ đạo tham chiếu `[tra_cuu_don_hang, tao_phieu_ho_tro]` theo bốn chế độ khớp.
+**Đề:** Nối hai tool MCP vào `create_agent`; mô hình giả lập phát tool call định sẵn, lần đầu điền sai mã đơn (`DH101`). In quỹ đạo và so với tham chiếu `[tra_cuu_don_hang, tao_phieu_ho_tro]` theo bốn chế độ khớp.
 
 **Lời giải** (đã chạy). Bước 1 — bộ chuyển đổi MCP → LangChain và agent:
 
@@ -451,9 +493,9 @@ Hiệu suất bước = 2/3 = 0.667
 ```
 
 **Đọc kết quả:**
-- Lỗi thực thi quay lại mô hình dưới dạng `ToolMessage` nên vòng sau "tự sửa" — đúng mục đích của `isError` [W121]. Sửa sai ở đây là soạn sẵn: ví dụ kiểm chứng **cơ chế**, không kiểm chứng chất lượng mô hình.
-- $K = 3$, $N_{\text{LLM}} = 4$; quỹ đạo tối thiểu chỉ cần $K = 2$ (mục 3.2). `strict`, `unordered` trượt vì thừa một lời gọi; `subset`, `superset` đạt. Nếu quy định CSKH cấm lời gọi thừa thì quỹ đạo này **không đạt**.
-- Agent tạo phiếu vì khách yêu cầu rõ; nếu khách chỉ hỏi trạng thái mà agent tự tạo phiếu thì `superset` vẫn đạt nhưng vi phạm nguyên tắc xác nhận [W120][W121] — cần evaluator riêng cho hành động ghi.
+- Lỗi thực thi quay lại mô hình dưới dạng `ToolMessage` nên vòng sau "tự sửa" — đúng mục đích của `isError` [W121]. Sửa sai ở đây soạn sẵn: ví dụ kiểm chứng **cơ chế**, không phải chất lượng mô hình.
+- $K = 3$, $N_{\text{LLM}} = 4$; quỹ đạo tối thiểu chỉ cần $K = 2$ (mục 3.2). `strict`, `unordered` trượt vì thừa một lời gọi; `subset`, `superset` đạt. Nếu CSKH cấm lời gọi thừa thì quỹ đạo **không đạt**.
+- Nếu khách chỉ hỏi trạng thái mà agent tự tạo phiếu thì `superset` vẫn đạt nhưng vi phạm nguyên tắc xác nhận [W120][W121] — cần evaluator riêng cho hành động ghi.
 
 ### Ví dụ 5 — Chọn ngưỡng handoff sang nhân viên (dữ liệu giả lập) [S01, Chương 4, Module 4.2] (CLO5 · Bloom 5)
 **Đề:** Nhóm chạy agent CSKH trên 10 hội thoại trong bộ Evals; mỗi hội thoại có điểm tin cậy $c$ và nhãn đúng/sai do người chấm:
@@ -463,34 +505,65 @@ Hiệu suất bước = 2/3 = 0.667
 | $c$ | 0,95 | 0,91 | 0,88 | 0,82 | 0,77 | 0,70 | 0,62 | 0,55 | 0,48 | 0,30 |
 | Đúng? | Đ | Đ | Đ | S | Đ | Đ | S | S | Đ | S |
 
-Chuyển cho người khi $c < \tau$. Với $C_h = 1$ và $C_e = 5$ (một câu trả lời sai đến tay khách tốn gấp 5 lần một lần chuyển), tính $\text{CP}(\tau)$ cho $\tau \in \{0; 0{,}5; 0{,}6; 0{,}8; 0{,}85; 0{,}9\}$, chọn ngưỡng và đánh giá độ tin cậy của lựa chọn.
+Chuyển cho người khi $c < \tau$. Với $C_h = 1$ và $C_e = 5$ (câu trả lời sai đến tay khách tốn gấp 5 lần một lần chuyển), tìm $\tau \in [0; 1]$ cho $\text{CP}(\tau)$ nhỏ nhất, làm lại với $C_e = 2$, đánh giá độ tin cậy của lựa chọn.
 
 **Lời giải.**
-- Bước 1 — mẫu tính với $\tau = 0{,}6$: chuyển 8, 9, 10 → $N_h = 3$; agent tự trả lời 1–7, sai 4 và 7 → $N_e = 2$; $\text{CP} = 3 + 2 \times 5 = 13$. Hội thoại 9 (đúng) bị chuyển thừa.
-- Bước 2 — làm tương tự cho các ngưỡng khác:
+- Bước 1 — rút gọn: $N_h$, $N_e$ chỉ đổi khi $\tau$ vượt qua một giá trị $c$ trong dữ liệu; mọi $\tau$ trong cùng khoảng giữa hai giá trị liên tiếp cho cùng kết quả, nên xét đủ 11 khoảng. Chỉ thử vài ngưỡng "tròn" (0,5; 0,6; 0,8) sẽ bỏ sót khoảng $(0{,}62; 0{,}70]$.
+- Bước 2 — mẫu tính với $\tau = 0{,}66$ (thuộc $(0{,}62; 0{,}70]$): chuyển 7–10 → $N_h = 4$; tự trả lời 1–6, chỉ sai hội thoại 4 → $N_e = 1$; $\text{CP} = 4 + 1 \times 5 = 9$. Hội thoại 9 (đúng) bị chuyển thừa.
+- Bước 3 — toàn bộ các khoảng:
 
-| $\tau$ | $N_h$ | Agent tự trả lời | $N_e$ | Tỷ lệ sai khi tự trả lời | $\text{CP}$ ($C_e = 5$) | $\text{CP}$ ($C_e = 2$) |
-|---|---|---|---|---|---|---|
-| 0 | 0 | 10 | 4 | 40,0% | 20 | 8 |
-| 0,5 | 2 | 8 | 3 | 37,5% | 17 | 8 |
-| 0,6 | 3 | 7 | 2 | 28,6% | 13 | 7 |
-| 0,8 | 6 | 4 | 1 | 25,0% | 11 | 8 |
-| 0,85 | 7 | 3 | 0 | 0% | **7** | 7 |
-| 0,9 | 8 | 2 | 0 | 0% | 8 | 8 |
+| Khoảng của $\tau$ | $N_h$ | $N_e$ | Tỷ lệ sai khi tự trả lời | $\text{CP}$ ($C_e = 5$) | $\text{CP}$ ($C_e = 2$) |
+|---|---|---|---|---|---|
+| $[0; 0{,}30]$ | 0 | 4 | 40,0% | 20 | 8 |
+| $(0{,}30; 0{,}48]$ | 1 | 3 | 33,3% | 16 | 7 |
+| $(0{,}48; 0{,}55]$ | 2 | 3 | 37,5% | 17 | 8 |
+| $(0{,}55; 0{,}62]$ | 3 | 2 | 28,6% | 13 | 7 |
+| $(0{,}62; 0{,}70]$ | 4 | 1 | 16,7% | 9 | **6** |
+| $(0{,}70; 0{,}77]$ | 5 | 1 | 20,0% | 10 | 7 |
+| $(0{,}77; 0{,}82]$ | 6 | 1 | 25,0% | 11 | 8 |
+| $(0{,}82; 0{,}88]$ | 7 | 0 | 0% | **7** | 7 |
+| $(0{,}88; 0{,}91]$ | 8 | 0 | 0% | 8 | 8 |
+| $(0{,}91; 0{,}95]$ | 9 | 0 | 0% | 9 | 9 |
+| $(0{,}95; 1]$ | 10 | 0 | — | 10 | 10 |
 
-(Bảng đã kiểm bằng Python.)
+Kiểm bằng Python (đã chạy):
 
-- Bước 3 — chọn: với $C_e = 5$, $\tau = 0{,}85$ cho chi phí nhỏ nhất (7) nhưng chuyển 70% hội thoại cho người — agent gần như chỉ còn là bộ lọc. Với $C_e = 2$, $\tau = 0{,}6$ và $0{,}85$ hoà (7). Ngưỡng tối ưu phụ thuộc mạnh vào tỷ lệ $C_e/C_h$, vốn là quyết định kinh doanh, không phải kỹ thuật.
-- Bước 4 — đánh giá độ tin cậy: (1) 10 hội thoại quá ít, mỗi hội thoại là 10 điểm phần trăm (Tuần 12, mục 3.4); (2) ngưỡng chọn trên chính dữ liệu dùng để đánh giá → lạc quan, phải kiểm trên tập hội thoại mới; (3) $c$ chưa tách bạch đúng/sai (hội thoại 4 sai nhưng $c = 0{,}82$, hội thoại 9 đúng nhưng $c = 0{,}48$) — cải thiện nguồn của $c$ có lợi hơn chỉnh $\tau$.
+```python
+"""nguong_handoff.py — tau tối ưu: chỉ cần xét các khoảng giữa hai giá trị c liên tiếp."""
+c    = [0.95, 0.91, 0.88, 0.82, 0.77, 0.70, 0.62, 0.55, 0.48, 0.30]
+dung = [1, 1, 1, 0, 1, 1, 0, 0, 1, 0]           # 1 = đúng, 0 = sai
+moc  = [0.0] + sorted(c) + [1.0]
 
-**Nhận xét:** Đây là ví dụ "đánh giá và đề xuất có căn cứ" của CLO5: kết luận đi kèm giả định chi phí, cỡ mẫu và cách kiểm chứng. Cơ chế handoff được giáo trình yêu cầu [S01, Chương 4, Module 4.2]; mô hình chi phí là của bài.
+def cac_khoang():               # mọi tau trong (a; tau] cho cùng N_h, N_e
+    for a, tau in zip(moc, moc[1:]):
+        n_h = sum(x < tau for x in c)
+        n_e = sum(x >= tau and d == 0 for x, d in zip(c, dung))
+        yield (a, tau), n_h, n_e
+
+def tot_nhat(c_e, max_chuyen=10, c_h=1):
+    return min((c_h * n_h + c_e * n_e, k, n_h, n_e) for k, n_h, n_e in cac_khoang() if n_h <= max_chuyen)
+
+for c_e, gioi_han in [(5, 10), (2, 10)]:
+    cp, (a, b), n_h, n_e = tot_nhat(c_e, gioi_han)
+    print(f"C_e={c_e}, chuyển tối đa {gioi_han}: tau trong ({a:.2f}; {b:.2f}] -> N_h={n_h}, N_e={n_e}, CP={cp}")
+```
+
+```text
+C_e=5, chuyển tối đa 10: tau trong (0.82; 0.88] -> N_h=7, N_e=0, CP=7
+C_e=2, chuyển tối đa 10: tau trong (0.62; 0.70] -> N_h=4, N_e=1, CP=6
+```
+
+- Bước 4 — chọn: với $C_e = 5$, tối ưu là $\tau \in (0{,}82; 0{,}88]$ ($\text{CP} = 7$) nhưng chuyển 70% cho người — agent gần như chỉ là bộ lọc. Với $C_e = 2$, tối ưu chuyển sang $\tau \in (0{,}62; 0{,}70]$ ($\text{CP} = 6$, chuyển 40%). Ngưỡng tối ưu phụ thuộc mạnh vào $C_e/C_h$ — quyết định kinh doanh, không phải kỹ thuật. Nên đặt $\tau$ giữa khoảng (ví dụ 0,66), không sát mép 0,70 nơi hội thoại 6 nằm: dao động nhỏ của $c$ là đổi quyết định.
+- Bước 5 — độ tin cậy: (1) 10 hội thoại quá ít, mỗi hội thoại là 10 điểm phần trăm (Tuần 12, mục 3.4); (2) ngưỡng chọn trên chính dữ liệu đánh giá → lạc quan, phải kiểm trên hội thoại mới; (3) $c$ chưa tách bạch đúng/sai (hội thoại 4 sai nhưng $c = 0{,}82$, hội thoại 9 đúng nhưng $c = 0{,}48$) — cải thiện nguồn của $c$ có lợi hơn chỉnh $\tau$.
+
+**Nhận xét:** Ví dụ "đánh giá và đề xuất có căn cứ" của CLO5: kết luận đi kèm giả định chi phí, cỡ mẫu, cách kiểm chứng và cách tìm tối ưu không bỏ sót ngưỡng. Cơ chế handoff được giáo trình yêu cầu [S01, Chương 4, Module 4.2]; mô hình chi phí là của bài.
 
 ## 5. Lỗi thường gặp và hiểu lầm
 
 | Hiểu lầm | Thực tế | Cách nhận biết (nguồn) |
 |---|---|---|
 | Với Function Calling, mô hình tự chạy hàm | Mô hình chỉ trả tên + đối số + `id`; ứng dụng thực thi rồi gửi kết quả lại | Không có bước 3 thì không có kết quả nào ([W120]) |
-| Trả kết quả hàm mà không kèm `id` | Phải trả đúng `id` của lời gọi; với lời gọi song song, API ghép kết quả bằng `id`. Ví dụ chính thức còn thêm lượt của mô hình vào `contents` trước khi gửi kết quả | Đối chiếu mã với mục 3.3 ([W120]) |
+| Trả kết quả hàm mà không kèm `id` | Phải trả đúng `id`; với lời gọi song song, API ghép kết quả bằng `id`. Ví dụ chính thức còn thêm lượt của mô hình vào `contents` trước | Đối chiếu mã với mục 3.3 ([W120]) |
 | Càng nhiều tool càng mạnh | Mô tả tool tính vào token đầu vào ở mọi lượt; khuyến nghị tối đa 10–20 tool đang bật | $d$ tăng, chọn nhầm tool ([W120]; mục 3.2) |
 | MCP thay thế Function Calling | MCP chuẩn hoá cách **cung cấp** tool cho ứng dụng; mô hình vẫn gọi tool qua cơ chế gọi hàm của nhà cung cấp | Ví dụ 4: tool MCP được bọc thành tool LangChain ([W10][W121]) |
 | Mã `from mcp.server.fastmcp import FastMCP` trên mạng chạy được với SDK mới | v2 gỡ hẳn đường import này; dùng `from mcp.server import MCPServer` | `ModuleNotFoundError` khi import ([W124]) |
@@ -499,41 +572,41 @@ Chuyển cho người khi $c < \tau$. Với $C_h = 1$ và $C_e = 5$ (một câu 
 | Agent trả lời đúng là đủ | Phải xem quỹ đạo: lời gọi thừa, gọi sai, hành động ghi chưa xác nhận | Trajectory match ([W127]; Ví dụ 4) |
 
 ## 6. Tóm tắt
-- Agent là mô hình gọi công cụ trong vòng lặp tới khi xong tác vụ [W102]; khác chatbot ở lập kế hoạch, phân rã mục tiêu, hành động [S01, Chương 4, Module 4.2]. $N_{\text{LLM}} = K + 1$; mô tả tool tính vào token mọi lượt [W120].
+- Agent gọi công cụ trong vòng lặp tới khi xong tác vụ [W102], khác chatbot ở lập kế hoạch, phân rã mục tiêu, hành động [S01, Chương 4, Module 4.2]; $N_{\text{LLM}} = K + 1$, mô tả tool tính vào token mọi lượt [W120].
 - Function Calling: khai báo → lời gọi có `id` → **ứng dụng** thực thi → gửi kết quả kèm `id`; chế độ `AUTO`/`ANY`/`NONE`/`VALIDATED` [W120].
-- Mô tả tool là prompt: tên không dấu cách, nói rõ khi nào dùng, tham số có định dạng/`enum`/`required`, lỗi có ích, xác nhận trước hành động hệ quả; annotations MCP không tin cậy [W120][W121].
-- MCP: host – client – server qua JSON-RPC 2.0; resources, prompts, tools; `tools/list`, `tools/call`; lỗi giao thức và `isError`; stdio, Streamable HTTP; bản 2026-07-28 không trạng thái [W10][W11][W121][W122].
+- Mô tả tool là prompt: tên không dấu cách, nói khi nào dùng, tham số có định dạng/`enum`/`required`, lỗi có ích, xác nhận trước hành động hệ quả; annotations không tin cậy [W120][W121].
+- MCP: host – client – server qua JSON-RPC 2.0; `tools/list`, `tools/call`; lỗi giao thức và `isError`; stdio, Streamable HTTP; bản 2026-07-28 không trạng thái [W10][W11][W121][W122].
 - SDK Python v2: `MCPServer`, `@mcp.tool()`, `ToolError`, `Client`; `FastMCP` đã bị gỡ [W123][W124]; LangChain dùng `langchain.mcp` hoặc bộ chuyển đổi tự viết [W128].
-- Orchestration (subagents, handoffs, skills, router) chỉ khi một agent không đủ [W125]; handoff theo trạng thái [W126] hoặc sang người khi $c < \tau$ [S01, Chương 4, Module 4.2].
-- Đánh giá agent bằng quỹ đạo (strict/unordered/subset/superset) [W127] cùng chỉ số kết quả, đối số, số bước, an toàn, độ trễ [W116].
+- Orchestration chỉ khi một agent không đủ [W125]; handoff theo trạng thái [W126] hoặc sang người khi $c < \tau$ [S01, Chương 4, Module 4.2], chọn $\tau$ bằng cách xét mọi khoảng giữa các giá trị $c$.
+- Đánh giá agent bằng quỹ đạo (strict/unordered/subset/superset) [W127] và chỉ số kết quả, đối số, số bước, an toàn, độ trễ [W116].
 
 ## 7. Câu hỏi ôn tập
 1. Theo giáo trình, AI Agent khác chatbot ở những năng lực nào? Đối chiếu với định nghĩa agent của LangChain. *(CLO6 · Bloom 2)* [S01, Chương 4, Module 4.2][W102]
-2. Mô tả bốn bước Function Calling. Ở bước nào ứng dụng phải kiểm tra quyền và xác nhận với người dùng? Vì sao không giao việc đó cho mô hình? *(CLO6 · Bloom 2)* [W120]
+2. Mô tả bốn bước Function Calling. Ở bước nào ứng dụng phải kiểm quyền và xác nhận với người dùng? Vì sao không giao cho mô hình? *(CLO6 · Bloom 2)* [W120]
 3. Một agent có system prompt 300 token, 8 tool với tổng mô tả 1.200 token. Một yêu cầu cần $K = 2$ vòng gọi tool, lịch sử ở ba lượt lần lượt 50, 250, 450 token. Tính $N_{\text{LLM}}$ và $T_{\text{vào}}$; tính lại khi chỉ bật 3 tool liên quan (tổng mô tả 400 token). *(CLO6 · Bloom 3)* [W120]
 4. Viết khai báo MCP (`name`, `description`, `inputSchema`) cho tool `huy_don_hang(ma_don, ly_do)`, trong đó `ly_do` thuộc tập cố định; chọn annotations phù hợp và giải thích từng giá trị. *(CLO6 · Bloom 3)* [W120][W121]
-5. Trong Ví dụ 2, phân loại bốn kết quả `isError` theo hai loại lỗi của đặc tả MCP. Trường hợp nào SDK 2.3.0 xử lý khác đặc tả? Mã client nên viết thế nào để chịu được cả hai cách? *(CLO6 · Bloom 3)* [W121]
+5. Trong Ví dụ 2, phân loại ba kết quả `isError: True` theo hai loại lỗi của đặc tả MCP. Trường hợp nào SDK 2.3.0 xử lý khác đặc tả? Mã client nên viết thế nào để chịu được cả hai cách? *(CLO6 · Bloom 3)* [W121]
 6. Một bạn chép mã server từ blog năm 2025 (`FastMCP`, `ClientSession`) và gặp lỗi import với `mcp` 2.3.0. Liệt kê các chỗ phải sửa theo bảng v1 → v2. *(CLO6 · Bloom 3)* [W124]
 7. Agent của nhóm có quỹ đạo `[tra_cuu_don_hang, tao_phieu_ho_tro, tra_cuu_don_hang]`, tham chiếu `[tra_cuu_don_hang, tao_phieu_ho_tro]`. Kết quả bốn chế độ khớp là gì? Chế độ nào phù hợp với quy định "phải tra cứu trước khi tạo phiếu"? *(CLO5 · Bloom 4)* [W127]
 8. So sánh mẫu Subagents và Handoffs theo số lượt gọi mô hình, khả năng kiểm soát tập trung và phù hợp với quy trình CSKH nhiều bước. Khi nào nên giữ một agent duy nhất? *(CLO6 · Bloom 4)* [W125][W126]
 9. Dùng bảng Ví dụ 5, giả sử doanh nghiệp đặt thêm ràng buộc "không chuyển quá 40% hội thoại cho người". Chọn $\tau$ với $C_e = 5$ và đánh giá rủi ro của lựa chọn; đề xuất cách thu thêm bằng chứng trước khi triển khai. *(CLO5 · Bloom 5)* [S01, Chương 4, Module 4.2][W116]
-10. Thiết kế phần Agent của đồ án: ≥2 tool (≥1 qua MCP), mô tả từng tool theo mẫu năm phần, tool nào cần xác nhận, cơ chế handoff (nguồn của $c$, cách chọn $\tau$), và ≥5 ca kiểm thử quỹ đạo kèm chế độ khớp. *(CLO6 · Bloom 6)* [S01, Chương 4, Bài thực hành Chương 4][W121][W127]
+10. Thiết kế phần Agent của đồ án: ≥2 tool (≥1 qua MCP) mô tả theo mẫu năm phần, tool nào cần xác nhận, handoff (nguồn của $c$, cách chọn $\tau$), ≥5 ca kiểm thử quỹ đạo kèm chế độ khớp. *(CLO6 · Bloom 6)* [S01, Chương 4, Bài thực hành Chương 4][W121][W127]
 
 **Đáp án gợi ý (dành cho giảng viên):**
 - Câu 1: lập kế hoạch, phân rã mục tiêu, chủ động gọi công cụ [S01, Chương 4, Module 4.2]; [W102] nhấn mạnh vòng lặp gọi công cụ tới khi xong.
-- Câu 2: khai báo → gọi mô hình → ứng dụng thực thi → gửi kết quả kèm `id` [W120]. Kiểm quyền, xác nhận ở bước 3, trước khi thực thi: mô hình không thực thi hàm và có thể gọi sai [W120][W121].
+- Câu 2: bốn bước như sơ đồ mục 3.3 [W120]. Kiểm quyền, xác nhận ở bước 3, trước khi thực thi: mô hình không thực thi hàm và có thể gọi sai [W120][W121].
 - Câu 3: $N_{\text{LLM}} = 3$; 8 tool: $1500 \times 3 + 750 = 5250$ token; 3 tool: $700 \times 3 + 750 = 2850$, giảm $\approx 45{,}7\%$.
-- Câu 4: mô tả có "GHI, không hoàn tác, chỉ gọi sau khi khách xác nhận"; `ly_do` dùng `enum`; hai tham số trong `required`; `readOnlyHint=false`, `destructiveHint=true`, `idempotentHint=true` (huỷ lần hai không đổi gì; chấp nhận false nếu có lập luận), `openWorldHint=false`. Chấm theo lập luận.
+- Câu 4: mô tả ghi rõ "GHI, không hoàn tác, chỉ gọi sau khi khách xác nhận"; `ly_do` dùng `enum`; cả hai trong `required`; `readOnlyHint=false`, `destructiveHint=true`, `idempotentHint=true` (huỷ lần hai không đổi gì; chấp nhận false nếu có lập luận), `openWorldHint=false`. Chấm theo lập luận.
 - Câu 5: `DH9999` (nghiệp vụ) và thiếu đối số (đầu vào) là lỗi thực thi; tool không tồn tại: đặc tả là lỗi giao thức [W121], SDK 2.3.0 trả `isError`. Client vừa bắt `MCPError` vừa kiểm `is_error`.
-- Câu 6: `MCPServer` thay `FastMCP`; `Client(...)` thay `ClientSession`/`stdio_client`; `MCPError` thay `McpError`; kiểm thử bằng `Client(server)` [W124].
-- Câu 7: `strict` False, `unordered` False, `subset` True, `superset` True. Quy định thứ tự cần `strict` hoặc một kiểm tra thứ tự riêng; quỹ đạo vẫn đúng thứ tự nhưng thừa một lời gọi.
-- Câu 8: subagents 4 lượt, handoffs 3 lượt (ví dụ của [W125]); subagents kiểm soát tập trung, handoffs hợp quy trình tuần tự có trạng thái [W126]; giữ một agent khi tool và prompt đủ [W125]. Chấm theo lập luận.
-- Câu 9: chuyển ≤ 40% → $\tau \le 0{,}6$; nhỏ nhất tại $\tau = 0{,}6$ ($\text{CP} = 13$, sai 28,6% khi tự trả lời). Rủi ro: mẫu nhỏ, chọn ngưỡng trên chính dữ liệu, $c$ tách kém; cần ≥50 hội thoại mới, cải thiện nguồn $c$, triển khai thử có theo dõi khiếu nại.
-- Câu 10: chấm theo tiêu chí "AI Agent & Tool Use" và phần handoff của rubric A3 (đề cương mục 7.3).
-- (Câu 3, 7, 9 đã kiểm bằng Python.)
+- Câu 6: `MCPServer` thay `FastMCP`; `Client(...)` thay `stdio_client` và hàm tạo phiên kiểm thử (`ClientSession` vẫn dùng được ở cấp thấp); `MCPError` thay `McpError`; kiểm thử bằng `Client(server)` [W124].
+- Câu 7: `strict` False, `unordered` False, `subset` True, `superset` True. Quy định thứ tự cần `strict` hoặc kiểm tra thứ tự riêng; quỹ đạo đúng thứ tự nhưng thừa một lời gọi.
+- Câu 8: subagents 4 lượt, handoffs 3 lượt [W125]; subagents kiểm soát tập trung, handoffs hợp quy trình tuần tự có trạng thái [W126]; giữ một agent khi tool và prompt đủ [W125]. Chấm theo lập luận.
+- Câu 9: chuyển ≤ 40% ↔ $N_h \le 4$ ↔ $\tau \le 0{,}70$; xét mọi khoảng, nhỏ nhất tại $\tau \in (0{,}62; 0{,}70]$: $N_h = 4$, $N_e = 1$, $\text{CP} = 9$, sai 16,7% khi tự trả lời (kiểm bằng `tot_nhat(5, 4)` của Ví dụ 5 → `(9, (0.62, 0.7), 4, 1)`). Chọn $\tau = 0{,}6$ ($\text{CP} = 13$) là sai do chỉ thử ngưỡng tròn; nên đặt $\tau \approx 0{,}66$ (giữa khoảng). Rủi ro: mẫu nhỏ, chọn ngưỡng trên chính dữ liệu, $c$ tách kém (hội thoại 4 sai vẫn lọt); cần ≥50 hội thoại mới, cải thiện nguồn $c$, triển khai thử có theo dõi khiếu nại.
+- Câu 10: chấm theo tiêu chí T2 "Agent: lập kế hoạch, tool use, MCP, handoff" của rubric A3 (đề cương mục 7.3).
+- (Câu 3, 7, 9 đã kiểm bằng Python; Câu 9 xét mọi $\tau$ qua các khoảng giữa hai giá trị $c$.)
 
 ## 8. Tài liệu tham khảo
-- [S01] Giáo trình "Làm chủ AI từ cơ bản đến nâng cao", Chương 4: Module 4.2 (Từ Chatbot đến AI Agent & LAM; Planning, Tool Use / Function Calling; Orchestration; Handoff khi độ tin cậy thấp; Guardrails); Bài thực hành Chương 4 (Đồ án: Agent gọi ≥2 tool — tra cứu đơn hàng, tạo phiếu hỗ trợ; Guardrails & Handoff; tiêu chí 2 "AI Agent & Tool Use").
+- [S01] Giáo trình "Làm chủ AI từ cơ bản đến nâng cao", Chương 4: Module 4.2 (Từ Chatbot đến AI Agent & LAM; Planning, Tool Use / Function Calling; Orchestration; Handoff khi độ tin cậy thấp; Guardrails); Bài thực hành Chương 4 (đề bài đồ án: mục 2 Agent gọi ≥2 tool, mục 3 Guardrails & Handoff; rubric tiêu chí 2 "AI Agent & Tool Use").
 - [W07] LangChain, "LangChain v1 migration guide". https://docs.langchain.com/oss/python/migrate/langchain-v1 (truy cập 2026-12-15; xem Tuần 11).
 - [W10] Model Context Protocol, "Specification" (bản 2026-07-28). https://modelcontextprotocol.io/specification/2026-07-28 (truy cập 2026-12-15; mở lại bản `.md` ngày 2026-12-18, bản lưu đệm 2026-10-28).
 - [W11] Agentic AI Foundation (AAIF), "MCP 2026-07-28: what's changing and how to migrate". https://aaif.io/blog/mcp-2026-07-28-whats-changing-and-how-to-migrate (truy cập 2026-12-15; mở lại 2026-12-18).
@@ -549,31 +622,32 @@ Chuyển cho người khi $c < \tau$. Với $C_h = 1$ và $C_e = 5$ (một câu 
 - [W126] LangChain Docs (Python), "Handoffs". https://docs.langchain.com/oss/python/langchain/multi-agent/handoffs (truy cập 2026-12-18).
 - [W127] LangChain Docs (Python), "Agent Evals". https://docs.langchain.com/oss/python/langchain/test/evals (truy cập 2026-12-18; công cụ trả bản lưu đệm 2026-10-26).
 - [W128] LangChain Docs (Python), "Model Context Protocol" (`langchain.mcp`). https://docs.langchain.com/oss/python/langchain/mcp (truy cập 2026-12-18).
-- Xem Tuần 6 cho ReAct, Pydantic, `google-genai`; Tuần 10 cho FastAPI, `async`; Tuần 11 cho `create_agent` và agentic RAG; Tuần 12 cho Chat Memory, bộ Evals, LLM judge; Tuần 14 cho Guardrails, prompt injection qua tool, OWASP.
+- Xem Tuần 6 (ReAct, Pydantic, `google-genai`), 10 (`async`), 11 (`create_agent`), 12 (Evals, LLM judge), 14 (Guardrails, prompt injection qua tool).
 
 ## 9. Kế hoạch lên lớp
-Chuẩn bị: sinh viên đọc Module 4.2 của S01 và **đọc trước mục 3.7** (Orchestration, Handoff); cài `pip install "mcp[cli]"` (Python ≥ 3.11 [W123]) cùng các gói LangChain của Tuần 11. Giảng viên chạy lại Ví dụ 2–4 trên máy lab (kiểm lại hành vi lỗi ở mục 3.6 nếu phiên bản `mcp` khác 2.3.0), chuẩn bị đề Quiz 5 và kênh nộp video mốc đồ án 2.
+Chuẩn bị: sinh viên đọc Module 4.2 của S01 và **đọc trước mục 3.7**; cài `pip install "mcp[cli]"` (Python ≥ 3.11 [W123]). Giảng viên chạy lại Ví dụ 2–5 trên máy lab (kiểm lại mục 3.6 nếu `mcp` khác 2.3.0), chuẩn bị Quiz 5 và kênh nộp video mốc đồ án 2.
 
-Buổi lý thuyết (100 phút). Dạy mục 3.1–3.6, 3.8, Ví dụ 1–5; mục 3.7 hỏi đáp 15 phút.
+Buổi lý thuyết (100 phút). Dạy mục 3.1–3.6, 3.8, Ví dụ 1, 2, 4, 5; mục 3.7 hỏi đáp 15 phút; Ví dụ 3 dùng ở buổi thực hành.
 
 | Thời gian (phút) | Hoạt động giảng viên | Hoạt động sinh viên | CLO |
 |---|---|---|---|
 | 0–10 | Tổ chức Quiz 5 | Làm Quiz 5 (10 phút) | CLO5, CLO6 |
-| 10–20 | Mục 3.1–3.2: chatbot vs agent, vòng lặp, $N_{\text{LLM}} = K + 1$ | Tính câu hỏi 3 theo cặp | CLO6 |
-| 20–35 | Mục 3.3: bốn bước Function Calling, sơ đồ tuần tự, chế độ gọi | Chỉ ra bước 3 trong mã minh hoạ; trả lời câu hỏi 2 | CLO6 |
-| 35–45 | Mục 3.4, Ví dụ 1 | Sửa một mô tả tool kém do GV phát | CLO6 |
-| 45–62 | Mục 3.5–3.6: MCP, Ví dụ 2 (chạy trực tiếp), bảng v1 → v2 | Phân loại lỗi (câu hỏi 5) | CLO6 |
-| 62–72 | Ví dụ 4: agent + quỹ đạo | Làm câu hỏi 7 | CLO5, CLO6 |
-| 72–87 | Hỏi đáp mục 3.7 (đã đọc trước); Ví dụ 5 | Thảo luận câu hỏi 8, 9 | CLO5, CLO6 |
-| 87–96 | Mục 3.8: bộ chỉ số đánh giá agent | Liệt kê 3 ca kiểm thử quỹ đạo cho đề tài | CLO5 |
-| 96–100 | Tóm tắt, mục 5; nhắc mốc đồ án 2 (video 3 phút, nộp ngoài giờ) và lab | Ghi yêu cầu | CLO6 |
+| 10–18 | Mục 3.1–3.2: chatbot vs agent, vòng lặp, $N_{\text{LLM}} = K + 1$ | Tính câu hỏi 3 theo cặp | CLO6 |
+| 18–30 | Mục 3.3: sơ đồ tuần tự bốn bước Function Calling, chế độ gọi | Chỉ ra bước 3 trong mã minh hoạ; trả lời câu hỏi 2 | CLO6 |
+| 30–38 | Mục 3.4, Ví dụ 1 | Sửa một mô tả tool kém do GV phát | CLO6 |
+| 38–56 | Mục 3.5–3.6: sơ đồ tuần tự MCP, hai loại lỗi, transport, bảng v1 → v2; chạy Ví dụ 2 | Phân loại lỗi (câu hỏi 5) | CLO6 |
+| 56–66 | Ví dụ 4: agent + quỹ đạo | Làm câu hỏi 7 | CLO5, CLO6 |
+| 66–81 | Hỏi đáp mục 3.7 (đã đọc trước) | Thảo luận câu hỏi 8 | CLO6 |
+| 81–91 | Ví dụ 5: vì sao phải xét mọi khoảng của $\tau$ | Làm câu hỏi 9 theo nhóm | CLO5 |
+| 91–97 | Mục 3.8: bộ chỉ số đánh giá agent | Liệt kê 3 ca kiểm thử quỹ đạo cho đề tài | CLO5 |
+| 97–100 | Tóm tắt, mục 5; nhắc mốc đồ án 2 (video 3 phút, nộp ngoài giờ) và lab | Ghi yêu cầu | CLO6 |
 
-Buổi thực hành (100 phút), theo đề cương tuần 13: "Lab dựng MCP server nhỏ và gọi từ agent"; tự học: "Tích hợp ≥2 tool vào đồ án". Đề bài chi tiết, mã khởi đầu và bộ kiểm thử tự động thuộc hạng mục lab tuần 13 (do `lab-designer` biên soạn).
+Buổi thực hành (100 phút), theo đề cương tuần 13: "Lab dựng MCP server nhỏ và gọi từ agent"; tự học: "Tích hợp ≥2 tool vào đồ án". Đề chi tiết, mã khởi đầu và bộ kiểm thử thuộc hạng mục lab tuần 13.
 
 | Thời gian (phút) | Hoạt động giảng viên | Hoạt động sinh viên | CLO |
 |---|---|---|---|
-| 0–15 | Phát thư mục mẫu (`server_cskh.py`, `thu_server.py`) | Chạy Ví dụ 2, xác nhận kết quả như bài giảng; thử `mcp dev server_cskh.py` nếu có Inspector | CLO6 |
-| 15–50 | Duyệt mô tả tool của từng nhóm | Thêm **1 tool** cho server mẫu (khác `tao_phieu_ho_tro`), có schema, `ToolError`, annotations; kiểm bằng `Client(server)` | CLO6 |
-| 50–70 | Gợi ý bộ chuyển đổi Ví dụ 4 | Nối server vào `create_agent` (mô hình giả lập, hoặc Gemini nếu có khoá); in quỹ đạo | CLO6 |
-| 70–90 | Nhắc bốn chế độ khớp | Viết ≥3 ca kiểm thử quỹ đạo, chạy và ghi kết quả | CLO5 |
+| 0–15 | Phát thư mục mẫu (`server_cskh.py`, `thu_server.py`) | Chạy Ví dụ 2, đối chiếu kết quả; thử `mcp dev server_cskh.py` nếu có Inspector | CLO6 |
+| 15–50 | Giới thiệu Ví dụ 3 (mẫu tool ghi); duyệt mô tả tool của từng nhóm | Thêm **1 tool** cho server mẫu (khác `tao_phieu_ho_tro`), có schema, `ToolError`, annotations; kiểm bằng `Client(server)` | CLO6 |
+| 50–70 | Gợi ý bộ chuyển đổi Ví dụ 4 | Nối server vào `create_agent` (mô hình giả lập hoặc Gemini); in quỹ đạo | CLO6 |
+| 70–90 | Nhắc bốn chế độ khớp | Viết, chạy ≥3 ca kiểm thử quỹ đạo | CLO5 |
 | 90–100 | Nhận xét 2–3 nhóm | Chốt tool sẽ đưa vào đồ án | CLO5, CLO6 |
