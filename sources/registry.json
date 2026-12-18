@@ -676,5 +676,203 @@
     "md": null,
     "accessed": "2026-12-18",
     "note": "Đã mở trang gốc 2026-12-18; LLaMa 65B fine-tune bằng supervised loss trên chỉ 1.000 cặp prompt-response chọn lọc kỹ, không RL hay mô hình hoá ưu tiên; hầu hết tri thức học ở pre-training, chỉ cần ít dữ liệu instruction tuning; tương đương hoặc được ưa hơn GPT-4 trong 43% trường hợp"
+  },
+  {
+    "id": "W75",
+    "type": "web",
+    "title": "Hugging Face Hub docs - GGUF (định dạng, bảng kiểu lượng tử hoá)",
+    "url": "https://www.huggingface.co/docs/hub/en/gguf",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch (bản lưu đệm 2026-12-17); GGUF là định dạng nhị phân tối ưu nạp/lưu nhanh cho suy luận, chứa tensor và metadata chuẩn hoá (khác safetensors chỉ chứa tensor); do ggerganov (tác giả llama.cpp) phát triển; bit/trọng số: Q6_K 6.5625, Q5_K 5.5, Q4_K 4.5, Q3_K 3.4375, Q2_K 2.625, IQ4_XS 4.25; Q8_0, Q4_0 là legacy, khối 32 trọng số; lọc mô hình GGUF hf.co/models?library=gguf"
+  },
+  {
+    "id": "W76",
+    "type": "web",
+    "title": "llama.cpp - tools/quantize README (bit/trọng số hiệu dụng, kích thước Llama 3.1 8B)",
+    "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/HEAD/tools/quantize/README.md",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở 2026-12-18 qua WebFetch (bản lưu đệm 2026-11-19); lượng tử hoá giảm độ chính xác trọng số, thu nhỏ mô hình, có thể tăng tốc suy luận, có thể mất độ chính xác (đo bằng ppl, KL divergence); bảng Llama 3.1 8B: Q2_K 3.1593 bpw 2.95 GiB, Q4_K_M 4.8944 bpw 4.58 GiB, Q5_K_M 5.7036 5.33, Q6_K 6.5633 6.14, Q8_0 8.5008 7.95, F16 16.0005 14.96; mô hình nạp toàn bộ vào bộ nhớ; 8B gốc 32.1 GB -> Q4_K_M 4.9 GB; lệnh llama-quantize; --imatrix"
+  },
+  {
+    "id": "W77",
+    "type": "web",
+    "title": "llama.cpp - README dự án (GitHub ggml-org/llama.cpp)",
+    "url": "https://github.com/ggml-org/llama.cpp",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở 2026-12-18 qua WebFetch (bản lưu đệm 2026-10-27); mục tiêu suy luận LLM với thiết lập tối thiểu trên nhiều phần cứng; lượng tử hoá 1.5/2/3/4/5/6/8-bit; suy luận lai CPU+GPU để chạy mô hình lớn hơn VRAM; lệnh chạy máy chủ API tương thích OpenAI"
+  },
+  {
+    "id": "W78",
+    "type": "web",
+    "title": "Qwen/Qwen2.5-7B-Instruct-GGUF - model card (Hugging Face Hub)",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở 2026-12-18 qua WebFetch (bản lưu đệm 2026-12-11); 7.61B tham số, 6.53B không tính embedding; 28 lớp; GQA 28 head Q, 4 head KV; ngữ cảnh 32.768, sinh 8192; lượng tử q2_K..q8_0; tệp lớn chia nhiều phần, ghép bằng llama-gguf-split --merge; lệnh llama-cli -ngl"
+  },
+  {
+    "id": "W79",
+    "type": "web",
+    "title": "Qwen/Qwen2.5-7B-Instruct-GGUF - danh sách tệp nhánh main (kích thước)",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/tree/main",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở 2026-12-18 qua WebFetch (bản lưu đệm 2026-12-01); fp16 4 phần 3.95+3.86+3.86+3.56 GB; q2_k 3.02 GB; q4_k_m 3.99 GB + 690 MB; q5_k_m 3.99+1.45; q6_k 3.95+2.3; q8_0 3.98+3.94+0.176 GB"
+  },
+  {
+    "id": "W80",
+    "type": "web",
+    "title": "Qwen/Qwen2.5-7B-Instruct - tệp config.json (Hugging Face Hub)",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/raw/main/config.json",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở 2026-12-18 qua WebFetch (bản lưu đệm 2026-12-13); hidden_size 3584, intermediate_size 18944, num_hidden_layers 28, num_attention_heads 28, num_key_value_heads 4, vocab_size 152064, tie_word_embeddings false, bfloat16"
+  },
+  {
+    "id": "W81",
+    "type": "web",
+    "title": "Qwen/Qwen2.5-0.5B-Instruct-GGUF - model card (Hugging Face Hub)",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở 2026-12-18 qua WebFetch (bản lưu đệm 2026-11-25); 0.49B tham số (0.36B không tính embedding); lượng tử q2_K, q3_K_M, q4_0, q4_K_M, q5_0, q5_K_M, q6_K, q8_0; tải bằng huggingface-cli download; chạy llama-cli -cnv"
+  },
+  {
+    "id": "W82",
+    "type": "web",
+    "title": "Qwen/Qwen2.5-0.5B-Instruct-GGUF - danh sách tệp tại commit df5bf01 (kích thước)",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/df5bf01389a39c743ab467d734bf501681e041c5",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở 2026-12-18 qua WebFetch (bản lưu đệm 2026-12-16); q2_k 415 MB, q3_k_m 432, q4_0 429, q4_k_m 491, q5_0 490, q5_k_m 522, q6_k 650, q8_0 676 MB"
+  },
+  {
+    "id": "W83",
+    "type": "web",
+    "title": "LM Studio Docs - OpenAI Compatibility Endpoints",
+    "url": "https://lmstudio.ai/docs/developer/openai-compat",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở 2026-12-18 qua WebFetch (bản lưu đệm 2026-12-17); GET /v1/models, POST /v1/responses, /v1/chat/completions, /v1/embeddings, /v1/completions; ví dụ base_url http://localhost:1234/v1 (giả định cổng 1234); dùng lại client OpenAI bằng cách đổi base URL"
+  },
+  {
+    "id": "W84",
+    "type": "web",
+    "title": "LM Studio Docs - Offline Operation",
+    "url": "https://lmstudio.ai/docs/app/offline",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở 2026-12-18 qua WebFetch (bản lưu đệm 2026-12-17); chạy hoàn toàn ngoại tuyến khi đã có tệp mô hình; nội dung chat không rời thiết bị; tài liệu xử lý cục bộ; máy chủ cục bộ phục vụ localhost/mạng LAN; tìm/tải mô hình, runtime, cập nhật cần mạng"
+  },
+  {
+    "id": "W85",
+    "type": "web",
+    "title": "LM Studio Docs - System Requirements",
+    "url": "https://lmstudio.ai/docs/app/system-requirements",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở 2026-12-18 qua WebFetch (bản lưu đệm 2026-12-17); macOS Apple Silicon, 16GB+ RAM khuyến nghị; Windows x64 cần AVX2, ít nhất 16GB RAM, GPU ít nhất 4GB VRAM khuyến nghị; Linux Ubuntu 20.04+"
+  },
+  {
+    "id": "W86",
+    "type": "web",
+    "title": "LM Studio Docs - lms load (CLI)",
+    "url": "https://lmstudio.ai/docs/cli/load",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở 2026-12-18 qua WebFetch (bản lưu đệm 2026-12-17); lms load <model_key>; --gpu 0-1/off/max (tỉ lệ lớp offload lên GPU); --context-length; --identifier; --ttl; --estimate-only in ước lượng bộ nhớ có tính độ dài ngữ cảnh, flash attention"
+  },
+  {
+    "id": "W87",
+    "type": "web",
+    "title": "LM Studio Docs - REST API v0 (endpoints, usage, stats)",
+    "url": "https://www.lmstudio.ai/docs/developer/rest/endpoints",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở 2026-12-18 qua WebFetch (bản lưu đệm 2026-12-17); POST /api/v0/chat/completions trả choices[0].message.content, usage (prompt/completion/total_tokens), stats (tokens_per_second, time_to_first_token, generation_time, stop_reason), model_info (quantization Q4_K_M, format gguf), runtime llama.cpp; ví dụ completions: 9 token, generation_time 0.156, tokens_per_second 57.69; ví dụ chat: 53 token, ttft 0.111, generation_time 0.954, tps 51.437; trang khuyên dùng API v1 cho dự án mới"
+  },
+  {
+    "id": "W88",
+    "type": "web",
+    "title": "FastAPI docs - First Steps",
+    "url": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở 2026-12-18 qua WebFetch (bản lưu đệm 2026-12-17); app = FastAPI(); @app.get('/') là path operation decorator; operation = phương thức HTTP (POST tạo, GET đọc, PUT cập nhật, DELETE xoá); chạy fastapi dev main.py; http://127.0.0.1:8000, /docs (Swagger UI), /redoc, /openapi.json; có thể dùng def thường thay async def"
+  },
+  {
+    "id": "W89",
+    "type": "web",
+    "title": "FastAPI docs - Request Body",
+    "url": "https://fastapi.tiangolo.com/tutorial/body/",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở 2026-12-18 qua WebFetch (bản lưu đệm 2026-12-17); khai báo thân yêu cầu bằng lớp kế thừa pydantic BaseModel; FastAPI đọc JSON, chuyển kiểu, kiểm tra, trả lỗi rõ chỗ sai, sinh JSON Schema vào OpenAPI; trường có giá trị mặc định là không bắt buộc, dùng None để tuỳ chọn"
+  },
+  {
+    "id": "W90",
+    "type": "web",
+    "title": "FastAPI docs - Response Model / Return Type",
+    "url": "https://fastapi.tiangolo.com/tutorial/response-model/",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở 2026-12-18 qua WebFetch (bản lưu đệm 2026-12-17); khai báo kiểu trả về hoặc response_model; FastAPI dùng để kiểm tra dữ liệu trả về (sai thì trả lỗi máy chủ thay vì dữ liệu sai), thêm JSON Schema vào OpenAPI, tuần tự hoá bằng Pydantic, giới hạn và lọc dữ liệu đầu ra (quan trọng cho bảo mật)"
+  },
+  {
+    "id": "W91",
+    "type": "web",
+    "title": "FastAPI docs - Handling Errors",
+    "url": "https://fastapi.tiangolo.com/tutorial/handling-errors/",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở 2026-12-18 qua WebFetch (bản lưu đệm 2026-12-17); raise HTTPException(status_code=404, detail=...), raise không return, dừng xử lý ngay; detail là giá trị bất kỳ chuyển được sang JSON; dữ liệu yêu cầu không hợp lệ -> RequestValidationError có trình xử lý mặc định; ví dụ handler trả status_code=422 với detail có loc, msg, type"
+  },
+  {
+    "id": "W92",
+    "type": "web",
+    "title": "FastAPI docs - Testing (TestClient)",
+    "url": "https://fastapi.tiangolo.com/tutorial/testing/",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở 2026-12-18 qua WebFetch (bản lưu đệm 2026-12-17); cài httpx để dùng TestClient; TestClient dựa trên HTTPX; from fastapi.testclient import TestClient; client = TestClient(app); hàm test là def thường, không await; quy ước pytest test_"
+  },
+  {
+    "id": "W93",
+    "type": "web",
+    "title": "FastAPI docs - Concurrency and async / await",
+    "url": "https://fastapi.tiangolo.com/async/",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở 2026-12-18 qua WebFetch (bản lưu đệm 2026-12-17); thư viện gọi bằng await -> async def; thư viện giao tiếp (CSDL, API, tệp) không hỗ trợ await -> def thường; không chắc -> def; path operation def chạy trong threadpool bên ngoài rồi được await, thay vì gọi trực tiếp làm chặn máy chủ"
+  },
+  {
+    "id": "W94",
+    "type": "web",
+    "title": "Pydantic Docs (Dev) - API pydantic.fields.Field",
+    "url": "https://pydantic.dev/docs/validation/dev/api/pydantic/fields/",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở 2026-12-18 qua WebFetch (bản lưu đệm 2026-10-11; trang Dev); default; description; gt/ge/lt/le chỉ áp cho số; min_length/max_length cho iterable; examples"
+  },
+  {
+    "id": "W95",
+    "type": "web",
+    "title": "Gemini API - Pricing (bảng giá theo token)",
+    "url": "https://ai.google.dev/gemini-api/docs/pricing",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Mở 2026-12-18 qua WebFetch; công cụ trả bản lưu đệm KHÔNG rõ ngày, trang không ghi ngày cập nhật -> giảng viên phải kiểm lại giá trước buổi học. Standard paid, USD/1M token văn bản: Gemini 3.5 Flash vào 1.50, ra 9.00 (gồm thinking tokens); Gemini 3.1 Flash-Lite vào 0.25, ra 1.50; Gemini 2.5 Flash-Lite 0.10/0.40; free tier: dữ liệu 'Used to improve our products' Yes, paid tier No"
+  },
+  {
+    "id": "W96",
+    "type": "web",
+    "title": "Hugging Face Transformers v4.36.1 - Optimizing LLMs for Speed and Memory",
+    "url": "https://huggingface.co/docs/transformers/v4.36.1/llm_tutorial_optimization",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở 2026-12-18 qua WebFetch; nạp trọng số X tỷ tham số cần khoảng 4X GB VRAM ở float32, 2X GB ở bfloat16/float16; số giá trị trong KV cache = 2 x độ dài chuỗi x số head x head_dim x số lớp; ví dụ 16000 token ~ 15 GB ở float16; MQA dùng 1 cặp K-V chung, GQA dùng n < n_head cặp, giữ phần lớn lợi ích bộ nhớ/tốc độ; giải mã tự hồi quy: băng thông nạp lại K-V là nút thắt thời gian; đầu vào ngắn (<1024 token) bộ nhớ suy luận chủ yếu do trọng số"
   }
 ]

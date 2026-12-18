@@ -484,11 +484,11 @@
       "SYL-01"
     ],
     "output": "curriculum/01-lectures/tuan-09.md",
-    "status": "in_progress",
-    "verified": false,
+    "status": "done",
+    "verified": true,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-18 04:05] Maker lượt 1"
+    "notes": "[2026-12-18 04:05] Maker lượt 1\n[2026-12-18 04:20] Maker lượt 1 xong, verify PASS\n[2026-12-18 04:42] Checker PASS"
   },
   {
     "id": "LAB-09",
@@ -539,11 +539,11 @@
       "SYL-01"
     ],
     "output": "curriculum/01-lectures/tuan-10.md",
-    "status": "todo",
+    "status": "in_progress",
     "verified": false,
-    "attempts": 0,
+    "attempts": 1,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-18 04:20] Maker lượt 1"
   },
   {
     "id": "LAB-10",

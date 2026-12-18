@@ -556,3 +556,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: W64 (scikit-learn validation curves).
 - Vấn đề: còn 2 chỗ [Cần bổ sung tài liệu] (quy định phòng thi, kênh nộp bài). Mục 3.1 khẳng định CNN bằng PyTorch không thuộc A2, cần giảng viên xác nhận vì clo.json đặt tên Phần 2 là "Pipeline ML/DL".
 - Gợi ý cho phiên sau: khi viết ASM-A2 thống nhất phạm vi Phần 2 (có/không CNN) và sửa mục 3.1 LEC-08 theo; sửa số mục trích dẫn [W64, 3.5.1], [W27, 3.1.1]; câu 2 đổi α thành C cho LogisticRegression. Câu hỏi giảng viên: (1) A2 Phần 2 có CNN không, máy thi có PyTorch không; (2) chốt quy định phòng thi và kênh nộp bài; (3) quy ước 1 giờ = 1 tiết 50 phút.
+
+## 2026-12-18 15:10 — LEC-09 → done
+- Đã làm: Bài giảng tuần 9 (DSLM, LoRA/QLoRA, SFT và DPO mức demo, Instruction Dataset, giới thiệu A3). Maker lượt 1, verify PASS; checker lượt 1 PASS (4/4/4/4/5), 10 góp ý non-blocking ở reviews/LEC-09.md. Bản nháp tuan-09.md đã vô tình nằm trong commit LEC-08; commit này là bản chốt.
+- Nguồn mới: W65–W74 (LoRA, QLoRA, DPO, PEFT LoraConfig, TRL SFT/DPO Trainer, Transformers bitsandbytes, config và model card Qwen2.5-0.5B-Instruct, LIMA).
+- Vấn đề: còn 1 chỗ [Cần bổ sung tài liệu] (môi trường GPU, phiên bản thư viện, dữ liệu demo). Bài khá dày (~63k ký tự); câu 1, 2, 8 chưa có đáp án; trích dropout 0,05 với [W16] và "fp4 [W71]" chưa đúng chỗ.
+- Gợi ý cho phiên sau: nếu có lượt sửa, rút gọn bài và bổ sung đáp án câu 1, 2, 8. Câu hỏi giảng viên: (1) GPU và phiên bản transformers/trl/peft/bitsandbytes; (2) giữ Qwen2.5-0.5B-Instruct hay đổi Qwen3-0.6B; (3) lab tuần 9 tính điểm A1 thế nào khi rubric yêu cầu 60% test tự động; (4) phần chạy lại bằng GPU không tính điểm; (5) nhóm A3 2–3 người, chấm cá nhân bằng vấn đáp.
