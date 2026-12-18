@@ -574,3 +574,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: W75–W96 (GGUF, llama.cpp, Qwen2.5 GGUF, LM Studio docs, FastAPI docs, Pydantic Field, giá Gemini, HF LLM optimization).
 - Vấn đề: còn 3 chỗ [Cần bổ sung tài liệu] (phòng máy và LM Studio; pháp lý dữ liệu cá nhân Việt Nam ở mục 3.5, nay LEC-15 mục 3.3 đã có Luật 91/2025/QH15 Điều 20 có thể dẫn chéo; số đo tham chiếu trên máy lab). Giá Gemini (W95) cần kiểm lại trước buổi học.
 - Gợi ý cho phiên sau: cập nhật mục 3.5 tuần 10 dẫn chéo sang tuần 15. Câu hỏi giảng viên: (1) phòng lab có chạy được LM Studio không; (2) giả định chi phí Ví dụ 4 (máy 60 triệu, điện 3.000 đ/kWh, tỷ giá 26.000); (3) chốt Qwen2.5-0.5B-Instruct GGUF Q4_K_M cho lab; (4) Quiz 4 giữ 10 phút trong buổi lý thuyết hay chuyển LMS.
+
+## 2026-12-18 17:25 — LEC-12 → done
+- Đã làm: Bài giảng tuần 12 (chat memory với create_agent + InMemorySaver, Gemini đa phương thức, bộ Evals cho RAG: Hit@k, Recall@k, MRR, p50/p95, LLM judge và kappa, phân tích lỗi truy xuất). Checker lượt 1 REVISE (giới hạn PDF 20 MB không có trong W111); maker lượt 2 sửa; checker lượt 2 PASS (5/5/5/4/5).
+- Nguồn mới: W109–W117 (LangChain short-term memory, Gemini image/document/audio, RAGAS, Zheng et al. 2023, LangSmith evaluation, TREC MRR).
+- Vấn đề: không còn [Cần bổ sung]. Mã gọi Gemini thật chưa chạy (không có khoá API). Kho tuần 12 có 9 chunk, tuần 11 có 7.
+- Gợi ý cho phiên sau: thống nhất kho/ dùng cho LAB-11 và LAB-12. Câu hỏi giảng viên: (1) LAB-11/12 dùng bản kho nào làm chuẩn; (2) giải thích ngưỡng 0,35 (tuần 11) so với 0,25/0,27 (tuần 12); (3) kappa judge–người chấm là bắt buộc hay khuyến khích trong T3 của A3; (4) phiếu peer review có tính điểm lab không; (5) generate_content hay Interactions API; tên MODEL/MODEL_JUDGE và khoá API.
