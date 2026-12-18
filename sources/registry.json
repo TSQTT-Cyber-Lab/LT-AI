@@ -577,5 +577,104 @@
     "md": null,
     "accessed": "2026-12-18",
     "note": "Truy cập 2026-12-18: WebFetch xác nhận trang tồn tại, tag v5.27.1, 4572 dòng, nhưng chỉ hiển thị phần đầu tệp; khối _get_logits_processor được đọc trên tệp cùng phiên bản của gói transformers 5.27.1 cài trên máy biên soạn (generation/utils.py, 4572 dòng, dòng 1501-1658): RepetitionPenaltyLogitsProcessor thêm trước; khối warper chỉ khi do_sample: Temperature (nếu != 1.0) -> TopK (nếu top_k khác None và != 0) -> TopP (nếu top_p < 1.0) -> MinP...; TopKLogitsWarper gán -inf cho token có logit nhỏ hơn logit thứ k"
+  },
+  {
+    "id": "W64",
+    "type": "web",
+    "title": "scikit-learn - Validation curves: plotting scores to evaluate models (mục 3.5, 3.5.1 Validation curve, 3.5.2 Learning curve)",
+    "url": "https://scikit-learn.org/stable/modules/learning_curve.html",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch (trang hiển thị scikit-learn 1.10.0; công cụ báo bản lưu đệm 2026-12-17); 'If the training score and the validation score are both low, the estimator will be underfitting. If the training score is high and the validation score is low, the estimator is overfitting'; validation_curve(param_name, param_range); tối ưu siêu tham số theo validation score làm điểm đó bị lệch, cần tập test khác; learning curve theo số mẫu train; bias/variance"
+  },
+  {
+    "id": "W65",
+    "type": "web",
+    "title": "Hu et al., LoRA: Low-Rank Adaptation of Large Language Models (arXiv:2106.09685v2, PDF)",
+    "url": "https://arxiv.org/pdf/2106.09685",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch (PDF v2 16/10/2021; cùng bản HTML ar5iv mục 4.1-4.2, 5.1); Eq.3 h=W0x+BAx, B dxr, A rxk, r<<min(d,k); A khởi tạo Gaussian, B=0; scale alpha/r, chỉnh alpha gần như chỉnh learning rate; gộp W=W0+BA khi triển khai, không thêm độ trễ; 4.2 chỉ adapt attention, đóng băng MLP; GPT-3 175B: VRAM 1,2TB -> 350GB, checkpoint 350GB -> 35MB (r=4, q,v), giảm VRAM tới 2/3 vì không lưu optimizer state cho tham số đóng băng; khó batch nhiều task khác A,B; 5.1 |Theta|=2*L_LoRA*d_model*r; 7.1 ngân sách 18M (~35MB FP16), adapt cả Wq,Wv tốt nhất; 7.2 r=1 đủ cho Wq,Wv; GPT-3 96 lớp; abstract giảm 10.000 lần tham số, 3 lần bộ nhớ GPU"
+  },
+  {
+    "id": "W66",
+    "type": "web",
+    "title": "Dettmers et al., QLoRA: Efficient Finetuning of Quantized LLMs (arXiv:2305.14314v1, PDF)",
+    "url": "https://arxiv.org/pdf/2305.14314",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch (PDF v1 23/5/2023); abstract: fine-tune 65B trên 1 GPU 48GB, giữ hiệu năng fine-tune 16-bit; NF4, Double Quantization, Paged Optimizers; Guanaco 99,3% ChatGPT, 24 giờ 1 GPU; mục 1: >780GB -> <48GB; DQ tiết kiệm ~0,37 bit/tham số (~3GB cho 65B); dữ liệu chất lượng quan trọng hơn kích thước (OASST1 9k > FLAN v2 450k); mục 3: hằng số lượng tử 32/64=0,5 bit/tham số, sau DQ 8/64+32/(64*256)=0,127 bit, giảm 0,373; lưu 4-bit, tính BFloat16; mục 4: LoRA trên mọi lớp tuyến tính của khối Transformer mới bằng full finetuning"
+  },
+  {
+    "id": "W67",
+    "type": "web",
+    "title": "Rafailov et al., Direct Preference Optimization: Your Language Model is Secretly a Reward Model (arXiv:2305.18290v3, PDF)",
+    "url": "https://arxiv.org/pdf/2305.18290",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch (PDF v3 29/7/2024, NeurIPS 2023); RLHF phức tạp, thường không ổn định; DPO chỉ cần hàm mất mát phân loại đơn giản, không cần lấy mẫu từ LM khi fine-tune; Eq.3 mục tiêu RLHF có ràng buộc KL, beta điều khiển độ lệch khỏi policy tham chiếu; Eq.7 L_DPO; y_w ưa thích, y_l không ưa thích; mục 4 khởi tạo pi_ref = pi_SFT khi có; mục 5.1 phần thưởng ngầm r=beta log(pi_theta/pi_ref)"
+  },
+  {
+    "id": "W68",
+    "type": "web",
+    "title": "Hugging Face PEFT - LoRA package reference (LoraConfig)",
+    "url": "https://huggingface.co/docs/peft/en/package_reference/lora",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch (docs main, mục API ghi v0.22.0); r mặc định 8; lora_alpha mặc định 8; lora_dropout mặc định 0.0; target_modules None thì chọn theo kiến trúc, 'all-linear' chọn mọi lớp Linear/Conv1D trừ lớp đầu ra; use_rslora: scale lora_alpha/sqrt(r), mặc định lora_alpha/r; bias 'none'; modules_to_save; merge_and_unload() gộp adapter, không in-place"
+  },
+  {
+    "id": "W69",
+    "type": "web",
+    "title": "Hugging Face TRL - SFT Trainer",
+    "url": "https://huggingface.co/docs/trl/en/sft_trainer",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch (docs main, liên kết API v1.18.2; công cụ trả bản lưu đệm 2026-11-19); quick start Qwen/Qwen3-0.6B + trl-lib/Capybara; dataset language modeling và prompt-completion, standard và conversational (messages role/content), tự áp chat template; completion_only_loss mặc định None: tính loss trên completion với prompt-completion, toàn chuỗi với language modeling; assistant_only_loss mặc định False; peft_config=LoraConfig(); adapter thường dùng learning rate cao hơn (~1e-4)"
+  },
+  {
+    "id": "W70",
+    "type": "web",
+    "title": "Hugging Face TRL - DPO Trainer",
+    "url": "https://huggingface.co/docs/trl/en/dpo_trainer",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch (docs main, liên kết API v1.20.0); quick start Qwen/Qwen3-0.6B + trl-lib/ultrafeedback_binarized; dữ liệu ưu tiên prompt/chosen/rejected, khuyến nghị explicit prompt, hỗ trợ conversational, tự áp chat template; beta mặc định 0.1, beta cao lệch ít khỏi mô hình tham chiếu; ref_model None thì dùng policy ban đầu trước DPO, ref_model không được là PeftModel; loss_type mặc định ['sigmoid'] (Bradley-Terry)"
+  },
+  {
+    "id": "W71",
+    "type": "web",
+    "title": "Hugging Face Transformers - bitsandbytes quantization",
+    "url": "https://huggingface.co/docs/transformers/en/quantization/bitsandbytes",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch (docs main, liên kết API v5.23.0; bản lưu đệm 2026-11-19); BitsAndBytesConfig(load_in_4bit=True); bnb_4bit_compute_dtype mặc định float32, đổi bf16 để nhanh hơn; NF4 từ bài QLoRA, nên dùng NF4 khi huấn luyện mô hình 4-bit; nested quantization tiết kiệm thêm 0,4 bit/tham số; get_memory_footprint(); hỗ trợ NVIDIA CUDA 11.8-13.0 (NF4/FP4 cần Pascal trở lên), Intel XPU, Gaudi, CPU; huấn luyện 8/4-bit chỉ cho tham số bổ sung"
+  },
+  {
+    "id": "W72",
+    "type": "web",
+    "title": "Qwen/Qwen2.5-0.5B-Instruct - tệp config.json (Hugging Face Hub)",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/main/config.json",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch (bản lưu đệm 2026-11-29); hidden_size 896, intermediate_size 4864, num_hidden_layers 24, num_attention_heads 14, num_key_value_heads 2, vocab_size 151936, tie_word_embeddings true, torch_dtype bfloat16, Qwen2ForCausalLM"
+  },
+  {
+    "id": "W73",
+    "type": "web",
+    "title": "Qwen/Qwen2.5-0.5B-Instruct - model card (Hugging Face Hub)",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18 qua WebFetch; Number of Parameters 0.49B; Non-Embedding 0.36B; 24 lớp; GQA 14 head Q, 2 head KV; ngữ cảnh 32.768 token, sinh 8192; apache-2.0"
+  },
+  {
+    "id": "W74",
+    "type": "web",
+    "title": "Zhou et al., LIMA: Less Is More for Alignment (arXiv:2305.11206, trang abstract)",
+    "url": "https://arxiv.org/abs/2305.11206",
+    "md": null,
+    "accessed": "2026-12-18",
+    "note": "Đã mở trang gốc 2026-12-18; LLaMa 65B fine-tune bằng supervised loss trên chỉ 1.000 cặp prompt-response chọn lọc kỹ, không RL hay mô hình hoá ưu tiên; hầu hết tri thức học ở pre-training, chỉ cần ít dữ liệu instruction tuning; tương đương hoặc được ưa hơn GPT-4 trong 43% trường hợp"
   }
 ]

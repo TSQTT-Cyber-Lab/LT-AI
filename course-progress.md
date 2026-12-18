@@ -550,3 +550,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: W54–W61 (HF generation strategies, LLM tutorial, GenerationConfig, generation utils, logits_process.py v5.27.0; Holtzman nucleus sampling; Fan top-k; CTRL), W62 (generation_config.json của Qwen2.5-0.5B-Instruct, bản lưu đệm 2026-12-03), W63 (generation/utils.py v5.27.1; hàm _get_logits_processor đọc trên gói đã cài cùng phiên bản). Truy cập 2026-12-18.
 - Vấn đề / việc cần giảng viên quyết: (1) Chốt mô hình và môi trường lab: giữ Qwen2.5-0.5B-Instruct (bài đặt tham số tường minh) hay mô hình base nhỏ; Colab hay phòng máy có PyTorch. (2) Đề cương 7.3 ghi A2 Phần 3 chỉ dùng temperature và top-k: có mở rộng sang top-p và cấu hình gộp không? (3) Nếu không có PyTorch, Phần B dùng notebook chạy sẵn kèm đầu ra đã lưu? (4) Quiz 3 đặt 10 phút trong buổi thực hành (phút 85–95)?
 - Gợi ý cho phiên sau: LEC-08. Non-blocking LEC-07 (dòng 109 dẫn [W63] nên là [W58]; dẫn thêm W56; cảnh báo do_sample=False trên Qwen) xử lý ở FIN-01.
+
+## 2026-12-18 14:30 — LEC-08 → done
+- Đã làm: Bài giảng tuần 8 (ôn tập tuần 1–7 và tổ chức kiểm tra giữa kỳ A2, không chứa nội dung đề A2). Maker lượt 1, verify PASS; checker lượt 1 PASS (5/4/4/4/4), 8 góp ý non-blocking ghi ở reviews/LEC-08.md.
+- Nguồn mới: W64 (scikit-learn validation curves).
+- Vấn đề: còn 2 chỗ [Cần bổ sung tài liệu] (quy định phòng thi, kênh nộp bài). Mục 3.1 khẳng định CNN bằng PyTorch không thuộc A2, cần giảng viên xác nhận vì clo.json đặt tên Phần 2 là "Pipeline ML/DL".
+- Gợi ý cho phiên sau: khi viết ASM-A2 thống nhất phạm vi Phần 2 (có/không CNN) và sửa mục 3.1 LEC-08 theo; sửa số mục trích dẫn [W64, 3.5.1], [W27, 3.1.1]; câu 2 đổi α thành C cho LogisticRegression. Câu hỏi giảng viên: (1) A2 Phần 2 có CNN không, máy thi có PyTorch không; (2) chốt quy định phòng thi và kênh nộp bài; (3) quy ước 1 giờ = 1 tiết 50 phút.
