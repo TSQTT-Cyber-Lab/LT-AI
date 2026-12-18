@@ -764,11 +764,11 @@
       "SYL-01"
     ],
     "output": "curriculum/01-lectures/tuan-14.md",
-    "status": "review",
-    "verified": false,
+    "status": "done",
+    "verified": true,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-18 05:34] Maker lượt 1\n[2026-12-18 05:54] Maker lượt 1 xong, verify PASS\n[2026-12-18 06:10] Checker lượt 1 REVISE: Ví dụ 6 lỗi import guard khi nạp app.main\n[2026-12-18 06:21] Maker lượt 2 sửa blocking Ví dụ 6 + 7 non-blocking, verify PASS"
+    "notes": "[2026-12-18 05:34] Maker lượt 1\n[2026-12-18 05:54] Maker lượt 1 xong, verify PASS\n[2026-12-18 06:10] Checker lượt 1 REVISE: Ví dụ 6 lỗi import guard khi nạp app.main\n[2026-12-18 06:21] Maker lượt 2 sửa blocking Ví dụ 6 + 7 non-blocking, verify PASS\n[2026-12-18 06:36] Checker PASS"
   },
   {
     "id": "LAB-14",

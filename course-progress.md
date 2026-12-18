@@ -586,3 +586,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: W120–W128 (Gemini function calling, MCP spec 2026-07-28 Tools và Transports, README và whats-new SDK Python MCP, LangChain multi-agent, handoffs, agent evals, MCP).
 - Vấn đề: còn 1 chỗ [Cần bổ sung tài liệu] (định nghĩa chuẩn LAM). Ví dụ 3 chưa chép script thử. SDK mcp 2.3.0 có hai điểm khác đặc tả (ToolError; tool không tồn tại trả isError), đã ghi trong bài. Mermaid chỉ kiểm bằng mắt.
 - Gợi ý cho phiên sau: LAB-13 ghim mcp 2.x. Câu hỏi giảng viên: (1) ≥1 tool qua MCP là "đề xuất" (mục 7.3) hay "yêu cầu" (mục 10); (2) xử lý thuật ngữ LAM; (3) chốt phiên bản mcp trên máy lab; (4) giữ mô hình chi phí chọn ngưỡng handoff ở Ví dụ 5 không.
+
+## 2026-12-18 13:36 — LEC-14 → done
+- Đã làm: maker lượt 2 sửa blocking Ví dụ 6 (import tương đối `from .guard`, tách tests, Dockerfile khớp bố cục) và 7 góp ý; checker lượt 2 dựng lại độc lập, chạy uvicorn và pytest, VERDICT PASS (4/5/4/4/4).
+- Nguồn mới: W159 (FastAPI CLI, ở lượt maker 2).
+- Vấn đề: góp ý không bắt buộc còn mở: khối Ví dụ 3 vẫn ghi `from guard import` (chép vào gốc dự án sẽ lỗi ModuleNotFoundError, mã thoát 1 trùng "KHÔNG ĐẠT"); câu dẫn W159 nên dẫn kèm W136; câu "trọng tâm đồ án [W12]" gán nhầm nguồn; accessed của W12 còn 2026-12-15. Commit này cũng gom bản nháp tuan-15 lượt 2, lab-09 và review LAB-06/07 (do git add -A).
+- Gợi ý cho phiên sau: sửa Ví dụ 3 cùng lượt rà soát cuối (FIN-01).

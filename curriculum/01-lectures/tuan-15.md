@@ -11,14 +11,15 @@ sources: [S01, W12, W129, W130, W131, W144, W147, W148, W149, W150, W151, W152, 
 
 Ghi chú: Tuần 14 đã hoàn thiện trợ lý về kỹ thuật (guardrail, OWASP, Docker, Evals). Tuần cuối hỏi: **hệ thống có công bằng, tôn trọng dữ liệu cá nhân, minh bạch và hợp pháp không**. Buổi thực hành dành cho **bảo vệ đồ án A3**. Bài này cũng giải quyết chỗ còn thiếu ở Tuần 10, mục 3.5 về pháp lý dữ liệu cá nhân Việt Nam (xem mục 3.3).
 
-Quy ước: `[S01, Chương 4, Module 4.4]` trỏ tới giáo trình S01 (không số trang). Văn bản pháp luật Việt Nam được đối chiếu trên **trang chính thức** của Chính phủ ngày 2026-12-18: thuộc tính văn bản trên Hệ thống văn bản Cổng TTĐT Chính phủ [W147][W149][W151] và toàn văn trên Công báo [W148][W150]; số trang ghi theo Công báo. Nội dung điều khoản trong bài là **tóm lược bằng lời của giảng viên**, kèm trích ngắn; khi cần căn cứ pháp lý, phải đọc toàn văn. Bài giảng phục vụ học tập, **không phải tư vấn pháp lý**. Mã Python ở Ví dụ 1–2 **đã chạy** trên Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, scikit-learn 1.10.0; kết quả chép nguyên văn; dữ liệu là giả lập.
+Quy ước: `[S01, Chương 4, Module 4.4]` trỏ tới giáo trình S01 (không số trang). Văn bản pháp luật Việt Nam được đối chiếu trên **trang chính thức** của Chính phủ ngày 2026-12-18: thuộc tính văn bản trên Hệ thống văn bản Cổng TTĐT Chính phủ [W147][W149][W151] và toàn văn trên Công báo [W148][W150]; số trang ghi theo Công báo. Lưu ý: công cụ đọc web có thể trả về bản lưu đệm (một số trang được lưu đệm từ 2026-11-20 đến 2026-12-17), và các điều khoản được đối chiếu qua trích đoạn nguyên văn ngắn chứ không đọc toàn văn liền mạch; trước khi dạy nên mở lại bản gốc. Nội dung điều khoản trong bài là **tóm lược bằng lời của giảng viên**, kèm trích ngắn; khi cần căn cứ pháp lý, phải đọc toàn văn. Bài giảng phục vụ học tập, **không phải tư vấn pháp lý**. Mã Python ở Ví dụ 1–2 **đã chạy** trên Python 3.13.18, NumPy 2.5.3, pandas 3.0.5, scikit-learn 1.10.0; kết quả chép nguyên văn; dữ liệu là giả lập.
 
 ## 1. Mục tiêu bài học
 Sau buổi học, sinh viên có thể:
 - Nhận diện bốn nhóm rủi ro đạo đức (thiên kiến, quyền riêng tư, deepfake, bản quyền) và biện pháp [S01, Chương 4, Module 4.4][W154] — *CLO6, Bloom 2*
 - Tính DPD, DPR, EOD bằng Python; đánh giá giới hạn của từng chỉ số và đề xuất cải tiến [W154][W156] — *CLO5, Bloom 5*
 - Phân tích nghĩa vụ xử lý dữ liệu cá nhân trong hệ thống AI theo Luật Bảo vệ dữ liệu cá nhân 2025 [W149][W150] — *CLO6, Bloom 4*
-- Áp dụng Luật Trí tuệ nhân tạo 2025 để tự phân loại rủi ro, liệt kê nghĩa vụ cho trợ lý của đồ án; so sánh với EU AI Act, NIST AI RMF, UNESCO [W147][W148][W153][W154][W155] — *CLO6, Bloom 3*
+- Áp dụng Luật Trí tuệ nhân tạo 2025 để tự phân loại rủi ro, liệt kê nghĩa vụ cho trợ lý của đồ án [W147][W148] — *CLO6, Bloom 3*
+- So sánh Luật Trí tuệ nhân tạo 2025 với EU AI Act, NIST AI RMF, Khuyến nghị UNESCO về tính bắt buộc và cách tiếp cận [W148][W153][W154][W155] — *CLO6, Bloom 4*
 - Giải thích quản trị AI có trách nhiệm và tổ chức AI-Native ở mức chiến lược [S01, Chương 4, Module 4.4][W154] — *CLO6, Bloom 2*
 - Trình bày và bảo vệ đồ án A3 theo rubric, lập luận được về đạo đức và tuân thủ (tiêu chí T6) (đề cương, mục 7.3) — *CLO5, CLO6, Bloom 5–6*
 
@@ -79,11 +80,11 @@ Ba lưu ý bắt buộc khi viết báo cáo:
 > "Dữ liệu cá nhân là dữ liệu số hoặc thông tin dưới dạng khác xác định hoặc giúp xác định một con người cụ thể" [W150, tr.13].
 
 - **Dữ liệu cá nhân nhạy cảm** gắn liền với quyền riêng tư; danh mục do Chính phủ ban hành [W150, tr.13].
-- **Khử nhận dạng** là thay đổi hoặc xoá thông tin để tạo dữ liệu **không thể xác định** một con người cụ thể; dữ liệu đã khử nhận dạng không còn là dữ liệu cá nhân [W150, tr.13–14]. Điều 14 khoản 6 cấm tái nhận dạng dữ liệu đã khử nhận dạng, trừ trường hợp pháp luật khác quy định [W150, tr.21].
+- **Khử nhận dạng** là thay đổi hoặc xoá thông tin để tạo dữ liệu **không thể xác định** một con người cụ thể; dữ liệu đã khử nhận dạng không còn là dữ liệu cá nhân [W150, tr.13–14]. Điều 14 khoản 6 điểm b: không được tái nhận dạng dữ liệu cá nhân sau khi đã khử nhận dạng, "trừ trường hợp pháp luật có quy định khác" [W150, tr.21].
 
 **Sự đồng ý** (Điều 9): tự nguyện, chủ thể biết rõ loại dữ liệu, mục đích, bên kiểm soát; thể hiện rõ ràng, in hoặc sao chép được; "Sự im lặng hoặc không phản hồi không được coi là sự đồng ý" [W150, tr.18–19]. Trường hợp không cần đồng ý nằm ở Điều 19 [W150].
 
-**Chuyển dữ liệu cá nhân xuyên biên giới** (Điều 20): bao gồm chuyển dữ liệu đang lưu tại Việt Nam sang hệ thống đặt ngoài lãnh thổ, chuyển cho tổ chức, cá nhân ở nước ngoài, và **dùng nền tảng ở nước ngoài để xử lý dữ liệu cá nhân thu thập tại Việt Nam**; phải lập hồ sơ đánh giá tác động và gửi cơ quan chuyên trách trong 60 ngày kể từ lần chuyển đầu tiên [W150, tr.24–25]. Đây là căn cứ còn thiếu ở Tuần 10, mục 3.5: gửi prompt chứa dữ liệu khách hàng tới API LLM ở nước ngoài thì phải xét Điều 20 **trước** khi so chi phí ("ràng buộc cứng làm trước", Ví dụ 6 Tuần 10). Khi áp dụng thật phải đọc toàn văn Điều 20 và văn bản hướng dẫn.
+**Chuyển dữ liệu cá nhân xuyên biên giới** (Điều 20): bao gồm chuyển dữ liệu đang lưu tại Việt Nam sang hệ thống đặt ngoài lãnh thổ, chuyển cho tổ chức, cá nhân ở nước ngoài, và **dùng nền tảng ở nước ngoài để xử lý dữ liệu cá nhân thu thập tại Việt Nam**; phải lập hồ sơ đánh giá tác động và gửi cơ quan chuyên trách trong 60 ngày kể từ lần chuyển đầu tiên [W150, tr.24–25]. Nghĩa vụ này **không tuyệt đối**: Điều 20 khoản 6 liệt kê trường hợp không phải lập hồ sơ, như chuyển dữ liệu của cơ quan nhà nước có thẩm quyền, cơ quan, tổ chức lưu trữ dữ liệu cá nhân của người lao động trên dịch vụ điện toán đám mây, chủ thể dữ liệu tự chuyển dữ liệu của mình, và các trường hợp khác do Chính phủ quy định [W150, tr.25]. Cơ quan chuyên trách bảo vệ dữ liệu cá nhân là cơ quan thuộc Bộ Công an (Điều 33 khoản 1 điểm a) [W150, tr.34]. Doanh nghiệp nhỏ, doanh nghiệp khởi nghiệp được lựa chọn thực hiện hoặc không thực hiện quy định tại Điều 21, Điều 22 và khoản 2 Điều 33 trong 05 năm (Điều 38 khoản 2) [W150, tr.36]; phạm vi cụ thể và ngoại lệ của quy định này phải đọc ở toàn văn. Đây là căn cứ còn thiếu ở Tuần 10, mục 3.5: gửi prompt chứa dữ liệu khách hàng tới API LLM ở nước ngoài thì phải xét Điều 20 **trước** khi so chi phí ("ràng buộc cứng làm trước", Ví dụ 6 Tuần 10). Khi áp dụng thật phải đọc toàn văn Điều 20 và văn bản hướng dẫn.
 
 **Dữ liệu lớn, trí tuệ nhân tạo, điện toán đám mây** (Điều 30) [W150, tr.32]: xử lý đúng mục đích, trong phạm vi cần thiết; có bảo mật, xác thực, phân quyền truy cập; xử lý dữ liệu cá nhân bằng AI "phải thực hiện phân loại theo mức độ rủi ro"; không dùng, phát triển hệ thống AI dùng dữ liệu cá nhân để gây tổn hại an ninh, trật tự hoặc xâm phạm tính mạng, sức khoẻ, danh dự, tài sản người khác.
 
@@ -91,12 +92,12 @@ Ba lưu ý bắt buộc khi viết báo cáo:
 
 **Hệ quả cho đồ án:** không đưa dữ liệu cá nhân thật vào prompt gửi dịch vụ bên ngoài (đề cương, mục 9); che PII (Tuần 14) là biện pháp kỹ thuật; Ví dụ 2 cho thấy **băm mã định danh chưa chắc là khử nhận dạng**.
 
-[Cần bổ sung tài liệu: nghị định hướng dẫn Luật 91/2025/QH15 (danh mục dữ liệu cá nhân nhạy cảm, mẫu hồ sơ đánh giá tác động, cơ quan chuyên trách tiếp nhận hồ sơ), đối chiếu trên trang chính thức.]
+[Cần bổ sung tài liệu: nghị định hướng dẫn Luật 91/2025/QH15 (danh mục dữ liệu cá nhân nhạy cảm, mẫu hồ sơ đánh giá tác động, thủ tục tiếp nhận hồ sơ, các trường hợp khác được miễn lập hồ sơ theo Điều 20 khoản 6 điểm d), đối chiếu trên trang chính thức.]
 
 ### 3.4 Deepfake và minh bạch nội dung do AI tạo ra
 Deepfake là nội dung âm thanh, hình ảnh, video được tạo hoặc chỉnh sửa bằng AI khiến người xem tưởng là thật. Luật Trí tuệ nhân tạo xử lý rủi ro này bằng hai lớp:
-- **Cấm** (Điều 7): trong các hành vi bị nghiêm cấm có lợi dụng, chiếm đoạt hệ thống AI để vi phạm pháp luật; dùng nội dung giả mạo hoặc mô phỏng để thao túng con người gây thiệt hại nghiêm trọng; tạo hoặc phổ biến nội dung giả mạo đe doạ an ninh quốc gia; che giấu, làm sai lệch thông tin, nhãn bắt buộc [W148, tr.7–8].
-- **Minh bạch** (Điều 11) [W148, tr.10]: (1) hệ thống tương tác trực tiếp với con người phải được thiết kế để người dùng **nhận biết đang tương tác với AI**, trừ trường hợp luật khác quy định; (2) âm thanh, hình ảnh, video do AI tạo ra được **đánh dấu ở định dạng máy đọc được** theo quy định của Chính phủ; (3) bên triển khai thông báo rõ khi đưa ra công chúng nội dung AI có thể gây nhầm lẫn về tính xác thực; (4) nội dung mô phỏng người thật, tái hiện sự kiện thực tế phải gắn nhãn dễ nhận biết (tác phẩm nghệ thuật thì gắn sao cho không cản trở thưởng thức).
+- **Cấm** (Điều 7) [W148, tr.7–8]. Liên quan tới deepfake có các hành vi: lợi dụng, chiếm đoạt hệ thống AI để vi phạm pháp luật, xâm phạm quyền, lợi ích hợp pháp của tổ chức, cá nhân (khoản 1); phát triển, cung cấp, triển khai hoặc sử dụng hệ thống AI nhằm "sử dụng yếu tố giả mạo hoặc mô phỏng người, sự kiện thật để lừa dối hoặc thao túng nhận thức, hành vi của con người một cách có chủ đích và có hệ thống, gây tổn hại nghiêm trọng đến quyền, lợi ích hợp pháp của con người" (khoản 2 điểm b); nhằm tạo ra hoặc phổ biến nội dung giả mạo có khả năng gây nguy hại nghiêm trọng đến an ninh quốc gia, trật tự, an toàn xã hội (khoản 2 điểm d); che giấu thông tin bắt buộc phải công khai, minh bạch hoặc giải trình, tẩy xoá, làm sai lệch thông tin, nhãn, cảnh báo bắt buộc (khoản 5). Lưu ý khoản 2 điểm b đòi **đủ các yếu tố**: dùng yếu tố giả mạo hoặc mô phỏng người, sự kiện thật; để lừa dối hoặc thao túng; có chủ đích **và** có hệ thống; gây tổn hại nghiêm trọng. Thiếu một yếu tố thì không mặc nhiên rơi vào điểm b, dù hành vi vẫn có thể vi phạm quy định khác.
+- **Minh bạch** (Điều 11) [W148, tr.10]: (1) hệ thống tương tác trực tiếp với con người phải được thiết kế để người dùng **nhận biết đang tương tác với AI**, "trừ trường hợp pháp luật có quy định khác"; (2) âm thanh, hình ảnh, video do AI tạo ra được **đánh dấu ở định dạng máy đọc được** theo quy định của Chính phủ; (3) bên triển khai thông báo rõ khi đưa ra công chúng nội dung AI có thể gây nhầm lẫn về tính xác thực; (4) nội dung mô phỏng người thật, tái hiện sự kiện thực tế phải gắn nhãn dễ nhận biết (tác phẩm nghệ thuật thì gắn sao cho không cản trở thưởng thức).
 
 EU tương tự: chatbot phải cho biết là AI; đầu ra AI tạo sinh được đánh dấu **máy đọc được**; deepfake gắn nhãn hiển thị [W153]. Với trợ lý của đồ án (chỉ sinh văn bản), tối thiểu giao diện phải **nói rõ người dùng đang trò chuyện với trợ lý AI**, kèm trích dẫn nguồn (Tuần 14, mục 3.9).
 
@@ -143,7 +144,7 @@ Liên hệ với pháp luật Việt Nam: Điều 4 Luật Trí tuệ nhân tạ
 - Tiêu chí: mức tác động đến quyền con người, an toàn, an ninh; lĩnh vực sử dụng; phạm vi người sử dụng và quy mô ảnh hưởng. Chính phủ quy định chi tiết.
 - **Nhà cung cấp tự phân loại** trước khi đưa vào sử dụng; bên triển khai kế thừa kết quả, nếu sửa đổi làm phát sinh rủi ro mới thì phối hợp phân loại lại; hệ thống rủi ro trung bình, cao phải **thông báo kết quả phân loại cho Bộ Khoa học và Công nghệ** qua Cổng thông tin điện tử một cửa về AI trước khi đưa vào sử dụng.
 
-**Nghĩa vụ theo mức** [W148, tr.10–14]: rủi ro cao — quản lý rủi ro, quản trị dữ liệu, hồ sơ kỹ thuật và **nhật ký hoạt động**, bảo đảm **giám sát và can thiệp của con người** (Điều 14), đánh giá sự phù hợp (Điều 13); rủi ro trung bình — minh bạch theo Điều 11, giải trình khi được yêu cầu; rủi ro thấp — giải trình khi có dấu hiệu vi phạm (Điều 15). Khi có **sự cố nghiêm trọng**, nhà phát triển, nhà cung cấp khắc phục, tạm dừng hoặc thu hồi và thông báo cơ quan có thẩm quyền qua Cổng một cửa (Điều 12).
+**Nghĩa vụ theo mức** [W148, tr.10–14]: rủi ro cao — quản lý rủi ro, quản trị dữ liệu, hồ sơ kỹ thuật và **nhật ký hoạt động**, bảo đảm **giám sát và can thiệp của con người** (Điều 14), đánh giá sự phù hợp (Điều 13); rủi ro trung bình — bảo đảm minh bạch theo Điều 11; nhà cung cấp giải trình về mục đích sử dụng, nguyên lý hoạt động ở mức mô tả chức năng, dữ liệu đầu vào chủ yếu và biện pháp quản lý rủi ro "khi có yêu cầu của cơ quan nhà nước trong thanh tra, kiểm tra hoặc khi có dấu hiệu rủi ro hoặc sự cố", không buộc tiết lộ mã nguồn, thuật toán chi tiết (Điều 15 khoản 1) [W148, tr.13]; rủi ro thấp — nhà cung cấp, bên triển khai chỉ có trách nhiệm giải trình "khi có yêu cầu của cơ quan nhà nước có thẩm quyền trong trường hợp có dấu hiệu vi phạm pháp luật hoặc ảnh hưởng đến quyền, lợi ích hợp pháp của tổ chức, cá nhân" (Điều 15 khoản 2) [W148, tr.13]. Khi có **sự cố nghiêm trọng**, nhà phát triển, nhà cung cấp khắc phục, tạm dừng hoặc thu hồi và thông báo cơ quan có thẩm quyền qua Cổng một cửa (Điều 12).
 
 ```mermaid
 flowchart TD
@@ -152,8 +153,8 @@ flowchart TD
   P -- "Không" --> H{"Có thể gây thiệt hại đáng kể (Điều 9.1.a)?"}
   H -- "Có" --> HR["Rủi ro cao: Điều 13, 14; thông báo Bộ KH&CN (Điều 10)"]
   H -- "Không" --> M{"Có thể gây nhầm lẫn, thao túng vì người dùng không biết là AI (Điều 9.1.b)?"}
-  M -- "Có" --> MR["Rủi ro trung bình: minh bạch Điều 11; thông báo Bộ KH&CN (Điều 10)"]
-  M -- "Không" --> LR["Rủi ro thấp: giải trình khi được yêu cầu (Điều 15)"]
+  M -- "Có" --> MR["Rủi ro trung bình: minh bạch Điều 11; giải trình khi cơ quan nhà nước yêu cầu (Điều 15.1); thông báo Bộ KH&CN (Điều 10)"]
+  M -- "Không" --> LR["Rủi ro thấp: giải trình khi cơ quan có thẩm quyền yêu cầu, nếu có dấu hiệu vi phạm hoặc ảnh hưởng quyền, lợi ích hợp pháp (Điều 15.2)"]
   HR --> I["Mọi mức: xử lý sự cố (Điều 12), không vi phạm Điều 7"]
   MR --> I
   LR --> I
@@ -172,7 +173,7 @@ Sơ đồ do giảng viên dựng từ Điều 1, 7, 9, 10, 12–15 [W148]; chư
 | Luật 134/2025/QH15 [W147][W148] | Luật, bắt buộc | Ba mức rủi ro; nhà cung cấp tự phân loại, thông báo |
 | EU AI Act, Regulation (EU) 2024/1689 [W153] | Luật EU, bắt buộc | Hành vi bị cấm; rủi ro cao (việc làm, giáo dục, dịch vụ thiết yếu...); minh bạch |
 | NIST AI RMF 1.0 [W154] | Tự nguyện | GOVERN, MAP, MEASURE, MANAGE; 7 đặc tính đáng tin cậy |
-| Khuyến nghị UNESCO 2021 [W155] | Khuyến nghị cho quốc gia | 4 giá trị, 10 nguyên tắc, 11 lĩnh vực chính sách |
+| Khuyến nghị UNESCO 2021 [W155] | Khuyến nghị cho quốc gia | 4 giá trị, 10 nguyên tắc, 11 lĩnh vực chính sách (theo hình minh hoạ trên trang giới thiệu) |
 
 Theo bản tóm tắt EUR-Lex (cập nhật 7-9-2026), EU AI Act áp dụng chung từ 2-8-2026; yêu cầu với hệ thống rủi ro cao thuộc Phụ lục III từ 2-12-2027 [W153]. Các mốc có thể thay đổi, nên khi trích phải ghi ngày tra cứu.
 
@@ -301,7 +302,7 @@ Có khoá: NV0427
 ```
 
 - **Bước 1.** Không gian mã chỉ $10^4$ giá trị, định dạng công khai: băm hết rồi tra ngược khôi phục cả hai người trong khoảng một phần trăm giây. Băm không khoá **không** làm dữ liệu "không thể xác định một con người cụ thể".
-- **Bước 2.** HMAC dùng khoá bí mật (RFC 2104) [W158]: không có khoá thì không dựng được bảng tra, nhưng **người giữ khoá vẫn liên kết lại được**, nên dữ liệu vẫn là dữ liệu cá nhân theo Điều 2, chưa phải đã khử nhận dạng [W150, tr.13–14].
+- **Bước 2.** HMAC dùng khoá bí mật (RFC 2104) [W158]: không có khoá thì không dựng được bảng tra, nhưng **người giữ khoá vẫn liên kết lại được**, nên dữ liệu vẫn là dữ liệu cá nhân theo Điều 2, chưa phải đã khử nhận dạng [W150, tr.13–14]. Luật không nhắc trực tiếp tới băm hay giả danh hoá; kết luận này là **phân tích của giảng viên** dựa trên định nghĩa dữ liệu cá nhân (khoản 1) và khử nhận dạng (khoản 11) của Điều 2.
 - **Bước 3.** Nội dung câu hỏi cũng có thể giúp nhận ra người hỏi; khử nhận dạng phải xét cả trường văn bản, không chỉ cột mã.
 
 **Nhận xét:** Chiến lược `hash` của `PIIMiddleware` [W144] giúp liên kết bản ghi mà không lưu giá trị gốc, là biện pháp giảm rủi ro; nghĩa vụ bảo vệ dữ liệu cá nhân vẫn áp dụng. Báo cáo đồ án nên viết "mã được thay bằng HMAC-SHA256, khoá trong biến môi trường; dữ liệu vẫn là dữ liệu cá nhân", không viết "đã ẩn danh".
@@ -311,9 +312,9 @@ Có khoá: NV0427
 
 **Lời giải:**
 - **Bước 1, vai trò.** Công ty là **nhà cung cấp** (dùng dưới thương hiệu của mình) và **bên triển khai** (dùng cho dịch vụ của mình); nhóm xây RAG, agent là **nhà phát triển**; khách là **người sử dụng** [W148, tr.5–6].
-- **Bước 2, rủi ro cao?** Trợ lý không ra quyết định có thể gây thiệt hại đáng kể đến tính mạng, sức khoẻ; tool chỉ ghi phiếu, không huỷ đơn, hoàn tiền (Tuần 14, mục 3.5). Theo tiêu chí Điều 9 khoản 2, **chưa có căn cứ** xếp rủi ro cao; kết luận có điều kiện, phải đối chiếu danh mục khi Chính phủ ban hành [W148, tr.9].
+- **Bước 2, rủi ro cao?** Điều 9 khoản 1 điểm a xét thiệt hại đáng kể đến tính mạng, sức khoẻ, quyền và lợi ích hợp pháp của tổ chức, cá nhân, lợi ích quốc gia, lợi ích công cộng, an ninh quốc gia [W148, tr.9]. Trợ lý không tác động tới tính mạng, sức khoẻ; về quyền lợi hợp pháp của khách hàng, trợ lý chỉ tra cứu và tạo phiếu, **không quyết định** đổi trả, hoàn tiền hay huỷ đơn (tool không có quyền đó, Tuần 14, mục 3.5), quyết định vẫn do nhân viên. Theo tiêu chí Điều 9 khoản 2, **chưa có căn cứ** xếp rủi ro cao; kết luận có điều kiện, phải đối chiếu danh mục khi Chính phủ ban hành [W148, tr.9].
 - **Bước 3, rủi ro trung bình?** Trợ lý trò chuyện trực tiếp; nếu khách không biết đang nói với AI thì "có khả năng gây nhầm lẫn" (Điều 9.1.b). Cách thận trọng: **tự phân loại rủi ro trung bình** và thông báo Bộ Khoa học và Công nghệ qua Cổng một cửa trước khi dùng (Điều 10) [W148, tr.9–10].
-- **Bước 4, nghĩa vụ.** Minh bạch (Điều 11): dòng "Bạn đang trò chuyện với trợ lý AI của công ty", nhắc lại khi chuyển sang nhân viên thật; giải trình khi được yêu cầu (Điều 15); quy trình sự cố (Điều 12) dùng nhật ký, cảnh báo, cầu dao của Tuần 14 [W148, tr.10–14].
+- **Bước 4, nghĩa vụ.** Minh bạch (Điều 11): dòng "Bạn đang trò chuyện với trợ lý AI của công ty", nhắc lại khi chuyển sang nhân viên thật; giải trình khi cơ quan nhà nước yêu cầu trong thanh tra, kiểm tra hoặc khi có dấu hiệu rủi ro, sự cố (Điều 15 khoản 1); quy trình sự cố (Điều 12) dùng nhật ký, cảnh báo, cầu dao của Tuần 14 [W148, tr.10–14].
 - **Bước 5, dữ liệu cá nhân.** Câu hỏi, mã đơn gắn với khách cụ thể là dữ liệu cá nhân [W150, tr.13]; gửi tới API LLM ở nước ngoài là dùng nền tảng ở nước ngoài để xử lý dữ liệu thu thập tại Việt Nam → hồ sơ đánh giá tác động chuyển dữ liệu xuyên biên giới (Điều 20); xử lý đúng mục đích, phạm vi cần thiết, phân loại rủi ro (Điều 30) [W150, tr.24–25, tr.32]. Biện pháp: che PII trước khi gửi (Tuần 14, Ví dụ 1) hoặc xét phương án cục bộ (Tuần 10).
 - **Bước 6, thời điểm.** Nếu đã chạy trước 01-03-2026: 12 tháng để tuân thủ (không thuộc y tế, giáo dục, tài chính); triển khai mới sau ngày đó thì áp dụng ngay [W148, tr.23–24].
 
@@ -322,7 +323,7 @@ Có khoá: NV0427
 ### Ví dụ 4 — Tình huống thảo luận: video quảng cáo mô phỏng người nổi tiếng [W148][W152][W153] (CLO6 · Bloom 4)
 **Đề:** Bộ phận marketing muốn mở rộng trợ lý để tạo video ngắn, trong đó một ca sĩ nổi tiếng (người thật) "giới thiệu" sản phẩm, giọng nói tổng hợp bằng AI; ca sĩ chưa ký hợp đồng. Hãy phân tích.
 
-**Gợi ý phân tích:** (1) nội dung mô phỏng người thật phải gắn nhãn dễ nhận biết, được đánh dấu máy đọc được, và thông báo rõ khi đưa ra công chúng (Điều 11) [W148, tr.10]; (2) nhãn **không thay** sự cho phép của người được mô phỏng; dùng nội dung giả mạo để thao túng gây thiệt hại là hành vi bị cấm (Điều 7) [W148, tr.7–8]; ở EU deepfake cũng phải gắn nhãn hiển thị [W153]; (3) quyền với đối tượng tạo ra có sử dụng AI do Chính phủ quy định, chính sách chỉ bảo hộ đối tượng do con người tạo ra [W152]. Kết luận: không làm khi chưa có thoả thuận; có thoả thuận vẫn gắn nhãn và lưu hồ sơ.
+**Gợi ý phân tích:** (1) nội dung mô phỏng người thật phải gắn nhãn dễ nhận biết, được đánh dấu máy đọc được, và thông báo rõ khi đưa ra công chúng (Điều 11) [W148, tr.10]; (2) nhãn **không thay** sự cho phép của người được mô phỏng. Về Điều 7: video có thể rơi vào hành vi bị cấm tại khoản 2 điểm b **nếu** dùng yếu tố mô phỏng người thật để lừa dối hoặc thao túng nhận thức, hành vi của người xem một cách có chủ đích **và** có hệ thống, gây tổn hại nghiêm trọng đến quyền, lợi ích hợp pháp [W148, tr.8]. Một video quảng cáo đơn lẻ, có gắn nhãn, không mặc nhiên thoả đủ các yếu tố đó; tình huống cần được xem xét theo từng yếu tố, không kết luận ngay là vi phạm Điều 7. Còn tẩy xoá nhãn bắt buộc là hành vi bị cấm tại khoản 5 [W148, tr.8]; ở EU deepfake cũng phải gắn nhãn hiển thị [W153]; (3) quyền với đối tượng tạo ra có sử dụng AI do Chính phủ quy định, chính sách chỉ bảo hộ đối tượng do con người tạo ra [W152]. Kết luận: lý do chính để **không làm khi chưa có thoả thuận** là quyền của cá nhân đối với hình ảnh, giọng nói (cần đối chiếu Bộ luật Dân sự, xem đánh dấu dưới đây) và nghĩa vụ gắn nhãn, thông báo của Điều 11; có thoả thuận vẫn gắn nhãn và lưu hồ sơ.
 
 [Cần bổ sung tài liệu: quy định về quyền của cá nhân đối với hình ảnh, giọng nói trong Bộ luật Dân sự và pháp luật quảng cáo, đối chiếu văn bản chính thức.]
 
@@ -330,7 +331,7 @@ Có khoá: NV0427
 | Hiểu lầm | Thực tế | Cách nhận biết |
 |---|---|---|
 | "Mô hình không dùng cột giới tính nên không thể thiên kiến." | Thiên kiến có ba nhóm (hệ thống, thống kê – tính toán, nhận thức), có thể xuất hiện không cần ý định phân biệt [W154, tr.18]; đặc trưng khác có thể đại diện gián tiếp cho nhóm | Đo TPR, FPR, tỷ lệ chọn theo nhóm (Ví dụ 1) |
-| "DPR ≥ 0,8 là đạt chuẩn công bằng." | Ngưỡng bốn phần năm đến từ luật lao động Hoa Kỳ, sai trong nhiều tình huống [W156]; tiêu chuẩn gốc đã bị EEOC huỷ bằng quy tắc cuối cùng [W157] | Báo cáo có ngưỡng nhưng không nêu căn cứ |
+| "DPR ≥ 0,8 là đạt chuẩn công bằng." | Ngưỡng bốn phần năm đến từ luật lao động Hoa Kỳ, sai trong nhiều tình huống [W156]; EEOC đã thông qua quy tắc cuối cùng huỷ các tiêu chuẩn lựa chọn gốc, hiệu lực 30 ngày sau khi đăng Federal Register [W157] | Báo cáo có ngưỡng nhưng không nêu căn cứ |
 | "Đạt demographic parity nghĩa là công bằng." | Không tự động; mô hình đúng tuyệt đối vẫn có DPD > 0 khi tỷ lệ đạt thực khác nhau [W156] | Ví dụ 1, phần 2 |
 | "Băm SHA-256 là ẩn danh." | Không gian nhỏ thì tra ngược được; có khoá thì người giữ khoá liên kết lại được; vẫn là dữ liệu cá nhân [W150, tr.13–14] | Ví dụ 2 |
 | "Gọi API nước ngoài chỉ là chuyện chi phí." | Dùng nền tảng ở nước ngoài để xử lý dữ liệu thu thập tại Việt Nam là chuyển dữ liệu xuyên biên giới (Điều 20) [W150, tr.24] | Phân tích đánh đổi (T5) bỏ qua pháp lý |
@@ -358,7 +359,7 @@ Có khoá: NV0427
 - Câu 3: $TPR_X = 0{,}70$, $TPR_Y = 0{,}50$; $FPR_X = 15/250 = 0{,}06$, $FPR_Y = 10/170 \approx 0{,}0588$; $EOD = 0{,}20$. Y bị bỏ sót người đủ điều kiện nhiều hơn; đề xuất như Ví dụ 1.
 - Câu 4: người giữ khoá liên kết lại được → vẫn là dữ liệu cá nhân [W150, tr.13–14]; chỉ lưu trường cần cho Evals, che PII, giới hạn thời gian lưu và quyền truy cập [W150, tr.32].
 - Câu 5: công ty: nhà phát triển; trường: nhà cung cấp (dùng dưới tên trường) và bên triển khai; thí sinh, phụ huynh: người sử dụng [W148, tr.5–6].
-- Câu 6: thận trọng xếp ít nhất rủi ro trung bình; thông báo Bộ KH&CN; minh bạch Điều 11; giáo dục → 18 tháng từ 01-03-2026, tức đến 01-09-2027 [W148, tr.23–24]. Chấm theo lập luận.
+- Câu 6: thận trọng xếp ít nhất rủi ro trung bình; thông báo Bộ KH&CN; minh bạch Điều 11; giải trình theo Điều 15 khoản 1 [W148, tr.13]; giáo dục → 18 tháng từ 01-03-2026, tức đến 01-09-2027 [W148, tr.23–24]. Chấm theo lập luận.
 - Câu 7: Luật 134, EU AI Act bắt buộc trong phạm vi áp dụng; NIST tự nguyện; UNESCO là khuyến nghị. NIST hợp để cấu trúc báo cáo, nghĩa vụ lấy từ luật Việt Nam.
 - Câu 8: chấm theo T6 (1,0 điểm) và danh mục mục 3.9.
 
@@ -384,7 +385,7 @@ Buổi lý thuyết (100 phút):
 | 10–30 | Mục 3.2, Ví dụ 1: chỉ số công bằng, giới hạn, ngưỡng 4/5 | Tính câu hỏi 2 theo cặp; thảo luận phần 2 của Ví dụ 1 | CLO5 |
 | 30–45 | Mục 3.3, Ví dụ 2: Luật 91/2025, khử nhận dạng, Điều 20, Điều 30 | Rà nhật ký của đồ án: trường nào là dữ liệu cá nhân | CLO6 |
 | 45–55 | Mục 3.4–3.5, Ví dụ 4: deepfake, gắn nhãn, bản quyền | Thảo luận tình huống theo nhóm 4 người | CLO6 |
-| 55–80 | Mục 3.8, Ví dụ 3: Luật 134/2025, phân loại rủi ro; bảng đối sánh quốc tế | Tự phân loại trợ lý của nhóm, liệt kê nghĩa vụ (câu hỏi 6) | CLO6 |
+| 55–80 | Mục 3.8, Ví dụ 3: Luật 134/2025, phân loại rủi ro; bảng đối sánh quốc tế | Tự phân loại trợ lý của nhóm; làm phần phân loại rủi ro (Điều 9) của câu hỏi 6 trên lớp, phần nghĩa vụ và hạn chuyển tiếp làm ở nhà | CLO6 |
 | 80–90 | Mục 3.6–3.7: NIST AI RMF, UNESCO, tổ chức AI-Native | Ghép 4 chức năng NIST với bằng chứng trong đồ án | CLO6 |
 | 90–100 | Mục 3.9: quy trình bảo vệ, rubric, danh mục T6; tóm tắt, mục 5 | Hỏi đáp về bảo vệ | CLO5, CLO6 |
 

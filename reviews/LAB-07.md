@@ -1,0 +1,77 @@
+# Phản biện LAB-07 — lần 1
+VERDICT: REVISE
+Điểm: chính xác 5/5 · căn chỉnh 5/5 · sư phạm 4/5 · đánh giá 3/5 · hình thức 4/5
+
+Phạm vi đọc (không sửa sản phẩm): `curriculum/02-labs/lab-07/` (README, starter/lab07.py, starter/phan_b_generate.py, starter/bao-cao.md, solution/lab07.py, solution/dap-an-bao-cao.md, tests/conftest.py, tests/test_lab07.py, tests/test_optional_lab07.py, tests/toy_models.py); `curriculum/00-syllabus/clo.json` (CLO3, tuần 7); đề cương dòng 65 (tuần 7) và mục 7.3 (rubric lab); `curriculum/01-lectures/tuan-07.md`; `reviews/LAB-05.md`; `sources/registry.json` (S01, W17, W47, W54–W63); `sources/md/S01-giao-trinh-lap-trinh-ai.md`; mã `transformers` 5.27.1 đã cài (`generation/logits_process.py`, `generation/utils.py`).
+
+## Kết quả chạy độc lập
+- `python -m pytest tests -q` (mặc định `solution/`): **39 passed** (32 bắt buộc + 7 tuỳ chọn).
+- `LAB_TARGET=starter python -m pytest tests -q`: **39 failed**; riêng `tests/test_lab07.py`: 32 failed, toàn bộ do `NotImplementedError`. Starter có 11 `raise NotImplementedError`, khớp 11 hàm (9 bắt buộc + 2 tuỳ chọn).
+- Đếm test tĩnh: `test_lab07.py` 32 (nhiệm vụ 1: 12, nhiệm vụ 2: 11, nhiệm vụ 3: 9), `test_optional_lab07.py` 7. Khớp bảng README mục 3, mục 4.1 và rubric.
+- `python scripts/verify.py LAB-07`: **PASS (0 lỗi, 1 cảnh báo)**; cảnh báo là 2 chỗ `[Cần bổ sung tài liệu…]` (README dòng 17 và mục 5).
+- Thử đột biến (10 bản sửa lỗi cố ý của lời giải, chạy trong thư mục tạm rồi đã xoá) để kiểm test có bắt đúng yêu cầu README không: **cả 10 bản đều đạt 32/32** (chi tiết ở blocking 1 và N1).
+
+## Tính lại độc lập bằng NumPy (khớp hết)
+- Ví dụ 1: $T=1$ `[0.5912, 0.2175, 0.1319, 0.0485, 0.0108]`; $T=0{,}5$ `[0.8388, 0.1135, 0.0418, 0.0057, 0.0003]`; $T=2$ `[0.3999, 0.2425, 0.1889, 0.1146, 0.0541]`; top-k 3 `[0.6285, 0.2312, 0.1402]`.
+- Top-k 3 rồi top-p 0,85: cộng dồn sau chuẩn hoá lại `0.6285 → 0.8598` (giữ 2), trên phân phối đầy đủ `0.5912 → 0.8087 → 0.9406` (giữ 3). Câu ôn tập 3d: `0.6652 → 0.9100` (giữ 2). $T=0{,}5$ rồi top-p 0,9: `[0.8808, 0.1192]`.
+- Ví dụ 4 (phạt 1,2 token 0 và 4): `[0.4685, 0.2842, 0.1724, 0.0634, 0.0116]`; câu ôn tập 4: `[0.5684, 0.2919, 0.1074, 0.0323]`.
+- Ví dụ 3: phân phối nhọn cộng dồn 0,9694 (top-p 0,9 giữ 1), phẳng 0,8379 ở token thứ 4 (giữ 5).
+- Cây 2 bước: Bx 0,36 (log −1,0217), Ax 0,20 (log −1,6094); biến thể câu 5: Bx 0,24. Cây 3 bước: beam 2 chọn (1,0,1) 0,252; beam 3 tìm (0,1,0) 0,2736; beam 1 cho (0,0,0) theo quy tắc đồng điểm (0,156 = 0,156).
+- Mô hình bigram: không phạt `đẹp và biển đẹp và biển …`; phạt 1,2 `đẹp và xanh . <eos>`; nếu chỉ phạt token mới thì bước 3 vẫn chọn "biển" (2,4 > 2,2) và chuỗi thành `đẹp và biển đẹp và xanh . <eos>`.
+- Đáp án câu 1–3 (`dap-an-bao-cao.md`): mọi số (6 dòng phân phối, $z/T$, logits sau phạt, cộng dồn câu 2, tần suất `[441, 384, 175, 0, 0, 0]` với `seed=2026`) khớp.
+
+## Đối chiếu với transformers 5.27.1 đã cài
+- `TemperatureLogitsWarper`: `scores / temperature` — khớp `softmax(z/T)`.
+- `RepetitionPenaltyLogitsProcessor`: `torch.where(score < 0, score * penalty, score / penalty)`, phạt mỗi token một lần, xét cả prompt (bản 5.27.1 chỉ bỏ qua token đệm trái qua `prompt_ignore_length=padding_lengths`, không bỏ qua prompt) — khớp README và lời giải.
+- `TopPLogitsWarper`: sắp tăng dần, `cumulative_probs <= 1 - top_p`, giữ `min_tokens_to_keep` phần tử cuối — lời giải làm đúng 4 thao tác này.
+- `TopKLogitsWarper`: `scores < topk(...)[-1]` (giữ đồng hạng) — khớp.
+- `_get_logits_processor` (utils.py dòng 1501–1657): RepetitionPenalty thêm trước; chỉ khi `do_sample` mới thêm Temperature (nếu ≠ 1,0) → Top-k (nếu ≠ None và ≠ 0) → Top-p (nếu < 1,0) — khớp README và bài giảng mục 3.3. Beam search chuẩn vẫn nằm trong lõi (`GenerationMode.BEAM_SEARCH: "_beam_search"`), nên `num_beams=4` của Phần B hợp lệ ở v5.
+
+## Kiểm tra trích dẫn (WebFetch 2026-12-18)
+- [W47] khớp ("Gemini 4 and Gemini 3.6+ models ignore custom values for temperature, top_p, and top_k"). *Bản lưu đệm, retrieved 2026-11-01.*
+- [W54] khớp: Greedy chọn token khả dĩ nhất; `num_beams` > 1 nếu không tương đương Greedy; Beam chọn chuỗi xác suất tổng cao nhất; có `Qwen/Qwen2.5-0.5B-Instruct` trong ví dụ. *Bản lưu đệm 2026-12-18 03:59 UTC, trang hiện chỉ v5.27.0 (bài giảng ghi v5.24.1).*
+- [W55] khớp: đệm trái cho decoder-only, ví dụ lô `["1, 2, 3", "A, B, C, D, E"]`, decoder-only trả cả prompt, mặc định 20 token và Greedy, temperature cần `do_sample=True`, có mục chat template. Qwen2.5-0.5B-Instruct chỉ xuất hiện ở lệnh CLI. *Bản lưu đệm 2026-11-20.*
+- [W56] khớp: `max_new_tokens` không tính prompt, thứ tự ưu tiên `generation_config.json`, `repetition_penalty` 1,0 là không phạt, `length_penalty`/`early_stopping`, `top_k` mặc định 50. *Bản lưu đệm 2026-12-15.*
+- [W57] khớp: "applied at most once per token … include the prompt by default", gợi ý 1,2, ví dụ 1,1. *Bản lưu đệm 2026-12-14, v5.27.0.*
+- [W58] khớp 4 thân hàm và có `set_seed(0) # for reproducibility` trong docstring Temperature (trang GitHub v5.27.0, không báo bản lưu đệm).
+- [W59] khớp: mục 3.1 tập nhỏ nhất có tổng ≥ p; mục 3.3 "Sampling with Temperature". *Bản lưu đệm 2026-12-16.*
+- [W61] khớp: mục 4.1 chia điểm token đã sinh cho θ; "greedy sampling and θ≈1.2". *Bản lưu đệm 2026-12-04.*
+- [W62] khớp: `do_sample: true, temperature 0.7, top_p 0.8, top_k 20, repetition_penalty 1.1`, không có `min_p`/`max_new_tokens`. *Bản lưu đệm 2026-12-03 (registry đã ghi).*
+- [W63] đối chiếu trên tệp `utils.py` của gói 5.27.1 đã cài (như registry ghi), khớp.
+- [W17] khớp: Colab là dịch vụ notebook lưu trữ sẵn, miễn phí truy cập tài nguyên tính toán gồm GPU. *Bản lưu đệm 2026-12-17.*
+- [S01] khớp: Module 3.1 (Greedy, Beam, Temperature/Top-k/Top-p, repetition_penalty, max_new_tokens, EOS, đệm), Bài thực hành Chương 3 Phần 1 (3 cấu hình, temperature 0,8, top_p 0,9, repetition_penalty) và tiêu chí 1 "Thực nghiệm Decoding".
+
+## Căn chỉnh và rút kinh nghiệm từ LAB-05
+- CLO3 (Bloom 3) trong `clo.json` và tuần 7 (`clos: ["CLO3"]`); mọi nhiệm vụ, câu báo cáo, `dap-an` đều ghi CLO3 · Bloom 3 — không lặp lỗi Bloom của LAB-05.
+- Rubric: A 6,0 (test, 60%) + B 2,0 + C 2,0 (40%) khớp đề cương mục 7.3. Dải điểm A ghi theo số test (32 / 24–31 / 16–23 / 0–15) và README nói rõ phần trăm là tỉ lệ điểm — không lặp lỗi thang điểm của LAB-05.
+- Khác biệt lịch với bài giảng mục 9 được nêu ở README mục 4.1 và ghi "chưa đo trên lớp" (xem N3). Không có artefact cache trong thư mục lab trước khi phản biện; artefact do lần chạy của phản biện đã được xoá.
+
+## Vấn đề bắt buộc sửa (blocking)
+
+1. **[tests/test_lab07.py `test_distribution_penalty_is_applied_before_temperature`; README mục 3 nhiệm vụ 2, mục 4.2 bước 3, rubric B] Thứ tự áp dụng — nội dung trọng tâm của bài — không được test kiểm tra thật; test mang tên "phạt trước temperature" không phân biệt được gì.** Bằng chứng: (a) phạt (chia logit dương / nhân logit âm cho θ) và temperature (chia cho T > 0, giữ dấu) giao hoán chính xác: $(z/\theta)/T = (z/T)/\theta$ và $(z\theta)/T = (z/T)\theta$, nên test này cho cùng kết quả với mọi thứ tự; đột biến đặt phạt sau temperature đạt 32/32. (b) Thứ tự **có** ảnh hưởng là phạt trước top-k/top-p (phạt đổi thứ hạng nên đổi tập token được giữ), nhưng không test nào gộp `repetition_penalty` với `top_k`/`top_p`; đột biến đặt phạt **sau** top-k/top-p cũng đạt 32/32 và nhận đủ 6,0 điểm tiêu chí A. Đề xuất sửa: thay hoặc bổ sung một test gộp phạt với bộ lọc, ví dụ `decoding_distribution(LOGITS_VD1, top_k=1, repetition_penalty=2.0, prev_ids=[0])` phải ra one-hot ở token 1 (phạt trước: logit 3,0 → 1,5 < 2,0), còn phạt sau top-k sẽ ra one-hot ở token 0; tương tự một trường hợp với `top_p`. Đổi tên/chú thích test cũ (nó chỉ kiểm phạt và temperature cùng được áp). Nên thêm một câu vào README (nhiệm vụ 2) hoặc báo cáo: phạt và temperature giao hoán, thứ tự chỉ quan trọng so với top-k/top-p — đây là điểm sư phạm tốt và tránh để sinh viên hiểu sai rằng test kiểm được thứ tự phạt/temperature. Giữ tổng 32 test bắt buộc thì cập nhật lại các con số liên quan nếu thêm test.
+
+## Góp ý nên sửa (non-blocking)
+
+N1. **[tests/test_lab07.py] Nhiều hành vi README yêu cầu chưa được test** (đột biến tương ứng đều đạt 32/32): `softmax` khi mọi phần tử `-inf` phải ném `ValueError`; `top_k_filter` với `k < 0`; `top_p_filter` với `min_tokens_to_keep > 1`; `top_p_filter` không sửa đầu vào mảng NumPy (chỉ `top_k_filter` và phạt được kiểm); `generate_greedy` với prompt rỗng; `generate_greedy` phải gọi `next_logits_fn` với **toàn bộ** chuỗi (mô hình bigram chỉ đọc token cuối nên truyền `[ids[-1]]` vẫn đạt); `beam_search` với `num_steps < 1`; ranh giới `<= 1 - p` so với `< 1 - p` của top-p. Rubric B có kiểm `ValueError` bằng đọc mã, nhưng nên gộp vài kiểm tra biên vào các test hiện có (không cần tăng số test) hoặc ghi rõ trong README rằng các yêu cầu này chấm ở tiêu chí B.
+
+N2. **[README mục 3 Phần B, bước 1; tương tự tuan-07 mục 3.7] Câu "script đặt tường minh `do_sample`, `top_k` và `repetition_penalty` cho mọi cấu hình" chưa đúng chữ:** `starter/phan_b_generate.py` chỉ đặt `top_k=0` ở cấu hình Sampling; Greedy và Beam không cần vì `do_sample=False` thì khối Temperature/Top-k/Top-p không được thêm (utils.py dòng 1632). Sửa thành "đặt tường minh `do_sample` và `repetition_penalty` cho mọi cấu hình, và `top_k=0` cho Sampling".
+
+N3. **[README mục 4.1; tuan-07 mục 9, buổi thực hành] Lịch thực hành chưa đồng bộ hai chiều.** README đã nêu khác biệt, nhưng bài giảng mục 9 vẫn mô tả Phần A là dùng `phan_phoi_giai_ma` và lấy mẫu 1000 lần, và dòng 95–100 chỉ giao về nhà "bảng so sánh định tính", không có nhiệm vụ 3 và câu 2, 3, 5. Khối lượng 25 phút (10–35) cho 6 hàm có test cộng câu 1 báo cáo là dày và chưa đo. Khi chốt lịch, cập nhật LEC-07 mục 9 cho khớp README (bài học từ B2 của LAB-05).
+
+N4. **[README mục 2] Tham chiếu sai mục:** "Softmax (Tuần 5, mục 3.2)" — Tuần 5 mục 3.2 là "Thuật toán BPE và embedding"; softmax nằm ở Tuần 4 mục 3.1 (hàm kích hoạt) và Tuần 5 mục 3.3 (attention). Lỗi này kế thừa từ tuan-07 mục 2 dòng 28, nên sửa cả hai.
+
+N5. **[starter/phan_b_generate.py; solution/dap-an-bao-cao.md câu 4] Phần B chưa chạy thật** (README và đáp án đã ghi rõ). Hướng dẫn chấm câu 4b–4c là kỳ vọng, chưa kiểm. Nên có một lần chạy trên Colab trước khi phát đề và lưu đầu ra làm notebook dự phòng như phương án của mục 9 bài giảng.
+
+N6. **[README mục 2, dòng 17] [W55] được trích cùng [W54] cho "mô hình nhỏ dùng trong ví dụ của tài liệu Hugging Face":** trên [W55], `Qwen/Qwen2.5-0.5B-Instruct` chỉ xuất hiện trong lệnh CLI `transformers chat`, ví dụ mã chính dùng Mistral-7B và Zephyr. Không sai, nhưng có thể chỉ giữ [W54] (có `from_pretrained("Qwen/Qwen2.5-0.5B-Instruct")`).
+
+N7. **Hai placeholder** (mô hình/môi trường Phần B; cách nộp và hạn nộp) là chỗ giảng viên điền, không chặn PASS nếu giảng viên chấp nhận.
+
+## Câu hỏi cho giảng viên (cần con người quyết)
+1. Môi trường Phần B: Colab hay phòng máy có PyTorch, và giữ `Qwen/Qwen2.5-0.5B-Instruct`? Giảng viên có chạy trước script và lưu notebook dự phòng không (N5)?
+2. Lịch 100 phút: chấp nhận 25 phút cho 6 hàm nhiệm vụ 1–2 trên lớp, phần còn lại (sample_tokens, nhiệm vụ 3, câu 2, 3, 5) làm ở nhà? Đồng ý cập nhật LEC-07 mục 9 theo README (N3)?
+3. Các kiểm tra tham số sai (`ValueError`) và yêu cầu "không sửa đầu vào" chấm bằng test (tiêu chí A) hay bằng đọc mã (tiêu chí B) (N1)?
+4. Cách nộp (file riêng hay nén `LAB07-<MaSV>.zip`) và hạn nộp.
+
+## Điều kiện để PASS ở lượt sau
+- Xử lý blocking 1: có test làm đột biến "phạt sau top-k/top-p" thất bại; test cũ được đổi tên/chú thích; README cập nhật số test nếu thay đổi.
+- `verify.py LAB-07` không có ✗; `solution/` đạt 100% test; `LAB_TARGET=starter` mọi test bắt buộc FAIL.
