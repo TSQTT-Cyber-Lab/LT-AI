@@ -1,7 +1,8 @@
 """Kiểm tra hành vi LAB-10 — phần BẮT BUỘC (nhiệm vụ 1–4, tính điểm).
 
-Số liệu đầu vào lấy từ ví dụ của bài giảng tuần 10 (Ví dụ 1–6, câu ôn tập 2–4); số liệu của báo cáo
-(`bao-cao.md`) KHÔNG dùng ở đây. Test kiểm tra kết quả và trường hợp biên, không kiểm tra cách cài đặt.
+Số liệu đầu vào lấy từ ví dụ của bài giảng tuần 10 (Ví dụ 1–6, câu ôn tập 2–4) và vài bộ số tự đặt; phần lớn
+số liệu của báo cáo (`bao-cao.md`) không dùng ở đây, trừ hai số đã có sẵn trong bài giảng (b hiệu dụng q4_k_m
+của mô hình 0,5B ở Ví dụ 1 và KV cache 0,5B ở ngữ cảnh 4.096 ở Ví dụ 2), không dùng `so_do_gia_lap.json`. Test kiểm tra kết quả và trường hợp biên, không kiểm tra cách cài đặt.
 Nhiệm vụ 5 (tuỳ chọn) nằm ở tests/test_optional_lab10.py.
 """
 import copy
@@ -133,6 +134,10 @@ LAN_DO_VD3 = [  # Ví dụ 3 (b): 5 lần đo giả lập, mỗi lần 200 token
     for t, g in [(0.52, 4.1), (0.48, 3.9), (0.50, 4.0), (0.95, 4.4), (0.49, 3.8)]
 ]
 KHOI_DONG = {"completion_tokens": 200, "time_to_first_token": 5.0, "generation_time": 20.0}
+LAN_DO_KHAC_TOKEN = [  # số token khác nhau: tốc độ từng lần 30, 60, 40 -> trung vị 40,0
+    {"completion_tokens": n, "time_to_first_token": t, "generation_time": g}
+    for n, t, g in [(120, 0.6, 4.0), (180, 0.4, 3.0), (200, 0.5, 5.0)]
+]
 
 
 def test_trung_vi_bo_lan_khoi_dong():
@@ -145,6 +150,10 @@ def test_trung_vi_bo_lan_khoi_dong():
 def test_trung_vi_khong_bo_lan_dau_va_rong():
     kq = L.trung_vi_lan_do(LAN_DO_VD3, bo_lan_dau=False)
     assert kq["toc_do_sinh"] == approx(50.0) and kq["ttft"] == approx(0.50) and kq["so_lan"] == 5
+    # tỉ số các trung vị cho 180/4,0 = 45,0; chia cố định 200 cho 50,0; trung bình các tốc độ cho 43,33
+    kq = L.trung_vi_lan_do(LAN_DO_KHAC_TOKEN, bo_lan_dau=False)
+    assert kq["toc_do_sinh"] == approx(40.0) and kq["ttft"] == approx(0.5) and kq["so_lan"] == 3
+    assert L.trung_vi_lan_do([KHOI_DONG] + LAN_DO_KHAC_TOKEN)["toc_do_sinh"] == approx(40.0)
     with pytest.raises(ValueError):
         L.trung_vi_lan_do([KHOI_DONG])                                          # bỏ lần đầu thì không còn gì
 
@@ -245,6 +254,7 @@ def test_doc_phan_hoi_sai_cau_truc():
         {k: v for k, v in PHAN_HOI_OK.items() if k != "usage"},
         {**PHAN_HOI_OK, "choices": [{"index": 0, "message": {"role": "assistant", "content": None}}]},
         {**PHAN_HOI_OK, "usage": {"prompt_tokens": 12}},
+        {k: v for k, v in PHAN_HOI_OK.items() if k != "model"},
         "không phải dict",
     ]
     for d in hong:
@@ -290,6 +300,9 @@ def test_client_loi_ket_noi_va_ma_loi_http():
         _client(GhiYeuCau(loi=httpx.ReadTimeout("timed out"))).goi("Xin chào", 16, 0.2)
     with pytest.raises(L.LLMKhongSanSang):
         _client(GhiYeuCau(phan_hoi={"error": "model not loaded"}, ma=500)).goi("Xin chào", 16, 0.2)
+    for ma in (503, 404):                       # mã lỗi HTTP kèm thân JSON hợp lệ vẫn là lỗi
+        with pytest.raises(L.LLMKhongSanSang):
+            _client(GhiYeuCau(phan_hoi=PHAN_HOI_OK, ma=ma)).goi("Xin chào", 16, 0.2)
 
 
 def test_client_phan_hoi_khong_dung_duoc():
@@ -385,6 +398,9 @@ def test_chat_503_khong_lo_chi_tiet(dv):
     assert r.status_code == 503
     assert r.json() == {"detail": "Máy chủ LLM không phản hồi"}
     assert "10.0.0.5" not in r.text and "sk-abc" not in r.text
+    # chỉ LLMKhongSanSang mới thành 503; lỗi lập trình khác không bị che thành 503 (FastAPI trả 500)
+    tc = TestClient(dv.tao_ung_dung(LLMGia(loi=RuntimeError("lỗi lập trình"))), raise_server_exceptions=False)
+    assert tc.post("/chat", json={"cau_hoi": "Xin chào"}).status_code == 500
 
 
 def test_dich_vu_dau_cuoi_voi_lmstudio_client_gia_lap(dv):

@@ -558,11 +558,11 @@
       "LEC-10"
     ],
     "output": "curriculum/02-labs/lab-10/",
-    "status": "needs_revision",
+    "status": "review",
     "verified": false,
-    "attempts": 1,
+    "attempts": 2,
     "artifact_url": null,
-    "notes": "[2026-12-18 06:37] Bắt đầu maker\n[2026-12-18 06:55] Maker lượt 1 xong\n[2026-12-18 07:18] Checker REVISE: test mã lỗi HTTP và trung vị không bắt đột biến"
+    "notes": "[2026-12-18 06:37] Bắt đầu maker\n[2026-12-18 06:55] Maker lượt 1 xong\n[2026-12-18 07:18] Checker REVISE: test mã lỗi HTTP và trung vị không bắt đột biến\n[2026-12-19 01:28] Maker lượt 2\n[2026-12-19 01:30] Maker lượt 2 sửa 2 blocking, 45/45"
   },
   {
     "id": "SLD-10",

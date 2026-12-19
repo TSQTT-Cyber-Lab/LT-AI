@@ -1,7 +1,4 @@
 {
-  "architectures": [
-    "Qwen2ForCausalLM"
-  ],
   "hidden_size": 896,
   "intermediate_size": 4864,
   "num_attention_heads": 14,

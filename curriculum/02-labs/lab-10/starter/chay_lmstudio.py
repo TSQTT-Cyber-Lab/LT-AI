@@ -7,13 +7,14 @@ không có LM Studio, không có mạng). Cần: LM Studio đang bật máy ch�
 Chạy sau khi đã hoàn thành nhiệm vụ 2, 3, 4 (và chi_so_tu_stats của nhiệm vụ 5):
     python chay_lmstudio.py
 """
+import statistics
 import time
 
 import httpx
 from fastapi.testclient import TestClient
 
 import dich_vu
-from lab10 import LMStudioClient, chi_so_tu_stats, trung_vi_lan_do
+from lab10 import LMStudioClient, chi_so_toc_do, chi_so_tu_stats, trung_vi_lan_do
 
 MODEL = "qwen-lab"                                              # identifier đặt bằng lms load --identifier
 URL_V0 = "http://localhost:1234/api/v0/chat/completions"        # REST API riêng của LM Studio, có khối stats
@@ -41,11 +42,15 @@ def do_toc_do(so_lan=6):
             cs = chi_so_tu_stats(d)
             cac_lan.append({"completion_tokens": d["usage"]["completion_tokens"],
                             "time_to_first_token": d["stats"]["time_to_first_token"],
-                            "generation_time": d["stats"]["generation_time"]})
+                            "generation_time": d["stats"]["generation_time"],
+                            "dau_cuoi_s": dau_cuoi})          # đồng hồ phía client, dùng cho câu 2
             print(f"lần {lan}: n_out={d['usage']['completion_tokens']} ttft={cs['ttft']:.3f}s "
                   f"sinh={cs['toc_do_sinh']:.1f} tok/s (LM Studio báo {cs['tps_bao_cao']:.1f}, khớp={cs['khop_tps']}) "
                   f"đầu–cuối={dau_cuoi:.3f}s")
     print("Trung vị (bỏ lần khởi động):", trung_vi_lan_do(cac_lan))
+    tl = [chi_so_toc_do(x["completion_tokens"], x["time_to_first_token"], x["generation_time"],
+                        dau_cuoi_s=x["dau_cuoi_s"])["thong_luong_dau_cuoi"] for x in cac_lan[1:]]
+    print(f"Thông lượng đầu–cuối trung vị (bỏ lần khởi động): {statistics.median(tl):.2f} token/s")
 
 
 if __name__ == "__main__":

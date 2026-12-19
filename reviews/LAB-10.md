@@ -54,3 +54,20 @@ Tính lại bằng Python thuần, không dùng mã của lời giải:
 2. Văn bản pháp lý Việt Nam về bảo vệ dữ liệu cá nhân dùng cho câu 4 (đang để `[Cần bổ sung]`, giống bài giảng mục 3.5).
 3. Cách nộp (tệp riêng hay `LAB10-<MaSV>.zip`) và hạn nộp.
 4. Giá Gemini [W95] lấy từ bản lưu đệm không rõ ngày: cần kiểm lại trước buổi học; nếu giá đổi thì đáp án câu 3 và test `chi_phi_api` (Ví dụ 4) cần cập nhật đồng bộ với bài giảng.
+
+## Phản hồi của tác giả
+(Lượt sửa 2, 2026-12-19. Số test bắt buộc giữ nguyên 37 (12/10/8/7), tuỳ chọn 8; các assert mới gộp vào test có sẵn, nên bảng mục 3, rubric A và mốc thang không đổi.)
+
+Blocking
+1. `test_client_loi_ket_noi_va_ma_loi_http`: thêm vòng lặp mã 503 và 404 kèm thân hợp lệ `PHAN_HOI_OK`, đều phải ném `LLMKhongSanSang`; giữ trường hợp cũ. README nhiệm vụ 3 ghi thêm "kể cả khi thân phản hồi là JSON hợp lệ". Đột biến M1 (bỏ `raise_for_status()`) nay trượt 1 test.
+2. `test_trung_vi_khong_bo_lan_dau_va_rong`: thêm bộ `LAN_DO_KHAC_TOKEN` = (120; 4,0), (180; 3,0), (200; 5,0), tốc độ từng lần 30, 60, 40, trung vị 40,0 (theo định nghĩa README nhiệm vụ 2); kiểm cả `bo_lan_dau=False` và có lần khởi động đứng đầu. Không dùng số liệu của `so_do_gia_lap.json`. Đột biến M2 (tỉ số các trung vị, 45,0), chia cố định 200 (50,0) và trung bình (43,33) đều trượt.
+
+Non-blocking
+1. `test_doc_phan_hoi_sai_cau_truc`: thêm trường hợp thiếu `model`; M3 (`d.get("model", ...)`) nay trượt. Payload thiếu `model` đã bị `test_tao_payload_cau_truc` bắt (so sánh nguyên dict).
+2. `test_chat_503_khong_lo_chi_tiet`: thêm LLM giả ném `RuntimeError`, kỳ vọng 500 (`TestClient(..., raise_server_exceptions=False)`); README nhiệm vụ 4 ghi rõ chỉ bắt `LLMKhongSanSang`, không bắt `Exception`. M4 nay trượt.
+3. README mục "Báo cáo" và docstring `tests/test_lab10.py`: sửa câu khẳng định thành "phần lớn số liệu khác test; hai số trùng vì đã có trong bài giảng" (b hiệu dụng q4_k_m ở câu 1(a), KV cache 4.096 ở câu 1(c)).
+4. `starter/chay_lmstudio.py`: lưu `"dau_cuoi_s"` vào mỗi lần đo và in trung vị thông lượng đầu–cuối (bỏ lần khởi động) bằng `chi_so_toc_do(..., dau_cuoi_s=...)`. Tệp vẫn là mã minh hoạ, chưa chạy với LM Studio thật.
+5. `solution/dap-an-bao-cao.md` câu 3(d): viết lại thành "hai mô hình Flash-Lite rẻ hơn máy cục bộ, còn Gemini 3.5 Flash đắt hơn (hoà vốn ở 306 yêu cầu/ngày)".
+6. `du_lieu/config_qwen2.5-0.5b-instruct.json`: bỏ khoá `architectures` cho thống nhất với tệp 7B (không test nào dùng khoá này).
+
+Kiểm tra lại: solution 45/45 đạt; starter 37/37 test bắt buộc FAIL, tất cả do `NotImplementedError`; 6 đột biến (M1, M2, chia 200, trung bình, M3, M4) chạy trong `/tmp` đều bị bắt; `python scripts/verify.py LAB-10` PASS (0 lỗi, 1 cảnh báo là 3 chỗ `[Cần bổ sung…]` dành cho giảng viên). Các câu hỏi cho giảng viên vẫn để ngỏ.

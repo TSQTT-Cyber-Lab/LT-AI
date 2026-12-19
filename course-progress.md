@@ -654,3 +654,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: không.
 - Vấn đề: góp ý không chặn: README dòng 133 ghi "33 test FAIL do NotImplementedError" nhưng 1 test trượt do AssertionError (bộ 20 mẫu chưa đủ); bước 2 của quy tắc thiếu nhãn "(a)". 4 câu hỏi README mục 8 chờ giảng viên (trọng số phiếu, khối lượng, thang A theo dải hay tỉ lệ, 3 chỗ thiếu tài liệu).
 - Gợi ý cho phiên sau: sửa 2 câu chữ trên trong FIN-01.
+
+## 2026-12-19 08:30 — LAB-10 → review
+- Đã làm: maker lượt 2 thêm ca 503/404 với thân hợp lệ, bộ đo khác số token cho trung vị (kỳ vọng 40,0), ca thiếu model, ca RuntimeError trả 500; 6 đột biến đều bị bắt; vẫn 37 bắt buộc + 8 tuỳ chọn; solution 45/45, starter fail; verify PASS.
+- Nguồn mới: không.
+- Vấn đề: không.
+- Gợi ý cho phiên sau: checker lượt 2 (so với /tmp/lab-10.bak hoặc git diff 6dd68ee).
