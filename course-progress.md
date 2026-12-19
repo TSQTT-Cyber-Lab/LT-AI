@@ -672,3 +672,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: không.
 - Vấn đề: 3 đột biến còn sống (so câu từ chối sau strip(), tính F cho câu ngoài phạm vi, tỉ lệ âm tiết trên danh sách thay vì tập); review đã kèm assert cụ thể để bịt mà giữ 45 test. Chưa ước lượng giờ làm ở nhà (23 hàm bắt buộc); tiêu đề khối test ghi "(14 test)".
 - Gợi ý cho phiên sau: thêm các assert đề xuất trong FIN-01; giảng viên quyết giữ hay giảm nhiệm vụ 4.
+
+## 2026-12-19 08:45 — LAB-13 → done
+- Đã làm: checker lượt 1 kiểm mã lab khớp API thật mcp 2.3.0, langchain 1.7.0, langchain-core 1.9.5, langgraph 1.3.4; tự xác nhận hành vi ToolError/ValueError; số liệu chay_kich_ban.py khớp đáp án; VERDICT PASS (5/5/4/4/4). Solution 37/37, starter fail toàn bộ.
+- Nguồn mới: không (W163 đã thêm ở lượt maker).
+- Vấn đề: 3 đột biến lọt (TỪ CHỐI mang status success; bind_tools gọi lại mỗi lượt; ToolMessage thiếu name); một test ngưỡng dùng đúng evals_handoff.json nên lộ đáp án câu 4(b) với C_e=2; README ghi "10 hàm/lớp" thực tế 11; chưa ước lượng giờ làm ở nhà; URL W120 chuyển hướng 302, cần cập nhật.
+- Gợi ý cho phiên sau: bịt 3 đột biến và đổi dữ liệu test ngưỡng trong FIN-01.

@@ -726,11 +726,11 @@
       "LEC-13"
     ],
     "output": "curriculum/02-labs/lab-13/",
-    "status": "review",
-    "verified": false,
+    "status": "done",
+    "verified": true,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-18 06:55] Bắt đầu maker\n[2026-12-18 07:18] Maker lượt 1 xong, 37/37, chờ checker"
+    "notes": "[2026-12-18 06:55] Bắt đầu maker\n[2026-12-18 07:18] Maker lượt 1 xong, 37/37, chờ checker\n[2026-12-19 01:45] Checker PASS"
   },
   {
     "id": "SLD-13",
