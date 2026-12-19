@@ -721,3 +721,9 @@ Nguyên tắc chung: giữ nguyên clo.json và đề cương (văn bản đã d
 - Nguồn mới: không.
 - Vấn đề: thêm câu hỏi 11 cho giảng viên về việc dùng lại câu S01.
 - Gợi ý cho phiên sau: checker lượt 2.
+
+## 2026-12-19 09:47 — ASM-A1 → done
+- Đã làm: checker lượt 2 đo lại độ giống S01 (cao nhất 0,31), tỉ lệ đáp án dài nhất 26%, tự giải lại toàn bộ 50 câu, đối chiếu dap-an/spec/CLO 50/50; VERDICT PASS (5/5/4/4/4).
+- Nguồn mới: không.
+- Vấn đề: góp ý: từ tuyệt đối ("luôn", "hoàn toàn") ở 14/150 phương án nhiễu nhưng 1/50 đáp án đúng; cặp Q5-C3/C8, Q4-C1/C6 lệch độ khó nhẹ; Q4-C3 nên dẫn W16. 11 câu hỏi giảng viên trong A1/README.md (công thức chuyên cần, thang A, mẫu số lab, kênh nộp, quiz giấy hay LMS...).
+- Gợi ý cho phiên sau: ASM-A2 (cần chốt phạm vi Phần 2 CNN, rồi sửa LEC-08 §3.1).

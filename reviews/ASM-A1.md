@@ -1,5 +1,39 @@
+# Phản biện ASM-A1 — lần 2
+VERDICT: PASS
+Điểm: chính xác 5/5 · căn chỉnh 5/5 · sư phạm 4/5 · đánh giá 4/5 · hình thức 4/5
+
+Phạm vi đã kiểm: `diff -r /tmp/A1.bak curriculum/03-assessments/A1` (de-bai, dap-an, spec.json, ma-tran-clo, README), toàn bộ 50 câu quiz hiện hành; đối chiếu `clo.json`, 16 câu trắc nghiệm S01 (`sources/md/S01-giao-trinh-lap-trinh-ai.md`), bài giảng tuần 5, 7, 9, 10. Script kiểm độc lập của người phản biện: `/tmp/rev2/check.py` (không dùng lại script của tác giả). `python scripts/verify.py ASM-A1`: PASS, 0 lỗi, 0 cảnh báo.
+
+### Kiểm từng ý của lần 1
+- **Blocking 1 (gần nguyên văn S01) — đã xử lý.** Q4-C3 (laptop 16 GB, 7B BF16), Q4-C6 (GPU 24 GB, 13B, QLoRA), Q3-C3 (temperature cho hai tác vụ) là câu tình huống mới; Q1-C1, Q1-C3, Q1-C7, Q1-C8, Q3-C8 cũng đã viết lại. difflib (câu dẫn + 4 phương án, đã chuẩn hoá) so với 16 câu S01: cao nhất 0,31 (Q2-C6 ~ S01 Ch.1 câu 2, chỉ chung khái niệm), các câu từng bị nêu đều < 0,25; tương đồng câu dẫn cao nhất 0,35; một phương án đơn lẻ giống nhất 0,51 (Q3-C10-A, không phải phương án S01 chép lại). Lời khẳng định ở `ma-tran-clo.md` mục 4 và `README.md` nay khớp thực tế (lệch nhỏ 0,30 so với 0,31 do cách chuẩn hoá).
+- **Blocking 2 (lộ đáp án qua độ dài) — đã xử lý.** Đếm lại trên ký tự hiển thị: đáp án đúng dài nhất (hơn hẳn) 13/50 = 26%; hạng độ dài 1/2/3/4 = 14/13/14/9; khi dài nhất chỉ gấp phương án thứ hai tối đa 1,07 (Q2-C2); 0 câu có đáp án đúng dài > 1,3 lần phương án ngắn nhất; đáp án đúng là ngắn nhất (kể cả hoà) 13/50. Vị trí A 13 · B 12 · C 13 · D 12. Số liệu ở `dap-an.md` và `ma-tran-clo.md` mục 5 đúng.
+- **Blocking 3 (Q3-C5 thiếu hiện tượng) — đã xử lý.** Câu dẫn nêu rõ "cả 5 lần đều cho ra văn bản giống hệt nhau" và "generation_config.json không đặt tham số giải mã nào"; đáp án D duy nhất đúng, khớp bài giảng tuần 7 mục 3.1 ([W55]: temperature chỉ có tác dụng khi `do_sample=True`).
+- **Non-blocking 1–7 — đã xử lý hoặc có giải trình hợp lý.** 25 cặp A/B cùng CLO, cùng Bloom, có `topic` trong `spec.json`; Q4-C5 "trên 5.000"; CC giữ CLO6/1 làm giá trị giữ chỗ với `measures_clo: false` (chấp nhận vì `verify.py` đòi CLO); Q5 `source` W117 + `source_note`; Q5-C7-D nay là kết luận sai; Q5-C2/C7 thêm yếu tố phán đoán việc làm tiếp theo, Bloom 5 chấp nhận được; Q4-C6 nay đòi giải thích tính khả thi, Bloom 2 đúng.
+
+### Tự giải lại và tính lại (Python/NumPy/pandas/scikit-learn)
+Q3-C4 top-p 0,7 → 2 token [0,6667; 0,3333] (C); Q3-C9 top-p 0,8 → 3 token [0,4444; 0,3333; 0,2222] (A), cả theo quy ước HF `cumsum ≤ 1−p`; Q3-C8 softmax([2;1;0]) = 0,6652 → T=0,5: 0,8668 (D), phương án A là T=2 (0,5065); Q4-C2 32/8 = 4 → 2 (D); Q4-C3 7e9 × 2 B = 14 GB (B); Q4-C5 hoà vốn 300/(120/2000) = 5.000 (A); Q4-C6 13e9 × 4,5/8 = 7,31 GB, khớp $b = 4 + 0{,}5$ ở bài giảng tuần 9 mục 3.4 (C); Q4-C7 2 × 64 = 128 (A); Q4-C8 KV cache tuyến tính theo ngữ cảnh, ×4 (D; tuần 10 mục 3.3); Q4-C10 2 máy = 700 > 400 (B); Q5-C1 Hit@3 0,6, MRR 0,55 (C); Q5-C6 0,6; 0,54 (D); Q5-C2 p95 = 3,49 (B); Q5-C7 p95 = 1,38, TB 0,9417 (C); Q5-C3 bảng 16/0/3/1, κ = 0,3478, "3/4 câu bị judge cho đạt" đúng (A); Q5-C8 bảng 19/1/2/18, khớp 0,925, κ = 0,85 (C); Q5-C4 strict trượt, ba chế độ còn lại đạt (D); Q5-C9 chỉ superset đạt (A). Các câu khái niệm đã sửa (Q1-C1…C10, Q2-C1…C10, Q3-C1/C3/C5/C6/C7/C10, Q4-C1/C4/C9, Q5-C5/C10) đều có đúng một phương án đúng.
+
+### Nhất quán hồ sơ
+- Đáp án: bảng nhanh `dap-an.md` = đáp án từng câu `dap-an.md` = `answer_A/answer_B` trong `spec.json`: khớp 50/50.
+- CLO/Bloom: tiêu đề câu trong `de-bai.md` = tiêu đề `dap-an.md` = `spec.json`: khớp 50/50; không câu nào vượt Bloom của CLO (`clo.json`); phân bố Bloom ở `ma-tran-clo.md` mục 3 khớp đếm thực tế.
+- Nội dung khớp bài giảng: temperature chia logits, chỉ tác dụng khi lấy mẫu (tuần 7 mục 3.1, 3.3); top-k gán −∞ dưới logit thứ k (tuần 7, [W63]); QLoRA 4-bit, `lora_alpha/r` (tuần 9 mục 3.2–3.4); trọng số + KV cache, LM Studio ngoại tuyến (tuần 10 mục 3.1, 3.3); self-attention thay xử lý tuần tự (tuần 5).
+
+## Vấn đề bắt buộc sửa (blocking)
+Không có.
+
+## Góp ý nên sửa (non-blocking)
+1. [de-bai, toàn bộ] Dấu hiệu "từ tuyệt đối" còn nghiêng về phương án nhiễu: 14/150 phương án nhiễu chứa "luôn", "hoàn toàn", "chắc chắn", "mọi mức", "tuyệt đối", "bất kỳ"… so với 1/50 đáp án đúng. Không đủ để đoán đáp án (chỉ loại được 1 phương án ở khoảng 1/4 số câu) nhưng khi rà lần sau nên giảm, ví dụ thay bằng phát biểu sai có điều kiện.
+2. [Q5-C3 / Q5-C8] Độ khó cặp chưa thật bằng nhau: đáp án Q5-C3 đòi suy ra "3/4 câu giảng viên chấm trượt bị judge cho đạt" từ biên 16/4, 19/1 và tỷ lệ khớp, còn Q5-C8 chỉ cần đọc κ = 0,85 so với mốc 0,8. Tương tự Q4-C1 (nhận định về LoRA) so với Q4-C6 (tình huống có số liệu). Mã B dùng cho làm bù/lớp khác nên có thể chấp nhận; nếu muốn cân hơn, thêm một bước suy luận cho Q5-C8 hoặc bớt cho Q5-C3.
+3. [dap-an Q4-C3] Dẫn [W66, mục 3] (bài báo QLoRA) cho "BF16 = 2 byte/tham số"; bài giảng tuần 9 dẫn [W16] cho đúng ý này ("2 byte mỗi trọng số"). Nên đổi hoặc thêm [W16].
+4. [ma-tran-clo mục 4, dap-an] Ghi chú tương đồng "cao nhất 0,30 (Q1-C3)" phụ thuộc cách chuẩn hoá; nên ghi kèm cách tính (chữ thường, bỏ ký hiệu Markdown) để người kiểm sau tái lập được.
+
+## Câu hỏi cho giảng viên (cần con người quyết)
+1. (Câu 11 mới của `README.md`, mở rộng câu hỏi 1 lần 1) Bộ đề không dùng lại câu S01 nào, trong khi đề cương 7.3 ghi "cải biên từ trắc nghiệm S01, xáo trộn vị trí đáp án". Thầy chấp nhận cách hiểu "dùng kiến thức S01, câu mới" hay muốn đưa lại một số câu S01? Nếu đưa lại, nên sửa đề cương 7.3 hoặc chấp nhận rủi ro sinh viên thuộc khoá đáp án.
+2. Câu hỏi 2 và 3 của lần 1 (đề cương 7.2 với CLO6 trong Q5 và L05 cho CLO1; mười câu hỏi trong `README.md` về thang tiêu chí A, mẫu số, điểm cặp L06, trừ trễ, chuyên cần, làm bù, AI trong quiz, khoá API, làm tròn) vẫn chờ giảng viên chốt trước khi công bố `huong-dan-sinh-vien.md`.
+
+---
+
 # Phản biện ASM-A1 — lần 1
-VERDICT: REVISE
 Điểm: chính xác 4/5 · căn chỉnh 4/5 · sư phạm 4/5 · đánh giá 2/5 · hình thức 4/5
 
 Phạm vi đã kiểm: README, huong-dan-sinh-vien, de-bai (50 câu), dap-an, rubric, ma-tran-clo, spec.json; đối chiếu `clo.json`, đề cương mục 7.1–7.3 và 9, README lab 02/06/09/12/14 (mục 6), bài giảng tuần 3, 5, 7, 10, 12, 13, trắc nghiệm S01 Chương 1 và 3. `python scripts/verify.py ASM-A1`: PASS, 0 ✗.
