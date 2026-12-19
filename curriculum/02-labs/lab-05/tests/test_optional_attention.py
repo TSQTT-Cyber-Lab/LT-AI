@@ -1,4 +1,4 @@
-"""Kiểm tra nhiệm vụ 5B (tuỳ chọn, không tính vào 10 điểm): softmax và self-attention.
+"""Kiểm tra nhiệm vụ 5C (tuỳ chọn, không tính vào 10 điểm): softmax và self-attention.
 
 Đối chiếu với Ví dụ 2 của LEC-05 (mục 4), dung sai 1e-3.
 Chạy: LAB_TARGET=starter python -m pytest tests/test_optional_attention.py -q

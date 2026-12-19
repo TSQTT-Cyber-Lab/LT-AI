@@ -1,4 +1,4 @@
-"""Kiểm tra nhiệm vụ 5A (tuỳ chọn, không tính vào điểm bắt buộc): bpe_encode.
+"""Kiểm tra nhiệm vụ 5A, phần tiếp (tuỳ chọn, không tính vào 10 điểm): bpe_encode.
 
 Chạy: LAB_TARGET=starter python -m pytest tests/test_optional_bpe_encode.py -q
 """

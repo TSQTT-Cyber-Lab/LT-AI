@@ -755,3 +755,13 @@ Nguyên tắc chung: giữ nguyên clo.json và đề cương (văn bản đã d
 - Nguồn mới: không.
 - Vấn đề: ghi chú W25 trong registry cần bổ sung câu tương quan (sources.py chỉ có add/list/check, nên để FIN-01 xử lý); số kỳ vọng chờ student-mat.csv; tuan-03.md mục 9 sửa trong FIN-01.
 - Gợi ý cho phiên sau: LAB-05 lượt thử mới theo quyết định 19/12.
+
+## 2026-12-19 10:10 — LAB-05 → review
+- Đã làm: lượt thử mới theo quyết định 19/12: phần bắt buộc theo LEC-05 mục 9 (mã có sẵn lab05_san.py, sinh viên viết 7 hàm nhỏ đọc và giải thích kết quả, CLO1 Bloom 2); BPE, cosine, most_similar, bpe_encode, attention chuyển thành nhiệm vụ 5 tuỳ chọn Bloom 3; 25 bắt buộc + 32 tuỳ chọn; thang A 25 / 19–24 / 13–18 / 0–12; cosine ghi là kiến thức toán nền; solution 57/57, starter fail 25/25; 4 đột biến bị bắt; verify PASS.
+- Nguồn mới: không.
+- Vấn đề: LEC-05 dòng 236, 241, 243, 245, 247 cần sửa trong FIN-01.
+- Gợi ý cho phiên sau: checker lượt mới.
+
+## 2026-12-19 10:10 — Tạm dừng theo yêu cầu giảng viên (gần hạn mức tín dụng tuần)
+- Xong trong đợt này: LAB-09, LAB-10, LAB-12, LAB-13, LAB-14, ASM-A1, LAB-01, LAB-03 (done).
+- Còn lại: LAB-05 (review, chờ checker); LAB-04 (blocked, cần chạy verify trên máy có PyTorch rồi checker); ASM-A2 (chốt phạm vi Phần 2 CNN, sửa LEC-08 §3.1), ASM-A3; FIN-01 (ma-tran-tong-hop.md, verify.py all, xuất DOCX, sửa các góp ý dồn lại và ghi chú W25).

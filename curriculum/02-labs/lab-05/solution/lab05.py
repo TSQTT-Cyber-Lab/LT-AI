@@ -1,49 +1,104 @@
-"""LAB-05 — Tokenization, BPE, embedding và độ tương đồng cosine (lời giải tham khảo).
+"""LAB-05 — lời giải tham khảo (chỉ dành cho giảng viên).
 
-Chỉ dùng thư viện chuẩn của Python (re, unicodedata, math) để chạy offline, không cần PyTorch.
-Mọi hàm không sửa đầu vào: trả về đối tượng mới.
+Phần bắt buộc (nhiệm vụ 1–4, CLO1 · Bloom 2): các hàm nhỏ GỌI mã có sẵn trong lab05_san.py
+rồi đọc, so sánh và diễn giải kết quả. Không viết lại thuật toán.
+Phần tuỳ chọn (nhiệm vụ 5, Bloom 3, không tính điểm): tự viết BPE, cosine, láng giềng gần nhất,
+bpe_encode và self-attention, không dùng mã có sẵn.
+Chỉ dùng thư viện chuẩn. Mọi hàm không sửa đầu vào.
 """
 import math
-import re
-import unicodedata
 
-# Token theo từ: \w+ là chuỗi chữ/số (chữ có dấu tiếng Việt ở dạng NFC là một ký tự \w);
-# [^\w\s] là một ký tự dấu câu/ký hiệu đứng riêng.
-_WORD_RE = re.compile(r"\w+|[^\w\s]")
+from lab05_san import tokenize_char, tokenize_word, cosine  # mã có sẵn
 
 
-def _nfc(text):
-    """Kiểm tra kiểu đầu vào và chuẩn hoá NFC.
+# ================= PHẦN BẮT BUỘC =================
 
-    NFC gộp chữ có dấu thành một ký tự. Nếu không chuẩn hoá, dấu tổ hợp (combining mark)
-    có thể bị tách thành token riêng hoặc làm sai số ký tự.
+# ---------- Nhiệm vụ 1: đếm token bằng tokenizer có sẵn ----------
+
+def token_counts(text):
+    """Số token của text theo hai cách tách có sẵn: {"word": ..., "char": ...}.
+
+    Đầu vào không phải str thì TypeError từ tokenizer có sẵn được để lan ra ngoài.
     """
-    if not isinstance(text, str):
-        raise TypeError("text phải là str")
-    return unicodedata.normalize("NFC", text)
-
-
-# ---------- Nhiệm vụ 1: tokenization ----------
-
-def tokenize_word(text):
-    """Tách văn bản thành token theo từ và dấu câu, giữ nguyên chữ hoa/thường."""
-    return _WORD_RE.findall(_nfc(text))
-
-
-def tokenize_char(text):
-    """Tách văn bản thành từng ký tự, bỏ mọi ký tự khoảng trắng."""
-    return [c for c in _nfc(text) if not c.isspace()]
+    return {"word": len(tokenize_word(text)), "char": len(tokenize_char(text))}
 
 
 def unk_rate(tokens, vocab):
-    """Tỉ lệ token không có trong vocab (tương đương tỉ lệ sinh <unk>). Danh sách rỗng trả về 0.0."""
+    """Tỉ lệ token không có trong vocab (tỉ lệ sẽ thành <unk>). Danh sách rỗng trả về 0.0."""
     if not tokens:
         return 0.0
-    unk = sum(1 for t in tokens if t not in vocab)
-    return unk / len(tokens)
+    return sum(1 for t in tokens if t not in vocab) / len(tokens)
 
 
-# ---------- Nhiệm vụ 2: BPE ----------
+# ---------- Nhiệm vụ 2: đọc bảng các vòng BPE do bpe_trace tạo ra ----------
+
+def summarize_merges(trace):
+    """Từ kết quả bpe_trace, trả về [(cặp được gộp, tần suất của cặp đó), ...] theo thứ tự vòng."""
+    return [(rec["pair"], rec["counts"][rec["pair"]]) for rec in trace]
+
+
+def why_chosen(record):
+    """Giải thích lựa chọn của một vòng bằng cách so cặp được gộp với cặp đứng thứ hai.
+
+    Trả về (cặp, tần suất, cặp_thứ_hai, tần_suất_thứ_hai). Cặp thứ hai là cặp khác có tần suất
+    lớn nhất; hòa thì cặp nhỏ hơn theo thứ tự từ điển. Vòng chỉ có một cặp: (cặp, tần suất, None, None).
+    """
+    pair = record["pair"]
+    counts = record["counts"]
+    others = [p for p in counts if p != pair]
+    if not others:
+        return (pair, counts[pair], None, None)
+    second = min(others, key=lambda p: (-counts[p], p))
+    return (pair, counts[pair], second, counts[second])
+
+
+# ---------- Nhiệm vụ 3: so sánh độ tương đồng bằng cosine có sẵn ----------
+
+def rank_by_cosine(query, table):
+    """Xếp các mục của table (dict {tên: vector}) theo cosine với query, giảm dần.
+
+    Trả về [(tên, cosine), ...]; hòa điểm thì tên đứng trước theo thứ tự từ điển.
+    Bảng rỗng ném ValueError; lỗi ValueError của cosine (vector không, khác chiều) được để lan ra.
+    """
+    if not table:
+        raise ValueError("bảng rỗng")
+    scored = [(name, cosine(query, vec)) for name, vec in table.items()]
+    return sorted(scored, key=lambda item: (-item[1], item[0]))
+
+
+# ---------- Nhiệm vụ 4: đọc shape và lỗi của bảng tra cứu embedding ----------
+
+def predict_shape(batch_shape, embedding_dim):
+    """Dự đoán shape đầu ra theo quy tắc (*, H): shape của lô chỉ số, thêm H ở cuối.
+
+    batch_shape: tuple/list số nguyên không âm; embedding_dim: số nguyên dương.
+    Sai điều kiện thì ném ValueError.
+    """
+    if type(embedding_dim) is not int or embedding_dim <= 0:
+        raise ValueError("embedding_dim phải là số nguyên dương")
+    if any(type(n) is not int or n < 0 for n in batch_shape):
+        raise ValueError("mỗi chiều của lô phải là số nguyên không âm")
+    return tuple(batch_shape) + (embedding_dim,)
+
+
+def lookup_error_kind(table, ids):
+    """Chạy table.lookup(ids) có sẵn và phân loại kết quả.
+
+    Trả về "TypeError" (chỉ số không phải int), "IndexError" (chỉ số ngoài khoảng)
+    hoặc None nếu tra cứu thành công.
+    """
+    try:
+        table.lookup(ids)
+    except TypeError:
+        return "TypeError"
+    except IndexError:
+        return "IndexError"
+    return None
+
+
+# ================= PHẦN TUỲ CHỌN (nhiệm vụ 5, không tính điểm) =================
+
+# ---------- 5A: tự viết BPE ----------
 
 def count_pairs(word_freqs):
     """Đếm tần suất các cặp token liền kề trên toàn bộ tập từ.
@@ -105,6 +160,8 @@ def bpe_train(word_freqs, num_merges):
     return merges, vocab
 
 
+# ---------- 5A (tiếp): bpe_encode ----------
+
 def bpe_encode(word, merges):
     """Tách một từ mới bằng các cặp đã học, áp dụng theo đúng thứ tự học."""
     tokens = list(word)
@@ -113,47 +170,7 @@ def bpe_encode(word, merges):
     return tokens
 
 
-# ---------- Nhiệm vụ 3: bảng tra cứu embedding ----------
-
-class EmbeddingTable:
-    """Bảng tra cứu, mô phỏng nn.Embedding của PyTorch bằng list thuần.
-
-    weight có shape (num_embeddings, embedding_dim); mỗi hàng là vector của một chỉ số.
-    """
-
-    def __init__(self, num_embeddings, embedding_dim, weights=None):
-        if weights is None:
-            # Giá trị mặc định xác định, để kết quả tái lập được.
-            weights = [[0.01 * (i * embedding_dim + j + 1) for j in range(embedding_dim)]
-                       for i in range(num_embeddings)]
-        if len(weights) != num_embeddings or any(len(row) != embedding_dim for row in weights):
-            raise ValueError("weights phải có shape (num_embeddings, embedding_dim)")
-        self.num_embeddings = num_embeddings
-        self.embedding_dim = embedding_dim
-        self.weight = [[float(x) for x in row] for row in weights]
-
-    def lookup(self, ids):
-        """Tra cứu một lô chỉ số nguyên; trả về bản sao vector, giữ nguyên cấu trúc lô."""
-        out = []
-        for row in ids:
-            vectors = []
-            for idx in row:
-                if type(idx) is not int:  # số thực, chuỗi, bool... đều bị từ chối
-                    raise TypeError("chỉ số embedding phải là int")
-                if not 0 <= idx < self.num_embeddings:
-                    raise IndexError(f"chỉ số {idx} ngoài khoảng [0, {self.num_embeddings})")
-                vectors.append(list(self.weight[idx]))  # sao chép để không lộ tham chiếu
-            out.append(vectors)
-        return out
-
-    def output_shape(self, ids):
-        """Shape (batch, L, H) của kết quả lookup. Lô rỗng hoặc dòng lệch độ dài thì ném ValueError."""
-        if not ids or any(len(row) != len(ids[0]) for row in ids):
-            raise ValueError("lô phải không rỗng và mọi dòng có cùng độ dài")
-        return (len(ids), len(ids[0]), self.embedding_dim)
-
-
-# ---------- Nhiệm vụ 4: độ tương đồng cosine ----------
+# ---------- 5B: tự viết cosine và láng giềng gần nhất ----------
 
 def cosine_similarity(u, v):
     """Độ tương đồng cosine: (u·v) / (|u|·|v|).
@@ -189,7 +206,7 @@ def most_similar(query, table):
     return best_name
 
 
-# ---------- Nhiệm vụ 5 (tuỳ chọn): self-attention ----------
+# ---------- 5C: self-attention ----------
 
 def softmax(row):
     """Softmax của một dãy số, cho phân phối có tổng bằng 1."""
