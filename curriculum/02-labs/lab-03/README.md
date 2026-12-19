@@ -21,7 +21,7 @@ Cải biên một phần từ [S01, Chương 1, Bài thực hành]: giữ khung 
 
 **Cách đo mục tiêu:**
 - CLO1 (Bloom 2) được đo bằng 5 test `diagnose_fit` (thuộc tiêu chí A, không tách điểm riêng) và câu báo cáo 1–2. Ánh xạ này dựa trên mô tả CLO1 trong `clo.json` ("nhận diện overfitting/underfitting"); cách đo do người biên soạn chốt theo uỷ quyền của giảng viên (quyết định 4 ở đầu bài).
-- CLO2 (Bloom 3) được đo bằng 18 test còn lại (`confusion_counts`, `binary_metrics`, `make_model`, `compare_models_cv`, `choose_model`, `error_indices`), bước 1–7 của notebook và câu báo cáo 3–5. Bước 5 (huấn luyện, in F1 train/test) gắn CLO2 theo bảng thực hành ở mục 9 của `tuan-03.md`; phần diễn giải overfitting của bước này được chấm qua câu báo cáo 1 (CLO1).
+- CLO2 (Bloom 3) được đo bằng 18 test còn lại (`confusion_counts`, `binary_metrics`, `make_model`, `compare_models_cv`, `choose_model`, `error_indices`), bước 1–8 của notebook và câu báo cáo 3–5. Bước 5 (huấn luyện, in F1 train/test) gắn CLO2 theo bảng thực hành ở mục 9 của `tuan-03.md`; phần diễn giải overfitting của bước này được chấm qua câu báo cáo 1 (CLO1).
 - Ngoài phạm vi bài đo: phân biệt học có giám sát và không giám sát, vai trò của tập dev. Hai nội dung này được đo ở bài giảng và quiz.
 
 ## 2. Yêu cầu chuẩn bị
@@ -64,7 +64,7 @@ Ví dụ kiểm tay: ma trận TP = 10, FP = 5, FN = 10, TN = 75 cho `(75, 5, 10
 1. **[Lớp]** Đọc `student-mat.csv` bằng `pd.read_csv(DATA, sep=";")` [W25]. Định nghĩa nhãn nhị phân `y = (G3 < NGUONG)`, trong đó `y = 1` là sinh viên có nguy cơ không đạt học phần.
    - `NGUONG = 10` trên thang 0–20 của cột `G3` là **quy ước của bài** (mức đạt theo thang điểm của bộ dữ liệu), không phải quy chế đào tạo của trường. Nếu dùng giá trị khác, ghi rõ trong báo cáo vì tỉ lệ nhãn và kết quả sẽ đổi theo.
    - *[Cần bổ sung: tỉ lệ nhãn 1 kỳ vọng khi chạy trên `student-mat.csv` với NGUONG = 10 — chưa có tệp dữ liệu trên máy biên soạn.]*
-2. **[Lớp]** Chọn `X` là các cột số, **bỏ `G1`, `G2` và `G3`**. Nhãn được suy ra từ `G3`; `G1`, `G2` là điểm hai kỳ trước của cùng học phần nên gần như quyết định `G3`. Đưa chúng vào là rò rỉ nhãn: điểm cao nhưng mô hình không còn ý nghĩa dự báo sớm. Ghi lý do này bằng một câu trong notebook.
+2. **[Lớp]** Chọn `X` là các cột số, **bỏ `G1`, `G2` và `G3`**. Nhãn được suy ra từ `G3`; `G1`, `G2` là điểm kỳ 1 và kỳ 2 của cùng học phần, và trang mô tả bộ dữ liệu ghi rõ `G3` tương quan mạnh với `G1`, `G2` [W25]. Đưa chúng vào là rò rỉ nhãn: điểm cao nhưng mô hình không còn ý nghĩa dự báo sớm. Ghi lý do này bằng một câu trong notebook.
 3. **[Lớp]** Chia train/test 80/20 với `stratify=y` và `random_state=42`. In kích thước và tỉ lệ nhãn 1 của hai tập.
 4. **[Lớp]** Đánh giá Logistic Regression và Decision Tree bằng `cross_val_score` 5-fold với `Pipeline`, chỉ trên tập train. Ghi trung bình và độ lệch chuẩn của CV F1 cho hai mô hình.
    **[Về nhà]** Thay bằng `compare_models_cv` rồi `choose_model`. Ghi lại cờ `có_kết_luận` và mô hình được chọn.
@@ -77,7 +77,7 @@ Ví dụ kiểm tay: ma trận TP = 10, FP = 5, FN = 10, TN = 75 cho `(75, 5, 10
 8. **[Về nhà]** Rò rỉ dữ liệu: viết một đoạn "sai" (gọi `StandardScaler().fit` trên toàn bộ `X` trước khi chia fold) và một đoạn "đúng" (dùng `Pipeline`, theo mẫu trong bài giảng mục 3.6) [W27, mục 3.1.1]. Ghi một nhận xét về khác biệt, hoặc giải thích vì sao đoạn đúng vẫn cần thiết dù kết quả gần nhau.
 
 **Phần báo cáo** — trả lời trong ô Markdown của notebook, mỗi câu tối đa khoảng 6 dòng, có số liệu từ notebook hoặc từ bảng cho sẵn trong đề:
-1. *(CLO1 · Bloom 2)* Mô hình nào có dấu hiệu overfitting? Giải thích bằng chênh lệch F1 train/test và ngưỡng `gap` bạn dùng. Nêu một cách khắc phục có liên quan đến điều chuẩn hoặc giới hạn độ phức tạp [S01, Module 1.3].
+1. *(CLO1 · Bloom 2)* Mô hình nào có dấu hiệu overfitting? Giải thích bằng chênh lệch F1 train/test và ngưỡng `gap` bạn dùng. Nêu một cách khắc phục có liên quan đến điều chuẩn hoặc giới hạn độ phức tạp [S01, Module 1.3]. Dùng Accuracy thay F1 mà kết luận vẫn đúng với số của mình thì bị trừ không quá một mức.
 2. *(CLO1 · Bloom 2)* Vì sao không dùng tập test để chọn mô hình hoặc siêu tham số? Notebook của bạn đã tránh điều này ở bước nào? [W27, mục 3.1]
 3. *(CLO2 · Bloom 3)* Một mô hình dự đoán toàn 0 trên 100 mẫu thử có ma trận nhầm lẫn cho sẵn: TN = 90, FP = 0, FN = 10, TP = 0 (không cần chạy lại mô hình). (a) Tính Accuracy, Precision, Recall và F1 theo công thức [W26]; ghi 0 khi mẫu số bằng 0. (b) Ghi Accuracy và F1 của mô hình đã chọn trên tập test lấy từ notebook. (c) Viết một câu, dùng số đã tính ở (a), nêu vì sao lớp nhãn 1 không được nhận diện dù Accuracy cao [W26][Ví dụ 3, bài giảng tuần 3].
 4. *(CLO2 · Bloom 3)* Áp dụng quy tắc chọn mô hình: nêu giá trị `có_kết_luận` và mô hình được chọn. Nếu `có_kết_luận` là `False`, bạn làm gì tiếp theo?
@@ -139,7 +139,7 @@ Thang điểm chỉ tính trên **phần bắt buộc** (nhiệm vụ 1–2). Nh
 |---|---|---|---|---|---|
 | **A. Tính đúng đắn** (test tự động, 23 test bắt buộc; 6,0 điểm) | 23/23 test đạt | 17–22 test đạt | 12–16 test đạt | 0–11 test đạt | 6,0 / 4,5 / 3,0 / 0–1,5 |
 | **B. Mã nguồn và thiết kế** (2,0 điểm) | Không sửa đầu vào; scaler nằm trong `Pipeline`; xử lý đúng mẫu số bằng 0 và các trường hợp biên (sai độ dài, nhãn ngoài {0, 1}, ít hơn 2 mô hình); tên và docstring rõ | Đúng kết quả nhưng thiếu một trường hợp biên, hoặc thiếu docstring một hàm | Đúng một phần: dùng scaler ngoài Pipeline (rò rỉ khi CV), hoặc dùng tập test để chọn mô hình | Không chạy được, hoặc sai kiểu dữ liệu đầu vào/đầu ra | 2,0 / 1,5 / 1,0 / 0–0,5 |
-| **C. Notebook và báo cáo** (2,0 điểm) | Notebook chạy Restart & Run All không lỗi; đủ 8 bước, đạt mọi dòng của bảng mục 1 trong đáp án (9 dòng); `X` không chứa `G1`, `G2`, `G3` và có câu nêu lý do; bảng `binary_metrics` khớp 4 số của `sklearn` đến 4 chữ số thập phân; 5/5 câu báo cáo có ít nhất một số liệu cụ thể (từ notebook hoặc bảng cho sẵn) và nêu `gap`, `low`, `NGUONG` đã dùng | Đủ 8 bước; đạt 7–8/9 dòng của bảng đáp án; 3–4/5 câu báo cáo có số liệu cụ thể | Đạt 5–6/9 dòng (ví dụ thiếu bước 7 hoặc 8); hoặc chỉ 2/5 câu có số liệu; hoặc notebook chỉ chạy được sau khi sửa tay | Đạt ≤ 4/9 dòng, không nộp notebook, hoặc `G3` nằm trong `X` | 2,0 / 1,5 / 1,0 / 0–0,5 |
+| **C. Notebook và báo cáo** (2,0 điểm) | Notebook chạy Restart & Run All không lỗi; đủ 8 bước, đạt mọi dòng của bảng mục 1 trong đáp án (9 dòng); `X` không chứa `G1`, `G2`, `G3` và có câu nêu lý do; bảng `binary_metrics` khớp 4 số của `sklearn` đến 4 chữ số thập phân; 5/5 câu báo cáo có ít nhất một số liệu cụ thể (từ notebook hoặc bảng cho sẵn) và nêu `gap`, `low`, `NGUONG` đã dùng | Đủ 8 bước; đạt 7–8/9 dòng của bảng đáp án; 3–4/5 câu báo cáo có số liệu cụ thể | Đạt 5–6/9 dòng (ví dụ thiếu bước 7 hoặc 8); hoặc chỉ 2/5 câu có số liệu; hoặc notebook chỉ chạy được sau khi sửa tay; hoặc `X` có `G1`/`G2` (tối đa mức này, quy ước của người biên soạn theo uỷ quyền) | Đạt ≤ 4/9 dòng, không nộp notebook, hoặc `G3` nằm trong `X` | 2,0 / 1,5 / 1,0 / 0–0,5 |
 
 Ghi chú:
 - Tổng điểm = A + B + C, làm tròn đến 0,5.

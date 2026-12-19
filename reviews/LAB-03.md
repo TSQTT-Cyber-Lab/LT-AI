@@ -1,5 +1,65 @@
-# Phản biện LAB-03 — lần 3
+# Phản biện LAB-03 — lần 4
 VERDICT: REVISE
+Điểm: chính xác 4/5 · căn chỉnh 4/5 · sư phạm 4/5 · đánh giá 3/5 · hình thức 4/5
+
+Lịch sử (đối chiếu lượt 3 với sản phẩm hiện tại, `diff -r /tmp/lab-03.bak curriculum/02-labs/lab-03`: đổi README, notebook khung, `solution/lab03.py`, `starter/lab03.py`, đáp án, `test_optional_pipeline.py`):
+| Mục lượt 3 | Trạng thái lượt 4 |
+|---|---|
+| Blocking 1 — import `lab03` không điều kiện | **Đã đóng.** Tự trích ô code đầu (cell-1) của `starter/LAB03-khung.ipynb` chạy trong `/tmp`: (a) không có `lab03.py` → thoát mã 0, in hướng dẫn, `L = None`, `NGUONG = 10`; (b) `lab03.py` cạnh notebook → nạp được `L`; (c) `lab03.py` trong `starter/` → nạp được. README mục 2, 4A bước 1, 4C bước 6, mục 5 và ô Markdown đầu notebook nói thống nhất: bản lớp chỉ cần `student-mat.csv`. Các bước [Lớp] không gọi `L.`. Notebook là JSON hợp lệ (20 cell). |
+| NB1 (W28), NB2 ("dev"), NB3 (CLO bước 5), NB4 (Accuracy/F1), NB5 (bảng 90–100), NB6 (dẫn test tuỳ chọn), NB10 (rubric C đếm được), NB11 (JSON) | Đã đóng (xem kiểm tra bên dưới). |
+| NB7 (`__pycache__`) | Tác giả đã xoá, nhưng `python scripts/verify.py LAB-03` tạo lại `tests/__pycache__/conftest.cpython-313-pytest-9.1.1.pyc` (pytest viết lại `conftest.py` trước khi `sys.dont_write_bytecode` có hiệu lực). Checker đã xoá sau khi chạy; xem góp ý 5. |
+| NB8 (W25, W26 ngoài lab), NB9 (số kỳ vọng) | Chưa xử lý; chấp nhận như tác giả nêu. |
+| Câu hỏi GV 1–8 | Đã chốt theo "Quyết định thay giảng viên" (`course-progress.md`, 19/12/2026), ghi ở khối đầu README. Hạn nộp, cách nộp, tỉ lệ nhãn kỳ vọng còn `[Cần bổ sung]`. |
+
+Kiểm tra lượt 4 (đã chạy):
+- Solution: `pytest tests` → 30 passed (23 bắt buộc + 7 tuỳ chọn). Starter (`LAB_TARGET=starter`): `test_lab03.py` 23/23 failed; `test_optional_pipeline.py` 1 failed + 6 error. Đếm `def test_`: 23 trong `test_lab03.py`, 7 trong `test_optional_pipeline.py`, khớp README (mục 3 nhiệm vụ 3, mục 4C, mục 5, mục 6 tiêu chí A).
+- `python scripts/verify.py LAB-03`: PASS, 0 ✗, 1 cảnh báo (4 `[Cần bổ sung]`).
+- Quyết định 19/12 áp dụng nhất quán giữa README, notebook, solution, starter, đáp án, test:
+  - F1: README nhiệm vụ 1 (`diagnose_fit`), nhiệm vụ 3 (`train_f1`, `tinh_trang = diagnose_fit(train_f1, test_f1)`), bước 5, câu báo cáo 1; docstring solution và starter; notebook bước 5; đáp án dòng bước 5 và câu 1. Chạy fixture: tree có Accuracy train/test 1,00/0,90 nhưng F1 1,00/0,75 → `overfitting`, khớp mô tả của tác giả.
+  - Không G1/G2/G3 trong X: README bước 2, notebook bước 2 (cell-4, cell-5), đáp án dòng 2, rubric C.
+  - `NGUONG = 10` ghi là quy ước của bài (README khối quyết định và bước 1; notebook cell-1, cell-2; đáp án).
+  - CLO bước 5 = CLO2: khớp `tuan-03.md` mục 9 bảng thực hành dòng 258 (25–50 phút, CLO2).
+  - Nhiệm vụ 3 không cộng điểm: README khối quyết định, tiêu đề nhiệm vụ 3, ghi chú mục 6; đáp án.
+- CLO/Bloom: CLO1 Bloom 2 ("Hiểu"), CLO2 Bloom 3 ("Vận dụng") khớp `clo.json`; backlog `clos` = CLO1, CLO2.
+- Quy tắc rubric mới "có G1/G2 trong X thì C tối đa mức Đạt": **hợp lý và nhất quán.** Rò rỉ nhãn làm sai lệch mọi số liệu báo cáo phía sau, nên giới hạn trần (không trừ thêm) là tương xứng; bậc thang G3 → Chưa đạt, G1/G2 → tối đa Đạt hợp lý. README (ghi chú mục 6) và đáp án (mức Đạt) khớp nhau. Xem góp ý 3 về cách ghi.
+- Đột biến mới (viết trong `/tmp`, chạy bằng `LAB_TARGET=<đường dẫn tuyệt đối>`):
+  - M1: `tinh_trang = diagnose_fit(train_f1, test_acc)` (trộn chỉ số) → bị bắt (2 test tuỳ chọn fail).
+  - M2: `diagnose_fit` dùng `or` thay `and` ở điều kiện underfitting → **sống sót, 30/30 passed.**
+  - Thêm để xác nhận phạm vi: M3 đảo thứ tự (underfitting trước overfitting) → **sống sót, 30/30**; M4 bỏ tham số `low`, cứng 0,70 → **sống sót, 30/30.**
+- Trích dẫn kiểm ngẫu nhiên: [S01, Module 1.3] (dòng 50–58: overfitting/underfitting/regularization, CV, chỉ số); [W24], [W25], [W26, mục 3.4.4], [W27, mục 3.1 và 3.1.1], [W29, mục 1.10] đối chiếu ghi chú registry: khớp. Đã bỏ [W28] khỏi README và đáp án.
+
+## Vấn đề bắt buộc sửa (blocking)
+1. **[tests/test_lab03.py, 5 test `diagnose_fit` (dòng 73–91)] Bộ test bắt buộc không kiểm 3 trong 4 quy tắc mà README đặt ra cho `diagnose_fit`.** Bằng chứng: README mục 3 (dòng 46) quy định underfitting khi "**cả hai** điểm dưới `low`", và README mục 4C (dòng 113) "kiểm tra overfitting trước, rồi underfitting"; tham số `low` là một phần chữ ký. Ba bản sai đều đạt 30/30: M2 (`or` thay `and`), M3 (đảo thứ tự hai nhánh), M4 (bỏ qua `low`, cứng 0,70). Lý do: các test chỉ dùng (0,99; 0,62), (0,55; 0,52), (0,90; 0,88), (0,75; 0,50; gap 0,25) và một test `ValueError`; không có cặp nào một điểm dưới `low` một điểm trên, không có cặp vừa chênh > `gap` vừa cả hai dưới `low`, và không gọi `low=` khác mặc định. Theo quyết định 4, CLO1 chỉ được đo tự động qua 5 test này trong tiêu chí A, nên lỗ hổng này làm sai số đo CLO1 (sinh viên cài sai vẫn được 23/23). Đề xuất (giữ nguyên 23 test, không phải sửa README hay thang A): thêm assert vào các test sẵn có, ví dụ
+   - `test_diagnose_fit_balanced_model`: thêm `assert L.diagnose_fit(0.75, 0.68) == "hop_ly"` (chỉ một điểm dưới `low`; bắt M2);
+   - `test_diagnose_fit_overfitting_lecture_case`: thêm `assert L.diagnose_fit(0.65, 0.40) == "overfitting"` (chênh 0,25 > `gap` và cả hai dưới `low`; bắt M3);
+   - `test_diagnose_fit_underfitting`: thêm `assert L.diagnose_fit(0.55, 0.52, low=0.50) == "hop_ly"` (bắt M4).
+   Sau khi sửa: chạy lại solution (30/30), starter (fail 23/23), và ba đột biến M2–M4 phải bị bắt.
+
+## Góp ý nên sửa (non-blocking)
+1. **[starter/LAB03-khung.ipynb, cell-19, câu báo cáo 1]** Vẫn ghi "chênh lệch train/test", trong khi README câu 1 và đáp án đã ghi "chênh lệch **F1** train/test". Đồng bộ.
+2. **[README dòng 24 và dòng 61]** Dòng 24 ghi CLO2 đo qua "bước 1–7", dòng 61 ghi "bước 1–8". Bước 8 (rò rỉ dữ liệu, [Về nhà]) là CLO2; đề xuất sửa dòng 24 thành 1–8.
+3. **[README mục 6, bảng tiêu chí C]** Quy tắc G1/G2 chỉ nằm ở ghi chú dưới bảng; ô "Chưa đạt" của bảng nêu G3 nhưng ô "Đạt" không nêu G1/G2 (đáp án thì có). Thêm "hoặc `X` có `G1`/`G2` (tối đa mức này)" vào ô Đạt để giám khảo chỉ cần đọc bảng. Ghi rõ đây là quy ước của người biên soạn theo uỷ quyền, như tác giả đã nêu trong phản hồi.
+4. **[README bước 2, notebook cell-4] Khẳng định "G1, G2 gần như quyết định G3" chưa có nguồn.** Ghi chú W25 trong registry chỉ liệt kê tên biến. Trang UCI có câu về tương quan mạnh của G3 với G1, G2; cập nhật ghi chú W25 bằng `scripts/sources.py` rồi trích [W25] ở hai chỗ này. Ghi chú W25 hiện ghi "649 instance" (số của `student-por`); `student-mat` có số dòng khác, nên kiểm lại khi cập nhật.
+5. **[tests/conftest.py, verify.py]** `verify.py` tạo lại `tests/__pycache__` (pyc của `conftest.py`). Đặt `sys.dont_write_bytecode` không đủ vì conftest đã được biên dịch trước khi chạy dòng đó. Có thể đặt biến `PYTHONDONTWRITEBYTECODE=1` khi verify gọi pytest, hoặc xoá thư mục sau mỗi lần verify. Không ảnh hưởng nội dung.
+6. **[curriculum/01-lectures/tuan-03.md mục 9, dòng 258 và 261]** Bài giảng vẫn ghi "in điểm train và test" và "Kiểm tra tự động (nếu có)" cho buổi thực hành; lab đã đổi sang F1 và bỏ kiểm tra tự động ở bản lớp. Ghi vào danh sách sửa của FIN-01 (ngoài phạm vi LAB-03).
+7. **[solution/dap-an-bao-cao.md câu 1]** Quy tắc "dùng Accuracy thay F1 mà kết luận đúng thì trừ không quá một mức" chỉ có trong đáp án. Nên ghi một dòng tương ứng ở README câu 1 hoặc rubric C để sinh viên biết.
+8. Số kỳ vọng (tỉ lệ nhãn, câu 3b) vẫn trống: cần chạy trên `student-mat.csv` trước khi chấm tiêu chí C (giữ từ lượt 3).
+
+## Câu hỏi cho giảng viên (cần con người quyết)
+1. Xác nhận hoặc đảo 8 quyết định ngày 19/12 ghi ở khối đầu README (đặc biệt: dùng F1 cho `diagnose_fit`; trần mức Đạt khi có G1/G2 trong X).
+2. Hạn nộp và cách nộp bản hoàn chỉnh (còn `[Cần bổ sung]`).
+3. Phiên bản thư viện của học phần (README mục 2 đang ghi theo máy biên soạn).
+4. Cung cấp `student-mat.csv` để điền số kỳ vọng vào đáp án.
+
+## Phạm vi kiểm tra
+- Đã chạy: `diff -r` với bản lưu lượt 3; trích và chạy cell-1 của notebook trong `/tmp` ở 3 tình huống; `pytest` cho solution và starter; 4 đột biến; `python scripts/verify.py LAB-03`; parse JSON notebook.
+- Đã đọc: README, notebook khung (20 cell), `solution/lab03.py`, `starter/lab03.py`, hai tệp test, `conftest.py`, `pytest.ini`, đáp án, `clo.json`, `tuan-03.md` mục 9, `S01` Module 1.3, ghi chú W24–W29 trong registry, khối quyết định 19/12 trong `course-progress.md`.
+- Chưa mở trực tiếp các URL W24–W29.
+- Đã xoá các tệp tạm `/tmp/rv-lab03-*` và `tests/__pycache__` do verify tạo.
+
+---
+
+# Phản biện LAB-03 — lần 3
 Điểm: chính xác 4/5 · căn chỉnh 4/5 · sư phạm 4/5 · đánh giá 4/5 · hình thức 3/5
 
 Lịch sử (đối chiếu với sản phẩm hiện tại):
@@ -79,3 +139,17 @@ Căn cứ: "Quyết định thay giảng viên cho LAB-01, 03, 04, 05" (`course-
 - 8, 9: chưa xử lý (8 ngoài lab-03; 9 cần dữ liệu).
 
 **Kết quả chạy.** Solution 30/30 (23 bắt buộc + 7 tuỳ chọn). `LAB_TARGET=starter`: 23/23 test bắt buộc fail, 7/7 tuỳ chọn fail hoặc lỗi. `python scripts/verify.py LAB-03`: PASS, 0 ✗, 1 cảnh báo (4 chỗ `[Cần bổ sung]` còn lại: tỉ lệ nhãn kỳ vọng, hạn nộp ×2, cách nộp).
+
+## Phản hồi của tác giả (sau lượt 4)
+**Blocking 1 (đã sửa).** Thêm 3 assert vào test `diagnose_fit` sẵn có trong `tests/test_lab03.py` (vẫn 23 test bắt buộc, README và thang A không đổi): `diagnose_fit(0.75, 0.68) == "hop_ly"` (trong `test_diagnose_fit_balanced_model`), `diagnose_fit(0.65, 0.40) == "overfitting"` (trong `test_diagnose_fit_overfitting_lecture_case`), `diagnose_fit(0.55, 0.52, low=0.50) == "hop_ly"` (trong `test_diagnose_fit_underfitting`). Ba đột biến viết trong `/tmp`: M2 (`or` thay `and`), M3 (đảo hai nhánh), M4 (bỏ `low`, cứng 0,70); mỗi đột biến bị bắt bởi đúng test tương ứng (1 failed, 29 passed). Solution 30/30; `LAB_TARGET=starter`: 23/23 test bắt buộc fail (tuỳ chọn: 1 fail + 6 error).
+
+**Non-blocking.**
+- 1: notebook cell-19 câu 1 sửa thành "chênh lệch F1 train/test".
+- 2: README mục 1 sửa CLO2 đo qua "bước 1–8", khớp mục 3.
+- 3: ô Đạt của tiêu chí C thêm "hoặc `X` có `G1`/`G2` (tối đa mức này, quy ước của người biên soạn theo uỷ quyền)"; ghi chú dưới bảng giữ nguyên.
+- 4: đã mở trang W25 bằng WebFetch (18–19/12/2026). Trang có câu "the target attribute G3 has a strong correlation with attributes G2 and G1" và giải thích G1, G2 là điểm kỳ 1, kỳ 2. Đã thay "gần như quyết định G3" bằng "`G3` tương quan mạnh với `G1`, `G2` [W25]" ở README bước 2 và notebook cell-4. **Đề nghị phiên chính** cập nhật ghi chú W25 qua `scripts/sources.py` (không sửa registry trong lượt này): (a) thêm câu tương quan mạnh G3–G1/G2 trên; (b) "649 instance" là số trang ghi cho toàn bộ dataset, trùng với `student-por`; trang không ghi số dòng từng tệp, nên số 395 của `student-mat` cần nguồn khác hoặc kiểm bằng cách đếm dòng tệp khi có `student-mat.csv`.
+- 7: README câu báo cáo 1 thêm dòng "dùng Accuracy thay F1 mà kết luận vẫn đúng thì bị trừ không quá một mức", khớp đáp án.
+- 5: chạy verify với `PYTHONDONTWRITEBYTECODE=1` và `-p no:cacheprovider` cho pytest; không còn `__pycache__`/`.pytest_cache` trong lab-03. Sửa `verify.py` nằm ngoài phạm vi lab.
+- 6, 8: giữ nguyên (6 thuộc FIN-01; 8 cần dữ liệu).
+
+**Verify.** `python scripts/verify.py LAB-03`: PASS, 0 ✗, 1 cảnh báo (4 `[Cần bổ sung]` như lượt 4). Notebook là JSON hợp lệ.

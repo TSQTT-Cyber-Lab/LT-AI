@@ -72,14 +72,20 @@ def test_binary_metrics_empty_input_raises():
 
 def test_diagnose_fit_overfitting_lecture_case():
     assert L.diagnose_fit(0.99, 0.62) == "overfitting"
+    # chênh lệch lớn được kiểm trước: cả hai điểm dưới low vẫn là overfitting
+    assert L.diagnose_fit(0.65, 0.40) == "overfitting"
 
 
 def test_diagnose_fit_underfitting():
     assert L.diagnose_fit(0.55, 0.52) == "underfitting"
+    # ngưỡng low do người gọi truyền vào phải được dùng
+    assert L.diagnose_fit(0.55, 0.52, low=0.50) == "hop_ly"
 
 
 def test_diagnose_fit_balanced_model():
     assert L.diagnose_fit(0.90, 0.88) == "hop_ly"
+    # chỉ một điểm dưới low thì chưa phải underfitting
+    assert L.diagnose_fit(0.75, 0.68) == "hop_ly"
 
 
 def test_diagnose_fit_gap_equal_to_threshold_is_not_overfitting():

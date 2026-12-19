@@ -739,3 +739,13 @@ Nguyên tắc chung: giữ nguyên clo.json và đề cương (văn bản đã d
 - Nguồn mới: không.
 - Vấn đề: người biên soạn tự thêm "có G1/G2 trong X thì C tối đa mức Đạt" vào rubric, checker cần xem.
 - Gợi ý cho phiên sau: checker lượt mới.
+
+## 2026-12-19 09:59 — LAB-03 → needs_revision
+- Đã làm: checker lượt 4: blocking lượt 3 đã đóng, 8 quyết định áp dụng nhất quán; VERDICT REVISE (4/4/4/3/4).
+- Vấn đề: blocking mới: 5 test diagnose_fit (cách đo tự động duy nhất của CLO1) không bắt đột biến or thay and, đảo hai nhánh, bỏ tham số low; đề xuất thêm 3 assert giữ 23 test. Góp ý: cell-19 câu 1 thiếu "F1"; README dòng 24/61 lệch "bước 1–7"/"1–8"; quy tắc G1/G2 đưa vào ô Đạt bảng C; câu "G1, G2 gần như quyết định G3" chưa có nguồn; ghi chú W25 ghi 649 instance (số của student-por).
+- Gợi ý cho phiên sau: maker sửa gọn.
+
+## 2026-12-19 10:01 — LAB-03 → review
+- Đã làm: thêm 3 assert vào test diagnose_fit (vẫn 23 bắt buộc); đột biến or/and, đảo nhánh, bỏ low đều bị bắt; sửa cell-19, README số bước, ô Đạt tiêu chí C; câu G1, G2 đổi thành "G3 tương quan mạnh với G1, G2 [W25]" theo trang UCI. Solution 30/30, starter fail 23/23; verify PASS.
+- Vấn đề: ghi chú W25 trong registry cần bổ sung câu tương quan; 649 instance là số chung của bộ dữ liệu (trùng student-por), số dòng student-mat cần đếm khi có tệp.
+- Gợi ý cho phiên sau: checker xác nhận.
