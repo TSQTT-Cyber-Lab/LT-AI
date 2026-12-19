@@ -696,3 +696,11 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: không.
 - Vấn đề: công thức chuyên cần là đề xuất; item CC mang clo CLO6 chỉ để đúng định dạng (measures_clo false); 10 câu hỏi giảng viên trong A1/README.md.
 - Gợi ý cho phiên sau: checker.
+
+## 2026-12-19 09:27 — Quyết định thay giảng viên cho LAB-01, 03, 04, 05 (giảng viên giao "tự quyết theo logic")
+Nguyên tắc chung: giữ nguyên clo.json và đề cương (văn bản đã duyệt); bài giảng đã done là căn cứ khi lab lệch; không lấy dữ liệu đầu ra làm đặc trưng; phần nào vượt 100 phút chuyển về nhà hoặc tuỳ chọn; thang A chấm theo dải số test như các lab 6–14. Giảng viên có thể đảo bất kỳ quyết định nào dưới đây.
+- LAB-01: bản sửa lần 2 (gắn Bloom, tách 6 test mở rộng thành tuỳ chọn) chưa được phản biện lại vì bị tạm gác. Quyết định: đưa về review và chạy checker lượt 2.
+- LAB-03: (5) phát lab03.py cùng notebook; ô import trong notebook khung có điều kiện, báo hướng dẫn rõ nếu thiếu tệp. (1) NGUONG = 10 trên thang 20 của student-mat (mức đạt theo thang điểm của bộ dữ liệu), ghi là quy ước của bài. (2) Không đưa G1, G2 vào X để tránh rò rỉ nhãn. (7) diagnose_fit và tinh_trang dùng F1 (dữ liệu lệch lớp). (9) CLO bước 5 theo tuan-03.md mục 9. (4) Chấp nhận CLO1 đo qua test diagnose_fit. (3) Nhiệm vụ 3 là tuỳ chọn, không cộng điểm. (6) Phiên bản thư viện theo máy biên soạn, để giảng viên xác nhận.
+- LAB-04: (1) phương án (a): Phần F đánh giá tập kiểm thử đúng một lần; thêm cờ chặn trong notebook để chạy lại không đánh giá sớm; sửa README bước 7. Bỏ gợi ý "trừ max" của softmax trong starter. (2) Bản trên lớp không chấm riêng; (3) accuracy 70–74,9% vẫn chấm tiêu chí C theo chất lượng phân tích; (4) nhiệm vụ 3 tuỳ chọn. (5) LEC-04 mục 9 dòng 260–261 ghi chú lệch để sửa trong FIN-01.
+- LAB-05: (1) giữ CLO1 ở mức Bloom của clo.json; phần chấm theo LEC-05 mục 9 (chạy và giải thích mã có sẵn, Bloom 2), các hàm tự viết bpe_train, cosine, most_similar chuyển thành tuỳ chọn; sửa đáp án câu 2 cho khớp. (2) Vừa 100 phút nhờ (1). (3) Thang A sửa theo đúng số test bắt buộc sau khi chia lại. (4) Cosine coi là kiến thức toán nền, dẫn S01 nếu có, không bắt buộc nguồn web.
+- Thứ tự làm (do còn ít tín dụng): ASM-A1 phản biện, LAB-01 phản biện, rồi LAB-04, LAB-03, LAB-05 (mỗi lab một lượt sửa mới + phản biện).
