@@ -875,11 +875,11 @@
       "LEC-14"
     ],
     "output": "curriculum/03-assessments/A1/",
-    "status": "needs_revision",
+    "status": "review",
     "verified": false,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-19 02:11] Bắt đầu maker\n[2026-12-19 02:27] Maker lượt 1 xong, verify PASS\n[2026-12-19 02:31] Checker REVISE: 3 câu gần chép S01; đáp án lộ qua độ dài; Q3-C5 thiếu dữ kiện"
+    "notes": "[2026-12-19 02:11] Bắt đầu maker\n[2026-12-19 02:27] Maker lượt 1 xong, verify PASS\n[2026-12-19 02:31] Checker REVISE: 3 câu gần chép S01; đáp án lộ qua độ dài; Q3-C5 thiếu dữ kiện\n[2026-12-19 02:44] Maker lượt 2 sửa 3 blocking, verify PASS"
   },
   {
     "id": "ASM-A2",

@@ -37,7 +37,7 @@
         14,
         15
       ],
-      "note": "Chuyên cần không đo CLO nào. Trường clo/bloom chỉ để thoả định dạng spec (mỗi item một CLO); measures_clo=false. Không dùng item này khi tính mức đạt CLO."
+      "note": "Chuyên cần không đo CLO nào. Trường clo/bloom (CLO6, 1) chỉ là giá trị giữ chỗ vì verify.py yêu cầu mỗi item có CLO thuộc phạm vi A1; measures_clo=false. Công cụ tổng hợp mức đạt CLO phải bỏ qua item có measures_clo=false."
     },
     {
       "id": "L01",
@@ -337,7 +337,10 @@
           "clo": "CLO1",
           "bloom": 2,
           "points_on_quiz": 2.0,
-          "source": "S01"
+          "source": "S01",
+          "topic": "Học máy so với lập trình theo luật (tình huống)",
+          "answer_A": "B",
+          "answer_B": "C"
         },
         {
           "ma_de_A": "Q1-C2",
@@ -345,7 +348,10 @@
           "clo": "CLO1",
           "bloom": 1,
           "points_on_quiz": 2.0,
-          "source": "S01"
+          "source": "S01",
+          "topic": "Khái niệm hệ sinh thái AI (AI–ML–DL; Big Data–IoT)",
+          "answer_A": "D",
+          "answer_B": "B"
         },
         {
           "ma_de_A": "Q1-C3",
@@ -353,7 +359,10 @@
           "clo": "CLO1",
           "bloom": 2,
           "points_on_quiz": 2.0,
-          "source": "S01"
+          "source": "S01",
+          "topic": "Chọn loại bài toán và kỹ thuật khi dữ liệu không nhãn",
+          "answer_A": "A",
+          "answer_B": "D"
         },
         {
           "ma_de_A": "Q1-C4",
@@ -361,7 +370,10 @@
           "clo": "CLO1",
           "bloom": 2,
           "points_on_quiz": 2.0,
-          "source": "S01"
+          "source": "S01",
+          "topic": "Chẩn đoán overfitting/underfitting từ điểm train–test",
+          "answer_A": "C",
+          "answer_B": "A"
         },
         {
           "ma_de_A": "Q1-C5",
@@ -369,9 +381,13 @@
           "clo": "CLO1",
           "bloom": 2,
           "points_on_quiz": 2.0,
-          "source": "W26"
+          "source": "W26",
+          "topic": "Đọc Accuracy/Precision/Recall khi dữ liệu mất cân bằng",
+          "answer_A": "A",
+          "answer_B": "B"
         }
-      ]
+      ],
+      "answer_key_note": "answer_A/answer_B là đáp án của câu mã đề A/B; vị trí đáp án 50 câu: A 13, B 12, C 13, D 12."
     },
     {
       "id": "Q2",
@@ -386,7 +402,7 @@
         2
       ],
       "form": "Quiz trắc nghiệm 10 phút, 5 câu × 2,0 điểm, 2 mã đề tương đương (A, B)",
-      "topic": "Quiz 2 (tuần 4–5): perceptron và hàm kích hoạt, vòng lặp huấn luyện, đường cong loss, tokenization, self-attention, embedding",
+      "topic": "Quiz 2 (tuần 4–5): perceptron và hàm kích hoạt, vòng lặp huấn luyện, đường cong loss, tokenization, self-attention so với RNN",
       "source": "S01",
       "sources": [
         "S01",
@@ -406,7 +422,10 @@
           "clo": "CLO1",
           "bloom": 2,
           "points_on_quiz": 2.0,
-          "source": "W36"
+          "source": "W36",
+          "topic": "Thành phần của nút nơ-ron (hàm kích hoạt, bias)",
+          "answer_A": "C",
+          "answer_B": "D"
         },
         {
           "ma_de_A": "Q2-C2",
@@ -414,7 +433,10 @@
           "clo": "CLO1",
           "bloom": 2,
           "points_on_quiz": 2.0,
-          "source": "W32"
+          "source": "W32",
+          "topic": "Vòng lặp huấn luyện PyTorch (zero_grad, thứ tự bước)",
+          "answer_A": "A",
+          "answer_B": "B"
         },
         {
           "ma_de_A": "Q2-C3",
@@ -422,7 +444,10 @@
           "clo": "CLO1",
           "bloom": 2,
           "points_on_quiz": 2.0,
-          "source": "S01"
+          "source": "S01",
+          "topic": "Đọc đường cong loss train/kiểm định",
+          "answer_A": "D",
+          "answer_B": "A"
         },
         {
           "ma_de_A": "Q2-C4",
@@ -430,7 +455,10 @@
           "clo": "CLO1",
           "bloom": 2,
           "points_on_quiz": 2.0,
-          "source": "W39"
+          "source": "W39",
+          "topic": "Tokenization subword so với từ/ký tự",
+          "answer_A": "B",
+          "answer_B": "C"
         },
         {
           "ma_de_A": "Q2-C5",
@@ -438,9 +466,14 @@
           "clo": "CLO1",
           "bloom": 2,
           "points_on_quiz": 2.0,
-          "source": "S01"
+          "source": "S01",
+          "topic": "Self-attention so với xử lý tuần tự của RNN",
+          "answer_A": "C",
+          "answer_B": "A",
+          "source_B": "S01"
         }
-      ]
+      ],
+      "answer_key_note": "answer_A/answer_B là đáp án của câu mã đề A/B; vị trí đáp án 50 câu: A 13, B 12, C 13, D 12."
     },
     {
       "id": "Q3",
@@ -456,7 +489,7 @@
         3
       ],
       "form": "Quiz trắc nghiệm 10 phút, 5 câu × 2,0 điểm, 2 mã đề tương đương (A, B)",
-      "topic": "Quiz 3 (tuần 6–7): prompt 4 thành phần, kiểm tra JSON ba tầng, temperature, top-k/top-p, cấu hình generate()",
+      "topic": "Quiz 3 (tuần 6–7): prompt 4 thành phần, kiểm tra JSON ba tầng, temperature, top-p, cấu hình generate() làm đầu ra tất định",
       "source": "S01",
       "sources": [
         "S01",
@@ -467,6 +500,7 @@
         "W54",
         "W55",
         "W58",
+        "W59",
         "W63"
       ],
       "questions": [
@@ -476,7 +510,10 @@
           "clo": "CLO3",
           "bloom": 3,
           "points_on_quiz": 2.0,
-          "source": "S01"
+          "source": "S01",
+          "topic": "Prompt 4 thành phần, ràng buộc khẳng định, định dạng đầu ra",
+          "answer_A": "D",
+          "answer_B": "B"
         },
         {
           "ma_de_A": "Q3-C2",
@@ -484,7 +521,10 @@
           "clo": "CLO3",
           "bloom": 3,
           "points_on_quiz": 2.0,
-          "source": "W51"
+          "source": "W51",
+          "topic": "Kiểm tra đầu ra ba tầng (json.loads, Pydantic, nghiệp vụ)",
+          "answer_A": "B",
+          "answer_B": "C"
         },
         {
           "ma_de_A": "Q3-C3",
@@ -492,7 +532,11 @@
           "clo": "CLO3",
           "bloom": 2,
           "points_on_quiz": 2.0,
-          "source": "S01"
+          "source": "S01",
+          "topic": "Tác dụng của temperature lên phân phối",
+          "answer_A": "A",
+          "answer_B": "D",
+          "source_B": "W59"
         },
         {
           "ma_de_A": "Q3-C4",
@@ -500,7 +544,11 @@
           "clo": "CLO3",
           "bloom": 3,
           "points_on_quiz": 2.0,
-          "source": "W58"
+          "source": "W58",
+          "topic": "Tính top-p một bước rồi chuẩn hoá lại",
+          "answer_A": "C",
+          "answer_B": "A",
+          "source_B": "W58"
         },
         {
           "ma_de_A": "Q3-C5",
@@ -508,9 +556,14 @@
           "clo": "CLO3",
           "bloom": 2,
           "points_on_quiz": 2.0,
-          "source": "W55"
+          "source": "W55",
+          "topic": "Cấu hình generate() làm đầu ra tất định",
+          "answer_A": "D",
+          "answer_B": "B",
+          "source_B": "W63"
         }
-      ]
+      ],
+      "answer_key_note": "answer_A/answer_B là đáp án của câu mã đề A/B; vị trí đáp án 50 câu: A 13, B 12, C 13, D 12."
     },
     {
       "id": "Q4",
@@ -527,7 +580,7 @@
         4
       ],
       "form": "Quiz trắc nghiệm 10 phút, 5 câu × 2,0 điểm, 2 mã đề tương đương (A, B)",
-      "topic": "Quiz 4 (tuần 9–10): LoRA/QLoRA, hệ số lora_alpha/r, bộ nhớ, KV cache, phân tích đánh đổi API – cục bộ – tinh chỉnh, điểm hoà vốn",
+      "topic": "Quiz 4 (tuần 9–10): LoRA/QLoRA, hệ số lora_alpha/r, bộ nhớ khi chạy cục bộ (trọng số, KV cache), phân tích đánh đổi API – cục bộ – tinh chỉnh, điểm hoà vốn",
       "source": "S01",
       "sources": [
         "S01",
@@ -545,7 +598,11 @@
           "clo": "CLO4",
           "bloom": 2,
           "points_on_quiz": 2.0,
-          "source": "W65"
+          "source": "W65",
+          "topic": "LoRA/QLoRA: cơ chế và điều kiện khả thi",
+          "answer_A": "A",
+          "answer_B": "C",
+          "source_B": "W66"
         },
         {
           "ma_de_A": "Q4-C2",
@@ -553,7 +610,10 @@
           "clo": "CLO4",
           "bloom": 3,
           "points_on_quiz": 2.0,
-          "source": "W68"
+          "source": "W68",
+          "topic": "Hệ số co giãn lora_alpha/r",
+          "answer_A": "D",
+          "answer_B": "A"
         },
         {
           "ma_de_A": "Q4-C3",
@@ -561,7 +621,11 @@
           "clo": "CLO4",
           "bloom": 2,
           "points_on_quiz": 2.0,
-          "source": "S01"
+          "source": "W66",
+          "topic": "Bộ nhớ khi chạy LLM cục bộ (trọng số, KV cache)",
+          "answer_A": "B",
+          "answer_B": "D",
+          "source_B": "W96"
         },
         {
           "ma_de_A": "Q4-C4",
@@ -569,7 +633,10 @@
           "clo": "CLO4",
           "bloom": 4,
           "points_on_quiz": 2.0,
-          "source": "W74"
+          "source": "W74",
+          "topic": "Chọn kiến trúc giải pháp theo ràng buộc (RAG, LoRA, cục bộ)",
+          "answer_A": "C",
+          "answer_B": "D"
         },
         {
           "ma_de_A": "Q4-C5",
@@ -577,9 +644,13 @@
           "clo": "CLO4",
           "bloom": 4,
           "points_on_quiz": 2.0,
-          "source": "S01"
+          "source": "S01",
+          "topic": "Chi phí theo tải: hoà vốn và năng lực phục vụ",
+          "answer_A": "A",
+          "answer_B": "B"
         }
-      ]
+      ],
+      "answer_key_note": "answer_A/answer_B là đáp án của câu mã đề A/B; vị trí đáp án 50 câu: A 13, B 12, C 13, D 12."
     },
     {
       "id": "Q5",
@@ -598,8 +669,8 @@
         5
       ],
       "form": "Quiz trắc nghiệm 10 phút, 5 câu × 2,0 điểm, 2 mã đề tương đương (A, B)",
-      "topic": "Quiz 5 (tuần 11–13): Hit@k/MRR, p95, LLM judge và kappa, khớp quỹ đạo agent (CLO5); Function Calling/MCP (CLO6, 1 câu)",
-      "source": "W10",
+      "topic": "Quiz 5 (tuần 11–13): Hit@k/MRR, p95, đọc Cohen's kappa của LLM judge, khớp quỹ đạo agent (CLO5); Function Calling/MCP (CLO6, 1 câu)",
+      "source": "W117",
       "sources": [
         "W10",
         "W26",
@@ -617,7 +688,10 @@
           "clo": "CLO5",
           "bloom": 3,
           "points_on_quiz": 2.0,
-          "source": "W117"
+          "source": "W117",
+          "topic": "Tính Hit@3 và MRR (5 câu, một câu không có đoạn đúng)",
+          "answer_A": "C",
+          "answer_B": "D"
         },
         {
           "ma_de_A": "Q5-C2",
@@ -625,7 +699,10 @@
           "clo": "CLO5",
           "bloom": 5,
           "points_on_quiz": 2.0,
-          "source": "W23"
+          "source": "W23",
+          "topic": "Tính p95 và chọn kết luận, việc làm tiếp theo",
+          "answer_A": "B",
+          "answer_B": "C"
         },
         {
           "ma_de_A": "Q5-C3",
@@ -633,7 +710,11 @@
           "clo": "CLO5",
           "bloom": 5,
           "points_on_quiz": 2.0,
-          "source": "W114"
+          "source": "W114",
+          "topic": "Đọc Cohen's kappa giữa LLM judge và người chấm",
+          "answer_A": "A",
+          "answer_B": "C",
+          "source_B": "W26"
         },
         {
           "ma_de_A": "Q5-C4",
@@ -641,7 +722,10 @@
           "clo": "CLO5",
           "bloom": 4,
           "points_on_quiz": 2.0,
-          "source": "W127"
+          "source": "W127",
+          "topic": "Khớp quỹ đạo agent theo 4 chế độ",
+          "answer_A": "D",
+          "answer_B": "A"
         },
         {
           "ma_de_A": "Q5-C5",
@@ -649,9 +733,15 @@
           "clo": "CLO6",
           "bloom": 2,
           "points_on_quiz": 2.0,
-          "source": "W120"
+          "source": "W120",
+          "topic": "Function Calling và MCP (CLO6)",
+          "answer_A": "C",
+          "answer_B": "B"
         }
-      ]
+      ],
+      "source_note": "Nguồn chính theo từng câu ở questions[].source (W117, W23, W114/W26, W127, W120); trường source cấp item chỉ ghi nguồn của câu 1.",
+      "answer_key_note": "answer_A/answer_B là đáp án của câu mã đề A/B; vị trí đáp án 50 câu: A 13, B 12, C 13, D 12."
     }
-  ]
+  ],
+  "equivalence_note": "Câu thứ i của mã A và mã B: cùng CLO, cùng Bloom, cùng chủ đề (questions[].topic), cùng số bước suy luận. Phương án viết song song về độ dài: đáp án đúng dài nhất ở 13/50 câu (26%)."
 }

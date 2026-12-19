@@ -715,3 +715,9 @@ Nguyên tắc chung: giữ nguyên clo.json và đề cương (văn bản đã d
 - Đã làm: checker lượt 1 tính lại mọi đáp số (đúng), công thức A1 khớp đề cương 7.1/7.3; VERDICT REVISE (4/4/4/2/4).
 - Vấn đề: blocking: (1) Q4-C3, Q4-C6, Q3-C3 gần chép nguyên trắc nghiệm S01 (S01 in sẵn đáp án); (2) 40/50 câu có đáp án đúng là phương án dài nhất; (3) Q3-C5 thiếu dữ kiện 5 lần chạy cho văn bản giống hệt. Non-blocking: 6/25 cặp mã A/B lệch chủ đề và độ khó; Q4-C5 sai ở biên 5.000.
 - Gợi ý cho phiên sau: maker lượt 2.
+
+## 2026-12-19 09:44 — ASM-A1 → review
+- Đã làm: maker lượt 2 viết lại Q4-C3, Q4-C6, Q3-C3 và 4 câu Q1 còn gần S01 (độ tương đồng difflib cao nhất 0,60 → 0,30); cân độ dài phương án (đáp án đúng dài nhất 80% → 26%); Q3-C5 thêm dữ kiện; 6 cặp A/B cùng chủ đề; Q4-C5 sửa biên; vị trí đáp án A13/B12/C13/D12; verify PASS.
+- Nguồn mới: không.
+- Vấn đề: thêm câu hỏi 11 cho giảng viên về việc dùng lại câu S01.
+- Gợi ý cho phiên sau: checker lượt 2.

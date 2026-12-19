@@ -28,11 +28,12 @@ Các điểm dưới đây người biên soạn không tự quyết. Bộ hồ 
 8. **Quy định dùng AI và tài liệu trong quiz.** Bài giảng tuần 3 ghi Quiz 1 "làm cá nhân, không dùng tài liệu". *(Đề xuất áp dụng cho Quiz 2–5, kèm không dùng trợ lý AI.)* Chế tài khi dùng AI mà không khai báo, hoặc không giải thích được mã nộp: đề cương chưa ghi.
 9. **Khoá API trong mã nộp.** README L06 xếp tiêu chí B ở mức Chưa đạt; L10–L14 chỉ coi là điều kiện của mức Giỏi. Áp dụng thống nhất như L06? *(Đang ghi cả hai, đề xuất thống nhất như L06.)*
 10. **Làm tròn điểm** A1 và điểm học phần theo quy chế nào? *(Đang giữ 2 chữ số thập phân; điểm từng lab làm tròn 0,5 theo README.)*
+11. **Dùng lại câu trắc nghiệm S01.** Đề cương 7.3 cho phép "cải biên … xáo trộn vị trí đáp án", nhưng S01 có sẵn khoá đáp án. Có giữ được câu S01 chỉ đổi vị trí đáp án không? *(Bộ đề hiện không dùng lại câu S01 nào; nếu thầy muốn, có thể thay một câu Bloom 1–2 bằng câu S01 tương ứng.)*
 
 ## Các chỗ còn `[Cần bổ sung tài liệu: ...]`
 Tên trường và khoa (`course.json → institution` trống); quy định chuyên cần và điều kiện dự thi; quy chế làm tròn điểm; kênh nộp, hạn nộp, mức trừ trễ; quy định làm bù quiz; quy định tổ chức quiz trực tuyến; cách chấm trong mức Chưa đạt của tiêu chí A; cách tính điểm bài làm theo cặp; chế tài vi phạm quy định dùng AI và liêm chính.
 
 ## Ghi chú biên soạn
-- Câu hỏi quiz mới hoặc cải biên; không chép nguyên văn trắc nghiệm của S01 (xem `ma-tran-clo.md` mục 4). Registry không có nguồn nhóm `exam`/`exercise` cho học phần này.
+- Câu hỏi quiz đều là câu mới, dùng kiến thức của S01 và các nguồn trong bài giảng; không câu nào chép hoặc gần nguyên văn trắc nghiệm S01 (lượt 2 đã viết lại Q3-C3, Q4-C3, Q4-C6; kiểm tương đồng ở `ma-tran-clo.md` mục 4). Phương án viết song song về độ dài, vị trí đáp án cân đều (mục 5 của `ma-tran-clo.md`). Registry không có nguồn nhóm `exam`/`exercise` cho học phần này.
 - Số liệu tính toán trong đáp án (Precision/Recall, softmax, top-p/top-k, bộ nhớ, Hit@k, MRR, p95, kappa) đã kiểm lại bằng Python/NumPy/pandas/scikit-learn trước khi ghi.
 - Các con số chi phí trong Q4-C5, Q4-C10 là giả định của đề, không phải giá thật của nhà cung cấp.
