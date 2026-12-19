@@ -710,3 +710,8 @@ Nguyên tắc chung: giữ nguyên clo.json và đề cương (văn bản đã d
 - Nguồn mới: không.
 - Vấn đề: góp ý: thiếu test 0 hàng cho row_sums, center_columns; câu báo cáo 3 ghép "tỉ lệ đạt của lớp" với Accuracy/Precision/Recall/F1 dễ hiểu sai, cần đáp án mong đợi tiêu chí C; thêm W18 vào đề cương dòng 158; ghi thời lượng.
 - Gợi ý cho phiên sau: sửa trong FIN-01.
+
+## 2026-12-19 09:31 — ASM-A1 → needs_revision
+- Đã làm: checker lượt 1 tính lại mọi đáp số (đúng), công thức A1 khớp đề cương 7.1/7.3; VERDICT REVISE (4/4/4/2/4).
+- Vấn đề: blocking: (1) Q4-C3, Q4-C6, Q3-C3 gần chép nguyên trắc nghiệm S01 (S01 in sẵn đáp án); (2) 40/50 câu có đáp án đúng là phương án dài nhất; (3) Q3-C5 thiếu dữ kiện 5 lần chạy cho văn bản giống hệt. Non-blocking: 6/25 cặp mã A/B lệch chủ đề và độ khó; Q4-C5 sai ở biên 5.000.
+- Gợi ý cho phiên sau: maker lượt 2.
