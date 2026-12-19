@@ -704,3 +704,9 @@ Nguyên tắc chung: giữ nguyên clo.json và đề cương (văn bản đã d
 - LAB-04: (1) phương án (a): Phần F đánh giá tập kiểm thử đúng một lần; thêm cờ chặn trong notebook để chạy lại không đánh giá sớm; sửa README bước 7. Bỏ gợi ý "trừ max" của softmax trong starter. (2) Bản trên lớp không chấm riêng; (3) accuracy 70–74,9% vẫn chấm tiêu chí C theo chất lượng phân tích; (4) nhiệm vụ 3 tuỳ chọn. (5) LEC-04 mục 9 dòng 260–261 ghi chú lệch để sửa trong FIN-01.
 - LAB-05: (1) giữ CLO1 ở mức Bloom của clo.json; phần chấm theo LEC-05 mục 9 (chạy và giải thích mã có sẵn, Bloom 2), các hàm tự viết bpe_train, cosine, most_similar chuyển thành tuỳ chọn; sửa đáp án câu 2 cho khớp. (2) Vừa 100 phút nhờ (1). (3) Thang A sửa theo đúng số test bắt buộc sau khi chia lại. (4) Cosine coi là kiến thức toán nền, dẫn S01 nếu có, không bắt buộc nguồn web.
 - Thứ tự làm (do còn ít tín dụng): ASM-A1 phản biện, LAB-01 phản biện, rồi LAB-04, LAB-03, LAB-05 (mỗi lab một lượt sửa mới + phản biện).
+
+## 2026-12-19 09:31 — LAB-01 → done
+- Đã làm: theo quyết định thay giảng viên, checker lượt 2 phản biện bản sửa lần 2: hai blocking đã đóng (Bloom gắn khớp clo.json; 21 test bắt buộc + 6 tuỳ chọn); solution 27/27, starter fail 21/21 bắt buộc; 4 đột biến đều bị bắt; VERDICT PASS (4/4/4/4/4).
+- Nguồn mới: không.
+- Vấn đề: góp ý: thiếu test 0 hàng cho row_sums, center_columns; câu báo cáo 3 ghép "tỉ lệ đạt của lớp" với Accuracy/Precision/Recall/F1 dễ hiểu sai, cần đáp án mong đợi tiêu chí C; thêm W18 vào đề cương dòng 158; ghi thời lượng.
+- Gợi ý cho phiên sau: sửa trong FIN-01.
