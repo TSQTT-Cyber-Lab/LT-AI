@@ -684,3 +684,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: không.
 - Vấn đề: Docker chưa build ở đâu; fastapi[standard] chưa cài thử; giờ làm ở nhà ước 5,5–7,8 giờ; nhãn OWASP trong evals do người biên soạn gán.
 - Gợi ý cho phiên sau: checker.
+
+## 2026-12-19 09:11 — LAB-14 → done
+- Đã làm: checker lượt 1 chạy uvicorn từ thư mục chỉ có app/ (/health 200), tính lại TPR 0,65, FPR 0,15, p50, p95, chi phí khớp đáp án, đối chiếu quy tắc Dockerfile với W136/W159/W138–W140/W129/W132 (bản lưu đệm); VERDICT PASS (4/5/4/4/4). Solution 36 pass, 1 skip (Docker thật), starter fail 34/34.
+- Nguồn mới: không.
+- Vấn đề: 7 góp ý: 2 đột biến lọt (CMD_SAI_BO_CUC dùng WORKDIR cuối tệp; p95 thành công tính cả 3xx); đáp án câu 4 ghi "15 yêu cầu gọi LLM" thực tế 17 gọi, 15 thành công; README gán "ghim ==" cho W136 nhưng trang không nói; CACHE_SAI_THU_TU báo nhầm với `pip install --upgrade pip`; regex SĐT nới lỏng che nhầm mã 10 chữ số. Câu hỏi giảng viên: chạy thử docker compose up --build trên máy lab; giờ làm ở nhà 5,5–7,8 giờ.
+- Gợi ý cho phiên sau: sửa các góp ý trong FIN-01.
