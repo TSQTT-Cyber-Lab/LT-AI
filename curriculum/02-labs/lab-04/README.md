@@ -22,7 +22,7 @@ Cải biên từ bài tập cũ: không có (registry không có nguồn nhóm `
 Bạn hoàn thiện file `starter/lab04.py` gồm 9 hàm, chia 3 nhiệm vụ tăng dần độ khó, và hoàn thiện notebook `starter/LAB04-khung.ipynb` (phần thực hành huấn luyện). Giữ nguyên tên hàm và chữ ký.
 
 **Phần bắt buộc** là nhiệm vụ 1 và 2 (8 hàm, **26 test** tự động trong `tests/test_lab04.py`, tính điểm theo mục 6) cùng phần notebook.
-**Phần tuỳ chọn** là nhiệm vụ 3 (1 hàm, **4 test** trong `tests/test_optional_selection.py`, không tính vào điểm bắt buộc).
+**Phần tuỳ chọn** là nhiệm vụ 3 (1 hàm, **4 test** trong `tests/test_optional_selection.py`, không tính vào điểm và không cộng điểm khuyến khích).
 
 ### Nhiệm vụ 1 (cơ bản) — `perceptron`, `gradient_step`, `conv_output_size` *(CLO1 · Bloom 2; CLO2 · Bloom 3)* — bắt buộc, 14 test
 - `perceptron(x, w, b, activation)`: tính $a=f(w^Tx+b)$ với `activation` là `"relu"` hoặc `"sigmoid"` [S01, Chương 2, Module 2.1][W36][W37]. Giá trị khác thì ném `ValueError`. Đầu ra là tensor vô hướng. Kiểm tay: $x=(2,-1)$, $w=(0{,}5;\,1{,}5)$, $b=0{,}5$ cho $z=0$, nên ReLU bằng 0 và Sigmoid bằng 0,5 (Ví dụ 1, LEC-04).
@@ -31,7 +31,7 @@ Bạn hoàn thiện file `starter/lab04.py` gồm 9 hàm, chia 3 nhiệm vụ t�
 
 ### Nhiệm vụ 2 (vận dụng) — `build_cnn`, `softmax_probs`, `cross_entropy_from_logits`, `train_one_epoch`, `evaluate` *(CLO2 · Bloom 3)* — bắt buộc, 12 test
 - `build_cnn(num_classes=10)`: trả về `nn.Sequential` đúng sơ đồ mục 3.4 của LEC-04: `Conv2d(1, 6, 5)` → ReLU → `MaxPool2d(2)` → `Conv2d(6, 16, 5)` → ReLU → `MaxPool2d(2)` → Flatten → `Linear(256, num_classes)` [W33][W34][W35]. Đầu ra là **logits**. Ảnh 32×32 không hợp lệ với mạng này, và bạn cần giải thích vì sao (Ví dụ 3 và mục 5 của LEC-04).
-- `softmax_probs(logits)`: Softmax theo chiều lớp cho batch có shape $(N, C)$. Phải ổn định số: trừ max của từng dòng trước khi lấy exp. Đầu vào không phải 2 chiều thì ném `ValueError` [S01, Chương 2, Module 2.1]. [Cần bổ sung tài liệu: nguồn chính thức mô tả Softmax và tính ổn định số, theo mục 3.6 của LEC-04.]
+- `softmax_probs(logits)`: Softmax theo chiều lớp cho batch có shape $(N, C)$. Phải ổn định số: logits rất lớn (ví dụ 1000) không được sinh `inf` hay `nan`, và kết quả vẫn đúng Softmax. Đầu vào không phải 2 chiều thì ném `ValueError` [S01, Chương 2, Module 2.1]. [Cần bổ sung tài liệu: nguồn chính thức mô tả Softmax và tính ổn định số, theo mục 3.6 của LEC-04.]
 - `cross_entropy_from_logits(logits, targets)`: loss cross-entropy trung bình tính tay từ logits, phải khớp `nn.CrossEntropyLoss()` trên cùng logits. Kết quả là float. [Cần bổ sung tài liệu: nguồn chính thức về đầu vào của `nn.CrossEntropyLoss` (logits hay xác suất), theo mục 3.6 của LEC-04.] Các test trong bài kiểm chứng hành vi với PyTorch.
 - `train_one_epoch(model, batches, optimizer, loss_fn)`: chạy một epoch với thứ tự dự đoán → loss → `backward()` → `step()` → `zero_grad()` [W31][W32]. Trả về loss trung bình theo số mẫu. Không có batch nào thì ném `ValueError`.
 - `evaluate(model, batches, loss_fn)`: trả về `(loss, accuracy)` ở chế độ eval, không cập nhật tham số và không tạo gradient. Dự đoán là lớp có logits lớn nhất [Cần bổ sung tài liệu: nguồn về dự đoán lớp bằng argmax của logits].
@@ -45,12 +45,12 @@ Hoàn thiện `starter/LAB04-khung.ipynb` theo các phần A–H, đúng thứ t
 1. Phần A–C: chạy `gradient_step`, `perceptron`, và in shape từng lớp của `build_cnn` cho ảnh 28×28.
 2. Phần D: tách 5 000 ảnh kiểm định từ tập train (`random_split` với seed cố định). Hoàn thiện vòng lặp: mỗi epoch ghi `train_loss`, `train_acc`, `val_loss`, `val_acc` vào `history`.
 3. Phần E: vẽ hai đồ thị loss và accuracy của train và kiểm định theo epoch.
-4. Phần F: đánh giá **đúng một lần** trên tập kiểm thử, sau khi đã chốt số epoch và cấu hình trên tập kiểm định. Accuracy cần đạt **tối thiểu 75%**. Ô này không dùng `assert`: notebook luôn chạy hết và in thông báo đạt/chưa đạt, để Restart & Run All không dừng giữa chừng. Nếu chưa đạt, ghi kết quả trung thực trong Phần H; không sửa mô hình sau khi xem kết quả kiểm thử.
+4. Phần F: đánh giá **đúng một lần** trên tập kiểm thử, sau khi đã chốt số epoch và cấu hình trên tập kiểm định. Ô này có hai chốt chặn: (i) cờ `DA_CHOT_EPOCH` (đặt ở Phần D, mặc định `False`): khi cờ còn `False`, Phần F in cảnh báo và bỏ qua, nên Restart & Run All trong lúc phát triển không đánh giá tập kiểm thử; (ii) lần đánh giá đầu tiên ghi kết quả vào `ket_qua_kiem_thu.json` cạnh notebook; mọi lần chạy sau (kể cả Restart & Run All) chỉ đọc lại kết quả đã ghi, không đánh giá thêm. Accuracy cần đạt **tối thiểu 75%**. Ô này không dùng `assert`: notebook luôn chạy hết và in thông báo đạt/chưa đạt. Nếu chưa đạt, ghi kết quả trung thực trong Phần H; không sửa mô hình sau khi xem kết quả kiểm thử.
 5. Phần G: áp dụng `softmax_probs` lên logits của 8 ảnh kiểm định (không dùng tập kiểm thử), kiểm tra mỗi dòng cộng bằng 1.
 6. Phần H: báo cáo 5–8 dòng trả lời 4 câu hỏi trong notebook.
 
 ### Phân bổ thời gian buổi thực hành (100 phút) và phần làm về nhà
-Chọn phương án (b) trong phản biện: giữ nguyên đề và tiêu chí, thêm kế hoạch thời gian và chuyển phần còn lại thành bài về nhà có thu. Lý do: phương án (a) buộc bỏ hàm và test đã nằm trong tiêu chí A (26 test) và đổi chữ ký hàm; phương án (b) chỉ thay đổi phân công thời gian. Các khối thời gian giữ theo LEC-04 mục 9; nội dung từng khối được sắp lại để khớp thứ tự phụ thuộc giữa các hàm.
+Chọn phương án (b) trong phản biện: giữ nguyên đề và tiêu chí, thêm kế hoạch thời gian và chuyển phần còn lại thành bài về nhà có thu. Lý do: phương án (a) buộc bỏ hàm và test đã nằm trong tiêu chí A (26 test) và đổi chữ ký hàm; phương án (b) chỉ thay đổi phân công thời gian. Bảng dưới đây là **khung thời gian tham khảo, chưa đo** trên máy của lớp. Các mốc phút giữ như LEC-04 mục 9, nhưng nội dung từng khối là **điều chỉnh so với LEC-04**: sắp lại theo thứ tự phụ thuộc giữa các hàm, và chuyển việc đánh giá tập kiểm thử về phần làm ở nhà (xem ghi chú lệch ngay dưới bảng).
 
 | Thời gian (phút) | Hoạt động trên lớp | Mốc cần đạt |
 |---|---|---|
@@ -58,9 +58,11 @@ Chọn phương án (b) trong phản biện: giữ nguyên đề và tiêu chí,
 | 15–35 | `gradient_step`; notebook Phần A | Đối chiếu được grad = -6 và w1 = 0,6 |
 | 35–60 | `softmax_probs`, `cross_entropy_from_logits`, `build_cnn`; notebook Phần B–C | In được shape của từng lớp, Flatten ra 256 đặc trưng |
 | 60–85 | `train_one_epoch`, `evaluate`; notebook Phần D chạy **1 epoch** để kiểm tra vòng lặp | `train_loss` giảm sau 1 epoch |
-| 85–100 | Nộp bản trên lớp: `lab04.py` hiện có và notebook đến hết Phần D | Ghi danh sách việc còn lại trong notebook |
+| 85–100 | Nộp bản trên lớp (bản tiến độ, **không chấm riêng**): `lab04.py` hiện có và notebook đến hết Phần D | Ghi danh sách việc còn lại trong notebook |
 
-**Phần làm về nhà (có thu):** hoàn thiện nốt các hàm bắt buộc đến 26/26 test; chạy notebook đủ `EPOCHS`, hoàn thành Phần E–H; nhiệm vụ 3 là tuỳ chọn. Hạn nộp: [Cần bổ sung: hạn nộp bản hoàn chỉnh do giảng viên quyết].
+**Ghi chú lệch với LEC-04 (không sửa bài giảng trong LAB-04).** `curriculum/01-lectures/tuan-04.md`, mục 9, dòng 260–261 ghi: khối 60–85 sinh viên "ghi accuracy trên tập kiểm thử", khối 85–100 giảng viên "thu nộp notebook". Bài lab này khác ở hai điểm: (1) tập kiểm thử chỉ được đánh giá một lần, sau khi chốt số epoch trên tập kiểm định, nên việc này nằm ở phần làm về nhà, không làm trong buổi lớp (buổi lớp chỉ chạy 1 epoch để kiểm tra vòng lặp); (2) cuối buổi chỉ thu bản tiến độ, không chấm riêng; điểm tính trên bản hoàn chỉnh nộp sau. Hai dòng này của LEC-04 cần sửa cho khớp trong hạng mục FIN-01.
+
+**Phần làm về nhà (có thu, tính điểm):** hoàn thiện nốt các hàm bắt buộc đến 26/26 test; chạy notebook đủ `EPOCHS`, hoàn thành Phần E–H; nhiệm vụ 3 là tuỳ chọn, không cộng điểm. Hạn nộp: [Cần bổ sung: hạn nộp bản hoàn chỉnh do giảng viên quyết].
 
 ## 4. Hướng dẫn thực hiện
 1. **Chuẩn bị môi trường.** Cài thiếu thư viện trên máy cục bộ: `pip install torch torchvision matplotlib pytest`. Trên Colab, kiểm tra `import torch`, `import torchvision`.
@@ -75,39 +77,45 @@ Chọn phương án (b) trong phản biện: giữ nguyên đề và tiêu chí,
    - `build_cnn`: dùng `nn.Sequential`. Số đặc trưng sau Flatten tự tính bằng `conv_output_size`, không ghi cứng [W33][W34].
    - `softmax_probs`: cân nhắc tràn số khi lấy exp với logits lớn, rồi tự tìm cách ổn định số.
    - `cross_entropy_from_logits`: cân nhắc log(0) khi tính log của xác suất; suy ra cách tính ổn định từ định nghĩa loss.
-   - `train_one_epoch`: đặt chế độ huấn luyện của mô hình ở đầu hàm; lặp qua batch theo thứ tự trong mục 3; cộng dồn loss theo số mẫu.
-   - `evaluate`: đặt chế độ đánh giá của mô hình; không để việc tạo gradient xảy ra; dự đoán theo chiều lớp.
+   - `train_one_epoch`: lặp qua batch theo thứ tự trong mục 3; cộng dồn loss theo số mẫu.
+   - `evaluate`: không cập nhật tham số, không tạo gradient; dự đoán theo chiều lớp.
 5. **Kiểm tra toàn bộ bắt buộc.** Chạy `LAB_TARGET=starter python -m pytest tests/test_lab04.py -q`. Mục tiêu: 26/26 test đạt.
 6. **Nhiệm vụ 3 (tuỳ chọn)** khi 26 test đã đạt. Kiểm tra bằng `LAB_TARGET=starter python -m pytest tests/test_optional_selection.py -q`.
-7. **Notebook.** Sao chép `starter/LAB04-khung.ipynb` thành `LAB04-<MaSV>.ipynb`, hoàn thiện các TODO và chạy Restart & Run All. Chốt số epoch và cấu hình chỉ dựa trên đường cong và accuracy trên tập kiểm định. Sau đó chạy Phần F đúng một lần. Nếu chưa đạt 75%, ghi kết quả trung thực và phân tích nguyên nhân trong Phần H; không sửa mô hình hay huấn luyện lại sau khi đã xem kết quả kiểm thử. Nếu lỡ chạy lại Phần F, ghi rõ trong báo cáo. Notebook không dừng khi chưa đạt 75%; việc này được chấm ở tiêu chí C.
+7. **Notebook.** Sao chép `starter/LAB04-khung.ipynb` thành `LAB04-<MaSV>.ipynb` và làm theo thứ tự:
+   - (a) **Phát triển:** giữ `DA_CHOT_EPOCH = False` ở Phần D, hoàn thiện các TODO, chạy từng ô hoặc Restart & Run All tuỳ ý. Khi cờ còn `False`, Phần F chỉ in cảnh báo và bỏ qua, nên tập kiểm thử chưa bị đánh giá.
+   - (b) **Chốt:** chọn số epoch và cấu hình chỉ dựa trên đường cong và accuracy trên tập kiểm định (Phần D–E), rồi đặt `EPOCHS` theo giá trị đã chốt.
+   - (c) **Đánh giá một lần:** đổi bằng tay `DA_CHOT_EPOCH = True`, rồi Restart & Run All. Phần F đánh giá tập kiểm thử đúng một lần và ghi `ket_qua_kiem_thu.json`. Từ đó, chạy lại notebook không đánh giá thêm: Phần F chỉ đọc lại kết quả đã ghi và cảnh báo nếu `EPOCHS` khác lúc đánh giá.
+   - (d) Không xoá `ket_qua_kiem_thu.json`, không sửa mô hình hay huấn luyện lại sau khi đã xem kết quả kiểm thử. Nếu chưa đạt 75%, ghi kết quả trung thực và phân tích nguyên nhân trong Phần H. Notebook không dừng khi chưa đạt 75%; việc này được chấm ở tiêu chí C.
 8. **Viết báo cáo** trong Phần H của notebook: 5–8 dòng, mỗi câu có số liệu hoặc căn cứ từ đường cong. Không kết luận overfitting nếu chỉ dựa vào một điểm số; cần đường cong qua các epoch.
 
 ## 5. Sản phẩm nộp
 - `lab04.py`: hoàn thiện 8 hàm bắt buộc, giữ nguyên tên và chữ ký. Hàm nhiệm vụ 3 là tuỳ chọn.
-- `LAB04-<MaSV>.ipynb`: bản trên lớp chạy đến hết Phần D (1 epoch). Bản hoàn chỉnh (làm về nhà) chạy từ đầu đến cuối, có đầu ra: shape các lớp, đồ thị loss/accuracy, accuracy kiểm thử và thông báo đạt/chưa đạt 75%, kết quả Softmax, và phần báo cáo 5–8 dòng.
+- `LAB04-<MaSV>.ipynb`: bản trên lớp chạy đến hết Phần D (1 epoch), nộp để theo dõi tiến độ, **không chấm riêng**. Bản hoàn chỉnh (làm về nhà, được chấm) chạy từ đầu đến cuối với `DA_CHOT_EPOCH = True`, có đầu ra: shape các lớp, đồ thị loss/accuracy, accuracy kiểm thử và thông báo đạt/chưa đạt 75%, kết quả Softmax, và phần báo cáo 5–8 dòng.
+- `ket_qua_kiem_thu.json`: tệp do Phần F tự ghi ở lần đánh giá duy nhất; nộp kèm notebook để giảng viên đối chiếu số epoch và accuracy kiểm thử.
 - Cách nộp và hạn nộp: [Cần bổ sung tài liệu: giảng viên xác nhận cách nộp (file riêng hay nén thành `LAB04-<MaSV>.zip`) và hạn nộp].
 - Tự kiểm tra trước khi nộp: `LAB_TARGET=starter python -m pytest tests/test_lab04.py -q` phải đạt 26/26 test bắt buộc.
 
 ## 6. Tiêu chí chấm (Rubric — tổng 10 điểm)
 
-Thang điểm tính trên **phần bắt buộc** (nhiệm vụ 1–2 và notebook). Nhiệm vụ 3 là tuỳ chọn, không tính vào 10 điểm. Tiêu chí A chấm theo số test đạt trên 26 test bắt buộc (`tests/test_lab04.py`). Tiêu chí B và C chấm theo đọc mã, notebook và báo cáo.
+Thang điểm tính trên **phần bắt buộc** (nhiệm vụ 1–2 và notebook bản hoàn chỉnh). Bản trên lớp không chấm riêng. Nhiệm vụ 3 là tuỳ chọn, không tính vào 10 điểm và không cộng điểm khuyến khích. Tiêu chí A chấm theo số test đạt trên 26 test bắt buộc (`tests/test_lab04.py`). Tiêu chí B và C chấm theo đọc mã, notebook và báo cáo.
 
 | Tiêu chí | Giỏi (100%) | Khá (75%) | Đạt (50%) | Chưa đạt (0–25%) | Điểm |
 |---|---|---|---|---|---|
 | **A. Tính đúng đắn** (test tự động, 26 test bắt buộc; 6,0 điểm) | 26/26 test đạt | 20–25 test đạt | 13–19 test đạt | 0–12 test đạt | 6,0 / 4,5 / 3,0 / 0–1,5 |
 | **B. Mã nguồn và huấn luyện** (2,0 điểm) | Không dùng tập kiểm thử để chọn cấu hình, không sửa mô hình sau khi xem kết quả kiểm thử; `evaluate` không tạo gradient; `train_one_epoch` đúng thứ tự `backward`–`step`–`zero_grad`; xử lý biên (batch rỗng, ảnh 32×32, softmax số lớn) | Đúng kết quả nhưng thiếu một trường hợp biên, hoặc thiếu docstring một hàm | Đúng một phần: có hàm đúng nhưng thiếu `model.eval()`/`model.train()`, hoặc dùng Softmax trước `CrossEntropyLoss` mà không giải thích | Không chạy được, hoặc sai kiểu đầu vào/đầu ra | 2,0 / 1,5 / 1,0 / 0–0,5 |
-| **C. Notebook, đường cong và báo cáo** (2,0 điểm) | Accuracy kiểm thử ≥ 75%, chốt số epoch và cấu hình trên tập kiểm định trước khi đánh giá kiểm thử; có đồ thị loss/accuracy train và kiểm định; nhận xét overfitting/underfitting đúng căn cứ; Softmax kiểm tra được tổng bằng 1; báo cáo trả lời đủ 4 câu | Accuracy ≥ 75% và đủ đồ thị, nhưng nhận xét chung chung hoặc thiếu căn cứ | Accuracy từ 70% đến dưới 75%, hoặc thiếu một đồ thị | Accuracy dưới 70%; hoặc notebook có lỗi khi Restart & Run All; hoặc sửa mô hình/cấu hình sau khi xem kết quả kiểm thử | 2,0 / 1,5 / 1,0 / 0–0,5 |
+| **C. Notebook, đường cong và báo cáo** (2,0 điểm) | Accuracy kiểm thử ≥ 75%, chốt số epoch và cấu hình trên tập kiểm định trước khi đánh giá kiểm thử (Phần F đánh giá một lần, có `ket_qua_kiem_thu.json` khớp `EPOCHS`); có đồ thị loss/accuracy train và kiểm định; nhận xét overfitting/underfitting đúng căn cứ; Softmax kiểm tra được tổng bằng 1; báo cáo trả lời đủ 4 câu | Accuracy ≥ 75% và đủ đồ thị, nhưng nhận xét chung chung hoặc thiếu căn cứ; **hoặc** accuracy từ 70% đến dưới 75% với phân tích đầy đủ: đủ đồ thị, nhận xét có căn cứ từ đường cong, nêu trung thực kết quả và nguyên nhân có thể | Accuracy ≥ 70% nhưng thiếu một đồ thị; hoặc accuracy từ 70% đến dưới 75% với phân tích chung chung, thiếu căn cứ | Accuracy dưới 70%; hoặc notebook có lỗi khi Restart & Run All; hoặc sửa mô hình/cấu hình sau khi xem kết quả kiểm thử | 2,0 / 1,5 / 1,0 / 0–0,5 |
 
 Ghi chú:
 - Tổng điểm = A + B + C, làm tròn đến 0,5.
 - Nếu một hàm bắt buộc gây lỗi khi import hoặc không chạy được, tiêu chí B tối đa ở mức Chưa đạt.
 - Ngưỡng 75% không dùng `assert` trong notebook. Điểm tiêu chí C theo bậc accuracy trong bảng; điều kiện "notebook có lỗi khi Restart & Run All" là điều kiện riêng, chỉ áp dụng khi có lỗi thực thi, không áp dụng cho trường hợp accuracy dưới 75%.
-- Phần tuỳ chọn (nhiệm vụ 3, 4 test trong `tests/test_optional_selection.py`) không nằm trong thang 10 điểm. Nếu giảng viên quyết định cộng điểm khuyến khích, sẽ ghi rõ tại đây.
-- Ngưỡng 75% theo [S01, Chương 2, Bài thực hành]. [Cần bổ sung tài liệu: giảng viên xác nhận cách chấm tiêu chí C khi accuracy kiểm thử dưới 75%, vì giáo trình chỉ nêu ngưỡng tối thiểu.]
+- Phần tuỳ chọn (nhiệm vụ 3, 4 test trong `tests/test_optional_selection.py`) không nằm trong thang 10 điểm và không cộng điểm khuyến khích (quyết định ngày 2026-12-19).
+- Ngưỡng 75% theo [S01, Chương 2, Bài thực hành]. Giáo trình chỉ nêu ngưỡng tối thiểu; quy ước của bài (quyết định ngày 2026-12-19): accuracy từ 70% đến dưới 75% vẫn chấm tiêu chí C theo chất lượng phân tích (mức Khá hoặc Đạt như bảng), mức Giỏi cần đạt ngưỡng 75%.
 
 ## 7. Chưa xác minh
 - **Notebook `starter/LAB04-khung.ipynb` chưa được chạy** trong phiên này: Phần D là khung TODO và cần tải Fashion-MNIST. Cần chạy thủ công (Jupyter hoặc Colab) sau khi điền TODO bằng lời giải, và chạy lại khi sinh viên làm theo starter. Đã kiểm tra JSON của notebook ở mức cấu trúc.
-- **Bản starter chưa được chạy pytest** trong phiên này (quyền chạy lệnh có tiền tố `LAB_TARGET=starter` bị từ chối). Suy luận tĩnh: cả 9 hàm starter đều `raise NotImplementedError`, nên các test gọi hàm sẽ không đạt. Cần chạy `LAB_TARGET=starter python -m pytest tests/test_lab04.py -q` để xác nhận.
+- **Bản starter chưa được chạy pytest**: máy biên soạn hiện không có PyTorch nên cả solution lẫn starter chưa chạy được test trong lượt này. Suy luận tĩnh: cả 9 hàm starter đều `raise NotImplementedError`, nên các test gọi hàm sẽ không đạt.
+- **Kiểm tra bắt buộc trước khi phát đề** (trên máy có `torch`, `torchvision`): (1) `python -m pytest tests -q` với solution: kỳ vọng 30/30 đạt; (2) `LAB_TARGET=starter python -m pytest tests/test_lab04.py -q`: kỳ vọng 26/26 không đạt; (3) chép `solution/lab04.py` cạnh notebook, điền các TODO, Restart & Run All với `DA_CHOT_EPOCH = False` (Phần F phải bỏ qua), rồi với `True` (Phần F đánh giá và ghi `ket_qua_kiem_thu.json`), rồi chạy lại lần nữa (Phần F chỉ đọc lại, không đánh giá); (4) đo thời gian mỗi epoch trên CPU.
 - **Thời gian thực tế chưa đo**: thời gian mỗi epoch trên CPU và tổng thời gian từng khối trong mục 3 cần đo trên máy của lớp trước khi chốt kế hoạch 100 phút.
-- **Đồng bộ với LEC-04**: `curriculum/01-lectures/tuan-04.md` (mục 9, dòng "85–100") ghi "thu nộp notebook" trong buổi thực hành. Với phương án (b), buổi học thu bản tiến độ, bản hoàn chỉnh thu về nhà. Cần giảng viên quyết và sửa LEC-04 (nằm ngoài phạm vi LAB-04).
+- **Đồng bộ với LEC-04**: xem ghi chú lệch ở mục 3 (LEC-04 mục 9, dòng 260–261). Đã quyết ngày 2026-12-19: giữ cách làm của bài lab, sửa LEC-04 trong FIN-01.
 - **Hạn nộp, cách nộp, bảng phiên bản thư viện**: vẫn là placeholder `[Cần bổ sung ...]`, cần giảng viên xác nhận.

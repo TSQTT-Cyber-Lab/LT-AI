@@ -71,7 +71,8 @@ def build_cnn(num_classes=10) -> nn.Module:
 def softmax_probs(logits) -> torch.Tensor:
     """Softmax theo chiều lớp (dim=1) cho batch logits có shape (N, C).
 
-    Trừ max của từng dòng trước khi lấy exp để tránh tràn số. Mỗi dòng của kết quả cộng bằng 1.
+    Kết quả phải ổn định số: logits rất lớn (ví dụ 1000) không được sinh inf hay nan (xem mục 4 của README).
+    Mỗi dòng của kết quả cộng bằng 1.
     Đầu vào không phải 2 chiều thì ném ValueError.
     """
     # TODO: cài đặt theo docstring
@@ -93,7 +94,7 @@ def train_one_epoch(model, batches, optimizer, loss_fn) -> float:
 
     Thứ tự trong mỗi batch: dự đoán -> loss -> backward() -> step() -> zero_grad().
     batches: iterable các cặp (X, y). Không có batch nào thì ném ValueError.
-    Đặt mô hình ở chế độ huấn luyện trước khi lặp qua các batch.
+    Chế độ của mô hình phải đúng với việc huấn luyện.
     """
     # TODO: cài đặt theo docstring
     raise NotImplementedError("TODO: train_one_epoch")
@@ -102,7 +103,7 @@ def train_one_epoch(model, batches, optimizer, loss_fn) -> float:
 def evaluate(model, batches, loss_fn) -> tuple[float, float]:
     """Trả về (loss trung bình, accuracy) trên tập được truyền vào.
 
-    Đặt mô hình ở chế độ đánh giá trước khi lặp qua các batch. Không được tạo gradient. Dự đoán là lớp có logits
+    Chế độ của mô hình phải đúng với việc đánh giá. Không được tạo gradient. Dự đoán là lớp có logits
     lớn nhất (argmax theo dim=1). Tập rỗng thì ném ValueError.
     """
     # TODO: cài đặt theo docstring

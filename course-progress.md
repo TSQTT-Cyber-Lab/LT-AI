@@ -727,3 +727,9 @@ Nguyên tắc chung: giữ nguyên clo.json và đề cương (văn bản đã d
 - Nguồn mới: không.
 - Vấn đề: góp ý: từ tuyệt đối ("luôn", "hoàn toàn") ở 14/150 phương án nhiễu nhưng 1/50 đáp án đúng; cặp Q5-C3/C8, Q4-C1/C6 lệch độ khó nhẹ; Q4-C3 nên dẫn W16. 11 câu hỏi giảng viên trong A1/README.md (công thức chuyên cần, thang A, mẫu số lab, kênh nộp, quiz giấy hay LMS...).
 - Gợi ý cho phiên sau: ASM-A2 (cần chốt phạm vi Phần 2 CNN, rồi sửa LEC-08 §3.1).
+
+## 2026-12-19 09:51 — LAB-04 → blocked
+- Đã làm: lượt thử mới theo quyết định ngày 19/12: cờ DA_CHOT_EPOCH trong notebook, Phần F đánh giá tập kiểm thử đúng một lần và lưu ket_qua_kiem_thu.json (chạy lại chỉ đọc lại); README bước 7, cell-0/8/12 khớp; bỏ gợi ý "trừ max" và model.train()/eval(); test evaluate bắt lỗi quên no_grad; ghi chú lệch LEC-04 mục 9.
+- Nguồn mới: không.
+- Vấn đề: máy biên soạn không có PyTorch nên verify.py LAB-04 còn 1 ✗ ở bước pytest; solution không đổi so với lượt 3 (đã đạt 30/30 khi có torch). Mức Khá/Đạt cho accuracy 70–74,9% là quy ước người biên soạn tự đặt.
+- Gợi ý cho phiên sau: trên máy có torch chạy `python scripts/verify.py LAB-04` và `LAB_TARGET=starter pytest`, rồi gọi academic-reviewer lượt mới; nếu PASS đặt done.

@@ -194,8 +194,19 @@ def test_evaluate_does_not_update_weights_or_create_grads():
     X = torch.randn(8, 1, 28, 28)
     y = torch.randint(0, 3, (8,))
     before = [p.detach().clone() for p in model.parameters()]
-    loss, acc = L.evaluate(model, [(X, y)], nn.CrossEntropyLoss())
+    base_loss = nn.CrossEntropyLoss()
+    grad_flags = []
+
+    def recording_loss(logits, target):
+        # Ghi lại trạng thái autograd tại thời điểm evaluate tính loss
+        grad_flags.append(torch.is_grad_enabled())
+        grad_flags.append(logits.requires_grad)
+        return base_loss(logits, target)
+
+    loss, acc = L.evaluate(model, [(X, y)], recording_loss)
     assert 0.0 <= acc <= 1.0
+    assert grad_flags, "evaluate phải gọi loss_fn"
+    assert not any(grad_flags), "evaluate không được tạo đồ thị gradient khi tính loss"
     for b, p in zip(before, model.parameters()):
         assert torch.equal(b, p)
         assert p.grad is None

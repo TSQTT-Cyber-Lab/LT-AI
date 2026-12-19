@@ -71,3 +71,21 @@ N9. **[README.md dòng 82] Nên thêm bước chạy kiểm tra trước khi ph�
 - Chạy `LAB_TARGET=starter python -m pytest curriculum/02-labs/lab-04/tests -q` và ghi kết quả (kỳ vọng: 26 test bắt buộc không đạt đúng nghĩa trước khi làm).
 - Chạy Restart & Run All notebook sau khi điền TODO bằng solution, không lỗi, và Phần F chỉ chạy khi có cờ cho phép.
 - `python scripts/verify.py LAB-04` không có ✗ (hiện đạt).
+
+## Phản hồi của tác giả (lượt thử mới)
+
+Căn cứ: quyết định thay giảng viên ngày 2026-12-19 (`course-progress.md`, mục LAB-04).
+
+- **B1 (phương án a, đánh giá kiểm thử đúng một lần).** Notebook cell-9 thêm cờ `DA_CHOT_EPOCH = False` (đổi bằng tay). Cell-13 (Phần F): cờ `False` thì in cảnh báo và bỏ qua; cờ `True` và chưa có `ket_qua_kiem_thu.json` thì đánh giá một lần và ghi tệp; tệp đã có thì chỉ đọc lại, không đánh giá thêm, cảnh báo nếu `EPOCHS` khác lúc đánh giá. Cell-0, cell-8, cell-12, README mục 3 (Phần F) và bước 7 (a–d: phát triển, chốt, đánh giá một lần, không xoá tệp) nói cùng một quy trình; Restart & Run All lúc phát triển không chạm tập kiểm thử. Bỏ câu "Nếu lỡ chạy lại Phần F…". Đã mô phỏng logic cell-13 với hàm `evaluate` giả qua 4 lần chạy (cờ False, True, True, True với EPOCHS khác): `evaluate` chỉ được gọi 1 lần. Mục 5 thêm `ket_qua_kiem_thu.json` vào sản phẩm nộp; rubric C (Giỏi) đối chiếu tệp này.
+- **B2 (gợi ý trừ max).** Starter `softmax_probs` chỉ còn mục tiêu: logits rất lớn không sinh inf/nan (xem mục 4 README). README dòng 34 bỏ cụm "trừ max…", thay bằng mục tiêu ổn định số; bước 4 giữ "tự tìm cách ổn định số". Solution không đổi.
+- **Câu hỏi 3–5 (theo quyết định).** Bản trên lớp nộp để theo dõi tiến độ, không chấm riêng (mục 3 bảng thời gian, mục 5, ghi chú rubric). Accuracy 70–74,9% chấm tiêu chí C theo chất lượng phân tích: mức Khá nếu phân tích đầy đủ có căn cứ, mức Đạt nếu chung chung; mức Giỏi cần ≥ 75%. Bỏ đánh dấu `[Cần bổ sung…]` về cách chấm C (còn 9 đánh dấu). Nhiệm vụ 3 tuỳ chọn, không cộng điểm khuyến khích.
+- **Lệch với LEC-04.** README mục 3 thêm "Ghi chú lệch với LEC-04" (tuan-04.md mục 9, dòng 260–261: ghi accuracy kiểm thử trong buổi lớp, thu notebook cuối buổi) và nêu để sửa trong FIN-01; không sửa bài giảng.
+- **N1.** Bỏ gợi ý đặt chế độ huấn luyện/đánh giá ở README bước 4; docstring starter chỉ còn câu chung "chế độ của mô hình phải đúng với việc huấn luyện/đánh giá".
+- **N2.** `test_evaluate_does_not_update_weights_or_create_grads` bọc `loss_fn` để ghi `torch.is_grad_enabled()` và `logits.requires_grad` lúc `evaluate` tính loss, assert đều False. Số test bắt buộc vẫn 26.
+- **N3.** Đã xoá `.pytest_cache` và các `__pycache__` trong thư mục bài.
+- **N4.** Markdown cell-4 sửa: kiểm tra bộ đặt sẵn cho z = −3, rồi tự chọn bộ cho z = 2.
+- **N5.** Bảng thời gian ghi rõ là khung tham khảo, chưa đo, và là điều chỉnh so với LEC-04.
+- **N8.** Notebook lưu lại bằng `json.dump(indent=1)`, `source` dạng danh sách dòng như Jupyter; 17 cell, id không trùng, code cell không có output; mọi code cell parse được bằng `ast`. Chưa chạy `nbformat.validate` (không có module).
+- **N9.** README mục 7 thêm danh sách kiểm tra bắt buộc trước khi phát đề (pytest solution 30/30, starter 26/26 không đạt, chạy notebook ba lần để kiểm cờ và tệp kết quả, đo thời gian epoch).
+- **N6, N7.** Không xử lý trong lượt này: N6 thuộc LEC-04; N7 cần nguồn mới hoặc giảng viên xác nhận.
+- **Giới hạn kiểm tra lượt này.** Máy biên soạn không có PyTorch (không được cài gói), nên `verify.py LAB-04` báo ✗ ở bước pytest do `ModuleNotFoundError: torch` khi thu thập test, với cả solution lẫn starter; đây là lỗi môi trường, không phải lỗi mã. `py_compile` của starter, solution, test đều đạt; solution không thay đổi so với lượt 3 (lượt 3 ghi nhận 30/30 trên máy có torch). Cần chạy lại verify trên máy có torch.
