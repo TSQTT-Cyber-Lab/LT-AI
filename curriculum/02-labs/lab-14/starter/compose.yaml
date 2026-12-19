@@ -1,0 +1,7 @@
+# TODO (nhiệm vụ 5, tuỳ chọn): thêm env_file, restart, healthcheck gọi /health (bài giảng Ví dụ 6)
+services:
+  api:
+    build:
+      context: .
+    ports:
+      - "8000:8000"

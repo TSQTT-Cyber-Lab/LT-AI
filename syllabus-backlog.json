@@ -783,11 +783,11 @@
       "LEC-14"
     ],
     "output": "curriculum/02-labs/lab-14/",
-    "status": "todo",
+    "status": "review",
     "verified": false,
-    "attempts": 0,
+    "attempts": 1,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-19 01:45] Bắt đầu maker\n[2026-12-19 02:06] Maker lượt 1 xong, 36 pass 1 skip, verify PASS"
   },
   {
     "id": "SLD-14",

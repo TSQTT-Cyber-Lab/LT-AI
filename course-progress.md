@@ -678,3 +678,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: không (W163 đã thêm ở lượt maker).
 - Vấn đề: 3 đột biến lọt (TỪ CHỐI mang status success; bind_tools gọi lại mỗi lượt; ToolMessage thiếu name); một test ngưỡng dùng đúng evals_handoff.json nên lộ đáp án câu 4(b) với C_e=2; README ghi "10 hàm/lớp" thực tế 11; chưa ước lượng giờ làm ở nhà; URL W120 chuyển hướng 302, cần cập nhật.
 - Gợi ý cho phiên sau: bịt 3 đột biến và đổi dữ liệu test ngưỡng trong FIN-01.
+
+## 2026-12-19 09:06 — LAB-14 → review
+- Đã làm: maker lượt 1, package app/ với from .guard import, guardrail đầu vào/đầu ra, cầu dao, FastAPI qua guardrail, nhật ký không lộ PII, evals 20+20 ca, kiểm tĩnh Dockerfile; 34 bắt buộc + 3 tuỳ chọn (build Docker thật tự bỏ qua khi không có daemon); solution 36 pass, 1 skip; starter fail 34/34; 22 đột biến đều bị bắt; verify PASS.
+- Nguồn mới: không.
+- Vấn đề: Docker chưa build ở đâu; fastapi[standard] chưa cài thử; giờ làm ở nhà ước 5,5–7,8 giờ; nhãn OWASP trong evals do người biên soạn gán.
+- Gợi ý cho phiên sau: checker.

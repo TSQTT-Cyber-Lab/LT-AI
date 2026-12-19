@@ -1,0 +1,8 @@
+**/.git
+**/.env
+**/__pycache__
+**/.venv
+**/.pytest_cache
+tests/
+du_lieu/
+*.ipynb

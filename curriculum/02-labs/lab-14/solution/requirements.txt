@@ -1,0 +1,4 @@
+# Gói cho IMAGE Docker (ghim phiên bản). "fastapi[standard]" cung cấp lệnh `fastapi run` [W136].
+# Phiên bản FastAPI/Pydantic là bản trên máy biên soạn (2026-12-18); bản "[standard]" chưa được cài thử ở đây.
+fastapi[standard]==0.168.3
+pydantic==2.13.5

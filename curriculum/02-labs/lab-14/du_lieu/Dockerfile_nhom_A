@@ -1,0 +1,12 @@
+# Dockerfile nhóm A nộp (giả lập, CÓ LỖI) — dùng cho báo cáo câu 5. Không sửa tệp này; viết bản sửa vào báo cáo.
+# Bố cục dự án của nhóm A giống bài giảng Ví dụ 6: app/__init__.py, app/main.py, app/guard.py, requirements.txt, .env
+FROM python:latest
+WORKDIR /srv
+COPY requirements.txt .
+COPY .env .
+RUN pip install -r requirements.txt
+COPY ./app /srv
+ENV OPENAI_API_KEY=dien-khoa-vao-day
+USER root
+EXPOSE 8000
+CMD ["fastapi", "run", "app/main.py", "--port", "8000"]
