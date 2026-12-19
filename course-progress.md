@@ -733,3 +733,9 @@ Nguyên tắc chung: giữ nguyên clo.json và đề cương (văn bản đã d
 - Nguồn mới: không.
 - Vấn đề: máy biên soạn không có PyTorch nên verify.py LAB-04 còn 1 ✗ ở bước pytest; solution không đổi so với lượt 3 (đã đạt 30/30 khi có torch). Mức Khá/Đạt cho accuracy 70–74,9% là quy ước người biên soạn tự đặt.
 - Gợi ý cho phiên sau: trên máy có torch chạy `python scripts/verify.py LAB-04` và `LAB_TARGET=starter pytest`, rồi gọi academic-reviewer lượt mới; nếu PASS đặt done.
+
+## 2026-12-19 09:55 — LAB-03 → review
+- Đã làm: lượt thử mới theo quyết định 19/12: ô import lab03 trong try/except có hướng dẫn; NGUONG=10 là quy ước; bỏ G1, G2, G3 khỏi X; diagnose_fit, tinh_trang dùng F1 (thêm train_f1); bước 5 gắn CLO2; nhiệm vụ 3 không cộng điểm; 7 góp ý đã sửa. Solution 30/30 (23 bắt buộc + 7 tuỳ chọn), starter fail 23/23; 2 đột biến bị bắt; verify PASS.
+- Nguồn mới: không.
+- Vấn đề: người biên soạn tự thêm "có G1/G2 trong X thì C tối đa mức Đạt" vào rubric, checker cần xem.
+- Gợi ý cho phiên sau: checker lượt mới.

@@ -53,6 +53,7 @@ def diagnose_fit(train_score, test_score, gap=0.10, low=0.70):
     Quy tắc: train - test > gap -> overfitting; cả hai < low -> underfitting; còn lại -> hop_ly.
     Ném ValueError nếu điểm nằm ngoài [0, 1]. Dấu hiệu overfitting xem [S01, Module 1.3].
     gap = 0.10 và low = 0.70 là quy ước của bài (không có nguồn chuẩn); hãy nêu lựa chọn trong báo cáo.
+    Trong bài này "điểm" là F1 của lớp nhãn 1 (dữ liệu lệch lớp); hàm chỉ so sánh hai số.
     """
     raise NotImplementedError("TODO: diagnose_fit")
 
@@ -97,6 +98,7 @@ def error_indices(y_true, y_pred):
 def train_and_report(X_train, y_train, X_test, y_test, names=("logistic", "tree"), cv=5, seed=42):
     """TODO (tuỳ chọn): CV trên train -> huấn luyện lại trên toàn train -> đánh giá một lần trên test.
     Tập test chỉ dùng để báo cáo, không dùng để chọn mô hình.
-    Trả về dict {tên: {cv_f1_mean, cv_f1_std, train_acc, test_acc, test_f1, tinh_trang}}.
+    Trả về dict {tên: {cv_f1_mean, cv_f1_std, train_acc, train_f1, test_acc, test_f1, tinh_trang}}.
+    tinh_trang = diagnose_fit(train_f1, test_f1) (chẩn đoán bằng F1).
     """
     raise NotImplementedError("TODO: train_and_report")

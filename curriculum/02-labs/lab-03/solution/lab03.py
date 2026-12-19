@@ -70,6 +70,9 @@ def binary_metrics(y_true, y_pred):
 def diagnose_fit(train_score, test_score, gap=0.10, low=0.70):
     """Chẩn đoán tình trạng mô hình từ điểm train và điểm test (tỉ lệ trong [0, 1]).
 
+    Trong bài này "điểm" là F1 của lớp nhãn 1 (dữ liệu lệch lớp; Accuracy dễ che chênh lệch).
+    Hàm không phụ thuộc chỉ số: chỉ so sánh hai số.
+
     - "overfitting" khi train - test > gap (chênh lệch lớn, điểm train cao) [S01, Module 1.3].
     - "underfitting" khi cả hai điểm đều dưới low (mô hình quá đơn giản).
     - "hop_ly" trong các trường hợp còn lại.
@@ -150,22 +153,24 @@ def train_and_report(X_train, y_train, X_test, y_test, names=("logistic", "tree"
     """Quy trình đầy đủ: CV trên train -> huấn luyện lại trên toàn train -> đánh giá một lần trên test.
 
     Tập test chỉ dùng để báo cáo, không dùng để chọn mô hình.
-    Trả về dict {tên: {cv_f1_mean, cv_f1_std, train_acc, test_acc, test_f1, tinh_trang}}.
+    Trả về dict {tên: {cv_f1_mean, cv_f1_std, train_acc, train_f1, test_acc, test_f1, tinh_trang}}.
+    tinh_trang = diagnose_fit(train_f1, test_f1): chẩn đoán bằng F1 vì dữ liệu lệch lớp.
     """
     cv_results = compare_models_cv(X_train, y_train, names=names, cv=cv, seed=seed)
     report = {}
     for name in names:
         model = make_model(name, seed)
         model.fit(X_train, y_train)
-        train_acc = float(model.score(X_train, y_train))
+        train_metrics = binary_metrics(y_train, model.predict(X_train))
         test_metrics = binary_metrics(y_test, model.predict(X_test))
         cv_mean, cv_std = cv_results[name]
         report[name] = {
             "cv_f1_mean": cv_mean,
             "cv_f1_std": cv_std,
-            "train_acc": train_acc,
+            "train_acc": train_metrics["accuracy"],
+            "train_f1": train_metrics["f1"],
             "test_acc": test_metrics["accuracy"],
             "test_f1": test_metrics["f1"],
-            "tinh_trang": diagnose_fit(train_acc, test_metrics["accuracy"]),
+            "tinh_trang": diagnose_fit(train_metrics["f1"], test_metrics["f1"]),
         }
     return report

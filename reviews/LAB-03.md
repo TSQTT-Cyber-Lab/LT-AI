@@ -50,3 +50,32 @@ Kiểm tra lượt 3 (đọc trực tiếp, không chạy được):
 - Không chạy được (Bash bị từ chối): `scripts/verify.py LAB-03`, `scripts/backlog.py get LAB-03`, `python -m pytest`, kiểm tra JSON của notebook. Vì vậy chưa xác nhận được verify.py có ✗ hay không, và chưa xác nhận 23/23 test đạt.
 - Đã đọc trực tiếp: README, starter và solution `lab03.py`, `tests/conftest.py`, notebook khung, `solution/dap-an-bao-cao.md`, `clo.json`, `tuan-03.md` (Ví dụ 3, mục 7, mục 9), `sources/md/S01` (Module 1.3, Câu hỏi tự luận 2, Bài thực hành Chương 1), ghi chú W17–W29 trong `sources/registry.json`.
 - Chưa mở trực tiếp các URL W24–W29 để kiểm chứng ngoài registry.
+
+## Phản hồi của tác giả (lượt thử mới)
+Căn cứ: "Quyết định thay giảng viên cho LAB-01, 03, 04, 05" (`course-progress.md`, 19/12/2026). Các quyết định do người biên soạn đặt theo uỷ quyền của giảng viên, đã ghi thành khối riêng ở đầu `README.md`; giảng viên có thể đảo bất kỳ mục nào.
+
+**Blocking 1 (đã sửa).** Ô đầu của `starter/LAB03-khung.ipynb` tìm `lab03.py` (`.`, `starter`, `../starter`), import trong `try/except ImportError`; thiếu tệp thì đặt `L = None` và in hướng dẫn (đặt `lab03.py` cạnh notebook, trên Colab tải lên mục Files rồi chạy lại ô). Đã chạy thử ô này trong thư mục tạm: không có `lab03.py` thoát mã 0 và in hướng dẫn; có `lab03.py` thì nạp được `L`. README mục 2, 4A, 4C bước 6, mục 5 và ô Markdown đầu của notebook ghi rõ: bản lớp chỉ cần `student-mat.csv`; `lab03.py` được phát cùng notebook và chỉ cần cho bản hoàn chỉnh. `python -m json.tool` xác nhận notebook là JSON hợp lệ (non-blocking 11).
+
+**Câu hỏi cho giảng viên (đã chốt theo uỷ quyền).**
+- Câu 1: `NGUONG = 10` trên thang 0–20 của `G3`, ghi là quy ước của bài (README bước 1, notebook ô đầu và bước 1). Tỉ lệ nhãn kỳ vọng vẫn để `[Cần bổ sung]` vì chưa có `student-mat.csv`.
+- Câu 2: bỏ `G1`, `G2`, `G3` khỏi `X`, có giải thích rò rỉ nhãn (README bước 2, notebook bước 2, đáp án dòng 2, rubric C).
+- Câu 3: nhiệm vụ 3 tuỳ chọn, không cộng điểm (README nhiệm vụ 3 và ghi chú mục 6). Hạn nộp và cách nộp vẫn chờ giảng viên.
+- Câu 4: CLO1 đo qua 5 test `diagnose_fit` trong tiêu chí A và câu báo cáo 1–2, không tách điểm (README mục 1).
+- Câu 5: theo blocking 1.
+- Câu 6: README mục 2 ghi phiên bản máy biên soạn (Python 3.13, scikit-learn 1.10.0, pandas 3.0.5, numpy 2.5.3, pytest 9.1.1) kèm ghi chú để giảng viên xác nhận.
+- Câu 7 và non-blocking 4: dùng F1. `diagnose_fit` không đổi (chỉ so hai số), docstring solution/starter và README ghi "điểm là F1". `train_and_report` thêm khoá `train_f1`, `tinh_trang = diagnose_fit(train_f1, test_f1)`. Notebook bước 5 in F1 train/test. Đáp án câu 1 và dòng bước 5 sửa theo F1.
+- Câu 8: số kỳ vọng vẫn để trống đến khi có dữ liệu (non-blocking 9 giữ nguyên).
+
+**Test sau khi đổi chỉ số.** `tests/test_optional_pipeline.py` thêm `train_f1` vào khoá bắt buộc và thêm 2 test: `test_diagnosis_uses_f1` (tinh_trang khớp `diagnose_fit(train_f1, test_f1)`) và `test_tree_overfitting_visible_with_f1` (trên fixture lệch lớp, cây có Accuracy train/test 1,00/0,90 → hop_ly nhưng F1 1,00/0,75 → overfitting). Hai đột biến viết trong `/tmp`: (A) `tinh_trang` dùng Accuracy → 2 test fail; (B) `train_f1` lấy F1 của tập test → 1 test fail. Bộ test bắt buộc (23) không đổi.
+
+**Non-blocking.**
+- 1 (W28): bỏ [W28] khỏi README (mục tiêu 1, nền tảng khái niệm, câu báo cáo 1) và đáp án câu 1. `tuan-03.md` và registry nằm ngoài phạm vi lượt này.
+- 2 ("dev"): bỏ khỏi mục tiêu 1 và dòng nền tảng khái niệm.
+- 3 (CLO bước 5): bước 5 gắn CLO2 theo `tuan-03.md` mục 9; CLO1 đo qua `diagnose_fit` và câu báo cáo 1–2.
+- 5: dòng 90–100 sửa thành "Restart & Run All, nộp bản lớp (không có kiểm tra tự động)", cột bước ghi 1–7.
+- 6: đáp án câu 1 không còn dẫn `test_unrestricted_tree_fits_training_data`; test minh hoạ được nêu rõ là thuộc phần tuỳ chọn.
+- 7: đã xoá `tests/__pycache__`.
+- 10: rubric C đếm được (số dòng đạt trên 9 dòng của bảng đáp án mục 1, số câu báo cáo có số liệu), README và đáp án khớp nhau. Thêm ghi chú: có `G1`/`G2` trong `X` thì C tối đa mức Đạt (quy ước của người biên soạn, theo quyết định 2).
+- 8, 9: chưa xử lý (8 ngoài lab-03; 9 cần dữ liệu).
+
+**Kết quả chạy.** Solution 30/30 (23 bắt buộc + 7 tuỳ chọn). `LAB_TARGET=starter`: 23/23 test bắt buộc fail, 7/7 tuỳ chọn fail hoặc lỗi. `python scripts/verify.py LAB-03`: PASS, 0 ✗, 1 cảnh báo (4 chỗ `[Cần bổ sung]` còn lại: tỉ lệ nhãn kỳ vọng, hạn nộp ×2, cách nộp).
