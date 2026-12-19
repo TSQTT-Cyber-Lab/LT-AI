@@ -669,11 +669,11 @@
       "LEC-12"
     ],
     "output": "curriculum/02-labs/lab-12/",
-    "status": "review",
-    "verified": false,
+    "status": "done",
+    "verified": true,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-18 06:55] Bắt đầu maker\n[2026-12-18 07:18] Maker lượt 1 xong, 49/49, chờ checker"
+    "notes": "[2026-12-18 06:55] Bắt đầu maker\n[2026-12-18 07:18] Maker lượt 1 xong, 49/49, chờ checker\n[2026-12-19 01:40] Checker PASS"
   },
   {
     "id": "SLD-12",

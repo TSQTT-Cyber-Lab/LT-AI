@@ -666,3 +666,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: không.
 - Vấn đề: góp ý nhỏ: thêm "chỉ bắt LLMKhongSanSang" vào tiêu chí B; chay_lmstudio.py lỗi khi so_lan=1 (median rỗng). Câu hỏi giảng viên: LM Studio ở phòng máy, đổi /v1/hoi thành /chat, văn bản pháp lý câu 4, kiểm lại giá Gemini, cách nộp.
 - Gợi ý cho phiên sau: sửa 2 ý nhỏ trong FIN-01.
+
+## 2026-12-19 08:40 — LAB-12 → done
+- Đã làm: checker lượt 1 tính lại độc lập mọi số (chỉ số truy xuất, faithfulness, kappa, Ví dụ 6), đối chiếu giới hạn Gemini với W110–W112 (bản lưu đệm 2026-11), kiểm API langgraph/langchain-core; VERDICT PASS (5/5/4/4/4). Solution 49/49, starter fail toàn bộ.
+- Nguồn mới: không.
+- Vấn đề: 3 đột biến còn sống (so câu từ chối sau strip(), tính F cho câu ngoài phạm vi, tỉ lệ âm tiết trên danh sách thay vì tập); review đã kèm assert cụ thể để bịt mà giữ 45 test. Chưa ước lượng giờ làm ở nhà (23 hàm bắt buộc); tiêu đề khối test ghi "(14 test)".
+- Gợi ý cho phiên sau: thêm các assert đề xuất trong FIN-01; giảng viên quyết giữ hay giảm nhiệm vụ 4.
