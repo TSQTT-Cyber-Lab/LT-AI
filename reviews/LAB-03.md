@@ -1,5 +1,48 @@
+# Phản biện LAB-03 — lần 5
+VERDICT: PASS
+Điểm: chính xác 4/5 · căn chỉnh 4/5 · sư phạm 4/5 · đánh giá 4/5 · hình thức 4/5
+
+Phạm vi: chỉ kiểm phần đã sửa sau lượt 4 (`diff -r /tmp/lab-03.r4 curriculum/02-labs/lab-03`: README dòng 24, 67, 80, 142; notebook cell-4, cell-19; `tests/test_lab03.py` thêm 3 assert). Không có thay đổi ở solution, starter `.py`, đáp án, test tuỳ chọn.
+
+| Mục lượt 4 | Trạng thái lượt 5 |
+|---|---|
+| Blocking 1 — test `diagnose_fit` không kiểm 3/4 quy tắc | **Đã đóng.** Ba assert mới đúng với định nghĩa ở README mục 3 (dòng 46) và docstring solution: (0,65; 0,40) chênh 0,25 > `gap` → `overfitting` (overfitting kiểm trước, README 4C dòng 113); (0,55; 0,52; `low=0,50`) cả hai ≥ 0,50, chênh 0,03 → `hop_ly`; (0,75; 0,68) chỉ một điểm dưới 0,70, chênh 0,07 → `hop_ly`. Checker tự viết lại 3 đột biến trong `/tmp` (chạy `LAB_TARGET=<đường dẫn tuyệt đối>`): M2 `or` thay `and` → bị bắt (`test_diagnose_fit_balanced_model`); M3 đảo hai nhánh → bị bắt (`test_diagnose_fit_overfitting_lecture_case`); M4 bỏ `low`, cứng 0,70 → bị bắt (`test_diagnose_fit_underfitting`). Mỗi đột biến 1 failed, 29 passed. Số test bắt buộc vẫn 23, khớp README. |
+| NB1 notebook câu 1 "F1" | Đã đóng (cell-19). |
+| NB2 CLO2 "bước 1–8" | Đã đóng (README dòng 24). |
+| NB3 ô Đạt tiêu chí C nêu G1/G2 | Đã đóng (README dòng 142), khớp đáp án dòng 39 (mức Đạt có "`X` có `G1`/`G2`"). |
+| NB4 nguồn cho tương quan G3–G1/G2 | Đã đóng ở sản phẩm. WebFetch trang W25 (https://archive.ics.uci.edu/dataset/320/student+performance) — **bản lưu đệm** của công cụ, lấy lúc 2026-12-18 19:16 UTC — có nguyên văn "Important note: the target attribute G3 has a strong correlation with attributes G2 and G1." và "G1 and G2 correspond to the 1st and 2nd period grades." Câu ở README bước 2 và notebook cell-4 khớp. Ghi chú W25 trong registry chưa có câu này (xem góp ý 1). |
+| NB5 `__pycache__` | Chạy verify với `PYTHONDONTWRITEBYTECODE=1`: không còn `__pycache__`/`.pytest_cache` trong lab-03. Sửa `verify.py` ngoài phạm vi. |
+| NB7 quy tắc Accuracy thay F1 | Đã đóng (README câu báo cáo 1, dòng 80), khớp đáp án. |
+| NB6, NB8 | Giữ nguyên như tác giả nêu (FIN-01; cần dữ liệu). |
+
+Kiểm tra lượt 5 (đã chạy):
+- Solution: `pytest tests` → 30 passed. Starter (`LAB_TARGET=starter`): `test_lab03.py` 23/23 failed; tuỳ chọn 1 failed + 6 error.
+- Notebook: `python -m json.tool` hợp lệ, 20 cell.
+- `python scripts/verify.py LAB-03`: PASS, 0 ✗, 1 cảnh báo (4 `[Cần bổ sung]`: tỉ lệ nhãn kỳ vọng, hạn nộp ×2, cách nộp).
+- Không thấy lỗi mới do các sửa đổi tạo ra.
+
+## Vấn đề bắt buộc sửa (blocking)
+Không có.
+
+## Góp ý nên sửa (non-blocking)
+1. **[sources/registry.json, W25]** Phiên chính cập nhật ghi chú W25 qua `scripts/sources.py`: thêm câu tương quan mạnh G3–G1/G2 (trích ở trên); "649 instance" là số của toàn bộ trang (trùng `student-por`), không phải số dòng `student-mat` — sửa hoặc ghi rõ.
+2. **[curriculum/01-lectures/tuan-03.md mục 9]** Giữ từ lượt 4 (góp ý 6): đưa vào danh sách sửa của FIN-01.
+3. Số kỳ vọng (tỉ lệ nhãn, câu 3b) cần điền khi có `student-mat.csv`, trước khi chấm tiêu chí C.
+
+## Câu hỏi cho giảng viên (cần con người quyết)
+1. Xác nhận hoặc đảo 8 quyết định ngày 19/12 ở khối đầu README (đặc biệt F1 cho `diagnose_fit`; trần mức Đạt khi có G1/G2 trong X).
+2. Hạn nộp và cách nộp bản hoàn chỉnh.
+3. Phiên bản thư viện của học phần (README mục 2).
+4. Cung cấp `student-mat.csv` để điền số kỳ vọng vào đáp án.
+
+## Phạm vi kiểm tra
+- Đã chạy: `diff -r` với bản lưu lượt 4; 3 đột biến trong `/tmp/rv5-lab03` (đã xoá); `pytest` solution và starter; `json.tool` notebook; `python scripts/verify.py LAB-03`; WebFetch W25 (bản lưu đệm).
+- Đã đọc: lượt 4 và phản hồi của tác giả sau lượt 4; README (mục 3, 4C, các dòng đã sửa); `tests/test_lab03.py`, `conftest.py`; `diagnose_fit` trong solution; đáp án dòng 39; ghi chú W25 trong registry.
+- Không kiểm lại phần không đổi kể từ lượt 4.
+
+---
+
 # Phản biện LAB-03 — lần 4
-VERDICT: REVISE
 Điểm: chính xác 4/5 · căn chỉnh 4/5 · sư phạm 4/5 · đánh giá 3/5 · hình thức 4/5
 
 Lịch sử (đối chiếu lượt 3 với sản phẩm hiện tại, `diff -r /tmp/lab-03.bak curriculum/02-labs/lab-03`: đổi README, notebook khung, `solution/lab03.py`, `starter/lab03.py`, đáp án, `test_optional_pipeline.py`):

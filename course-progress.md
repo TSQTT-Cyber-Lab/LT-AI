@@ -749,3 +749,9 @@ Nguyên tắc chung: giữ nguyên clo.json và đề cương (văn bản đã d
 - Đã làm: thêm 3 assert vào test diagnose_fit (vẫn 23 bắt buộc); đột biến or/and, đảo nhánh, bỏ low đều bị bắt; sửa cell-19, README số bước, ô Đạt tiêu chí C; câu G1, G2 đổi thành "G3 tương quan mạnh với G1, G2 [W25]" theo trang UCI. Solution 30/30, starter fail 23/23; verify PASS.
 - Vấn đề: ghi chú W25 trong registry cần bổ sung câu tương quan; 649 instance là số chung của bộ dữ liệu (trùng student-por), số dòng student-mat cần đếm khi có tệp.
 - Gợi ý cho phiên sau: checker xác nhận.
+
+## 2026-12-19 10:03 — LAB-03 → done
+- Đã làm: checker lượt 5 xác nhận 3 assert mới khớp định nghĩa diagnose_fit, tự viết lại 3 đột biến đều bị bắt, câu tương quan G1/G2 khớp W25; VERDICT PASS (4/4/4/4/4). Solution 30/30, starter fail 23/23.
+- Nguồn mới: không.
+- Vấn đề: ghi chú W25 trong registry cần bổ sung câu tương quan (sources.py chỉ có add/list/check, nên để FIN-01 xử lý); số kỳ vọng chờ student-mat.csv; tuan-03.md mục 9 sửa trong FIN-01.
+- Gợi ý cho phiên sau: LAB-05 lượt thử mới theo quyết định 19/12.
