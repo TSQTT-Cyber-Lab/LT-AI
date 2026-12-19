@@ -660,3 +660,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: không.
 - Vấn đề: không.
 - Gợi ý cho phiên sau: checker lượt 2 (so với /tmp/lab-10.bak hoặc git diff 6dd68ee).
+
+## 2026-12-19 08:34 — LAB-10 → done
+- Đã làm: checker lượt 2 tự viết lại 8 đột biến (gồm bỏ raise_for_status, tỉ số trung vị, chia cố định 200, bỏ qua 4xx, bỏ cờ bo_lan_dau), cả 8 bị bắt; VERDICT PASS (5/5/5/5/5). Solution 45/45, starter fail toàn bộ.
+- Nguồn mới: không.
+- Vấn đề: góp ý nhỏ: thêm "chỉ bắt LLMKhongSanSang" vào tiêu chí B; chay_lmstudio.py lỗi khi so_lan=1 (median rỗng). Câu hỏi giảng viên: LM Studio ở phòng máy, đổi /v1/hoi thành /chat, văn bản pháp lý câu 4, kiểm lại giá Gemini, cách nộp.
+- Gợi ý cho phiên sau: sửa 2 ý nhỏ trong FIN-01.

@@ -1,5 +1,56 @@
+# Phản biện LAB-10 — lần 2
+VERDICT: PASS
+Điểm: chính xác 5/5 · căn chỉnh 5/5 · sư phạm 5/5 · đánh giá 5/5 · hình thức 5/5
+
+Phạm vi đọc (không sửa sản phẩm): `diff -r /tmp/lab-10.bak curriculum/02-labs/lab-10` (README dòng 71, 78, 90; `du_lieu/config_qwen2.5-0.5b-instruct.json`; `solution/dap-an-bao-cao.md` câu 3(d); `starter/chay_lmstudio.py`; `tests/test_lab10.py` docstring, `LAN_DO_KHAC_TOKEN`, `test_trung_vi_khong_bo_lan_dau_va_rong`, `test_doc_phan_hoi_sai_cau_truc`, `test_client_loi_ket_noi_va_ma_loi_http`, `test_chat_503_khong_lo_chi_tiet`); lời giải `trung_vi_lan_do`, `doc_phan_hoi`, `LMStudioClient.goi`, `/chat`; lượt 1 và phản hồi tác giả bên dưới. Ngoài các chỗ trong diff, sản phẩm không đổi so với lượt 1 nên các kiểm tra số liệu và trích dẫn của lượt 1 vẫn giữ nguyên.
+
+## Kết quả chạy độc lập
+- `python -m pytest tests -q` (solution): **45 passed** (37 bắt buộc + 8 tuỳ chọn).
+- `LAB_TARGET=starter python -m pytest tests/test_lab10.py -q`: **37 failed**, cả 37 dòng lỗi đều là `NotImplementedError` (`--tb=line`); `tests/test_optional_lab10.py` trên starter: 8 failed.
+- Đếm bằng `ast`: 36 hàm test, một hàm tham số hoá 2 `base_url` → 37 test thu thập (`--collect-only`). Theo khối: nhiệm vụ 1 = 12, nhiệm vụ 2 = 10, nhiệm vụ 3 = 7 hàm / 8 test, nhiệm vụ 4 = 7; tuỳ chọn 8. Khớp README mục 3 (dòng 43, 49), nhiệm vụ 2 "10 test", mục 4 (dòng 105, 111, 143) và thang A "37/37 · 28–36 · 19–27 · 0–18" (dòng 151). Các assert mới gộp vào test có sẵn nên số test và mốc thang không đổi.
+- `python -m py_compile starter/chay_lmstudio.py`: biên dịch được; `chi_so_toc_do` có trong starter `lab10.py` với đúng chữ ký `dau_cuoi_s=None`.
+- `python scripts/verify.py LAB-10`: **PASS (0 lỗi, 1 cảnh báo)**; cảnh báo vẫn là 3 chỗ `[Cần bổ sung…]` dành cho giảng viên.
+
+## Kiểm tra blocking lượt 1
+Tính lại kỳ vọng theo định nghĩa README nhiệm vụ 2 ("tính tốc độ **từng lần** rồi lấy trung vị"), không dùng mã lời giải: `LAN_DO_KHAC_TOKEN` cho 120/4,0 = 30; 180/3,0 = 60; 200/5,0 = 40 → trung vị **40,0**; TTFT 0,6; 0,4; 0,5 → trung vị 0,5; `so_lan` 3. Với `[KHOI_DONG] + LAN_DO_KHAC_TOKEN` và `bo_lan_dau=True`, bỏ lần khởi động → vẫn 40,0. Các cách sai: tỉ số các trung vị 180/4,0 = 45,0; chia cố định 200/4,0 = 50,0; trung bình (30 + 60 + 40)/3 = 43,33. Kỳ vọng trong test đúng.
+
+Đột biến tự viết lại trong `/tmp` (sao chép `solution/`, `LAB_TARGET` trỏ ra ngoài repo, đã xoá):
+| Đột biến | Kết quả | Test bắt |
+|---|---|---|
+| M1: bỏ `r.raise_for_status()` | 44/45 | `test_client_loi_ket_noi_va_ma_loi_http` |
+| M2: tỉ số các trung vị (trung vị token / trung vị thời gian sinh) | 44/45 | `test_trung_vi_khong_bo_lan_dau_va_rong` |
+| M5: chia cố định 200 cho trung vị thời gian sinh | 44/45 | `test_trung_vi_khong_bo_lan_dau_va_rong` |
+| M6: trung bình các tốc độ từng lần | 43/45 | hai test trung vị |
+| M3: `d.get("model", "khong-ro")` | 44/45 | `test_doc_phan_hoi_sai_cau_truc` |
+| M4: `/chat` bắt `except Exception` | 44/45 | `test_chat_503_khong_lo_chi_tiet` |
+| M7 (mới): chỉ `raise_for_status()` khi mã ≥ 500 (bỏ qua 4xx) | 44/45 | `test_client_loi_ket_noi_va_ma_loi_http` (nhánh 404) |
+| M8 (mới): luôn bỏ lần đầu, bỏ qua `bo_lan_dau` | 44/45 | `test_trung_vi_khong_bo_lan_dau_va_rong` |
+
+Cả hai blocking lượt 1 đã xử lý: test mã lỗi HTTP nay dùng thân JSON hợp lệ `PHAN_HOI_OK` với mã 503 và 404 (giữ trường hợp cũ), và README nhiệm vụ 3 ghi thêm "kể cả khi thân phản hồi là JSON hợp lệ"; test trung vị nay có bộ số token khác nhau phân biệt được cả ba cách tính sai, không dùng `so_do_gia_lap.json` nên không lộ đáp án câu 2.
+
+## Kiểm tra góp ý non-blocking lượt 1
+1. Thiếu `model`: đã thêm vào danh sách `hong`; M3 bị bắt. Đạt.
+2. `/chat` chỉ bắt `LLMKhongSanSang`: test thêm LLM giả ném `RuntimeError`, kỳ vọng 500 với `TestClient(..., raise_server_exceptions=False)`; lời giải không bắt `RuntimeError` nên FastAPI trả 500. README nhiệm vụ 4 (dòng 78) nói rõ hành vi test đòi: "Chỉ bắt `LLMKhongSanSang`, không bắt `Exception`: ngoại lệ khác là lỗi lập trình, để FastAPI trả 500 thay vì che thành 503." Không ràng buộc thêm cách cài đặt (sinh viên tự trả 500 cũng đạt). Đạt.
+3. Câu về số liệu báo cáo (README dòng 90, docstring test dòng 3–5): nay nêu đúng hai số trùng (b hiệu dụng q4_k_m ở câu 1(a), test dòng 43; KV 0,5B ở 4.096 ở câu 1(c)). Đối chiếu test: các test `chon_cau_hinh` dùng `TEP_7B` và ngân sách 8,0/2,0/4,0 GB, không trùng câu 1(d) (0,5B, 1,0 GB, bộ đệm 0,2). Khẳng định mới đúng. Đạt.
+4. `starter/chay_lmstudio.py`: lưu `"dau_cuoi_s": dau_cuoi` vào mỗi lần đo và in trung vị `thong_luong_dau_cuoi` (bỏ lần khởi động, `cac_lan[1:]`) qua `chi_so_toc_do(..., dau_cuoi_s=...)`; thêm `import statistics`. Khớp định nghĩa README nhiệm vụ 2 và yêu cầu câu 2. Đạt.
+5. Đáp án câu 3(d): "hai mô hình Flash-Lite rẻ hơn máy cục bộ, còn Gemini 3.5 Flash đắt hơn (hoà vốn ở 306 yêu cầu/ngày)". Đối chiếu số lượt 1: ở 800 yêu cầu/ngày, 2.5 Flash-Lite 8,64 USD và 3.1 Flash-Lite 26,40 USD < 60,54 USD; 3.5 Flash 158,40 USD > 60,54 USD. Hết mâu thuẫn. Đạt.
+6. `config_qwen2.5-0.5b-instruct.json` bỏ `architectures`, thống nhất với tệp 7B; các khoá còn lại không đổi, không test nào dùng khoá này, 45/45 vẫn đạt. Đạt.
+
+Không phát hiện lỗi mới do các sửa đổi gây ra.
+
+## Vấn đề bắt buộc sửa (blocking)
+Không có.
+
+## Góp ý nên sửa (non-blocking)
+1. [README mục 6, tiêu chí B (dòng 152)] Tiêu chí B đã có "thông điệp 503 không lộ chi tiết"; có thể thêm "chỉ bắt `LLMKhongSanSang`" để rubric chất lượng mã nhắc lại đúng điểm test đã kiểm. Không bắt buộc vì README nhiệm vụ 4 đã nói rõ.
+2. [starter/chay_lmstudio.py `do_toc_do`] Với `so_lan=1` thì `cac_lan[1:]` rỗng và `statistics.median` ném lỗi; mặc định 6 nên không ảnh hưởng. Mã minh hoạ, chưa chạy với LM Studio thật (README đã ghi rõ).
+
+## Câu hỏi cho giảng viên (cần con người quyết)
+Giữ nguyên 4 câu hỏi của lượt 1 (phòng máy và LM Studio; văn bản pháp lý về dữ liệu cá nhân cho câu 4; cách nộp và hạn nộp; kiểm lại giá Gemini [W95] trước buổi học, nếu đổi thì cập nhật đồng bộ đáp án câu 3, test `chi_phi_api` và bài giảng).
+
+---
+
 # Phản biện LAB-10 — lần 1
-VERDICT: REVISE
 Điểm: chính xác 5/5 · căn chỉnh 5/5 · sư phạm 4/5 · đánh giá 3/5 · hình thức 4/5
 
 Phạm vi đọc (không sửa sản phẩm): `curriculum/02-labs/lab-10/` (README, `du_lieu/` 3 tệp, `starter/` 4 tệp, `solution/` 3 tệp, `tests/` 3 tệp); `curriculum/00-syllabus/clo.json`; đề cương (dòng 68 tuần 10, mục 7.2, 7.3); `curriculum/01-lectures/tuan-10.md` (mục 3.2–3.7, Ví dụ 1–6, mục 7, 9); `reviews/LEC-10.md`, `reviews/LAB-05.md`, `reviews/LAB-07.md`; `sources/registry.json` (S01, W52, W72–W96, W160).
