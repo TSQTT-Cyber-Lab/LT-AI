@@ -1,5 +1,45 @@
+# Phản biện LAB-09 — lần 2
+VERDICT: PASS
+Điểm: chính xác 5/5 · căn chỉnh 4/5 · sư phạm 4/5 · đánh giá 5/5 · hình thức 4/5
+
+Phạm vi đọc (không sửa sản phẩm): `diff -r /tmp/lab-09.bak curriculum/02-labs/lab-09` (5 tệp đổi: README, `solution/lab09.py`, `solution/dap-an-phieu.md`, `starter/lab09.py`, `tests/test_lab09.py`); lượt 1 và phản hồi của tác giả bên dưới; đề cương dòng 10 (giờ tự học).
+
+## Kết quả chạy độc lập
+- `LAB_TARGET=solution python -m pytest tests -q`: **40 passed** (33 bắt buộc + 7 tuỳ chọn).
+- `LAB_TARGET=starter python -m pytest tests -q`: **40 failed**; 32 test bắt buộc + 7 tuỳ chọn do `NotImplementedError`, `test_bo_20_mau_cua_sinh_vien_hop_le` do `AssertionError` (khung chỉ có 1 mẫu).
+- Đếm tĩnh: `test_lab09.py` 33 (nhiệm vụ 1: 11, nhiệm vụ 2: 11, nhiệm vụ 3: 11), `test_optional_lab09.py` 7. Khớp bảng mục 3 (dòng 27), ba tiêu đề nhiệm vụ, mục 4.1 (dòng 133, 140), mục 5 (dòng 177), mục 6 (dòng 181), rubric A (dòng 185) và câu hỏi 3 mục 8 (dòng 207). Không còn số 32/39/"10 test"/dải 24–31 cũ ở README, đáp án, starter, tests. Dải mới 25–32 / 17–24 / 0–16 giữ đúng tỉ lệ ≈75% / 50% của thang cũ.
+- `python scripts/verify.py LAB-09`: **PASS (0 lỗi, 1 cảnh báo)** — 3 đánh dấu `[Cần bổ sung tài liệu…]` hợp lệ như lượt 1.
+
+## Kiểm tra blocking lượt 1 — đã xử lý
+- README mục 3 (dòng 72–76) nay có "Quy tắc xét" một nghĩa: nguyên tắc chung + bước 1–4, nêu rõ thiếu/sai kiểu `prompt`/`completion` thì không xét `CUOI_PROMPT`/`COMPLETION`, tin nhắn cuối/duy nhất thiếu `role` thì bỏ qua (2d)/(3c), thứ tự mã không chấm. Docstring `starter/lab09.py` (dòng 111–128) chép đủ bước 1–4, cùng nghĩa với README. `doc_jsonl` có thứ tự ưu tiên `JSON_LOI` → mã `kiem_tra_mau` → `TRUNG`, `TRUNG` chỉ so với bản ghi hợp lệ.
+- **Cài đặt độc lập theo đúng chữ README** (viết trong /tmp, không xem lời giải; dán vào bản sao starter): `kiem_tra_mau`, `doc_jsonl` qua cả 8 test liên quan (`-k "kiem_tra_mau or doc_jsonl or bo_20_mau"`: 5 test `kiem_tra_mau` gồm test bảng mới, 2 test `doc_jsonl` gồm test tệp dữ liệu, test bộ 20 mẫu). Đặc tả nay đủ để suy ra đúng tập mã mà test đòi.
+- Bảng 13 ví dụ biên: tách tự động từ README, **trùng khớp từng dòng và từng tập mã** với `BANG_QUY_TAC` trong test; lời giải cho đúng tập mã cả 13 dòng; tính tay lại 13 dòng theo bước 1–4: đúng. Không dòng nào trùng (nguyên văn hay sau `json.loads`) với dòng của `du_lieu/chinh_sach_tour.jsonl`, câu hỏi "Hỏi" cũng không trùng câu hỏi nào của tệp, nên bảng không lộ đáp án câu 4(a).
+- Đột biến lại cách hiểu (a) (thiếu `completion` → thêm `COMPLETION`): trượt 2 test (`test_kiem_tra_mau_bang_quy_tac_readme`, `test_doc_jsonl_tep_du_lieu`) — lỗi hiện ngay ở test đơn vị như đề xuất.
+- `solution/lab09.py` viết lại theo quy tắc (`_KHONG_RO` cho tin nhắn không phải dict/thiếu `role`); đáp án câu 4(a) và kết quả trên tệp dữ liệu không đổi (test tệp dữ liệu vẫn đạt).
+
+## Kiểm tra góp ý lượt 1
+1. Mục 8 "Câu hỏi cho giảng viên" đã có (dòng 203–208), câu trỏ ở mục 6 sửa thành "mục 8". Đạt.
+2. Biên `nguong_ngan`: 3 assert mới ở `test_thong_ke_bo_nho`; đột biến `x < nguong_ngan` → `x <= nguong_ngan` (solution dòng 314) nay **bị bắt** (`assert 2 == 1`). README ghi rõ `len < nguong_ngan`. Đạt.
+3. "Dòng 3 trùng câu hỏi của dòng 1, dòng 17 trùng câu hỏi của dòng 2": kiểm bằng `chuan_hoa_cau_hoi` — đúng cả hai cặp. Dòng 17: `unicodedata.is_normalized("NFD", …)` = `True`, `"NFC"` = `False` — tác giả đúng, nhận xét "không NFD hoàn toàn" ở lượt 1 của người phản biện là sai; ghi "dạng NFD" ở README dòng 100 và `dap-an-phieu.md` dòng 74 là chính xác. Ví dụ `ẻ` U+1EBB / `e` + U+0309: đúng.
+4. `test_bo_20_mau_cua_sinh_vien_hop_le` dùng `_mau_dung_chuan` (trong `tests/`, không import lời giải, chỉ trả đúng/sai nên không lộ mã lỗi), kiểm JSON, định dạng, trùng câu hỏi sau NFC+casefold+gộp khoảng trắng, ≥ 20 mẫu, rồi mới gọi `doc_jsonl` của sinh viên. Quy tắc của `_mau_dung_chuan` khớp quy tắc README (system chỉ ở đầu, cuối prompt là user, completion đúng 1 assistant, content chuỗi khác rỗng). Đột biến `doc_jsonl` lỏng (luôn `loi = []`) + một dòng `role: "bot"` trong bộ 20 mẫu: **bị bắt**. Đạt.
+5. Ước lượng thời gian ở nhà (README dòng 142–153): cộng lại 225–330 phút = 3,75–5,5 giờ, khớp "khoảng 3,8–5,5 giờ"; trích "dự kiến 90 giờ tự học" đúng đề cương dòng 10 và có ghi chú còn chờ quy chế. Đạt.
+6. Thang A theo dải và trọng số phiếu: chuyển thành câu hỏi 1, 3 mục 8 — hợp lý vì là quyết định của giảng viên.
+
+Không phát hiện lỗi mới do lượt sửa gây ra (không hồi quy ở 32 test cũ, 7 test tuỳ chọn, số liệu đáp án).
+
+## Vấn đề bắt buộc sửa (blocking)
+Không có.
+
+## Góp ý nên sửa (non-blocking)
+1. [README dòng 133] "Thấy 33 test FAIL do `NotImplementedError`" — thực tế 32 test do `NotImplementedError`, test bộ 20 mẫu trượt do `AssertionError` (khung 1 mẫu). Nên viết "33 test FAIL (32 do `NotImplementedError`, 1 do bộ 20 mẫu chưa đủ)" để sinh viên không tưởng môi trường lỗi.
+2. [README dòng 74] Bước 2 nói "Là list rỗng → `CUOI_PROMPT`" rồi đánh (b)(c)(d), thiếu nhãn (a), trong khi bước 3 có (a)(b)(c) và comment lời giải dùng "2a". Thêm "(a)" trước "Là list rỗng" cho đồng bộ.
+
+## Câu hỏi cho giảng viên (cần con người quyết)
+Giữ nguyên 4 câu ở README mục 8 (trọng số phiếu/CLO4 Bloom 4; khối lượng tuần 9 và ước lượng 3,8–5,5 giờ ở nhà; thang A theo dải hay tỉ lệ; 3 điểm `[Cần bổ sung tài liệu]`). Các điểm này không chặn PASS vì sản phẩm đúng khung 60/40 đề cương mục 7.3 đã duyệt.
+
+---
+
 # Phản biện LAB-09 — lần 1
-VERDICT: REVISE
 Điểm: chính xác 5/5 · căn chỉnh 4/5 · sư phạm 4/5 · đánh giá 3/5 · hình thức 4/5
 
 Phạm vi đọc (không sửa sản phẩm): `curriculum/02-labs/lab-09/` (README, `du_lieu/` 2 tệp, `starter/` 4 tệp, `solution/` 3 tệp, `tests/` 3 tệp); `curriculum/00-syllabus/clo.json` (CLO4, tuần 9); đề cương dòng 67 (tuần 9), mục 5.1, 7.1–7.3, 9; `curriculum/01-lectures/tuan-09.md` (mục 3.2–3.7, Ví dụ 1–5, câu ôn tập 3, 7, mục 9); `templates/lab.md`; `reviews/LEC-09.md`, `reviews/LAB-05.md`, `reviews/LAB-07.md`; `sources/registry.json` (W65–W73).

@@ -502,11 +502,11 @@
       "LEC-09"
     ],
     "output": "curriculum/02-labs/lab-09/",
-    "status": "review",
-    "verified": false,
+    "status": "done",
+    "verified": true,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-18 06:21] Maker lượt 1\n[2026-12-18 06:37] Maker lượt 1 xong, verify PASS\n[2026-12-18 06:55] Checker REVISE: README thiếu quy tắc mã lỗi khi thiếu khoá/sai kiểu\n[2026-12-18 07:18] Maker lượt 2 xong, 40/40, chờ checker lượt 2"
+    "notes": "[2026-12-18 06:21] Maker lượt 1\n[2026-12-18 06:37] Maker lượt 1 xong, verify PASS\n[2026-12-18 06:55] Checker REVISE: README thiếu quy tắc mã lỗi khi thiếu khoá/sai kiểu\n[2026-12-18 07:18] Maker lượt 2 xong, 40/40, chờ checker lượt 2\n[2026-12-19 01:27] Checker PASS"
   },
   {
     "id": "SLD-09",

@@ -648,3 +648,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - LAB-13 → review: maker lượt 1, requirements.txt ghim mcp>=2.3,<3, 33 bắt buộc + 4 tuỳ chọn, solution 37/37, 25 đột biến bị bắt; nguồn mới W163. Chờ checker.
 - Còn lại: LAB-14, ASM-A1, ASM-A2, ASM-A3, FIN-01.
 - Gợi ý cho phiên sau: chạy song song checker LAB-09 lượt 2, LAB-12, LAB-13 và maker LAB-10 lượt 2; sau đó LAB-14, A1–A3, FIN-01.
+
+## 2026-12-19 08:27 — LAB-09 → done
+- Đã làm: checker lượt 2 tự cài đặt độc lập theo chữ README (không xem solution) và đạt 8 test liên quan; bảng 13 ví dụ biên khớp; VERDICT PASS (5/4/4/5/4). Solution 40/40, starter fail toàn bộ.
+- Nguồn mới: không.
+- Vấn đề: góp ý không chặn: README dòng 133 ghi "33 test FAIL do NotImplementedError" nhưng 1 test trượt do AssertionError (bộ 20 mẫu chưa đủ); bước 2 của quy tắc thiếu nhãn "(a)". 4 câu hỏi README mục 8 chờ giảng viên (trọng số phiếu, khối lượng, thang A theo dải hay tỉ lệ, 3 chỗ thiếu tài liệu).
+- Gợi ý cho phiên sau: sửa 2 câu chữ trên trong FIN-01.
