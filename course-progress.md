@@ -765,3 +765,9 @@ Nguyên tắc chung: giữ nguyên clo.json và đề cương (văn bản đã d
 ## 2026-12-19 10:10 — Tạm dừng theo yêu cầu giảng viên (gần hạn mức tín dụng tuần)
 - Xong trong đợt này: LAB-09, LAB-10, LAB-12, LAB-13, LAB-14, ASM-A1, LAB-01, LAB-03 (done).
 - Còn lại: LAB-05 (review, chờ checker); LAB-04 (blocked, cần chạy verify trên máy có PyTorch rồi checker); ASM-A2 (chốt phạm vi Phần 2 CNN, sửa LEC-08 §3.1), ASM-A3; FIN-01 (ma-tran-tong-hop.md, verify.py all, xuất DOCX, sửa các góp ý dồn lại và ghi chú W25).
+
+## 2026-12-19 10:31 — LAB-05 → done
+- Đã làm: checker lượt 4 xác nhận B1 Bloom, B2 lịch 100 phút, B3 thang A đã xử lý; 3 đột biến bị bắt; VERDICT PASS (5/5/4/4/4). Solution 57/57, starter fail 25/25 bắt buộc.
+- Nguồn mới: không.
+- Vấn đề: LEC-05 mục 9 cần sửa trong FIN-01 (còn ghi notebook/Colab, LAB-05 "chưa biên soạn", thiếu nguồn cosine); nên thêm test chiều lô không nguyên cho predict_shape; 3 chỗ giảng viên điền.
+- Gợi ý cho phiên sau: giảng viên tự chạy verify LAB-04 trên PC (đã thống nhất); tiếp theo ASM-A2 (chốt phạm vi Phần 2 CNN, sửa LEC-08 §3.1), ASM-A3, FIN-01.

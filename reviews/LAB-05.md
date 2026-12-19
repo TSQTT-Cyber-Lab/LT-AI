@@ -1,5 +1,38 @@
+# Phản biện LAB-05 — lần 4
+VERDICT: PASS
+Điểm: chính xác 5/5 · căn chỉnh 5/5 · sư phạm 4/5 · đánh giá 4/5 · hình thức 4/5
+
+Phạm vi: `curriculum/02-labs/lab-05/` (README, starter/, solution/, tests/), `curriculum/01-lectures/tuan-05.md` mục 9, `curriculum/00-syllabus/clo.json`, `course-progress.md` mục 2026-12-19 09:27 (quyết định thay giảng viên, phần LAB-05: coi là yêu cầu hợp lệ), lượt 3 và phản hồi tác giả trong tệp này. Không sửa sản phẩm.
+
+## Kết quả chạy (đã chạy trong phiên này)
+- `python scripts/verify.py LAB-05`: PASS, 0 lỗi, 1 cảnh báo (3 chỗ `[Cần bổ sung…]`: phiên bản Python/pytest dòng 24, tokenizer thật dòng 77, cách nộp dòng 119; đều là chỗ GV điền).
+- Lời giải: 57/57 test đạt (25 bắt buộc + 32 tuỳ chọn).
+- `LAB_TARGET=starter`: `tests/test_lab05.py` 25/25 FAIL, đều do `NotImplementedError: TODO`; toàn bộ 57/57 FAIL. Starter có 15 `raise NotImplementedError`, khớp README dòng 35.
+- `starter/lab05_san.py` và `solution/lab05_san.py` giống hệt (`cmp`).
+- Đột biến tự viết (sao chép cả cây lab vào /tmp, vì `conftest.py` ưu tiên `solution/` trên `sys.path`), chạy với 25 test bắt buộc: (1) `unk_rate` chia cho `len(vocab)` → FAIL `test_unk_rate_partial`; (2) `predict_shape` bỏ kiểm tra kiểu `int` của `embedding_dim` → FAIL `test_predict_shape_rejects_invalid_arguments` (nhận 4.0); (3) `rank_by_cosine` sắp `reverse=True` theo (cosine, tên) → FAIL `test_rank_by_cosine_tie_breaks_alphabetically`. Cả 3 bị bắt.
+- Tính lại đáp án bằng lời giải: câu 1 (8/31; 9/34), câu 2 (`summarize_merges` 20/16/15; `why_chosen` từng vòng với cặp thứ hai (p,u)=17, (h,ug)=15, (p,un)=12), câu 3 `(4, 6, 8)` và `"TypeError"`, câu 4 thứ tự C 0,996 > A 0,984 > B 0,012. Khớp `solution/dap-an-bao-cao.md`. Tính tay vòng 2–3 của Ví dụ 1 cũng khớp.
+
+## Tình trạng các ý của lượt 3
+- B1 (Bloom): ĐÃ XỬ LÝ. README dòng 14–18, 37, 43, 52, 64, 115–118, 124 và đáp án câu 1–4 đều ghi CLO1 · Bloom 2, khớp `clo.json` (CLO1 bloom_level 2) và LEC-05 mục 9. Phần tự viết (Bloom 3) tách thành nhiệm vụ 5 tuỳ chọn, ghi rõ không làm minh chứng CLO1 (dòng 19, 69, 136), đúng quyết định 19/12. 7 hàm bắt buộc gọi mã có sẵn rồi đọc/so sánh kết quả, đúng mức Hiểu.
+- B2 (lịch): ĐÃ XỬ LÝ. Bảng README dòng 83–91 dùng đúng mốc LEC-05 mục 9 (0–10 Quiz 2; 10–25 tokenizer; 25–45 BPE; 45–65 cosine; 65–85 embedding; 85–100 kiểm tra + câu 1 viết 5–8 dòng), tổng 100. Làm ở nhà ghi rõ: dòng 93 và nhãn từng câu báo cáo (câu 2–4 ở nhà).
+- B3 (thang A): ĐÃ XỬ LÝ. 25 test bắt buộc (đếm lại: 8/6/5/6 theo nhiệm vụ 1–4, khớp README); dải 25 / 19–24 / 13–18 / 0–12 đúng làm tròn lên 75% (18,75) và 50% (12,5).
+- B4/N6: ĐÃ XỬ LÝ theo quyết định (4); placeholder embedding đã bỏ.
+- N1–N5, N7: ĐÃ XỬ LÝ (không còn artefact trước khi chạy; README dòng 137 trỏ đúng đáp án; giới hạn nối chuỗi ở dòng 50 và docstring `bpe_trace`; `[[]]` → `(1, 0, H)` có trong test dòng 158; Quiz 2 ở 0–10).
+
+## Vấn đề bắt buộc sửa (blocking)
+Không có.
+
+## Góp ý nên sửa (non-blocking)
+N1. **[tuan-05.md mục 9] LEC-05 chưa đồng bộ với LAB-05**: vẫn ghi LAB-05 "dự kiến, chưa biên soạn", "nhắc nộp notebook", môi trường Colab/PyTorch và placeholder nguồn cosine. README dòng 95 đã liệt kê; cần sửa trong FIN-01.
+N2. **[tests/test_lab05.py dòng 163–169]** Chưa có ca chiều lô không phải số nguyên (ví dụ `predict_shape((2.0, 3), 4)`), dù README dòng 66 đặc tả `ValueError`. Thêm một dòng `pytest.raises`.
+N3. **[README dòng 99–101]** Kỳ vọng ở bước 1 đúng cho `tests/test_lab05.py`; nên nhắc thêm rằng chạy cả `tests/` sẽ thấy 57 FAIL để sinh viên không hoang mang.
+N4. 3 placeholder GV điền (xem trên) phải xong trước khi phát đề.
+
+## Câu hỏi cho giảng viên (cần con người quyết)
+1. Xác nhận các quyết định biên soạn ở README dòng 7–11 (đã đặt theo uỷ quyền "tự quyết theo logic"); có cộng điểm khuyến khích cho nhiệm vụ 5 không?
+2. Phiên bản Python/pytest, tokenizer subword cho phần tự làm, cách nộp và hạn nộp.
+
 # Phản biện LAB-05 — lần 3
-VERDICT: REVISE
 Điểm: chính xác 4/5 · căn chỉnh 2/5 · sư phạm 3/5 · đánh giá 3/5 · hình thức 3/5
 
 Phạm vi đọc (chỉ sản phẩm và nguồn; không sửa file): `curriculum/02-labs/lab-05/` (README, starter/lab05.py, solution/lab05.py, solution/dap-an-bao-cao.md, tests/test_lab05.py), `curriculum/01-lectures/tuan-05.md` (mục 9), `curriculum/00-syllabus/clo.json`, `sources/registry.json` (W38–W42, S01), `reviews/LAB-05.md` (lượt 2).
