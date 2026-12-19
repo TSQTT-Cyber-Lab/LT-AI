@@ -1,0 +1,657 @@
+{
+  "component": "A1",
+  "name": "Đánh giá quá trình",
+  "weight_percent": 20,
+  "form": "Bộ công cụ nhiều lần: chuyên cần, 13 bài thực hành (tuần 1–7, 9–14), 5 quiz (tuần 3, 5, 7, 10, 13)",
+  "duration_minutes": null,
+  "total_points": 10,
+  "formula": "A1 = 0,1·CC + 0,6·L_tb + 0,3·Q_tb (CC, L_tb, Q_tb cùng thang 10); đóng góp vào điểm học phần = A1 × 20%",
+  "sub_weights_percent_of_course": {
+    "CC": 2,
+    "labs": 12,
+    "quizzes": 6
+  },
+  "items": [
+    {
+      "id": "CC",
+      "clo": "CLO6",
+      "measures_clo": false,
+      "bloom": 1,
+      "points": 1.0,
+      "topic": "Chuyên cần: tham gia buổi học và nộp lab đúng hạn (2% điểm học phần)",
+      "source": "đề cương mục 7.1, 7.3, 9",
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "note": "Chuyên cần không đo CLO nào. Trường clo/bloom chỉ để thoả định dạng spec (mỗi item một CLO); measures_clo=false. Không dùng item này khi tính mức đạt CLO."
+    },
+    {
+      "id": "L01",
+      "clo": "CLO2",
+      "bloom": 3,
+      "points": 0.46153846153846156,
+      "points_exact": "6/13",
+      "week": 1,
+      "clos": [
+        "CLO2",
+        "CLO1"
+      ],
+      "bloom_levels": [
+        2,
+        3
+      ],
+      "form": "Bài thực hành 10 điểm: A test tự động 6,0; B chất lượng mã 2,0; C báo cáo 2,0",
+      "topic": "NumPy: mảng, vector hoá, tổng hợp theo trục, broadcasting; báo cáo AI vs lập trình truyền thống",
+      "source": "S01",
+      "lab_readme": "curriculum/02-labs/lab-01/README.md",
+      "ref": "LAB-01 (chờ giảng viên, backlog blocked)"
+    },
+    {
+      "id": "L02",
+      "clo": "CLO2",
+      "bloom": 3,
+      "points": 0.46153846153846156,
+      "points_exact": "6/13",
+      "week": 2,
+      "clos": [
+        "CLO2"
+      ],
+      "bloom_levels": [
+        3
+      ],
+      "form": "Bài thực hành 10 điểm: A test tự động 6,0; B chất lượng mã 2,0; C báo cáo 2,0",
+      "topic": "Pandas: đọc CSV, giá trị khuyết, IQR, z-score không rò rỉ, đặc trưng, EDA",
+      "source": "S01",
+      "lab_readme": "curriculum/02-labs/lab-02/README.md",
+      "ref": "LAB-02"
+    },
+    {
+      "id": "L03",
+      "clo": "CLO2",
+      "bloom": 3,
+      "points": 0.46153846153846156,
+      "points_exact": "6/13",
+      "week": 3,
+      "clos": [
+        "CLO2",
+        "CLO1"
+      ],
+      "bloom_levels": [
+        2,
+        3
+      ],
+      "form": "Bài thực hành 10 điểm: A test tự động 6,0; B chất lượng mã 2,0; C báo cáo 2,0",
+      "topic": "scikit-learn: ma trận nhầm lẫn, Precision/Recall/F1, Pipeline + 5-fold CV, chẩn đoán overfitting",
+      "source": "S01",
+      "lab_readme": "curriculum/02-labs/lab-03/README.md",
+      "ref": "LAB-03 (chờ giảng viên, backlog blocked)"
+    },
+    {
+      "id": "L04",
+      "clo": "CLO2",
+      "bloom": 3,
+      "points": 0.46153846153846156,
+      "points_exact": "6/13",
+      "week": 4,
+      "clos": [
+        "CLO2",
+        "CLO1"
+      ],
+      "bloom_levels": [
+        2,
+        3
+      ],
+      "form": "Bài thực hành 10 điểm: A test tự động 6,0; B chất lượng mã 2,0; C báo cáo 2,0",
+      "topic": "PyTorch: perceptron, autograd, kích thước Conv/Pool, vòng lặp huấn luyện CNN Fashion-MNIST",
+      "source": "S01",
+      "lab_readme": "curriculum/02-labs/lab-04/README.md",
+      "ref": "LAB-04 (chờ giảng viên, backlog blocked)"
+    },
+    {
+      "id": "L05",
+      "clo": "CLO1",
+      "bloom": 2,
+      "points": 0.46153846153846156,
+      "points_exact": "6/13",
+      "week": 5,
+      "clos": [
+        "CLO1"
+      ],
+      "bloom_levels": [
+        2
+      ],
+      "form": "Bài thực hành 10 điểm: A test tự động 6,0; B chất lượng mã 2,0; C báo cáo 2,0",
+      "topic": "Tokenization, BPE, bảng tra cứu embedding, cosine",
+      "source": "W39",
+      "lab_readme": "curriculum/02-labs/lab-05/README.md",
+      "ref": "LAB-05 (chờ giảng viên, backlog needs_revision)"
+    },
+    {
+      "id": "L06",
+      "clo": "CLO3",
+      "bloom": 3,
+      "points": 0.46153846153846156,
+      "points_exact": "6/13",
+      "week": 6,
+      "clos": [
+        "CLO3"
+      ],
+      "bloom_levels": [
+        3
+      ],
+      "form": "Bài thực hành 10 điểm: A test tự động 6,0; B chất lượng mã 2,0; C báo cáo 2,0",
+      "topic": "Prompt 4 thành phần, few-shot, kiểm tra JSON ba tầng, prompt chaining với mock_llm (làm theo cặp)",
+      "source": "S01",
+      "lab_readme": "curriculum/02-labs/lab-06/README.md",
+      "ref": "LAB-06"
+    },
+    {
+      "id": "L07",
+      "clo": "CLO3",
+      "bloom": 3,
+      "points": 0.46153846153846156,
+      "points_exact": "6/13",
+      "week": 7,
+      "clos": [
+        "CLO3"
+      ],
+      "bloom_levels": [
+        3
+      ],
+      "form": "Bài thực hành 10 điểm: A test tự động 6,0; B chất lượng mã 2,0; C báo cáo 2,0",
+      "topic": "Softmax/temperature, top-k, top-p, repetition_penalty, Greedy/Beam, generate()",
+      "source": "S01",
+      "lab_readme": "curriculum/02-labs/lab-07/README.md",
+      "ref": "LAB-07"
+    },
+    {
+      "id": "L09",
+      "clo": "CLO4",
+      "bloom": 3,
+      "points": 0.46153846153846156,
+      "points_exact": "6/13",
+      "week": 9,
+      "clos": [
+        "CLO4"
+      ],
+      "bloom_levels": [
+        3,
+        4
+      ],
+      "form": "Bài thực hành 10 điểm: A test tự động 6,0; B chất lượng mã 2,0; C báo cáo 2,0",
+      "topic": "Tham số LoRA, bộ nhớ 4-bit, chỉ số DPO, bộ 20 mẫu chỉ dẫn; phiếu phân tích đánh đổi (câu 5, Bloom 4)",
+      "source": "S01",
+      "lab_readme": "curriculum/02-labs/lab-09/README.md",
+      "ref": "LAB-09"
+    },
+    {
+      "id": "L10",
+      "clo": "CLO4",
+      "bloom": 3,
+      "points": 0.46153846153846156,
+      "points_exact": "6/13",
+      "week": 10,
+      "clos": [
+        "CLO4",
+        "CLO6"
+      ],
+      "bloom_levels": [
+        3,
+        4
+      ],
+      "form": "Bài thực hành 10 điểm: A test tự động 6,0; B chất lượng mã 2,0; C báo cáo 2,0",
+      "topic": "GGUF, KV cache, tốc độ, chi phí và điểm hoà vốn (báo cáo câu 3–4, Bloom 4); lớp gọi LLM và dịch vụ FastAPI (CLO6, Bloom 3)",
+      "source": "S01",
+      "lab_readme": "curriculum/02-labs/lab-10/README.md",
+      "ref": "LAB-10"
+    },
+    {
+      "id": "L11",
+      "clo": "CLO6",
+      "bloom": 3,
+      "points": 0.46153846153846156,
+      "points_exact": "6/13",
+      "week": 11,
+      "clos": [
+        "CLO6"
+      ],
+      "bloom_levels": [
+        3,
+        4,
+        6
+      ],
+      "form": "Bài thực hành 10 điểm: A test tự động 6,0; B chất lượng mã 2,0; C báo cáo 2,0",
+      "topic": "RAG có trích dẫn: chia đoạn, embedding, vector store, Hit@k/MRR; chọn cấu hình (báo cáo)",
+      "source": "S01",
+      "lab_readme": "curriculum/02-labs/lab-11/README.md",
+      "ref": "LAB-11"
+    },
+    {
+      "id": "L12",
+      "clo": "CLO5",
+      "bloom": 3,
+      "points": 0.46153846153846156,
+      "points_exact": "6/13",
+      "week": 12,
+      "clos": [
+        "CLO5",
+        "CLO6"
+      ],
+      "bloom_levels": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "form": "Bài thực hành 10 điểm: A test tự động 6,0; B chất lượng mã 2,0; C báo cáo 2,0",
+      "topic": "Chỉ số truy xuất, p50/p95, evaluator, faithfulness, kappa; chat memory, Gemini đa phương thức (CLO6)",
+      "source": "S01",
+      "lab_readme": "curriculum/02-labs/lab-12/README.md",
+      "ref": "LAB-12"
+    },
+    {
+      "id": "L13",
+      "clo": "CLO6",
+      "bloom": 3,
+      "points": 0.46153846153846156,
+      "points_exact": "6/13",
+      "week": 13,
+      "clos": [
+        "CLO6",
+        "CLO5"
+      ],
+      "bloom_levels": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "form": "Bài thực hành 10 điểm: A test tự động 6,0; B chất lượng mã 2,0; C báo cáo 2,0",
+      "topic": "Tool MCP, vòng lặp agent (CLO6); khớp quỹ đạo và ngưỡng handoff (CLO5)",
+      "source": "S01",
+      "lab_readme": "curriculum/02-labs/lab-13/README.md",
+      "ref": "LAB-13"
+    },
+    {
+      "id": "L14",
+      "clo": "CLO6",
+      "bloom": 3,
+      "points": 0.46153846153846156,
+      "points_exact": "6/13",
+      "week": 14,
+      "clos": [
+        "CLO6",
+        "CLO5"
+      ],
+      "bloom_levels": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "form": "Bài thực hành 10 điểm: A test tự động 6,0; B chất lượng mã 2,0; C báo cáo 2,0",
+      "topic": "Guardrail vào/ra, FastAPI, kiểm tĩnh Dockerfile (CLO6); Evals an toàn TPR/FPR, p95, đối chiếu OWASP (CLO5)",
+      "source": "S01",
+      "lab_readme": "curriculum/02-labs/lab-14/README.md",
+      "ref": "LAB-14"
+    },
+    {
+      "id": "Q1",
+      "clo": "CLO1",
+      "bloom": 2,
+      "points": 0.6,
+      "week": 3,
+      "clos": [
+        "CLO1"
+      ],
+      "bloom_levels": [
+        1,
+        2
+      ],
+      "form": "Quiz trắc nghiệm 10 phút, 5 câu × 2,0 điểm, 2 mã đề tương đương (A, B)",
+      "topic": "Quiz 1 (tuần 1–3): ML so với lập trình truyền thống, AI–ML–DL, nhóm thuật toán, overfitting/underfitting, đọc Accuracy/Precision/Recall",
+      "source": "S01",
+      "sources": [
+        "S01",
+        "W26",
+        "W27"
+      ],
+      "questions": [
+        {
+          "ma_de_A": "Q1-C1",
+          "ma_de_B": "Q1-C6",
+          "clo": "CLO1",
+          "bloom": 2,
+          "points_on_quiz": 2.0,
+          "source": "S01"
+        },
+        {
+          "ma_de_A": "Q1-C2",
+          "ma_de_B": "Q1-C7",
+          "clo": "CLO1",
+          "bloom": 1,
+          "points_on_quiz": 2.0,
+          "source": "S01"
+        },
+        {
+          "ma_de_A": "Q1-C3",
+          "ma_de_B": "Q1-C8",
+          "clo": "CLO1",
+          "bloom": 2,
+          "points_on_quiz": 2.0,
+          "source": "S01"
+        },
+        {
+          "ma_de_A": "Q1-C4",
+          "ma_de_B": "Q1-C9",
+          "clo": "CLO1",
+          "bloom": 2,
+          "points_on_quiz": 2.0,
+          "source": "S01"
+        },
+        {
+          "ma_de_A": "Q1-C5",
+          "ma_de_B": "Q1-C10",
+          "clo": "CLO1",
+          "bloom": 2,
+          "points_on_quiz": 2.0,
+          "source": "W26"
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "clo": "CLO1",
+      "bloom": 2,
+      "points": 0.6,
+      "week": 5,
+      "clos": [
+        "CLO1"
+      ],
+      "bloom_levels": [
+        2
+      ],
+      "form": "Quiz trắc nghiệm 10 phút, 5 câu × 2,0 điểm, 2 mã đề tương đương (A, B)",
+      "topic": "Quiz 2 (tuần 4–5): perceptron và hàm kích hoạt, vòng lặp huấn luyện, đường cong loss, tokenization, self-attention, embedding",
+      "source": "S01",
+      "sources": [
+        "S01",
+        "W28",
+        "W31",
+        "W32",
+        "W36",
+        "W37",
+        "W39",
+        "W40",
+        "W41"
+      ],
+      "questions": [
+        {
+          "ma_de_A": "Q2-C1",
+          "ma_de_B": "Q2-C6",
+          "clo": "CLO1",
+          "bloom": 2,
+          "points_on_quiz": 2.0,
+          "source": "W36"
+        },
+        {
+          "ma_de_A": "Q2-C2",
+          "ma_de_B": "Q2-C7",
+          "clo": "CLO1",
+          "bloom": 2,
+          "points_on_quiz": 2.0,
+          "source": "W32"
+        },
+        {
+          "ma_de_A": "Q2-C3",
+          "ma_de_B": "Q2-C8",
+          "clo": "CLO1",
+          "bloom": 2,
+          "points_on_quiz": 2.0,
+          "source": "S01"
+        },
+        {
+          "ma_de_A": "Q2-C4",
+          "ma_de_B": "Q2-C9",
+          "clo": "CLO1",
+          "bloom": 2,
+          "points_on_quiz": 2.0,
+          "source": "W39"
+        },
+        {
+          "ma_de_A": "Q2-C5",
+          "ma_de_B": "Q2-C10",
+          "clo": "CLO1",
+          "bloom": 2,
+          "points_on_quiz": 2.0,
+          "source": "S01"
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "clo": "CLO3",
+      "bloom": 3,
+      "points": 0.6,
+      "week": 7,
+      "clos": [
+        "CLO3"
+      ],
+      "bloom_levels": [
+        2,
+        3
+      ],
+      "form": "Quiz trắc nghiệm 10 phút, 5 câu × 2,0 điểm, 2 mã đề tương đương (A, B)",
+      "topic": "Quiz 3 (tuần 6–7): prompt 4 thành phần, kiểm tra JSON ba tầng, temperature, top-k/top-p, cấu hình generate()",
+      "source": "S01",
+      "sources": [
+        "S01",
+        "W43",
+        "W45",
+        "W51",
+        "W52",
+        "W54",
+        "W55",
+        "W58",
+        "W63"
+      ],
+      "questions": [
+        {
+          "ma_de_A": "Q3-C1",
+          "ma_de_B": "Q3-C6",
+          "clo": "CLO3",
+          "bloom": 3,
+          "points_on_quiz": 2.0,
+          "source": "S01"
+        },
+        {
+          "ma_de_A": "Q3-C2",
+          "ma_de_B": "Q3-C7",
+          "clo": "CLO3",
+          "bloom": 3,
+          "points_on_quiz": 2.0,
+          "source": "W51"
+        },
+        {
+          "ma_de_A": "Q3-C3",
+          "ma_de_B": "Q3-C8",
+          "clo": "CLO3",
+          "bloom": 2,
+          "points_on_quiz": 2.0,
+          "source": "S01"
+        },
+        {
+          "ma_de_A": "Q3-C4",
+          "ma_de_B": "Q3-C9",
+          "clo": "CLO3",
+          "bloom": 3,
+          "points_on_quiz": 2.0,
+          "source": "W58"
+        },
+        {
+          "ma_de_A": "Q3-C5",
+          "ma_de_B": "Q3-C10",
+          "clo": "CLO3",
+          "bloom": 2,
+          "points_on_quiz": 2.0,
+          "source": "W55"
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "clo": "CLO4",
+      "bloom": 4,
+      "points": 0.6,
+      "week": 10,
+      "clos": [
+        "CLO4"
+      ],
+      "bloom_levels": [
+        2,
+        3,
+        4
+      ],
+      "form": "Quiz trắc nghiệm 10 phút, 5 câu × 2,0 điểm, 2 mã đề tương đương (A, B)",
+      "topic": "Quiz 4 (tuần 9–10): LoRA/QLoRA, hệ số lora_alpha/r, bộ nhớ, KV cache, phân tích đánh đổi API – cục bộ – tinh chỉnh, điểm hoà vốn",
+      "source": "S01",
+      "sources": [
+        "S01",
+        "W65",
+        "W66",
+        "W68",
+        "W74",
+        "W84",
+        "W96"
+      ],
+      "questions": [
+        {
+          "ma_de_A": "Q4-C1",
+          "ma_de_B": "Q4-C6",
+          "clo": "CLO4",
+          "bloom": 2,
+          "points_on_quiz": 2.0,
+          "source": "W65"
+        },
+        {
+          "ma_de_A": "Q4-C2",
+          "ma_de_B": "Q4-C7",
+          "clo": "CLO4",
+          "bloom": 3,
+          "points_on_quiz": 2.0,
+          "source": "W68"
+        },
+        {
+          "ma_de_A": "Q4-C3",
+          "ma_de_B": "Q4-C8",
+          "clo": "CLO4",
+          "bloom": 2,
+          "points_on_quiz": 2.0,
+          "source": "S01"
+        },
+        {
+          "ma_de_A": "Q4-C4",
+          "ma_de_B": "Q4-C9",
+          "clo": "CLO4",
+          "bloom": 4,
+          "points_on_quiz": 2.0,
+          "source": "W74"
+        },
+        {
+          "ma_de_A": "Q4-C5",
+          "ma_de_B": "Q4-C10",
+          "clo": "CLO4",
+          "bloom": 4,
+          "points_on_quiz": 2.0,
+          "source": "S01"
+        }
+      ]
+    },
+    {
+      "id": "Q5",
+      "clo": "CLO5",
+      "bloom": 5,
+      "points": 0.6,
+      "week": 13,
+      "clos": [
+        "CLO5",
+        "CLO6"
+      ],
+      "bloom_levels": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "form": "Quiz trắc nghiệm 10 phút, 5 câu × 2,0 điểm, 2 mã đề tương đương (A, B)",
+      "topic": "Quiz 5 (tuần 11–13): Hit@k/MRR, p95, LLM judge và kappa, khớp quỹ đạo agent (CLO5); Function Calling/MCP (CLO6, 1 câu)",
+      "source": "W10",
+      "sources": [
+        "W10",
+        "W26",
+        "W114",
+        "W117",
+        "W120",
+        "W121",
+        "W23",
+        "W127"
+      ],
+      "questions": [
+        {
+          "ma_de_A": "Q5-C1",
+          "ma_de_B": "Q5-C6",
+          "clo": "CLO5",
+          "bloom": 3,
+          "points_on_quiz": 2.0,
+          "source": "W117"
+        },
+        {
+          "ma_de_A": "Q5-C2",
+          "ma_de_B": "Q5-C7",
+          "clo": "CLO5",
+          "bloom": 5,
+          "points_on_quiz": 2.0,
+          "source": "W23"
+        },
+        {
+          "ma_de_A": "Q5-C3",
+          "ma_de_B": "Q5-C8",
+          "clo": "CLO5",
+          "bloom": 5,
+          "points_on_quiz": 2.0,
+          "source": "W114"
+        },
+        {
+          "ma_de_A": "Q5-C4",
+          "ma_de_B": "Q5-C9",
+          "clo": "CLO5",
+          "bloom": 4,
+          "points_on_quiz": 2.0,
+          "source": "W127"
+        },
+        {
+          "ma_de_A": "Q5-C5",
+          "ma_de_B": "Q5-C10",
+          "clo": "CLO6",
+          "bloom": 2,
+          "points_on_quiz": 2.0,
+          "source": "W120"
+        }
+      ]
+    }
+  ]
+}

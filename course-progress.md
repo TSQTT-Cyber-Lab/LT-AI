@@ -690,3 +690,9 @@ Khởi tạo 2026-12-15T14:04:35 · tài liệu: `G:\Tailieu\All of TBDU\CTDT\BG
 - Nguồn mới: không.
 - Vấn đề: 7 góp ý: 2 đột biến lọt (CMD_SAI_BO_CUC dùng WORKDIR cuối tệp; p95 thành công tính cả 3xx); đáp án câu 4 ghi "15 yêu cầu gọi LLM" thực tế 17 gọi, 15 thành công; README gán "ghim ==" cho W136 nhưng trang không nói; CACHE_SAI_THU_TU báo nhầm với `pip install --upgrade pip`; regex SĐT nới lỏng che nhầm mã 10 chữ số. Câu hỏi giảng viên: chạy thử docker compose up --build trên máy lab; giờ làm ở nhà 5,5–7,8 giờ.
 - Gợi ý cho phiên sau: sửa các góp ý trong FIN-01.
+
+## 2026-12-19 09:27 — ASM-A1 → review
+- Đã làm: maker lượt 1: README, huong-dan-sinh-vien, de-bai (5 quiz × 5 câu × 2 mã đề), dap-an, rubric (6/2/2 kèm ngưỡng test 13 lab), ma-tran-clo, spec.json; A1 = 0,1·CC + 0,6·TB lab + 0,3·TB quiz; verify PASS.
+- Nguồn mới: không.
+- Vấn đề: công thức chuyên cần là đề xuất; item CC mang clo CLO6 chỉ để đúng định dạng (measures_clo false); 10 câu hỏi giảng viên trong A1/README.md.
+- Gợi ý cho phiên sau: checker.

@@ -875,11 +875,11 @@
       "LEC-14"
     ],
     "output": "curriculum/03-assessments/A1/",
-    "status": "todo",
+    "status": "review",
     "verified": false,
-    "attempts": 0,
+    "attempts": 1,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-19 02:11] Bắt đầu maker\n[2026-12-19 02:27] Maker lượt 1 xong, verify PASS"
   },
   {
     "id": "ASM-A2",
