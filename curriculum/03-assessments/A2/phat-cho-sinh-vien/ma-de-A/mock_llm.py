@@ -5,7 +5,8 @@
 - Nhận diện nhiệm vụ qua dòng đánh dấu trong prompt:
     "NHIEM_VU: TRICH_Y"  -> đọc tin nhắn trong <tin_nhan>...</tin_nhan>, trả các dòng "khoá: giá trị".
     "NHIEM_VU: XUAT_JSON" -> đọc ghi chú của bước 1 trong <ghi_chu>...</ghi_chu>, trả một đối tượng JSON.
-- Prompt có chứa "LOI_TRUOC:" được hiểu là lần thử lại kèm thông báo lỗi của lần trước.
+- Prompt có một DÒNG bắt đầu bằng "LOI_TRUOC:" (kèm nội dung) được hiểu là lần thử lại kèm thông báo lỗi
+  của lần trước. Nếu một thẻ xuất hiện nhiều lần, các cặp thẻ chỉ chứa "..." bị bỏ qua.
 - Giống một LLM thật, đầu ra của bước XUAT_JSON CÓ THỂ sai cú pháp, thiếu khoá, sai kiểu dữ liệu
   hoặc sai quy tắc nghiệp vụ; một số lỗi sửa được nhờ thử lại, một số thì không.
   Mã của bạn phải tự kiểm tra, không được giả định đầu ra luôn đúng.
@@ -32,8 +33,16 @@ def dat_lai_dem() -> None:
 
 
 def _khoi(prompt: str, the: str) -> str | None:
-    m = re.findall(rf"<{the}>(.*?)</{the}>", prompt, re.S)
+    # Bỏ qua các cặp thẻ chỉ chứa chỗ trống minh hoạ ("...", "…") khi prompt nhắc lại thẻ ở phần hướng dẫn;
+    # trong các khối có nội dung, lấy khối cuối cùng.
+    m = [x for x in re.findall(rf"<{the}>(.*?)</{the}>", prompt, re.S) if not re.fullmatch(r"[\s.…_-]*", x)]
     return m[-1] if m else None
+
+
+def _la_thu_lai(prompt: str) -> bool:
+    # Lần thử lại = có một DÒNG bắt đầu bằng "LOI_TRUOC:" kèm nội dung lỗi; nhắc tới chữ LOI_TRUOC giữa câu
+    # hướng dẫn (ví dụ "nếu có dòng LOI_TRUOC: thì sửa") không tính.
+    return re.search(r"^[ \t]*LOI_TRUOC:[ \t]*\S", prompt, re.M) is not None
 
 
 def _cac_so_tien(text: str) -> list[int]:
@@ -116,5 +125,5 @@ def mock_llm(prompt: str) -> str:
         ghi_chu = _khoi(prompt, "ghi_chu")
         if ghi_chu is None:
             return "Tôi cần ghi chú của bước trích ý trong <ghi_chu>...</ghi_chu>."
-        return _xuat_json(ghi_chu, thu_lai="LOI_TRUOC:" in prompt)
+        return _xuat_json(ghi_chu, thu_lai=_la_thu_lai(prompt))
     return "Tôi chưa rõ nhiệm vụ. Hãy ghi NHIEM_VU: TRICH_Y hoặc NHIEM_VU: XUAT_JSON."

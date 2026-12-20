@@ -57,7 +57,7 @@ def cells(ma, loi_giai: bool):
 
 - Thời gian làm bài **90 phút**. Làm **cá nhân**, trên máy ngoại tuyến; không dùng trợ lý AI, không trao đổi.
 - Đổi tên tệp thành `A2_<MSSV>.ipynb` ngay khi bắt đầu. Ghi câu trả lời vào đúng ô có nhãn **C1 … C9**.
-- Phần 1 (3,0 điểm, ~20 phút) · Phần 2 (4,0 điểm, ~40 phút) · Phần 3 (3,0 điểm, ~30 phút).
+- Phần 1 (3,0 điểm, ~15 phút) · Phần 2 (4,0 điểm, ~40 phút) · Phần 3 (3,0 điểm, ~35 phút).
 - Không sửa các ô có nhãn **[CHO SẴN]**, không sửa `mock_llm.py` và tệp dữ liệu.
 - Trước khi nộp: *Kernel → Restart & Run All*, kiểm tra notebook chạy hết không lỗi, rồi lưu.
 """))
@@ -86,6 +86,8 @@ print("Python", sys.version.split()[0], "| numpy", np.__version__, "| pandas", p
 {m['boi_canh_p1']} Số liệu trong bảng là **giả lập**. Acc = Accuracy, P = Precision, R = Recall, F1 = F1-score; P, R, F1 tính cho lớp 1.
 
 {bang_p1(m)}
+
+*Ghi chú bảng:* (1) `alpha` là hệ số điều chuẩn (regularization strength) của `LogisticRegression` trong scikit-learn 1.10; `alpha` tương đương `C = 1/alpha` ở các phiên bản/tài liệu dùng `C` [W164], nên `alpha` càng lớn thì điều chuẩn càng mạnh. (2) M0 không dự đoán mẫu nào là lớp 1 nên P = TP/(TP+FP) = 0/0; bảng ghi 0,000 theo quy ước `zero_division=0` của scikit-learn, đây không phải lỗi số liệu.
 
 Trả lời bằng lời trong ô Markdown, dẫn số liệu từ bảng. Không cần viết mã ở phần này (được dùng ô mã để tính nhẩm).
 
@@ -140,7 +142,7 @@ Sau đó bỏ các cột chuỗi ({', '.join('`' + x + '`' for x in dt['bo_cot']
 - Mô hình 1: `make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))`
 - Mô hình 2: `DecisionTreeClassifier(max_depth=4, random_state=SEED)`
 
-Với mỗi mô hình, in **trung bình ± độ lệch chuẩn** của accuracy, precision, recall, f1 (4 chữ số thập phân).
+Với mỗi mô hình, in **trung bình ± độ lệch chuẩn** của accuracy, precision, recall, f1 (4 chữ số thập phân). Độ lệch chuẩn tính bằng `.std()` của mảng numpy mà `cross_validate` trả về (tức `np.std`, ddof = 0).
 """))
     c.append(code(_p2_c6() if loi_giai else "# C6 — viết mã của bạn ở đây\n"))
     c.append(md("""
@@ -184,6 +186,8 @@ MAX_LAN = 3
 - `prompt_xuat_json(ghi_chu, loi_truoc="")`: prompt bước 2, có dòng `NHIEM_VU: XUAT_JSON`, mô tả đủ 4 khoá và kiểu, yêu cầu chỉ trả JSON, đặt ghi chú của bước 1 trong `<ghi_chu>...</ghi_chu>`; nếu `loi_truoc` khác rỗng thì thêm dòng `LOI_TRUOC: ...`.
 - `kiem_tra(text)`: kiểm tra **ba tầng**, trả về `(hop_le, tang, thong_bao, obj)`; `tang` = 1 (cú pháp JSON), 2 (sai schema: thiếu/thừa khoá, sai kiểu, nhãn ngoài danh sách), 3 (sai quy tắc nghiệp vụ), `None` nếu hợp lệ.
 - `chay_chuoi(van_ban, llm=mock_llm, max_lan=MAX_LAN)`: gọi bước 1 **một lần**, rồi bước 2 có vòng phản hồi; trả về `dict` gồm `hop_le`, `so_lan_buoc2`, `tang_loi_lan_1` (`None` nếu lần 1 hợp lệ), `chuyen_nguoi`, `ket_qua` (đối tượng JSON hợp lệ hoặc `None`).
+
+Không bắt buộc dùng Pydantic hay thư viện ngoài: `json`, `isinstance` và `re.fullmatch` là đủ.
 
 Sau khi chạy, trả lời trong ô Markdown: (i) mỗi {m['ten_tin']} lỗi ở tầng nào trong lần gọi đầu; (ii) với trường hợp bị chuyển người xử lý, vì sao thử lại không sửa được và vì sao không được ghi bản ghi đó vào hệ thống.
 """))
@@ -332,14 +336,14 @@ print(f"Test: accuracy={accuracy_score(y_test, du_doan):.4f} precision={precisio
 
 def _p2_c7_md(m):
     if m["cot_nhan"] == "hoan_tra":
-        viec = "gọi xác nhận"
-        ket = ("F1 test 0,6186 gần F1 CV 0,6009 (lệch 0,018, nhỏ hơn sd 0,039), nên ước lượng CV đáng tin; tập test chỉ "
+        viec, ty_le = "gọi xác nhận", "23%"
+        ket = ("F1 test 0,6200 gần F1 CV 0,5951 (lệch 0,025, nhỏ hơn sd 0,037), nên ước lượng CV đáng tin; tập test chỉ "
                "dùng một lần để báo cáo, không dùng để chỉnh mô hình.")
     else:
-        viec = "kiểm tra trước"
+        viec, ty_le = "kiểm tra trước", "24%"
         ket = ("F1 test 0,6804 cao hơn F1 CV 0,5792 khoảng 0,10 (hơn 2 sd): tập test chỉ có 240 máy (57 máy lớp 1) nên "
                "điểm test dao động mạnh; báo cáo F1 CV làm ước lượng chính, không chỉnh mô hình theo tập test.")
-    return (f"**Trả lời C7:** (a) Chỉ số chính là **F1 của lớp 1** (theo dõi kèm Recall): lớp 1 chỉ chiếm khoảng 24% nên "
+    return (f"**Trả lời C7:** (a) Chỉ số chính là **F1 của lớp 1** (theo dõi kèm Recall): lớp 1 chỉ chiếm khoảng {ty_le} nên "
             f"Accuracy bị lớp 0 chi phối; bỏ sót lớp 1 tốn kém hơn một lần {viec} nhầm, nên cần chú ý Recall, nhưng vẫn cần "
             f"Precision để không {viec} tràn lan, F1 cân bằng hai yếu tố. (b) Logistic Regression có F1 CV cao hơn cây độ "
             f"sâu 4, chênh lệch lớn hơn độ lệch chuẩn của nó, nên được chọn (đủ căn cứ). (c) Xem ô trên. (d) {ket}")
@@ -541,9 +545,9 @@ Sinh viên ngồi cạnh nhau nhận mã đề khác nhau. Mỗi mã đề phát
 
 | Phần | Câu | CLO | Bloom | Điểm | Thời gian gợi ý |
 |---|---|---|---|---|---|
-| 1. Chẩn đoán overfitting/underfitting | C1, C2, C3 | CLO1 | 2 | 1,0 + 1,0 + 1,0 = 3,0 | 20 phút |
+| 1. Chẩn đoán overfitting/underfitting | C1, C2, C3 | CLO1 | 2 | 1,0 + 1,0 + 1,0 = 3,0 | 15 phút |
 | 2. Pipeline ML có cross-validation | C4, C5, C6, C7 | CLO2 | 3 | 1,0 + 0,75 + 1,25 + 1,0 = 4,0 | 40 phút |
-| 3. Chuỗi prompt JSON và giải mã | C8, C9 | CLO3 | 3 | 1,75 + 1,25 = 3,0 | 30 phút |
+| 3. Chuỗi prompt JSON và giải mã | C8, C9 | CLO3 | 3 | 1,75 + 1,25 = 3,0 | 35 phút |
 
 **Hướng dẫn thí sinh:** ghi họ tên, MSSV, số máy ở ô đầu notebook; đổi tên tệp thành `A2_<MSSV>.ipynb`; không sửa ô
 [CHO SẴN], `mock_llm.py` và tệp dữ liệu; trước khi nộp chọn *Restart & Run All* và lưu. Bài nộp không chạy được từ đầu

@@ -12,9 +12,9 @@ Sinh viên ngồi cạnh nhau nhận mã đề khác nhau. Mỗi mã đề phát
 
 | Phần | Câu | CLO | Bloom | Điểm | Thời gian gợi ý |
 |---|---|---|---|---|---|
-| 1. Chẩn đoán overfitting/underfitting | C1, C2, C3 | CLO1 | 2 | 1,0 + 1,0 + 1,0 = 3,0 | 20 phút |
+| 1. Chẩn đoán overfitting/underfitting | C1, C2, C3 | CLO1 | 2 | 1,0 + 1,0 + 1,0 = 3,0 | 15 phút |
 | 2. Pipeline ML có cross-validation | C4, C5, C6, C7 | CLO2 | 3 | 1,0 + 0,75 + 1,25 + 1,0 = 4,0 | 40 phút |
-| 3. Chuỗi prompt JSON và giải mã | C8, C9 | CLO3 | 3 | 1,75 + 1,25 = 3,0 | 30 phút |
+| 3. Chuỗi prompt JSON và giải mã | C8, C9 | CLO3 | 3 | 1,75 + 1,25 = 3,0 | 35 phút |
 
 **Hướng dẫn thí sinh:** ghi họ tên, MSSV, số máy ở ô đầu notebook; đổi tên tệp thành `A2_<MSSV>.ipynb`; không sửa ô
 [CHO SẴN], `mock_llm.py` và tệp dữ liệu; trước khi nộp chọn *Restart & Run All* và lưu. Bài nộp không chạy được từ đầu
@@ -35,6 +35,8 @@ Một sàn thương mại điện tử xây mô hình phân loại nhị phân d
 | M1 | Logistic Regression, `alpha = 1000` (điều chuẩn rất mạnh) | 0,810 | 0,667 | 0,100 | 0,174 | 0,800 | 0,500 | 0,075 | 0,130 |
 | M2 | Decision Tree, không giới hạn độ sâu | 1,000 | 1,000 | 1,000 | 1,000 | 0,825 | 0,564 | 0,550 | 0,557 |
 | M3 | Decision Tree, `max_depth = 4` | 0,910 | 0,797 | 0,738 | 0,766 | 0,895 | 0,757 | 0,700 | 0,727 |
+
+*Ghi chú bảng:* (1) `alpha` là hệ số điều chuẩn (regularization strength) của `LogisticRegression` trong scikit-learn 1.10; `alpha` tương đương `C = 1/alpha` ở các phiên bản/tài liệu dùng `C` [W164], nên `alpha` càng lớn thì điều chuẩn càng mạnh. (2) M0 không dự đoán mẫu nào là lớp 1 nên P = TP/(TP+FP) = 0/0; bảng ghi 0,000 theo quy ước `zero_division=0` của scikit-learn, đây không phải lỗi số liệu.
 
 Trả lời bằng lời trong ô Markdown, dẫn số liệu từ bảng. Không cần viết mã ở phần này (được dùng ô mã để tính nhẩm).
 
@@ -94,7 +96,7 @@ Sau đó bỏ các cột chuỗi (`phuong_thuc_tt`) để mọi cột còn lại
 - Mô hình 1: `make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))`
 - Mô hình 2: `DecisionTreeClassifier(max_depth=4, random_state=SEED)`
 
-Với mỗi mô hình, in **trung bình ± độ lệch chuẩn** của accuracy, precision, recall, f1 (4 chữ số thập phân).
+Với mỗi mô hình, in **trung bình ± độ lệch chuẩn** của accuracy, precision, recall, f1 (4 chữ số thập phân). Độ lệch chuẩn tính bằng `.std()` của mảng numpy mà `cross_validate` trả về (tức `np.std`, ddof = 0).
 
 *(Ô mã để sinh viên làm bài)*
 
@@ -144,6 +146,8 @@ MAX_LAN = 3
 - `prompt_xuat_json(ghi_chu, loi_truoc="")`: prompt bước 2, có dòng `NHIEM_VU: XUAT_JSON`, mô tả đủ 4 khoá và kiểu, yêu cầu chỉ trả JSON, đặt ghi chú của bước 1 trong `<ghi_chu>...</ghi_chu>`; nếu `loi_truoc` khác rỗng thì thêm dòng `LOI_TRUOC: ...`.
 - `kiem_tra(text)`: kiểm tra **ba tầng**, trả về `(hop_le, tang, thong_bao, obj)`; `tang` = 1 (cú pháp JSON), 2 (sai schema: thiếu/thừa khoá, sai kiểu, nhãn ngoài danh sách), 3 (sai quy tắc nghiệp vụ), `None` nếu hợp lệ.
 - `chay_chuoi(van_ban, llm=mock_llm, max_lan=MAX_LAN)`: gọi bước 1 **một lần**, rồi bước 2 có vòng phản hồi; trả về `dict` gồm `hop_le`, `so_lan_buoc2`, `tang_loi_lan_1` (`None` nếu lần 1 hợp lệ), `chuyen_nguoi`, `ket_qua` (đối tượng JSON hợp lệ hoặc `None`).
+
+Không bắt buộc dùng Pydantic hay thư viện ngoài: `json`, `isinstance` và `re.fullmatch` là đủ.
 
 Sau khi chạy, trả lời trong ô Markdown: (i) mỗi tin nhắn của khách lỗi ở tầng nào trong lần gọi đầu; (ii) với trường hợp bị chuyển người xử lý, vì sao thử lại không sửa được và vì sao không được ghi bản ghi đó vào hệ thống.
 
@@ -197,6 +201,8 @@ Một công ty cấp nước xây mô hình phân loại nhị phân dự đoán
 | M1 | Decision Tree, không giới hạn độ sâu, `min_samples_leaf = 1` | 0,997 | 0,995 | 0,990 | 0,992 | 0,824 | 0,562 | 0,540 | 0,551 |
 | M2 | Logistic Regression, `alpha = 2000` (điều chuẩn rất mạnh) | 0,808 | 0,643 | 0,090 | 0,158 | 0,804 | 0,571 | 0,080 | 0,140 |
 | M3 | Decision Tree, `max_depth = 5` | 0,912 | 0,792 | 0,760 | 0,776 | 0,896 | 0,750 | 0,720 | 0,735 |
+
+*Ghi chú bảng:* (1) `alpha` là hệ số điều chuẩn (regularization strength) của `LogisticRegression` trong scikit-learn 1.10; `alpha` tương đương `C = 1/alpha` ở các phiên bản/tài liệu dùng `C` [W164], nên `alpha` càng lớn thì điều chuẩn càng mạnh. (2) M0 không dự đoán mẫu nào là lớp 1 nên P = TP/(TP+FP) = 0/0; bảng ghi 0,000 theo quy ước `zero_division=0` của scikit-learn, đây không phải lỗi số liệu.
 
 Trả lời bằng lời trong ô Markdown, dẫn số liệu từ bảng. Không cần viết mã ở phần này (được dùng ô mã để tính nhẩm).
 
@@ -256,7 +262,7 @@ Sau đó bỏ các cột chuỗi (`nguon_dien`, `khu_vuc`) để mọi cột cò
 - Mô hình 1: `make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000))`
 - Mô hình 2: `DecisionTreeClassifier(max_depth=4, random_state=SEED)`
 
-Với mỗi mô hình, in **trung bình ± độ lệch chuẩn** của accuracy, precision, recall, f1 (4 chữ số thập phân).
+Với mỗi mô hình, in **trung bình ± độ lệch chuẩn** của accuracy, precision, recall, f1 (4 chữ số thập phân). Độ lệch chuẩn tính bằng `.std()` của mảng numpy mà `cross_validate` trả về (tức `np.std`, ddof = 0).
 
 *(Ô mã để sinh viên làm bài)*
 
@@ -306,6 +312,8 @@ MAX_LAN = 3
 - `prompt_xuat_json(ghi_chu, loi_truoc="")`: prompt bước 2, có dòng `NHIEM_VU: XUAT_JSON`, mô tả đủ 4 khoá và kiểu, yêu cầu chỉ trả JSON, đặt ghi chú của bước 1 trong `<ghi_chu>...</ghi_chu>`; nếu `loi_truoc` khác rỗng thì thêm dòng `LOI_TRUOC: ...`.
 - `kiem_tra(text)`: kiểm tra **ba tầng**, trả về `(hop_le, tang, thong_bao, obj)`; `tang` = 1 (cú pháp JSON), 2 (sai schema: thiếu/thừa khoá, sai kiểu, nhãn ngoài danh sách), 3 (sai quy tắc nghiệp vụ), `None` nếu hợp lệ.
 - `chay_chuoi(van_ban, llm=mock_llm, max_lan=MAX_LAN)`: gọi bước 1 **một lần**, rồi bước 2 có vòng phản hồi; trả về `dict` gồm `hop_le`, `so_lan_buoc2`, `tang_loi_lan_1` (`None` nếu lần 1 hợp lệ), `chuyen_nguoi`, `ket_qua` (đối tượng JSON hợp lệ hoặc `None`).
+
+Không bắt buộc dùng Pydantic hay thư viện ngoài: `json`, `isinstance` và `re.fullmatch` là đủ.
 
 Sau khi chạy, trả lời trong ô Markdown: (i) mỗi phiếu báo sự cố lỗi ở tầng nào trong lần gọi đầu; (ii) với trường hợp bị chuyển người xử lý, vì sao thử lại không sửa được và vì sao không được ghi bản ghi đó vào hệ thống.
 

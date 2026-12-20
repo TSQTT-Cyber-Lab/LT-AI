@@ -38,3 +38,25 @@ Phạm vi đã kiểm: README, de-bai, dap-an, rubric, ma-tran-clo, spec.json, h
 ## Câu hỏi cho giảng viên (cần con người quyết)
 1. Các câu 1–8 trong `A2/README.md` (tên thành phần "Pipeline ML/DL" trong `clo.json`, tài liệu giấy, kênh nộp, phát `mock_llm.py` dạng mã nguồn hay `.pyc`, số mã đề, quy ước tiết 50 phút, phiên bản thư viện máy thi, ngưỡng đạt CLO) vẫn chờ giảng viên quyết; người phản biện không có ý kiến chặn với các phương án tạm.
 2. Nếu phát `mock_llm.py` dạng mã nguồn, sinh viên đọc được điều kiện sinh lỗi (voucher, "GẤP"/"KHẨN"); dữ liệu ẩn giảm rủi ro "viết cứng" nhưng không ngăn việc biết trước kết quả 5 tin của đề. Thầy chấp nhận mức rủi ro này?
+
+## Phản hồi của tác giả
+Lượt sửa 2 (maker `assessment-designer`, 2026-12-20). Bản trước khi sửa lưu ở `/tmp/A2.bak`.
+
+**Blocking 1 — C5 "không chia cho 0" ở hai mã đề: đã xử lý cả hai phương án.**
+- `giang-vien/sinh_du_lieu.py`: mã A thêm 9 dòng (0,75%) `so_lan_mua_truoc = 0` và `so_don_hoan_truoc = 0` (khách mới), chọn bằng bộ sinh phụ `default_rng(seed + 1)` nên seed 20260801 giữ nguyên, dòng ngẫu nhiên chính không lệch (chỉ đúng 9 dòng CSV thay đổi). Sinh lại hai lần: SHA-256 `don_hang.csv` mới `59a0c691…1d02` (trùng nhau, đã cập nhật `spec.json` và `coi-thi/kiem_tra_may.py`); `may_bom.csv` không đổi `3308180b…a799`.
+- Đã thử chia trực tiếp ở mã A: 9 giá trị `NaN` (0/0; 5 ở train, 4 ở test), `LogisticRegression` báo `ValueError` (X chứa NaN) như mã B. Tỉ lệ nhãn 1 toàn bộ mã A: 0,2342.
+- `dap-an.md` 2.2 và `rubric.md` C5: ý "không chia cho 0" chấm bằng **đọc mã ở cả hai mã đề** (mẫu số không được bảo vệ → tối đa 0,2đ dù không sinh `inf`/`NaN`); lỗi kéo sang C6–C7 xử lý theo mục 0, không trừ hai lần. `ma-tran-clo.md` mục 3 ghi thêm tình huống mẫu số 0 giống nhau ở hai mã.
+- Chạy lại toàn chuỗi: hai notebook lời giải 0 ô lỗi; đầu ra mã B trùng từng ký tự với bản cũ; `kiem_tra_an.py` 10/10 và 3/3 ở cả hai mã; `bien_the.py` sinh lại. Số mới của mã A trong `dap-an.md`, `ket-qua-*.txt`, lời giải C7:
+  - C4: tỉ lệ nhãn 1 train/test 0,2344/0,2333; trung vị `gia_tri_don_k` 340,0, `khoang_cach_km` 30,0 (các cột khác như cũ); số ô khuyết 72/60/48 và ô không hợp lệ 14+18 không đổi.
+  - C6: LogReg acc 0,8385 ± 0,0144, P 0,7240 ± 0,0539, R 0,5067 ± 0,0382, **F1 0,5951 ± 0,0366**; cây d4 acc 0,8115 ± 0,0101, P 0,6509 ± 0,0519, R 0,4400 ± 0,0514, **F1 0,5211 ± 0,0262**.
+  - C7: chênh lệch F1 0,0739 > sd 0,0366 → chọn LogReg; test `[[171, 13], [25, 31]]`, acc 0,8417, P 0,7045, R 0,5536, **F1 0,6200** (lệch CV 0,025 < sd).
+  - Khoảng chấp nhận (V0–V4): F1 CV LogReg [0,5918; 0,5990], cây [0,4886; 0,5211]; F1 test LogReg 0,6200 (mọi biến thể), cây [0,4773; 0,5208]. V1 (mẫu 0 → 0) nay khác V0 ở mã A (LogReg 0,5918). S3 (không tạo đặc trưng): LogReg F1 CV 0,5201.
+
+**Non-blocking**
+1. `mock_llm.py` (cả hai mã): chỉ coi là thử lại khi có **dòng bắt đầu bằng** `LOI_TRUOC:` kèm nội dung; `_khoi` bỏ qua các cặp thẻ chỉ chứa `...`/`…`; docstring đầu tệp ghi rõ. Đã thử lời giải có thêm câu "Nếu prompt có dòng LOI_TRUOC: thì sửa…" và nhắc lại `<tin_nhan>...</tin_nhan>`/`<phieu>...</phieu>`/`<ghi_chu>…</ghi_chu>`: kết quả trùng tham chiếu (4/5, 15 lần gọi) ở cả hai mã. C8 lời giải chạy lại không đổi số. `dap-an.md` 3.1 thêm dòng nhận diện hai tình huống và cách chấm tình huống còn lại (lỗi đặc tả prompt, trừ 0,05–0,1đ ở ý prompt, không trừ dây chuyền).
+2. ddof: đề C6 ghi rõ sd là `.std()` của mảng do `cross_validate` trả về (ddof = 0); `dap-an.md` 2.3 và `rubric.md` C6 chấp nhận ddof = 1, nêu giá trị F1 khi ddof = 1 (A: LogReg 0,0410, cây 0,0293; B: 0,0527, 0,0183); kết luận C7(b) không đổi với cả hai cách.
+3. P của M0 = 0/0: chú thích ngay dưới bảng Phần 1 trong đề (quy ước `zero_division=0`) và một dòng trong `dap-an.md` Phần 1 (chấp nhận "không xác định").
+4. Thời lượng: gợi ý đổi thành Phần 1 ~15 / Phần 2 ~40 / Phần 3 ~35 phút (đề, notebook, `spec.json`: C1 6, C2 5, C3 4, C8 23, C9 12; mốc nhắc giờ trong `huong-dan-coi-thi.md` phút 20 và 60); đề C8 ghi "không bắt buộc Pydantic, `json`/`isinstance`/`re.fullmatch` là đủ"; README câu hỏi 2 thêm phương án cho chép mã LAB-06/07 của chính sinh viên (chờ giảng viên quyết).
+5. Đề Phần 1 thêm chú thích "`alpha` tương đương `C = 1/alpha` [W164]" ngay dưới bảng (cả hai mã).
+
+Notebook khung: 0 output, không có lời giải hay số đáp án mới; ô [CHO SẴN] chạy được, chỉ ô chạy chuỗi Phần 3 báo `NotImplementedError` (đúng thiết kế). `python scripts/verify.py ASM-A2`: PASS (0 lỗi, 0 cảnh báo).

@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 BAM = {  # SHA-256 của tệp dữ liệu do giang-vien/sinh_du_lieu.py sinh ra (seed cố định)
-    "don_hang.csv": "02621e3d4d4f609d0ad2253d5aa7d1de9dba3e8b351d9f9f8932b3393b219764",
+    "don_hang.csv": "59a0c691d4f5fb249a7412fe2767f3f305f9030c8e8b54e102c6a10dfe4d1d02",
     "may_bom.csv": "3308180bbe5d3cc58eda1693b6aa513b82f74d208423f901fb682ab6118aa799",
 }
 

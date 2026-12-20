@@ -1,14 +1,14 @@
 ===== Mã đề A  (acc_CV, F1_CV ± sd, F1_test)
-V0 tham chiếu (lời giải)                             LogReg: 0.8417, 0.6009±0.0391, 0.6186 | Tree_d4: 0.8021, 0.4678±0.0544, 0.4884
-V1 tỉ lệ chia an toàn (mẫu 0 -> 0)                   LogReg: 0.8417, 0.6029±0.0397, 0.6186 | Tree_d4: 0.8104, 0.4681±0.0499, 0.5510
-V2 SimpleImputer(median) trong Pipeline              LogReg: 0.8417, 0.6009±0.0391, 0.6186 | Tree_d4: 0.8021, 0.4678±0.0544, 0.4884
-V3 get_dummies đủ các nhãn của cột phân loại         LogReg: 0.8427, 0.6047±0.0324, 0.6042 | Tree_d4: 0.8021, 0.4712±0.0525, 0.4884
-V4 cây cũng đặt trong Pipeline có StandardScaler     LogReg: 0.8417, 0.6009±0.0391, 0.6186 | Tree_d4: 0.8021, 0.4678±0.0544, 0.4884
-S1 SAI: điền trung vị trước khi chia (rò rỉ)         LogReg: 0.8417, 0.6009±0.0391, 0.6186 | Tree_d4: 0.8021, 0.4678±0.0544, 0.4884
-S2 SAI: không đổi giá trị không hợp lệ thành NaN     LogReg: 0.8333, 0.5756±0.0520, 0.6078 | Tree_d4: 0.8021, 0.4678±0.0544, 0.4884
-S3 THIẾU: không tạo 2 đặc trưng mới                  LogReg: 0.8281, 0.5401±0.0549, 0.5474 | Tree_d4: 0.8010, 0.4794±0.0489, 0.5556
-  Khoảng F1_CV hợp lệ LogReg: [0.6009; 0.6047]  F1_test: [0.6042; 0.6186]
-  Khoảng F1_CV hợp lệ Tree_d4: [0.4678; 0.4712]  F1_test: [0.4884; 0.5510]
+V0 tham chiếu (lời giải)                             LogReg: 0.8385, 0.5951±0.0366, 0.6200 | Tree_d4: 0.8115, 0.5211±0.0262, 0.4773
+V1 tỉ lệ chia an toàn (mẫu 0 -> 0)                   LogReg: 0.8365, 0.5918±0.0362, 0.6200 | Tree_d4: 0.8031, 0.4886±0.0804, 0.5208
+V2 SimpleImputer(median) trong Pipeline              LogReg: 0.8385, 0.5951±0.0366, 0.6200 | Tree_d4: 0.8115, 0.5211±0.0262, 0.4773
+V3 get_dummies đủ các nhãn của cột phân loại         LogReg: 0.8396, 0.5990±0.0322, 0.6200 | Tree_d4: 0.8063, 0.4996±0.0490, 0.5055
+V4 cây cũng đặt trong Pipeline có StandardScaler     LogReg: 0.8385, 0.5951±0.0366, 0.6200 | Tree_d4: 0.8115, 0.5211±0.0262, 0.4773
+S1 SAI: điền trung vị trước khi chia (rò rỉ)         LogReg: 0.8385, 0.5951±0.0366, 0.6200 | Tree_d4: 0.8115, 0.5211±0.0262, 0.4773
+S2 SAI: không đổi giá trị không hợp lệ thành NaN     LogReg: 0.8375, 0.5956±0.0377, 0.6275 | Tree_d4: 0.8115, 0.5211±0.0262, 0.4773
+S3 THIẾU: không tạo 2 đặc trưng mới                  LogReg: 0.8229, 0.5201±0.0495, 0.5474 | Tree_d4: 0.8042, 0.4945±0.0917, 0.6038
+  Khoảng F1_CV hợp lệ LogReg: [0.5918; 0.5990]  F1_test: [0.6200; 0.6200]
+  Khoảng F1_CV hợp lệ Tree_d4: [0.4886; 0.5211]  F1_test: [0.4773; 0.5208]
 ===== Mã đề B  (acc_CV, F1_CV ± sd, F1_test)
 V0 tham chiếu (lời giải)                             LogReg: 0.8292, 0.5792±0.0471, 0.6804 | Tree_d4: 0.7896, 0.4636±0.0164, 0.5106
 V1 tỉ lệ chia an toàn (mẫu 0 -> 0)                   LogReg: 0.8240, 0.5652±0.0349, 0.6526 | Tree_d4: 0.7729, 0.4072±0.0226, 0.4494

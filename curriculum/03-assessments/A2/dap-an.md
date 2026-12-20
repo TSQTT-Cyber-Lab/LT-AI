@@ -20,6 +20,8 @@ Căn cứ: điểm train và điểm kiểm định đều thấp → underfitti
 
 ### Số liệu then chốt
 
+Dòng M0 của bảng trong đề có P = TP/(TP+FP) = 0/0 (M0 không dự đoán mẫu nào là lớp 1); đề ghi 0,000 theo quy ước `zero_division=0` của scikit-learn và đã chú thích ngay dưới bảng. Sinh viên ghi P của M0 là "không xác định" hoặc "0/0" cũng đúng; không trừ điểm ở C2.
+
 | Mã đề | Mô hình | F1 train | F1 test | Δ F1 (train − test) | Acc test | R test | Kết luận đúng |
 |---|---|---|---|---|---|---|---|
 | A | M1 LogReg `alpha = 1000` | 0,174 | 0,130 | 0,044 | 0,800 | 0,075 | underfitting |
@@ -59,57 +61,59 @@ Mã tham chiếu: các ô C4–C7 trong `giang-vien/loi-giai/A2_loi_giai_{A,B}.i
 |---|---|---|---|
 | (a) Số giá trị khuyết | `khoang_cach_km` 72, `thoi_gian_giao_ngay` 60, `danh_gia_shop` 48, các cột khác 0 | `do_rung_mm_s` 72, `tuoi_may_thang` 60, `nhiet_do_tb_c` 48, các cột khác 0 | 0,2 |
 | (b) Giá trị không hợp lệ → NaN | `gia_tri_don_k` 14 ô (giá trị 99999), `so_san_pham` 18 ô (giá trị 0) | `gio_chay_tb_ngay` 16 ô (giá trị 30), `nhiet_do_tb_c` 15 ô (giá trị −999) | 0,3 |
-| (c) Chia train/test | `(960, 8)`, `(240, 8)`; tỉ lệ nhãn 1: 0,2365 và 0,2375 | `(960, 8)`, `(240, 8)`; tỉ lệ nhãn 1: 0,2396 và 0,2375 | 0,2 |
-| (d) Trung vị train dùng để điền | `gia_tri_don_k` 341,0; `so_san_pham` 5,0; `khoang_cach_km` 29,65; `thoi_gian_giao_ngay` 3,0; `danh_gia_shop` 4,3 | `tuoi_may_thang` 62,0; `gio_chay_tb_ngay` 13,7; `nhiet_do_tb_c` 58,0; `do_rung_mm_s` 3,0 | 0,3 |
+| (c) Chia train/test | `(960, 8)`, `(240, 8)`; tỉ lệ nhãn 1: 0,2344 và 0,2333 | `(960, 8)`, `(240, 8)`; tỉ lệ nhãn 1: 0,2396 và 0,2375 | 0,2 |
+| (d) Trung vị train dùng để điền | `gia_tri_don_k` 340,0; `so_san_pham` 5,0; `khoang_cach_km` 30,0; `thoi_gian_giao_ngay` 3,0; `danh_gia_shop` 4,3 | `tuoi_may_thang` 62,0; `gio_chay_tb_ngay` 13,7; `nhiet_do_tb_c` 58,0; `do_rung_mm_s` 3,0 | 0,3 |
 
 - (c): số cột 8 khi `X` còn cột chuỗi; nếu sinh viên đã tạo đặc trưng trước khi chia (C5 làm sớm, hợp lệ vì đặc trưng tính theo từng dòng) thì số cột khác, không trừ.
 - (d): điểm chỉ đạt đủ khi trung vị **tính trên `X_train`** rồi áp cho cả hai tập (không rò rỉ) [W27, mục 3.1.1]. Điền trung vị trên toàn bộ dữ liệu trước khi chia: tối đa 0,1đ cho ý (d). Lưu ý: với bộ dữ liệu này, cách sai đó cho **cùng** số liệu CV và test với lời giải (mục 2.5, S1) nên phải đọc mã, không chấm theo số. Dùng `SimpleImputer(strategy="median")` đặt trong `Pipeline` cũng được đủ điểm (học trên từng fold, chặt chẽ hơn).
 - (b): đổi không hợp lệ thành NaN rồi điền ở (d) là đúng yêu cầu; xoá các dòng không hợp lệ: tối đa 0,15đ (đề yêu cầu đổi thành NaN).
 
 ### 2.2 C5 — Tạo đặc trưng (0,75đ)
-- Hai đặc trưng đúng định nghĩa, áp cho **cả** `X_train` và `X_test`, không chia cho 0 (0,4đ). Lời giải dùng `tu / (mau + 1)`; cách "mẫu bằng 0 thì tỉ lệ bằng 0" cũng đúng (số liệu khác, xem mục 2.5 V1). Chia trực tiếp làm xuất hiện `inf`/`NaN`: tối đa 0,2đ.
+- Hai đặc trưng đúng định nghĩa, áp cho **cả** `X_train` và `X_test`, không chia cho 0 (0,4đ). Lời giải dùng `tu / (mau + 1)`; cách "mẫu bằng 0 thì tỉ lệ bằng 0" cũng đúng (số liệu khác, xem mục 2.5 V1).
+- **Ý "không chia cho 0" chấm bằng đọc mã, giống nhau ở cả hai mã đề.** Mẫu số không được bảo vệ (chia trực tiếp `tu / mau`, không `+1`, không `np.where`/`replace` cho mẫu số 0): tối đa 0,2đ cho ý 0,4đ ở trên, **kể cả khi** số liệu in ra không có `inf`/`NaN`. Hai tệp dữ liệu có cùng tình huống: mã A có 9 dòng `so_lan_mua_truoc = 0` (khách mới, `so_don_hoan_truoc = 0`; 5 dòng rơi vào train, 4 vào test) nên chia trực tiếp cho 9 giá trị `NaN` (0/0); mã B có 9 máy `so_lan_bao_tri_12t = 0` (3 dòng `inf`, 6 dòng `NaN`). Ở cả hai mã, `LogisticRegression` ở C6 báo `ValueError` (X chứa `NaN`/`inf`, đã chạy thử); phần lỗi phát sinh ở C6–C7 xử lý theo mục 0 (lỗi dây chuyền và ô lỗi khi chạy lại), không trừ hai lần cho cùng một lỗi.
   - A: `ty_le_hoan_truoc = so_don_hoan_truoc / (so_lan_mua_truoc + 1)`, `la_cod = (phuong_thuc_tt == "COD").astype(int)`.
   - B: `su_co_moi_bao_tri = so_su_co_12t / (so_lan_bao_tri_12t + 1)`, `la_may_phat = (nguon_dien == "may_phat").astype(int)`.
 - Bỏ cột chuỗi, mọi cột còn lại là số, `X_train.shape` = `(960, 9)` (A) hoặc `(960, 8)` (B, bỏ cả `nguon_dien`, `khu_vuc`) (0,15đ). Chấp nhận mã hoá thêm cột phân loại bằng `pd.get_dummies` (số cột khác).
-- Một câu lý do nghiệp vụ cho mỗi đặc trưng (0,2đ). Ý đúng (A): khách có lịch sử hoàn trả nhiều so với số lần mua dễ hoàn đơn tiếp; khách trả tiền khi nhận (COD) chưa mất tiền nên dễ từ chối nhận hơn. (B): máy hay sự cố so với số lần bảo trì có tình trạng xấu hơn; máy chạy máy phát chịu nguồn điện kém ổn định hơn. Đặc trưng tạo mới cải thiện chất lượng học của mô hình theo [S01, Module 1.2]; số liệu kiểm chứng: bỏ hai đặc trưng thì F1 CV của Logistic Regression giảm từ 0,6009 xuống 0,5401 (A) và từ 0,5792 xuống 0,5059 (B) (mục 2.5, S3) — giảng viên có thể dùng khi nhận xét, không bắt sinh viên tính.
+- Một câu lý do nghiệp vụ cho mỗi đặc trưng (0,2đ). Ý đúng (A): khách có lịch sử hoàn trả nhiều so với số lần mua dễ hoàn đơn tiếp; khách trả tiền khi nhận (COD) chưa mất tiền nên dễ từ chối nhận hơn. (B): máy hay sự cố so với số lần bảo trì có tình trạng xấu hơn; máy chạy máy phát chịu nguồn điện kém ổn định hơn. Đặc trưng tạo mới cải thiện chất lượng học của mô hình theo [S01, Module 1.2]; số liệu kiểm chứng: bỏ hai đặc trưng thì F1 CV của Logistic Regression giảm từ 0,5951 xuống 0,5201 (A) và từ 0,5792 xuống 0,5059 (B) (mục 2.5, S3) — giảng viên có thể dùng khi nhận xét, không bắt sinh viên tính.
 
 ### 2.3 C6 — Cross-validation hai thuật toán (1,25đ)
 
-Kết quả tham chiếu (trung bình ± độ lệch chuẩn của 5 fold, `np.std` mẫu số $k$):
+Kết quả tham chiếu (trung bình ± độ lệch chuẩn của 5 fold; độ lệch chuẩn là `.std()` của mảng numpy do `cross_validate` trả về, tức `np.std` ddof = 0, mẫu số $k$, như đề C6 đã ghi):
 
 | Mã đề | Mô hình | accuracy | precision | recall | **f1** |
 |---|---|---|---|---|---|
-| A | LogReg (Pipeline) | 0,8417 ± 0,0112 | 0,7421 ± 0,0316 | 0,5065 ± 0,0488 | **0,6009 ± 0,0391** |
-| A | Cây `max_depth=4` | 0,8021 ± 0,0147 | 0,6699 ± 0,0836 | 0,3790 ± 0,1028 | **0,4678 ± 0,0544** |
+| A | LogReg (Pipeline) | 0,8385 ± 0,0144 | 0,7240 ± 0,0539 | 0,5067 ± 0,0382 | **0,5951 ± 0,0366** |
+| A | Cây `max_depth=4` | 0,8115 ± 0,0101 | 0,6509 ± 0,0519 | 0,4400 ± 0,0514 | **0,5211 ± 0,0262** |
 | B | LogReg (Pipeline) | 0,8292 ± 0,0190 | 0,7084 ± 0,0617 | 0,4913 ± 0,0468 | **0,5792 ± 0,0471** |
 | B | Cây `max_depth=4` | 0,7896 ± 0,0237 | 0,6238 ± 0,1200 | 0,3783 ± 0,0295 | **0,4636 ± 0,0164** |
 
+- **ddof:** sinh viên đổi sang `pd.Series(...).std()` (ddof = 1, mẫu số $k-1$) vẫn được đủ điểm; mọi sd khi đó lớn hơn $\sqrt{5/4} \approx 1{,}118$ lần. Giá trị F1 tương ứng với ddof = 1: A — LogReg 0,0410, cây 0,0293; B — LogReg 0,0527, cây 0,0183. Kết luận C7(b) không đổi với cả hai cách tính (mục 2.5, nhận xét).
 - `StandardScaler` nằm **trong** `Pipeline` với Logistic Regression (0,35đ) [W27, mục 3.1.1][W24]. Chuẩn hoá cả `X_train` trước khi gọi CV: tối đa 0,15đ cho ý này (rò rỉ giữa các fold).
 - CV đúng: `StratifiedKFold(5, shuffle=True, random_state=SEED)`, chạy **chỉ trên `X_train`, `y_train`** (0,4đ). Chạy CV trên toàn bộ `X`, `y` (lẫn tập test): tối đa 0,1đ. Dùng `cross_val_score` lặp 4 lần thay `cross_validate`: đủ điểm.
 - In đủ 4 chỉ số, trung bình ± sd, cả hai mô hình (0,5đ; thiếu mỗi chỉ số −0,1đ, thiếu sd −0,2đ).
-- **Khoảng chấp nhận F1 CV** (các lựa chọn hợp lệ V0–V4 ở mục 2.5): A — LogReg [0,6009; 0,6047], cây [0,4678; 0,4712]; B — LogReg [0,5652; 0,5792], cây [0,4072; 0,4636]. Ngoài khoảng: tìm nguyên nhân ở C4–C5 (lỗi dây chuyền, không trừ lại ở C6 nếu mã C6 đúng).
+- **Khoảng chấp nhận F1 CV** (các lựa chọn hợp lệ V0–V4 ở mục 2.5): A — LogReg [0,5918; 0,5990], cây [0,4886; 0,5211]; B — LogReg [0,5652; 0,5792], cây [0,4072; 0,4636]. Ngoài khoảng: tìm nguyên nhân ở C4–C5 (lỗi dây chuyền, không trừ lại ở C6 nếu mã C6 đúng).
 
 ### 2.4 C7 — Chọn chỉ số, chọn mô hình, đánh giá trên test (1,0đ)
-- (a) (0,35đ) Chỉ số chính **F1 của lớp 1**, lý do dựa trên dữ kiện của đề: lớp 1 khoảng 24% (Accuracy bị lớp 0 chi phối) và chi phí bỏ sót lớp 1 lớn hơn chi phí báo nhầm (nên quan tâm Recall), nhưng vẫn cần Precision → F1 [W26, mục 3.4.4.9][S01, Chương 1, Bài thực hành]. Chọn Recall có lý do chi phí: tối đa 0,25đ; chọn Accuracy: 0đ ý (a).
-- (b) (0,25đ) Áp quy tắc: chọn **Logistic Regression**; A: chênh lệch F1 0,6009 − 0,4678 = 0,1330 > sd 0,0391; B: 0,5792 − 0,4636 = 0,1156 > sd 0,0471 → đủ căn cứ. Kết luận này đúng với mọi lựa chọn hợp lệ ở mục 2.5 (xem nhận xét dưới bảng biến thể).
-- (c) (0,25đ) Huấn luyện lại trên **toàn bộ** `X_train`, dự đoán `X_test` **một lần**: A — ma trận nhầm lẫn `[[173, 10], [27, 30]]`, accuracy 0,8458, precision 0,7500, recall 0,5263, **F1 0,6186**; B — `[[176, 7], [24, 33]]`, accuracy 0,8708, precision 0,8250, recall 0,5789, **F1 0,6804**. Khoảng chấp nhận F1 test LogReg (V0–V4): A [0,6042; 0,6186]; B [0,6526; 0,6931]. Dùng tập test để chọn mô hình hoặc chỉnh tham số: 0đ ý (c) [W64, mục 3.5.1].
-- (d) (0,15đ) Câu so sánh test với CV. A: F1 test 0,6186 gần F1 CV 0,6009 (lệch 0,018 < sd). B: F1 test 0,6804 cao hơn F1 CV khoảng 0,10 (hơn 2 sd), giải thích hợp lý: tập test nhỏ (240 mẫu, 57 mẫu lớp 1) nên dao động; không kết luận "mô hình tốt hơn dự kiến" để chỉnh tiếp. Ý chính cần có: tập test chỉ dùng để báo cáo [W64, mục 3.5.1][W27, mục 3.1].
+- (a) (0,35đ) Chỉ số chính **F1 của lớp 1**, lý do dựa trên dữ kiện của đề: lớp 1 khoảng 23% (A) / 24% (B) (Accuracy bị lớp 0 chi phối) và chi phí bỏ sót lớp 1 lớn hơn chi phí báo nhầm (nên quan tâm Recall), nhưng vẫn cần Precision → F1 [W26, mục 3.4.4.9][S01, Chương 1, Bài thực hành]. Chọn Recall có lý do chi phí: tối đa 0,25đ; chọn Accuracy: 0đ ý (a).
+- (b) (0,25đ) Áp quy tắc: chọn **Logistic Regression**; A: chênh lệch F1 0,5951 − 0,5211 = 0,0739 > sd 0,0366; B: 0,5792 − 0,4636 = 0,1156 > sd 0,0471 → đủ căn cứ. Kết luận này đúng với mọi lựa chọn hợp lệ ở mục 2.5 (xem nhận xét dưới bảng biến thể).
+- (c) (0,25đ) Huấn luyện lại trên **toàn bộ** `X_train`, dự đoán `X_test` **một lần**: A — ma trận nhầm lẫn `[[171, 13], [25, 31]]`, accuracy 0,8417, precision 0,7045, recall 0,5536, **F1 0,6200**; B — `[[176, 7], [24, 33]]`, accuracy 0,8708, precision 0,8250, recall 0,5789, **F1 0,6804**. Khoảng chấp nhận F1 test LogReg (V0–V4): A 0,6200 (mọi biến thể hợp lệ cho cùng giá trị); B [0,6526; 0,6931]. Dùng tập test để chọn mô hình hoặc chỉnh tham số: 0đ ý (c) [W64, mục 3.5.1].
+- (d) (0,15đ) Câu so sánh test với CV. A: F1 test 0,6200 gần F1 CV 0,5951 (lệch 0,025 < sd 0,037). B: F1 test 0,6804 cao hơn F1 CV khoảng 0,10 (hơn 2 sd), giải thích hợp lý: tập test nhỏ (240 mẫu, 57 mẫu lớp 1) nên dao động; không kết luận "mô hình tốt hơn dự kiến" để chỉnh tiếp. Ý chính cần có: tập test chỉ dùng để báo cáo [W64, mục 3.5.1][W27, mục 3.1].
 
 ### 2.5 Bảng biến thể (từ `giang-vien/bien_the.py`)
 Định dạng: accuracy CV · F1 CV ± sd · F1 test.
 
 | Biến thể | Hợp lệ? | A — LogReg | A — Cây d4 | B — LogReg | B — Cây d4 |
 |---|---|---|---|---|---|
-| V0 lời giải tham chiếu | có | 0,8417 · 0,6009 ± 0,0391 · 0,6186 | 0,8021 · 0,4678 ± 0,0544 · 0,4884 | 0,8292 · 0,5792 ± 0,0471 · 0,6804 | 0,7896 · 0,4636 ± 0,0164 · 0,5106 |
-| V1 tỉ lệ "mẫu 0 → 0" | có | 0,8417 · 0,6029 ± 0,0397 · 0,6186 | 0,8104 · 0,4681 ± 0,0499 · 0,5510 | 0,8240 · 0,5652 ± 0,0349 · 0,6526 | 0,7729 · 0,4072 ± 0,0226 · 0,4494 |
+| V0 lời giải tham chiếu | có | 0,8385 · 0,5951 ± 0,0366 · 0,6200 | 0,8115 · 0,5211 ± 0,0262 · 0,4773 | 0,8292 · 0,5792 ± 0,0471 · 0,6804 | 0,7896 · 0,4636 ± 0,0164 · 0,5106 |
+| V1 tỉ lệ "mẫu 0 → 0" | có | 0,8365 · 0,5918 ± 0,0362 · 0,6200 | 0,8031 · 0,4886 ± 0,0804 · 0,5208 | 0,8240 · 0,5652 ± 0,0349 · 0,6526 | 0,7729 · 0,4072 ± 0,0226 · 0,4494 |
 | V2 `SimpleImputer` trong Pipeline | có | như V0 | như V0 | như V0 | như V0 |
-| V3 `get_dummies` cột phân loại | có | 0,8427 · 0,6047 ± 0,0324 · 0,6042 | 0,8021 · 0,4712 ± 0,0525 · 0,4884 | 0,8208 · 0,5702 ± 0,0423 · 0,6931 | 0,7896 · 0,4585 ± 0,0275 · 0,5106 |
+| V3 `get_dummies` cột phân loại | có | 0,8396 · 0,5990 ± 0,0322 · 0,6200 | 0,8063 · 0,4996 ± 0,0490 · 0,5055 | 0,8208 · 0,5702 ± 0,0423 · 0,6931 | 0,7896 · 0,4585 ± 0,0275 · 0,5106 |
 | V4 cây đặt trong Pipeline có scaler | có | như V0 | như V0 | như V0 | 0,7885 · 0,4626 ± 0,0175 · 0,5106 |
 | S1 điền trung vị trước khi chia | **sai** (rò rỉ) | như V0 | như V0 | như V0 | như V0 |
-| S2 không đổi giá trị không hợp lệ | **sai** | 0,8333 · 0,5756 ± 0,0520 · 0,6078 | như V0 | 0,8177 · 0,5419 ± 0,0321 · 0,5745 | 0,7875 · 0,4606 ± 0,0103 · 0,4946 |
-| S3 không tạo 2 đặc trưng | **thiếu** | 0,8281 · 0,5401 ± 0,0549 · 0,5474 | 0,8010 · 0,4794 ± 0,0489 · 0,5556 | 0,8156 · 0,5059 ± 0,0275 · 0,6000 | 0,7677 · 0,4078 ± 0,0667 · 0,4235 |
+| S2 không đổi giá trị không hợp lệ | **sai** | 0,8375 · 0,5956 ± 0,0377 · 0,6275 | như V0 | 0,8177 · 0,5419 ± 0,0321 · 0,5745 | 0,7875 · 0,4606 ± 0,0103 · 0,4946 |
+| S3 không tạo 2 đặc trưng | **thiếu** | 0,8229 · 0,5201 ± 0,0495 · 0,5474 | 0,8042 · 0,4945 ± 0,0917 · 0,6038 | 0,8156 · 0,5059 ± 0,0275 · 0,6000 | 0,7677 · 0,4078 ± 0,0667 · 0,4235 |
 
-Nhận xét cho người chấm: S1 cho đúng số liệu của V0 (trung vị toàn bộ trùng trung vị train ở các cột này), nên lỗi rò rỉ chỉ phát hiện được khi đọc mã. Chênh lệch F1 CV giữa hai mô hình nhỏ nhất trong các biến thể hợp lệ là 0,1330 (A-V0, V2, V4) và 0,1117 (B-V3), luôn lớn hơn sd lớn nhất của Logistic Regression (0,0397 ở A, 0,0471 ở B), nên kết luận chọn Logistic Regression không phụ thuộc lựa chọn hợp lệ.
+Nhận xét cho người chấm: S1 cho đúng số liệu của V0 (trung vị toàn bộ trùng trung vị train ở các cột này), nên lỗi rò rỉ chỉ phát hiện được khi đọc mã. Chênh lệch F1 CV giữa hai mô hình nhỏ nhất trong các biến thể hợp lệ là 0,0739 (A-V0, V2, V4) và 0,1117 (B-V3), luôn lớn hơn sd lớn nhất của Logistic Regression (0,0366 ở A, 0,0471 ở B; nếu tính ddof = 1 là 0,0410 và 0,0527), nên kết luận chọn Logistic Regression không phụ thuộc lựa chọn hợp lệ hay cách tính sd. Ở mã A, S2 cho số liệu CV gần V0 (khác ở F1 test 0,6275) nên lỗi này cũng cần đọc mã C4(b) để phát hiện.
 
 ---
 
@@ -137,6 +141,7 @@ Tổng: 4/5 bản ghi hợp lệ; tổng số lần gọi `mock_llm` = 5 (bướ
 - `kiem_tra` ba tầng (0,5đ): tầng 1 bằng `json.loads`/`JSONDecodeError` (0,15đ); tầng 2 kiểm thiếu/thừa khoá, kiểu (lưu ý `bool` là lớp con của `int` trong Python, nên kiểm `so_tien`/`muc_do` cần loại `bool` — không bắt buộc), nhãn ngoài danh sách (0,2đ); tầng 3 đủ R1–R3 (0,15đ). Dùng Pydantic cho tầng 2 được đủ điểm [W52].
 - Vòng phản hồi (0,4đ): bước 1 gọi đúng một lần (0,1đ); bước 2 tối đa 3 lần, đưa thông báo lỗi vào `LOI_TRUOC:` (0,2đ); hết lượt đánh dấu `chuyen_nguoi=True`, `ket_qua=None`, không trả bản ghi lỗi (0,1đ).
 - Kết quả và giải thích (0,35đ): bảng đúng như trên, 15 lần gọi (0,15đ); (i) đúng tầng lỗi của 5 dữ liệu (0,1đ); (ii) #5 đúng cú pháp, đúng schema nhưng sai nghĩa nghiệp vụ, lỗi do suy luận của mô hình nên thử lại vẫn lặp lại; ghi vào hệ thống sẽ tạo bản ghi hoàn tiền/điều phối sai → chuyển người [W43] (0,1đ).
+- **Hai tình huống prompt dễ gặp** (`mock_llm` đã được làm chắc ở lượt sửa 2 nên không đổi kết quả): (1) hướng dẫn cố định kiểu "nếu có dòng LOI_TRUOC: thì sửa…" đặt giữa câu — `mock_llm` chỉ coi là thử lại khi có một **dòng bắt đầu bằng** `LOI_TRUOC:` kèm nội dung; (2) nhắc lại thẻ mẫu `<tin_nhan>...</tin_nhan>`/`<phieu>...</phieu>`/`<ghi_chu>…</ghi_chu>` ở phần định dạng — các cặp thẻ chỉ chứa `...`/`…` bị bỏ qua. Đã chạy thử lời giải có thêm cả hai kiểu câu này: kết quả trùng bảng trên (4/5, 15 lần gọi) ở cả hai mã. Nếu bài nộp vẫn ra kết quả khác vì prompt luôn có dòng `LOI_TRUOC: ...` ngay từ lần 1 (trái đặc tả C8: chỉ thêm khi `loi_truoc` khác rỗng) hoặc đặt dữ liệu thật trong nhiều cặp thẻ, coi là lỗi đặc tả prompt: trừ 0,05–0,1đ ở ý prompt, không trừ dây chuyền ở ý kết quả nếu `kiem_tra` và vòng phản hồi đúng.
 - Sinh viên tự gỡ khối mã Markdown trước `json.loads` (trái yêu cầu chung của Phần 3): #2 hợp lệ ở lần 1, tổng 14 lần gọi; trừ 0,1đ ở ý vòng phản hồi, phần còn lại chấm bình thường.
 - **Công cụ hỗ trợ:** `python giang-vien/kiem_tra_an.py <bài nộp> A|B` chạy `kiem_tra` của sinh viên trên 10 chuỗi soạn sẵn và `chay_chuoi` trên 3 dữ liệu ẩn (không có trong đề). Lời giải tham chiếu đạt 10/10 và 3/3 (`ket-qua-kiem-tra-an-{A,B}.txt`). Mã "viết cứng" theo 5 dữ liệu của đề sẽ sai ở dữ liệu ẩn: khi đó ý vòng phản hồi và `kiem_tra` tối đa mức Đạt.
 
@@ -175,4 +180,4 @@ python giang-vien/chay_notebook.py giang-vien/loi-giai/A2_loi_giai_B.ipynb phat-
 python giang-vien/bien_the.py
 python giang-vien/kiem_tra_an.py giang-vien/loi-giai/A2_loi_giai_A.ipynb A
 ```
-(chạy từ thư mục `curriculum/03-assessments/A2/`). Lần chạy ngày 2026-12-20: hai notebook lời giải 0 ô lỗi; mã băm CSV trùng sau hai lần sinh liên tiếp.
+(chạy từ thư mục `curriculum/03-assessments/A2/`). Lần chạy ngày 2026-12-20 (lượt sửa 2, sau khi thêm 9 dòng mẫu số 0 vào dữ liệu mã A và làm chắc `mock_llm`): hai notebook lời giải 0 ô lỗi; đầu ra mã B không đổi; mã băm CSV trùng sau hai lần sinh liên tiếp; `kiem_tra_an.py` 10/10 và 3/3 ở cả hai mã.

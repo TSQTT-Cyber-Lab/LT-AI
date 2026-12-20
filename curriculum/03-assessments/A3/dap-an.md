@@ -16,7 +16,7 @@ Nguyên tắc: chấm theo bằng chứng chạy được hoặc kiểm được
 |---|---|---|---|
 | T1a.1 | 0,5 | Mở mã nạp/chia đoạn/embedding/vector store; mục 3 báo cáo | Bảng thí nghiệm ≥2 cấu hình với Hit@k, MRR trên câu hỏi vàng [W117][W162]; `task_type` truy vấn/tài liệu đúng vai trò [W104]; vector store chạy được trong container |
 | T1a.2 | 0,5 | Chạy Evals, lọc câu "trong phạm vi"; mở mã kiểm trích dẫn | Tỷ lệ đúng; mỗi trích dẫn thuộc tập đoạn đã truy xuất (kiểm trong mã, bài giảng tuần 14, mục 3.4) |
-| T1a.3 | 0,5 | Evals câu ngoài phạm vi; giảng viên hỏi thử 1 câu lúc demo | Từ chối đúng, không bịa; cơ chế trong mã (ngưỡng điểm truy xuất hoặc kiểm đầu ra), không chỉ lời dặn trong prompt |
+| T1a.3 | 0,5 | Đếm câu ngoài phạm vi trong Evals; giảng viên hỏi thử 1 câu lúc demo; mở mã tìm cơ chế từ chối | Tính $r$ trên mọi câu ngoài phạm vi đã thử (Evals + câu demo); câu bị trả lời thay vì từ chối tính là không từ chối đúng; cơ chế trong mã (ngưỡng điểm truy xuất hoặc kiểm đầu ra) hay chỉ lời dặn trong prompt; lấy mức thấp hơn khi hai trục lệch nhau (`rubric.md`, Cách tính T1a.3) |
 
 Đáp án mẫu cho lập luận chọn tham số: điểm tương đồng cao không có nghĩa câu trả lời đúng; tham số phải chọn bằng câu hỏi vàng có đáp án (bài giảng tuần 11, mục 4; câu tự luận 1 Chương 4 [S01, Chương 4, Câu hỏi ôn tập]). Câu trả lời của nhóm nói "chọn chunk 500 vì phổ biến" chỉ được mức Đạt ở T1a.1.
 
@@ -86,7 +86,7 @@ Lỗi thường gặp làm giảm mức: coi gói API trả phí là "dữ liệ
 ### T6 — Bảo vệ, đạo đức và tuân thủ (1,0 điểm · CLO6 · Bloom 5)
 | Chỉ báo | Điểm | Kiểm chứng | Bằng chứng mong đợi |
 |---|---|---|---|
-| T6.1 | 0,5 (nhóm) | Mục 10 báo cáo và danh mục 7 mục | Mỗi mục của danh mục (bài giảng tuần 15, mục 3.9) có bằng chứng: thông báo AI trên giao diện [W148, tr.10]; nguồn và quyền dùng dữ liệu [W152]; luồng dữ liệu gửi ra ngoài và Điều 20 [W150]; handoff, xác nhận [W148, tr.6][W131]; tự phân loại rủi ro [W148]; chỉ số công bằng nếu phân loại người [W156]; khai báo AI (đề cương mục 9) |
+| T6.1 | 0,5 (nhóm) | Mục 10 báo cáo và danh mục 7 mục; đếm $m$ = số mục có bằng chứng kiểm được (`rubric.md`, Cách tính T6.1) | Mỗi mục của danh mục (bài giảng tuần 15, mục 3.9) có bằng chứng: thông báo AI trên giao diện [W148, tr.10]; nguồn và quyền dùng dữ liệu [W152]; luồng dữ liệu gửi ra ngoài và Điều 20 [W150]; handoff, xác nhận [W148, tr.6][W131]; tự phân loại rủi ro [W148]; chỉ số công bằng nếu phân loại người [W156]; khai báo AI (đề cương mục 9) |
 | T6.2 | 0,5 (cá nhân) | Vấn đáp câu VT6 | Theo `phieu-van-dap.md` mục 3 |
 
 Đáp án mẫu cho tự phân loại rủi ro (đề tài 1, theo bài giảng tuần 15, Ví dụ 3): trợ lý chỉ tra cứu, tạo phiếu, không quyết định đổi trả, hoàn tiền; đối chiếu tiêu chí Điều 9 chưa có căn cứ xếp rủi ro cao; kết luận có điều kiện, phải đối chiếu danh mục khi Chính phủ ban hành [W148, tr.9]. Nghĩa vụ tối thiểu: cho người dùng biết đang tương tác với AI [W148, tr.10].
@@ -125,7 +125,7 @@ $$
 | Hệ thống không chạy được ở bất kỳ đâu | Chỉ báo cần chạy (T1a.2, T1a.3, T2.2, T2.4, T3.2, T4.1, T4.2) chấm Chưa đạt; chỉ báo dựa trên tài liệu (T3.4, T5, T6.1) chấm bình thường |
 | Số liệu báo cáo không tái lập được bằng script nộp | Chỉ báo tương ứng tối đa mức Đạt; nếu nghi bịa số liệu, xử lý theo quy định liêm chính |
 | Hai nhóm có mã hoặc báo cáo trùng phần lớn (ngoài mã khung bài giảng/lab có ghi nguồn) | Lập biên bản, xử lý theo [Cần bổ sung tài liệu: quy định xử lý vi phạm liêm chính của trường] |
-| Thiếu khai báo sử dụng trợ lý AI | Mục (7) của danh mục T6 thiếu; T6.1 hạ một mức; chế tài khác theo quy định của trường |
+| Thiếu khai báo sử dụng trợ lý AI | Mục (7) của danh mục T6 tính là không có bằng chứng ($m$ giảm 1), rồi xếp lại mức T6.1 theo `rubric.md` (ví dụ $m$ từ 7 xuống 6 → Khá; từ 5 xuống 4 → Đạt); chế tài khác theo quy định của trường |
 | Thành viên rời nhóm giữa kỳ | Ghi nhận bằng văn bản trước mốc 2; có giảm yêu cầu cho nhóm còn lại hay không: [Cần bổ sung tài liệu: quyết định của giảng viên] |
 | Thành viên vắng buổi bảo vệ | $k_i$ và $T6.2_i$ chưa xác định; bảo vệ bù hoặc điểm 0 theo [Cần bổ sung tài liệu: quy chế vắng thi] |
 | Nhóm dùng LLM cục bộ hoàn toàn, không gọi API | Hợp lệ; T5 vẫn phải phân tích phương án API (số liệu từ trang giá) để so sánh |

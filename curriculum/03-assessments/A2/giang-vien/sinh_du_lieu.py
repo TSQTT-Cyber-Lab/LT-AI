@@ -42,6 +42,11 @@ def sinh_ma_de_A(seed: int = 20260801) -> pd.DataFrame:
     mua = rng.poisson(8, N)
     p_hoan_ca_nhan = rng.beta(1.2, 6, N)                                      # thói quen hoàn trả (ẩn)
     hoan_truoc = rng.binomial(mua, p_hoan_ca_nhan)
+    # Khách mới (chưa mua lần nào): 9 dòng (0,75%) có so_lan_mua_truoc = 0 và so_don_hoan_truoc = 0, để phép chia
+    # trực tiếp ở C5 sinh NaN (0/0) như mã B. Chọn bằng bộ sinh phụ (seed + 1) nên không làm lệch dòng ngẫu nhiên chính.
+    moi = np.random.default_rng(seed + 1).choice(N, 9, replace=False)
+    mua[moi] = 0
+    hoan_truoc[moi] = 0
     giao = np.clip(np.round(rng.gamma(3, 1.2, N)), 1, 12)                     # ngày
     danh_gia = np.round(np.clip(rng.normal(4.3, 0.35, N), 3.0, 5.0), 1)
     pt = rng.choice(["COD", "the", "vi_dien_tu"], N, p=[0.45, 0.25, 0.30])

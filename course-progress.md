@@ -797,3 +797,11 @@ Nguyên tắc chung: giữ nguyên clo.json và đề cương (văn bản đã d
 - Đã làm: checker lượt 1 tính lại trọng số, tỉ lệ CLO, công thức k_i, đáp án mẫu, mốc tuần 9–15: đều khớp; VERDICT REVISE (5/5/4/3/4).
 - Vấn đề: blocking: (1) rubric T1a.3 các mức chồng nhau; (2) rubric T6.1 có khoảng trống và mâu thuẫn dap-an Phần IV. 8 góp ý.
 - Gợi ý cho phiên sau: maker lượt 2.
+
+## 2026-12-20 13:01 — ASM-A2 → review
+- Đã làm: maker lượt 2: dữ liệu mã A thêm 9 dòng (0,75%) so_lan_mua_truoc = 0, sinh lại tất định, cập nhật mã băm và mọi số mã A (F1 CV LogReg 0,5951, cây 0,5211, F1 test 0,6200); ý chia cho 0 chấm bằng đọc mã ở cả hai mã; chú thích alpha = 1/C, ddof = 0 (chấp nhận ddof = 1), mock_llm chắc hơn; thời lượng 15/40/35 phút; verify PASS.
+- Gợi ý cho phiên sau: checker lượt 2.
+
+## 2026-12-20 13:01 — ASM-A3 → review
+- Đã làm: maker lượt 2: T1a.3 chấm hai trục có ngưỡng và quy tắc lấy mức thấp hơn; T6.1 theo số mục có bằng chứng; thống nhất dap-an Phần IV; 8 góp ý; script kiểm 544 và 7.292 tổ hợp đều rơi vào đúng một mức; verify PASS.
+- Gợi ý cho phiên sau: checker lượt 2.

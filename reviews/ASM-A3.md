@@ -33,3 +33,23 @@ Phạm vi đã kiểm: README, de-bai, rubric, dap-an, phieu-van-dap, ma-tran-cl
 ## Câu hỏi cho giảng viên (cần con người quyết)
 1. Chốt phương án điểm cá nhân trước tuần 13 như de-bai mục 8 cam kết: hệ số $k_i$ (1,0/0,9/0,75/0,5/0) nhân phần chung hay phương án B; chia T6 = T6.1 nhóm 0,5 + T6.2 cá nhân 0,5 (đề cương chỉ ghi T6 = 1,0).
 2. Mười hai câu hỏi trong `README.md` (cỡ nhóm và sĩ số, MCP bắt buộc hay mức Giỏi, kappa bắt buộc khi dùng judge, ngưỡng 80/60/40% ở T1a.2, hạn và kênh nộp, trừ trễ, hạ tầng chấm/Docker/khoá API, vector store lưu bền, danh sách đề tài và loại trừ y tế/tài chính/pháp lý, quy mô tối thiểu, trường hợp đặc biệt Phần IV, Bloom của T4 = 3) vẫn chờ chốt trước khi công bố đề tuần 9.
+
+## Phản hồi của tác giả
+Lượt sửa 2 (maker `assessment-designer`). Trọng số, tỉ lệ CLO và ví dụ tính điểm ở `dap-an.md` Phần III không đổi (mức ví dụ T1a G/K/Đ, T6.1 K vẫn hợp lệ theo rubric mới).
+
+**Blocking**
+1. **T1a.3** (`rubric.md`): viết lại theo hai trục. Trục 1: $r$ = số câu ngoài phạm vi được từ chối đúng / tổng câu ngoài phạm vi đã thử (Evals + 1 câu giảng viên hỏi thử lúc demo); câu bị trả lời thay vì từ chối tính là không từ chối đúng, nên bỏ điều kiện "trả lời bịa" riêng. Trục 2: cơ chế trong mã hay chỉ prompt. Ngưỡng 1 / [2/3; 1) / [1/3; 2/3) / < 1/3; quy tắc lệch trục: lấy mức thấp hơn, chặn trên ở Khá nếu chỉ dựa vào prompt, chặn trên ở Đạt nếu Evals <3 câu ngoài phạm vi hoặc câu thử lúc demo không được từ chối. Thêm đoạn "Cách tính T1a.3" có ví dụ; `dap-an.md` dòng T1a.3 cập nhật tương ứng.
+2. **T6.1** (`rubric.md`, `dap-an.md` Phần IV): định nghĩa theo $m$ = số mục có bằng chứng kiểm được (mục thiếu hoặc chung chung không tính; mục (6) "không áp dụng" có lý do kiểm được thì tính). Giỏi $m=7$ + mục (5) có lập luận, kết luận có điều kiện; Khá $m=7$ nhưng mục (5) chỉ có kết luận, hoặc $m$ = 5–6; Đạt 3–4; Chưa đạt ≤2. Phần IV sửa thành "mục (7) tính là không có bằng chứng ($m$ giảm 1), xếp lại mức theo rubric".
+- Kiểm bằng `/tmp/a3chk/check.py` (vị từ chép riêng từ từng ô rubric): T1a.3 544 tổ hợp (0–15 câu Evals ngoài phạm vi × số câu từ chối × câu demo × cơ chế) và T6.1 7.292 tổ hợp (3 trạng thái × 7 mục, mục (6) thêm 2 trạng thái, × chất lượng mục (5) × có/không phần đạo đức) đều rơi vào đúng một mức; T1a.3 khớp quy tắc "lấy mức thấp hơn".
+
+**Non-blocking**
+1. T3.2: Khá = thiếu đúng một thứ (một loại câu, một nhóm chỉ số, hoặc ghi kênh/OWASP cho ca an toàn); Đạt thêm "thiếu từ hai thứ trở lên hoặc <5 ca an toàn".
+2. T1a.2: bỏ "trích dẫn đúng đoạn ở phần lớn câu"; "kiểm" nghĩa là chặn ở đầu ra trong mã; các mức viết theo ngưỡng + điều kiện loại trừ.
+3. `de-bai.md` mục 7, `phieu-van-dap.md` mục 1: chỉ dẫn đề cương mục 9 cho phần cấm trợ lý AI; "không đọc tài liệu khác, không tra mạng" ghi là đề xuất của hồ sơ.
+4. `phieu-van-dap.md` mục 1: thêm thứ tự ưu tiên khi thiếu giờ (V0 và VT6 trước; câu dự phòng chỉ trong thời gian còn lại; hết giờ thì lấy mức cao hơn hoặc hỏi bù, không hạ $k_i$ chỉ dựa trên V0) và đề xuất hai người chấm độc lập hoặc ghi âm nếu quy chế cho phép (để `[Cần bổ sung tài liệu]`).
+5. `rubric.md` mục 3: thêm lý do các bậc $k_i$ giãn dần và yêu cầu ghi rõ căn cứ của mức 0,75 (hai căn cứ độc lập), để giảng viên chọn ở README câu hỏi 2.
+6. VT6.3 thêm vế đánh giá (đủ rõ chưa, theo tiêu chí nào, sửa gì) → Bloom 5; `ma-tran-clo.md` dòng VT6 đổi thành Bloom 5.
+7. `ma-tran-clo.md`: ghi rõ 85% (theo tiêu chí, khớp `spec.json`) là số dùng cho báo cáo CLO; 62,5% chỉ để tham khảo.
+8. `de-bai.md` mục 5: mốc 1 "không điểm" dẫn đề cương mục 5 (bảng kế hoạch, tuần 11) và bài giảng tuần 11; mốc 2 không tính điểm ghi là cách hiểu của hồ sơ (đề cương mục 6, 9 chỉ gọi là mốc phản hồi; bài giảng tuần 13 mục 3.9).
+
+`python scripts/verify.py ASM-A3`: PASS, 0 lỗi, 0 cảnh báo.

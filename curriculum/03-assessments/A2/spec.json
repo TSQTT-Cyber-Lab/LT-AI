@@ -16,7 +16,7 @@
       "part": 1,
       "clo": "CLO1",
       "points": 3.0,
-      "minutes": 20,
+      "minutes": 15,
       "bloom": 2
     },
     {
@@ -30,7 +30,7 @@
       "part": 3,
       "clo": "CLO3",
       "points": 3.0,
-      "minutes": 30,
+      "minutes": 35,
       "bloom": 3
     }
   ],
@@ -48,7 +48,7 @@
     "exam_seed": 2026,
     "synthetic": true,
     "sha256": {
-      "don_hang.csv": "02621e3d4d4f609d0ad2253d5aa7d1de9dba3e8b351d9f9f8932b3393b219764",
+      "don_hang.csv": "59a0c691d4f5fb249a7412fe2767f3f305f9030c8e8b54e102c6a10dfe4d1d02",
       "may_bom.csv": "3308180bbe5d3cc58eda1693b6aa513b82f74d208423f901fb682ab6118aa799"
     }
   },
@@ -67,7 +67,7 @@
       "clo": "CLO1",
       "bloom": 2,
       "points": 1.0,
-      "minutes": 7,
+      "minutes": 6,
       "topic": "Chẩn đoán overfitting/underfitting/phù hợp cho 3 cấu hình từ bảng Accuracy/Precision/Recall/F1 train-test (số liệu mới, giả lập)",
       "source": "W64",
       "sources": [
@@ -86,7 +86,7 @@
       "clo": "CLO1",
       "bloom": 2,
       "points": 1.0,
-      "minutes": 7,
+      "minutes": 5,
       "topic": "Giải thích vì sao Accuracy 0,80 gây hiểu lầm khi lớp 1 chiếm 20%; chọn F1/Recall của lớp 1",
       "source": "W26",
       "sources": [
@@ -104,7 +104,7 @@
       "clo": "CLO1",
       "bloom": 2,
       "points": 1.0,
-      "minutes": 6,
+      "minutes": 4,
       "topic": "Nguyên nhân và cách khắc phục gắn với cấu hình (alpha của Logistic Regression; max_depth/min_samples_leaf của cây)",
       "source": "W29",
       "sources": [
@@ -201,7 +201,7 @@
       "clo": "CLO3",
       "bloom": 3,
       "points": 1.75,
-      "minutes": 20,
+      "minutes": 23,
       "topic": "Chuỗi 2 prompt (trích ý -> xuất JSON) với mock_llm cục bộ: prompt 4 thành phần, kiểm tra 3 tầng, vòng phản hồi tối đa 3 lần, chuyển người xử lý",
       "source": "S01",
       "sources": [
@@ -223,7 +223,7 @@
       "clo": "CLO3",
       "bloom": 3,
       "points": 1.25,
-      "minutes": 10,
+      "minutes": 12,
       "topic": "Áp dụng 2 cấu hình giải mã (temperature, top-k) trên bảng logits mẫu bằng NumPy: phân phối, lấy mẫu có seed, Greedy, mô tả khác biệt",
       "source": "S01",
       "sources": [

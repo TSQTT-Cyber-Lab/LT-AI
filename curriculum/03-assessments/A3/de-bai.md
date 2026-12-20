@@ -123,7 +123,7 @@ Không nhận đề tài y tế, tài chính cá nhân hay pháp lý mà trợ l
 - Mỗi thành viên phải hiểu toàn bộ hệ thống ở mức kiến trúc và giải thích được chi tiết phần mình commit.
 
 ## 5. Các mốc và sản phẩm nộp
-Mốc 1 và mốc 2 là **mốc phản hồi**, không tính điểm (đề cương mục 6, mục 9; bài giảng tuần 11, 13). Hạn nộp cụ thể theo ngày: [Cần bổ sung tài liệu: lịch học và ngày hạn của từng mốc; kênh nộp (LMS/kho mã)].
+Mốc 1 và mốc 2 là **mốc phản hồi** (đề cương mục 6, mục 9). Mốc 1 không tính điểm theo bảng kế hoạch giảng dạy của đề cương (mục 5, tuần 11: "không điểm") và bài giảng tuần 11; mốc 2 không tính điểm là cách hiểu của hồ sơ này, vì đề cương không gán điểm cho mốc 2 trong rubric mục 7.3 và bài giảng tuần 13 (mục 3.9) chỉ yêu cầu nộp video ngoài giờ. Hạn nộp cụ thể theo ngày: [Cần bổ sung tài liệu: lịch học và ngày hạn của từng mốc; kênh nộp (LMS/kho mã)].
 
 | Tuần | Mốc | Sản phẩm | Tính điểm |
 |---|---|---|---|
@@ -165,7 +165,7 @@ Hạn nộp cuối: trước buổi bảo vệ theo hạn của giảng viên (b
 ## 7. Bảo vệ (tuần 15 hoặc theo lịch thi)
 - Đề xuất cho lớp khoảng 6 nhóm (bài giảng tuần 15, mục 9): mỗi nhóm **15 phút** — demo 5 phút trên máy của nhóm hoặc máy phòng thi bằng `docker compose up --build`; **vấn đáp cá nhân 8 phút**; giảng viên ghi điểm 2 phút. Lớp đông hơn: kéo sang lịch thi (đề cương mục 5.1).
 - Trong vấn đáp, mỗi thành viên trả lời **cá nhân**: ít nhất một câu về phần mình commit và một câu về đạo đức, tuân thủ (T6.2). Thành viên khác không trả lời thay.
-- Không dùng trợ lý AI, không đọc tài liệu trong lúc vấn đáp (đề cương mục 9); được mở mã nguồn và báo cáo của nhóm để chỉ vào chỗ cần giải thích.
+- Không dùng trợ lý AI trong lúc vấn đáp (đề cương mục 9). Đề xuất thêm của hồ sơ này (giảng viên quyết định): không đọc tài liệu khác, không tra mạng; chỉ được mở mã nguồn và báo cáo của nhóm để chỉ vào chỗ cần giải thích.
 - Sinh viên vắng buổi bảo vệ: [Cần bổ sung tài liệu: quy chế về vắng thi/bảo vệ và bảo vệ bù].
 
 ## 8. Cách tính điểm

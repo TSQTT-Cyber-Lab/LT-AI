@@ -33,7 +33,7 @@ Phần trăm điểm học phần: CLO1 3,0 × 3% = 9%; CLO2 4,0 × 3% = 12%; CL
 | Yếu tố | Mã đề A | Mã đề B | Giữ giống |
 |---|---|---|---|
 | Phần 1 | Đơn hàng hoàn trả; train 800/test 200, lớp 1 = 20% | Máy bơm sự cố; train 1000/test 250, lớp 1 = 20% | Cùng 4 mô hình (mốc, underfit LogReg `alpha` lớn, overfit cây sâu, cây vừa); Δ F1 overfit 0,443/0,441; F1 test mô hình phù hợp 0,727/0,735; đảo vị trí M1/M2 |
-| Phần 2 | `don_hang.csv`, 1200 dòng, lớp 1 = 23,7%, 180 ô khuyết + 32 ô không hợp lệ | `may_bom.csv`, 1200 dòng, lớp 1 = 23,9%, 180 ô khuyết + 31 ô không hợp lệ | Cùng số bước, cùng 2 thuật toán, cùng quy ước seed; F1 CV LogReg 0,601/0,579, cây 0,468/0,464; cùng kết luận chọn LogReg |
+| Phần 2 | `don_hang.csv`, 1200 dòng, lớp 1 = 23,4%, 180 ô khuyết + 32 ô không hợp lệ; 9 dòng `so_lan_mua_truoc = 0` | `may_bom.csv`, 1200 dòng, lớp 1 = 23,9%, 180 ô khuyết + 31 ô không hợp lệ; 9 dòng `so_lan_bao_tri_12t = 0` | Cùng số bước, cùng 2 thuật toán, cùng quy ước seed; F1 CV LogReg 0,595/0,579, cây 0,521/0,464; cùng kết luận chọn LogReg. C5: cả hai mã có 9 dòng mẫu số 0 (0,75%), chia trực tiếp đều sinh `NaN`/`inf` và làm `LogisticRegression` ở C6 báo lỗi; ý "không chia cho 0" chấm bằng đọc mã ở cả hai mã (lượt sửa 2) |
 | Phần 3 — C8 | Tin nhắn đổi/trả, 4 khoá, 3 quy tắc | Phiếu sự cố máy bơm, 4 khoá, 3 quy tắc | Cùng 5 loại tình huống (hợp lệ; lỗi tầng 1; lỗi kiểu; thiếu khoá; lỗi nghiệp vụ không sửa được), cùng kết quả 4/5 và 15 lần gọi |
 | Phần 3 — C9 | 8 token, X (0,5; 3), Y (1,5; 6) | 8 token, X (0,6; 3), Y (1,4; 6) | p(top-1) X 0,68/0,64, Y 0,34/0,36; 3 và 6 token khả dĩ |
 

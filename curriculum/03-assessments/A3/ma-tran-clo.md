@@ -64,7 +64,7 @@ Khi dùng hệ số cá nhân $k_i$ (đề xuất), phần điểm theo CLO củ
 | T6.1 | 0,5 | CLO6 | 5 | Đạo đức, tuân thủ, danh mục 7 mục | [S01, Chương 4, Module 4.4][W148][W150][W152][W156] |
 | T6.2 | 0,5 | CLO6 | 5 | Vấn đáp đạo đức, tuân thủ | [W148][W150][W155] |
 
-Mức Bloom của tiêu chí trong `spec.json` là mức cao nhất mà tiêu chí đo; một số chỉ báo bên trong đo ở mức thấp hơn (ví dụ T1a.2, T1a.3 là kết quả vận hành, Bloom 3). Tỉ lệ điểm ở mức ≥4 tính theo chỉ báo: T1a.1, T2.2, T2.3, T2.4, T3.1, T3.3, T3.4, T5.1–T5.4, T6.1, T6.2 = 0,5 × 10 + 0,75 + 0,25 × 2 = 6,25 điểm (62,5%).
+Mức Bloom của tiêu chí trong `spec.json` là mức cao nhất mà tiêu chí đo; một số chỉ báo bên trong đo ở mức thấp hơn (ví dụ T1a.2, T1a.3 là kết quả vận hành, Bloom 3). Tỉ lệ điểm ở mức ≥4 tính theo chỉ báo: T1a.1, T2.2, T2.3, T2.4, T3.1, T3.3, T3.4, T5.1–T5.4, T6.1, T6.2 = 0,5 × 10 + 0,75 + 0,25 × 2 = 6,25 điểm (62,5%). **Con số dùng cho báo cáo CLO và kiểm định là 85%** (theo tiêu chí, khớp mức Bloom của từng item trong `spec.json` và bảng mục 3); con số 62,5% chỉ để giảng viên tham khảo khi xem phần điểm thực sự đòi tư duy bậc cao bên trong từng tiêu chí, không đưa vào báo cáo CLO.
 
 ## 5. Câu hỏi vấn đáp × CLO
 | Nhóm câu | CLO | Bloom | Dùng cho | Số câu trong bộ |
@@ -74,7 +74,7 @@ Mức Bloom của tiêu chí trong `spec.json` là mức cao nhất mà tiêu ch
 | V4.1–V4.3 | CLO4 | 4 | Câu nối tiếp V0, dự phòng | 3 |
 | V5.1–V5.6 | CLO5 | 4–5 | Câu nối tiếp V0, dự phòng | 6 |
 | V6.1–V6.6 | CLO6 | 3–6 | Câu nối tiếp V0, dự phòng | 6 |
-| VT6.1–VT6.6 | CLO6 | 4–5 | $T6.2_i$ | 6 |
+| VT6.1–VT6.6 | CLO6 | 5 | $T6.2_i$ | 6 |
 
 ## 6. Nguồn gốc đề và mức cải biên
 - Nền đề: đồ án Chương 4 của S01 (4 yêu cầu: RAG có trích dẫn, Agent ≥2 tool, Guardrails và handoff, FastAPI/Docker và Evals ≥20 câu; rubric 4 tiêu chí 3,0/2,5/2,5/2,0) [S01, Chương 4, Bài thực hành Chương 4].

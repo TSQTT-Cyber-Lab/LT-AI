@@ -16,30 +16,30 @@ hoan_tra                0
 dtype: int64
 gia_tri_don_k: đổi 14 ô thành NaN
 so_san_pham: đổi 18 ô thành NaN
-(960, 8) (240, 8) 0.2365 0.2375
-gia_tri_don_k          341.00
-so_san_pham              5.00
-khoang_cach_km          29.65
-thoi_gian_giao_ngay      3.00
-danh_gia_shop            4.30
+(960, 8) (240, 8) 0.2344 0.2333
+gia_tri_don_k          340.0
+so_san_pham              5.0
+khoang_cach_km          30.0
+thoi_gian_giao_ngay      3.0
+danh_gia_shop            4.3
 dtype: float64
 Còn khuyết: 0 0
 ----- ô 11: for D in (X_train, X_test):
 (960, 9) (240, 9)
       ty_le_hoan_truoc  la_cod
-695           0.000000       0
-982           0.000000       0
-1042          0.000000       0
-138           0.333333       1
-359           0.750000       1
+598           0.100000       1
+71            0.222222       0
+1064          0.250000       0
+1139          0.428571       1
+352           0.125000       1
 ----- ô 14: cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEED)
-LogReg accuracy=0.8417±0.0112  precision=0.7421±0.0316  recall=0.5065±0.0488  f1=0.6009±0.0391
-Tree_d4 accuracy=0.8021±0.0147  precision=0.6699±0.0836  recall=0.3790±0.1028  f1=0.4678±0.0544
+LogReg accuracy=0.8385±0.0144  precision=0.7240±0.0539  recall=0.5067±0.0382  f1=0.5951±0.0366
+Tree_d4 accuracy=0.8115±0.0101  precision=0.6509±0.0519  recall=0.4400±0.0514  f1=0.5211±0.0262
 ----- ô 16: CHI_SO = "f1"
-Chọn LogReg; chênh lệch F1 = 0.1330, sd của LogReg = 0.0391 
-[[173  10]
- [ 27  30]]
-Test: accuracy=0.8458 precision=0.7500 recall=0.5263 f1=0.6186
+Chọn LogReg; chênh lệch F1 = 0.0739, sd của LogReg = 0.0366 
+[[171  13]
+ [ 25  31]]
+Test: accuracy=0.8417 precision=0.7045 recall=0.5536 f1=0.6200
 ----- ô 19: # [CHO SẴN] Dữ liệu và hằng số của Phần 3
 ----- ô 21: KIEU = {"ma_don": str, "loai_yeu_cau": str, "so_tien": int, "can_goi_l
 ----- ô 22: # [CHO SẴN] Chạy chuỗi trên toàn bộ dữ liệu và thống kê

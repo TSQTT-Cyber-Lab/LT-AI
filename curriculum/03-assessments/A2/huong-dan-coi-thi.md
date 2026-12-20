@@ -26,7 +26,7 @@ Quy định chung về tổ chức kiểm tra (giấy tờ tuỳ thân, đến m
 | Phút | Việc |
 |---|---|
 | 0–5 | Điểm danh, ngồi theo sơ đồ, ghi số máy và mã đề vào danh sách; sinh viên đổi tên tệp `A2_<MSSV>.ipynb`, ghi họ tên, MSSV, số máy ở ô đầu |
-| 5–95 | Làm bài 90 phút; nhắc giờ ở phút 25 (gợi ý chuyển sang Phần 2), phút 65 (Phần 3) và phút 85 |
+| 5–95 | Làm bài 90 phút; nhắc giờ ở phút 20 (gợi ý chuyển sang Phần 2), phút 60 (Phần 3) và phút 85 |
 | 95–100 | Dừng làm; *Kernel → Restart & Run All*; lưu; nộp theo kênh đã công bố [Cần bổ sung tài liệu: kênh nộp bài trong phòng máy (thư mục mạng nội bộ, LMS nội bộ hay thu bằng USB của giảng viên)]; giảng viên kiểm đủ tệp, ký biên bản |
 
 - Máy hỏng giữa giờ: chuyển máy dự phòng cùng mã đề, chép tệp đang làm nếu còn đọc được, cộng bù thời gian mất, ghi biên bản (bài giảng tuần 8 mục 3.6).
