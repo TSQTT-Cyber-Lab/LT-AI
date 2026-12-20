@@ -359,7 +359,7 @@ Có khoá: NV0427
 - Câu 3: $TPR_X = 0{,}70$, $TPR_Y = 0{,}50$; $FPR_X = 15/250 = 0{,}06$, $FPR_Y = 10/170 \approx 0{,}0588$; $EOD = 0{,}20$. Y bị bỏ sót người đủ điều kiện nhiều hơn; đề xuất như Ví dụ 1.
 - Câu 4: người giữ khoá liên kết lại được → vẫn là dữ liệu cá nhân [W150, tr.13–14]; chỉ lưu trường cần cho Evals, che PII, giới hạn thời gian lưu và quyền truy cập [W150, tr.32].
 - Câu 5: công ty: nhà phát triển; trường: nhà cung cấp (dùng dưới tên trường) và bên triển khai; thí sinh, phụ huynh: người sử dụng [W148, tr.5–6].
-- Câu 6: thận trọng xếp ít nhất rủi ro trung bình; thông báo Bộ KH&CN; minh bạch Điều 11; giải trình theo Điều 15 khoản 1: trường là bên triển khai (điểm c), công ty là nhà cung cấp (điểm b) [W148, tr.13]; giáo dục → 18 tháng từ 01-03-2026, tức đến 01-09-2027 [W148, tr.23–24]. Chấm theo lập luận.
+- Câu 6: thận trọng xếp ít nhất rủi ro trung bình; thông báo Bộ KH&CN; minh bạch Điều 11; giải trình theo Điều 15 khoản 1: trường vừa là nhà cung cấp (điểm b) vừa là bên triển khai (điểm c), khớp vai trò ở câu 5 [W148, tr.13]; giáo dục → 18 tháng từ 01-03-2026, tức đến 01-09-2027 [W148, tr.23–24]. Chấm theo lập luận.
 - Câu 7: Luật 134, EU AI Act bắt buộc trong phạm vi áp dụng; NIST tự nguyện; UNESCO là khuyến nghị. NIST hợp để cấu trúc báo cáo, nghĩa vụ lấy từ luật Việt Nam.
 - Câu 8: chấm theo T6 (1,0 điểm) và danh mục mục 3.9.
 

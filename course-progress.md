@@ -822,3 +822,9 @@ Nguyên tắc chung: giữ nguyên clo.json và đề cương (văn bản đã d
 - Nguồn mới: không.
 - Vấn đề: góp ý: bước 2 của quy ước chưa nói mức khi không thoả ô nào; Giỏi/Khá T1a.2 chưa ghi "có trích dẫn". 12 câu hỏi giảng viên trong A3/README.md (nhóm 2–3, hệ số k hay phương án B, MCP, kappa, hạn và kênh nộp, Docker, khoá API, danh sách đề tài...).
 - Gợi ý cho phiên sau: FIN-01 (ma-tran-tong-hop.md, verify.py all, xuất DOCX, sửa các góp ý dồn lại: LEC-05 mục 9, LEC-07, LEC-08 §3.1, LEC-14 Ví dụ 3, LEC-15 luật, ghi chú W25, các assert đề xuất ở LAB-11/12/13/14). LAB-04 giảng viên tự chạy verify trên PC.
+
+## 2026-12-20 13:34 — FIN-01 → review
+- Đã làm: sửa góp ý dồn lại (bài giảng tuần 2–8, 10, 12, 14, 15; lab 01, 09–14; danh sách chi tiết trong commit df121e5, fb78b10); thời lượng A2 thống nhất 20/40/30 theo đề cương 7.3; 3 câu ôn tập về đúng trần Bloom; ma trận tổng hợp ở curriculum/00-syllabus/ma-tran-tong-hop.md (tỉ trọng A2, A3 theo CLO khớp đề cương 7.2; 10 chỗ lệch còn mở, có ghi chú); checker lượt 1 REVISE (đáp án câu 6 tuần 15 mâu thuẫn câu 5; ma trận sai thư mục; chưa có exports) đã sửa cả ba; xuất 4 DOCX vào exports/ bằng pandoc: đề cương, bài giảng (gộp 15 tuần), ngân hàng đánh giá A1–A3 có đáp án (ghi MẬT), ma trận tổng hợp. verify FIN-01 PASS.
+- Nguồn mới: không.
+- Vấn đề: skill doc-format không có trong phiên nên DOCX dùng định dạng mặc định của pandoc, chưa theo mẫu trường; sơ đồ Mermaid hiện dưới dạng khối mã. verify all còn 15 FAIL ở SLD-01…15 (thiếu link Canva, có từ trước, ngoài phạm vi). LAB-04 chờ giảng viên chạy test trên máy có PyTorch. 50 câu hỏi mở cho giảng viên ở mục 5 ma trận tổng hợp.
+- Gợi ý cho phiên sau: checker lượt 2 cho FIN-01.

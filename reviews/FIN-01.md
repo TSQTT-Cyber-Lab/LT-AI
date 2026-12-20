@@ -1,0 +1,26 @@
+# Phản biện FIN-01 — lần 1
+VERDICT: REVISE
+Điểm: chính xác 3/5 · căn chỉnh 5/5 · sư phạm 4/5 · đánh giá 4/5 · hình thức 4/5
+
+Phạm vi: phần sửa dồn của FIN-01 (`git diff 80ad71b HEAD -- curriculum ma-tran-tong-hop.md`, danh sách `/tmp/fin01-fixes.md`), không xét `syllabus-backlog.json`.
+
+## Vấn đề bắt buộc sửa (blocking)
+1. [`curriculum/01-lectures/tuan-15.md`, đáp án câu 6, dòng 362] Đáp án mới ghi "trường là bên triển khai (điểm c), công ty là nhà cung cấp (điểm b)". Mâu thuẫn với đáp án câu 5 ngay trên (dòng 361: "công ty: nhà phát triển; trường: nhà cung cấp (dùng dưới tên trường) và bên triển khai") và với định nghĩa Điều 3 khoản 4 Luật 134/2025 (nhà cung cấp là bên đưa hệ thống ra thị trường hoặc vào sử dụng dưới tên, thương hiệu của mình; đã đối chiếu W148, WebFetch 2026-12-20, bản lưu đệm cùng ngày, tr.5–6). Câu 6 nói rõ "trợ lý ở câu 5", nên công ty là nhà phát triển, không có nghĩa vụ giải trình theo điểm b. Đề xuất: "trường vừa là nhà cung cấp (điểm b) vừa là bên triển khai (điểm c); công ty là nhà phát triển".
+2. [`ma-tran-tong-hop.md` đặt ở thư mục gốc] `python scripts/verify.py FIN-01` báo ✗ "Có ma trận tổng hợp…" vì `verify.py` (dòng 210) tìm `curriculum/00-syllabus/ma-tran-tong-hop.md`; đồng thời ✗ "Có file xuất DOCX/PDF trong exports/ (0)" (chưa có thư mục `exports/`, `output` của hạng mục là `exports/`). Theo CLAUDE.md, FIN-01 không thể `done` khi verify còn ✗. Đề xuất: chuyển (hoặc đặt bản chính) ma trận vào `curriculum/00-syllabus/`, cập nhật các chỗ dẫn đường dẫn; hoàn thành bước xuất DOCX vào `exports/` trước lượt phản biện sau.
+
+## Góp ý nên sửa (non-blocking)
+1. [`ma-tran-tong-hop.md` mục 3.2, số 3] Ghi "ghi chú ở `lab-14/README.md` dòng 6 … nay đã cũ, cần bỏ câu đó", nhưng chính FIN-01 đã sửa dòng 6 (nay: "Ví dụ 3 của bài giảng nay cũng dùng `from app.guard import ...`"). Cập nhật trạng thái.
+2. [`ma-tran-tong-hop.md`, đoạn sau bảng 3.2] "Đã đồng bộ từ trước (không tính vào 15 chỗ trên): `tuan-04.md` mục 9 …; `tuan-05.md` mục 9 …" — diff cho thấy hai mục này được sửa trong FIN-01, không phải "từ trước". Sửa cách ghi.
+3. [`tuan-14.md` dòng 237, 298] Hai khối thử `from guard import` của Ví dụ 1, 2 hợp ngữ cảnh (đã chạy: cả khi đặt cạnh `guard.py` lẫn `python app/t1.py` từ gốc đều chạy vì thư mục của script nằm trên `sys.path`), nhưng nên thêm một vế "chạy trong thư mục chứa `guard.py`" để sinh viên không nhầm với bố cục package ở Ví dụ 3, 6.
+4. [`lab-14/solution/dap-an-bao-cao.md` câu 4] "kéo p50 xuống: Có 17 yêu cầu…" — viết hoa sau dấu hai chấm giữa câu; số liệu đã tính lại khớp (17 có gọi LLM, 15 thành công, p50 760 ms, p95 ≈1228 ms, 503/504 có 0 token).
+5. [`lab-14` quy tắc `CACHE_SAI_THU_TU`] Regex `(?:^|\s)(?:-r|--requirement)(?:\s|=|$)` không nhận dạng dạng dính `-rrequirements.txt` hay `RUN` dạng exec; README ghi "kèm tuỳ chọn -r hoặc --requirement" nên không sai, có thể nêu rõ giới hạn trong README.
+
+## Kết quả kiểm tra
+- Bài giảng: các sửa ở tuần 2, 3, 4, 5, 6, 7, 8, 10, 12, 14 đúng; mức Bloom mới (tuần 2 câu 7 CLO2·3, tuần 8 câu 3 CLO1·2, tuần 12 câu 10 CLO5·5) khớp trần `clo.json`. Tuần 15: Điều 38 khoản 2 (kể cả ngoại lệ, tr.36–37), Điều 20 khoản 6 điểm b ("thuộc cơ quan, tổ chức đó", tr.25) khớp W150; Điều 15 khoản 1 điểm b, c khớp W148 tr.13 (WebFetch, cả hai là bản lưu đệm 2026-12-19/20, công cụ báo thấy toàn văn, chỉ trả trích đoạn ≤125 ký tự). Tuần 8: `alpha`, `C` deprecated từ 1.10, `alpha` ≡ `C=1/alpha` khớp chữ ký `LogisticRegression` trên máy (sklearn 1.10.0: `alpha=1.0, C='deprecated'`, cảnh báo khi đặt `C`) và W164 (bản lưu đệm 2026-12-19). Tuần 14 Ví dụ 3: dựng `/tmp` (app/__init__.py, app/guard.py = Ví dụ 1 + Ví dụ 2, eval_an_toan.py ở gốc), in đúng 7 dòng như bài, mã thoát 1.
+- Lab 01, 09, 10, 11, 12, 13, 14: solution PASS 100% (test bắt buộc 21/33/37/35/45/33/34, toàn bộ 27/40/45/39/49/37/36+1 skip); starter FAIL toàn bộ test bắt buộc; số hàm test bắt buộc không đổi so với 80ad71b, khớp README; thang A không đổi. Đột biến tự viết (9, chép lab sang /tmp): lab-01 bỏ kiểm 0 hàng; lab-11 regex một chữ số, nguồn theo thứ tự xuất hiện; lab-12 `strip()` câu từ chối, đếm trên danh sách thay vì tập; lab-13 bỏ `name` của ToolMessage, chọn τ lớn khi hoà; lab-14 coi 3xx là thành công, bỏ điều kiện `-r` — tất cả bị bắt đúng test. Quy tắc `CACHE_SAI_THU_TU` mới khớp giữa README bảng 4a, docstring starter/solution, mã nguồn và bộ đọc độc lập test 4b. Bộ dữ liệu hoà ngưỡng mới của lab-13 không trùng `du_lieu/evals_handoff.json`.
+- A2: 20/40/30 phút nhất quán ở `spec.json` (phần 20/40/30; câu 8+7+5, 10+7+13+10, 20+10), `de-bai.md`, `README.md`, `huong-dan-coi-thi.md`, `tao_notebook.py`, 2 notebook khung, 2 notebook lời giải, `tuan-08.md` mục 9; khớp đề cương 7.3 (dòng 131).
+- `ma-tran-tong-hop.md` mục 2.1: tính lại bằng Python từ ba `spec.json` khớp mọi ô (CLO1 12,32; CLO2 15,69; CLO3 14,55; CLO4 10,55; CLO5 14,38; CLO6 30,51; ước lượng chia đều 4,71/2,31/3,05/2,58/2,34/3,01). Số test ở mục 1 khớp số đã chạy. Các mục đánh "đã xử lý" (1, 3 phần đầu, 4, 5, 6, 15) đã xử lý thật.
+- `python scripts/verify.py all`: 33 PASS, 15 FAIL — cả 15 là SLD-01…15 (✗ "Đã ghi link thiết kế Canva", có từ trước, `canva.enabled=false`, ngoài phạm vi sửa); `all` không gồm FIN-01. `verify.py FIN-01`: FAIL 2 ✗ (blocking 2).
+
+## Câu hỏi cho giảng viên (cần con người quyết)
+- Không có câu hỏi mới ngoài mục 5 của `ma-tran-tong-hop.md`.
