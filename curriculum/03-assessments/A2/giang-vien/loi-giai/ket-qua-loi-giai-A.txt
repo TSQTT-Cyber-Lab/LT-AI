@@ -1,0 +1,73 @@
+----- ô 1: # [CHO SẴN] Thư viện và hằng số dùng chung — chạy ô này trước
+Python 3.13.18 | numpy 2.5.3 | pandas 3.0.5 | scikit-learn 1.10.0
+----- ô 7: # [CHO SẴN] Đọc dữ liệu
+(1200, 10)
+----- ô 9: # C4 (a) giá trị khuyết theo cột
+ma_don                  0
+gia_tri_don_k           0
+so_san_pham             0
+khoang_cach_km         72
+so_lan_mua_truoc        0
+so_don_hoan_truoc       0
+thoi_gian_giao_ngay    60
+danh_gia_shop          48
+phuong_thuc_tt          0
+hoan_tra                0
+dtype: int64
+gia_tri_don_k: đổi 14 ô thành NaN
+so_san_pham: đổi 18 ô thành NaN
+(960, 8) (240, 8) 0.2365 0.2375
+gia_tri_don_k          341.00
+so_san_pham              5.00
+khoang_cach_km          29.65
+thoi_gian_giao_ngay      3.00
+danh_gia_shop            4.30
+dtype: float64
+Còn khuyết: 0 0
+----- ô 11: for D in (X_train, X_test):
+(960, 9) (240, 9)
+      ty_le_hoan_truoc  la_cod
+695           0.000000       0
+982           0.000000       0
+1042          0.000000       0
+138           0.333333       1
+359           0.750000       1
+----- ô 14: cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEED)
+LogReg accuracy=0.8417±0.0112  precision=0.7421±0.0316  recall=0.5065±0.0488  f1=0.6009±0.0391
+Tree_d4 accuracy=0.8021±0.0147  precision=0.6699±0.0836  recall=0.3790±0.1028  f1=0.4678±0.0544
+----- ô 16: CHI_SO = "f1"
+Chọn LogReg; chênh lệch F1 = 0.1330, sd của LogReg = 0.0391 
+[[173  10]
+ [ 27  30]]
+Test: accuracy=0.8458 precision=0.7500 recall=0.5263 f1=0.6186
+----- ô 19: # [CHO SẴN] Dữ liệu và hằng số của Phần 3
+----- ô 21: KIEU = {"ma_don": str, "loai_yeu_cau": str, "so_tien": int, "can_goi_l
+----- ô 22: # [CHO SẴN] Chạy chuỗi trên toàn bộ dữ liệu và thống kê
+    hop_le  so_lan_buoc2  tang_loi_lan_1  chuyen_nguoi
+#1    True             1             NaN         False
+#2    True             2             1.0         False
+#3    True             2             2.0         False
+#4    True             2             2.0         False
+#5   False             3             3.0          True
+Số bản ghi hợp lệ: 4 / 5
+Tổng số lần gọi mock_llm: 15
+{'ma_don': 'DH0417', 'loai_yeu_cau': 'doi_hang', 'so_tien': 259000, 'can_goi_lai': False}
+{'ma_don': 'DH0588', 'loai_yeu_cau': 'tra_hang', 'so_tien': 1250000, 'can_goi_lai': True}
+{'ma_don': 'DH0631', 'loai_yeu_cau': 'tra_hang', 'so_tien': 0, 'can_goi_lai': False}
+{'ma_don': 'DH0702', 'loai_yeu_cau': 'huy_don', 'so_tien': 480000, 'can_goi_lai': False}
+None
+----- ô 25: # [CHO SẴN] Bảng logits mẫu (giả lập)
+----- ô 26: def phan_phoi(logits, temperature, top_k):
+                X       Y
+giao       0.6819  0.3379
+hoàn_tiền  0.2054  0.2265
+xử_lý      0.1127  0.1855
+kiểm_tra   0.0000  0.1163
+đổi        0.0000  0.0780
+huỷ        0.0000  0.0559
+gửi_lại    0.0000  0.0000
+<eos>      0.0000  0.0000
+X | số token khác nhau: 3 | nhiều nhất: giao 659 /1000 | p(top-1) = 0.6819
+Y | số token khác nhau: 6 | nhiều nhất: giao 301 /1000 | p(top-1) = 0.3379
+Greedy: giao
+===== Xong: 0 ô lỗi

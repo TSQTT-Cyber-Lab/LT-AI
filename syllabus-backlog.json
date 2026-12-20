@@ -901,11 +901,11 @@
       "LEC-07"
     ],
     "output": "curriculum/03-assessments/A2/",
-    "status": "todo",
+    "status": "review",
     "verified": false,
-    "attempts": 0,
+    "attempts": 1,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-20 05:30] Maker lượt 1; phạm vi Phần 2 không CNN theo đề cương 7.3\n[2026-12-20 05:50] Maker lượt 1 xong, verify PASS"
   },
   {
     "id": "ASM-A3",
@@ -936,11 +936,11 @@
       "LEC-15"
     ],
     "output": "curriculum/03-assessments/A3/",
-    "status": "todo",
+    "status": "review",
     "verified": false,
-    "attempts": 0,
+    "attempts": 1,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-20 05:30] Maker lượt 1\n[2026-12-20 05:50] Maker lượt 1 xong, verify PASS"
   },
   {
     "id": "FIN-01",

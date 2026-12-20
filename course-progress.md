@@ -771,3 +771,19 @@ Nguyên tắc chung: giữ nguyên clo.json và đề cương (văn bản đã d
 - Nguồn mới: không.
 - Vấn đề: LEC-05 mục 9 cần sửa trong FIN-01 (còn ghi notebook/Colab, LAB-05 "chưa biên soạn", thiếu nguồn cosine); nên thêm test chiều lô không nguyên cho predict_shape; 3 chỗ giảng viên điền.
 - Gợi ý cho phiên sau: giảng viên tự chạy verify LAB-04 trên PC (đã thống nhất); tiếp theo ASM-A2 (chốt phạm vi Phần 2 CNN, sửa LEC-08 §3.1), ASM-A3, FIN-01.
+
+## 2026-12-20 12:30 — Quyết định phạm vi A2 (giảng viên giao làm nốt A2, A3; uỷ quyền tự quyết theo logic từ 19/12)
+- A2 Phần 2 KHÔNG có CNN/PyTorch: đề cương mục 7.3 mô tả Phần 2 là pipeline làm sạch, đặc trưng, so sánh 2 thuật toán bằng cross-validation (scikit-learn) trên notebook khung; máy thi ngoại tuyến. Như vậy LEC-08 §3.1 (CNN không thuộc A2) giữ nguyên, chỉ bỏ câu "cần giảng viên xác nhận" trong FIN-01. Giảng viên có thể đảo quyết định này.
+- Quy ước 1 giờ = 1 tiết 50 phút giữ như đề cương (A2: 90 phút làm bài + 10 phút phát/nộp).
+
+## 2026-12-20 12:50 — ASM-A2 → review
+- Đã làm: maker lượt 1: 2 mã đề tương đương (A đơn hàng hoàn trả, B máy bơm sự cố), Phần 1 C1–C3 (3,0), Phần 2 C4–C7 (4,0, sklearn, không CNN), Phần 3 C8–C9 (3,0, mock_llm và logits NumPy); notebook khung, dữ liệu giả lập seed cố định, lời giải đã chạy 0 ô lỗi, kiểm dữ liệu ẩn; rubric 4 mức C1–C9; hướng dẫn coi thi, kiem_tra_may.py; verify PASS.
+- Nguồn mới: W164 (sklearn, LogisticRegression C/alpha).
+- Vấn đề: lỗi rò rỉ "điền trung vị trước khi chia" cho đúng số, phải đọc mã; câu hỏi giảng viên trong A2/README.md (phát mock_llm.py dạng mã nguồn, tài liệu giấy, kênh nộp, phiên bản sklearn máy thi, ngưỡng đạt CLO).
+- Gợi ý cho phiên sau: checker, kiểm riêng khẳng định sklearn 1.10 về C/alpha.
+
+## 2026-12-20 12:50 — ASM-A3 → review
+- Đã làm: maker lượt 1: de-bai (T1a…T6, 8 đề tài gợi ý, mốc tuần 9–15), rubric 22 chỉ báo × 4 mức đúng trọng số đề cương 7.3 (T1a 1,5; T1b 0,5; T2 2,0; T3 2,5; T4 1,0; T5 1,5; T6 1,0), điểm cá nhân A3_i = k_i × phần chung + T6.2_i (đề xuất, có phương án B), phiếu vấn đáp 24 câu, ma trận CLO, spec.json; verify PASS.
+- Nguồn mới: không.
+- Vấn đề: 12 câu hỏi giảng viên trong A3/README.md (nhóm 2–3, hệ số k, MCP, kappa, hạn và kênh nộp, Docker, khoá API...).
+- Gợi ý cho phiên sau: checker.

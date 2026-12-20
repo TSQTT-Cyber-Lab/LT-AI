@@ -1,0 +1,17 @@
+== kiem_tra trên 10 chuỗi soạn sẵn (tầng mong đợi -> tầng của bài nộp)
+  ĐÚNG  mong đợi 1, nhận 1  | '```json\n{"ma_may": "MB0001", "loai_su_co": "ro_ri", "muc_do"'
+  ĐÚNG  mong đợi 1, nhận 1  | '{"ma_may": "MB0001", "loai_su_co": "ro_ri", "muc_do": 1, "ca'
+  ĐÚNG  mong đợi 2, nhận 2  | '{"ma_may": "MB0001", "loai_su_co": "ro_ri", "muc_do": 1}'
+  ĐÚNG  mong đợi 2, nhận 2  | '{"ma_may": "MB0001", "loai_su_co": "ro_ri", "muc_do": "1", "'
+  ĐÚNG  mong đợi 2, nhận 2  | '{"ma_may": "MB0001", "loai_su_co": "chay_no", "muc_do": 1, "'
+  ĐÚNG  mong đợi 2, nhận 2  | '{"ma_may": "MB0001", "loai_su_co": "khac", "muc_do": 1, "can'
+  ĐÚNG  mong đợi 3, nhận 3  | '{"ma_may": "M001", "loai_su_co": "ro_ri", "muc_do": 1, "can_'
+  ĐÚNG  mong đợi 3, nhận 3  | '{"ma_may": "MB0002", "loai_su_co": "ro_ri", "muc_do": 5, "ca'
+  ĐÚNG  mong đợi 3, nhận 3  | '{"ma_may": "MB0003", "loai_su_co": "qua_nhiet", "muc_do": 3,'
+  ĐÚNG  mong đợi None, nhận None  | '{"ma_may": "MB0004", "loai_su_co": "mat_dien", "muc_do": 2, '
+  => 10/10
+== chay_chuoi trên 3 dữ liệu ẩn (hop_le, so_lan_buoc2, tang_loi_lan_1, chuyen_nguoi)
+  ĐÚNG  mong đợi (True, 2, 1, False), nhận (True, 2, 1, False)  | Khẩn: MB0777 rò rỉ nước mức vừa ở cổ hút.
+  ĐÚNG  mong đợi (False, 3, 3, True), nhận (False, 3, 3, True)  | MB0815 quá nhiệt mức nặng, ca đêm đã tự khắc phục bằng quạt.
+  ĐÚNG  mong đợi (True, 2, 2, False), nhận (True, 2, 2, False)  | MB0901 kêu to bất thường.
+  => 3/3

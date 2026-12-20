@@ -1,0 +1,242 @@
+{
+  "component": "A2",
+  "name": "Đánh giá giữa kỳ",
+  "weight_percent": 30,
+  "week": 8,
+  "form": "Bài thực hành cá nhân tại phòng máy, chạy ngoại tuyến (không mạng, không khoá API, không trợ lý AI), làm trên notebook khung; 2 mã đề tương đương A, B",
+  "duration_minutes": 90,
+  "handling_minutes": 10,
+  "total_points": 10,
+  "parallel_forms": {
+    "A": "Đơn hàng thương mại điện tử bị hoàn trả; tin nhắn yêu cầu đổi/trả",
+    "B": "Máy bơm trạm cấp nước gặp sự cố; phiếu báo sự cố"
+  },
+  "parts": [
+    {
+      "part": 1,
+      "clo": "CLO1",
+      "points": 3.0,
+      "minutes": 20,
+      "bloom": 2
+    },
+    {
+      "part": 2,
+      "clo": "CLO2",
+      "points": 4.0,
+      "minutes": 40,
+      "bloom": 3
+    },
+    {
+      "part": 3,
+      "clo": "CLO3",
+      "points": 3.0,
+      "minutes": 30,
+      "bloom": 3
+    }
+  ],
+  "bloom_distribution_points": {
+    "2": 3.0,
+    "3": 7.0
+  },
+  "bloom_note": "Đề cương mục 7.3 quy định Phần 1 Bloom 2, Phần 2 và 3 Bloom 3; CLO1–CLO3 có mức Bloom cao nhất là 3 nên A2 không có câu Bloom 4 (khác tỉ lệ mặc định 40/40/20 trong assessment-designer.md). Xem ma-tran-clo.md mục 2.",
+  "data": {
+    "generator": "giang-vien/sinh_du_lieu.py",
+    "seeds": {
+      "A": 20260801,
+      "B": 20260802
+    },
+    "exam_seed": 2026,
+    "synthetic": true,
+    "sha256": {
+      "don_hang.csv": "02621e3d4d4f609d0ad2253d5aa7d1de9dba3e8b351d9f9f8932b3393b219764",
+      "may_bom.csv": "3308180bbe5d3cc58eda1693b6aa513b82f74d208423f901fb682ab6118aa799"
+    }
+  },
+  "environment": {
+    "python": "3.13",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.10.0",
+    "note": "phiên bản trên máy biên soạn ngày 2026-12-20; giảng viên xác nhận cấu hình phòng máy"
+  },
+  "adapted_from": "S01 Chương 1 (Bài thực hành, tự luận câu 2), Chương 2 (Module 2.3, Bài thực hành Phần 2), Chương 3 (Module 3.1, Bài thực hành Phần 1); bối cảnh, dữ liệu, mock_llm và số liệu đều mới",
+  "items": [
+    {
+      "id": "C1",
+      "part": 1,
+      "clo": "CLO1",
+      "bloom": 2,
+      "points": 1.0,
+      "minutes": 7,
+      "topic": "Chẩn đoán overfitting/underfitting/phù hợp cho 3 cấu hình từ bảng Accuracy/Precision/Recall/F1 train-test (số liệu mới, giả lập)",
+      "source": "W64",
+      "sources": [
+        "W64",
+        "S01"
+      ],
+      "weeks": [
+        3,
+        8
+      ],
+      "answer_type": "tự luận ngắn trong ô Markdown"
+    },
+    {
+      "id": "C2",
+      "part": 1,
+      "clo": "CLO1",
+      "bloom": 2,
+      "points": 1.0,
+      "minutes": 7,
+      "topic": "Giải thích vì sao Accuracy 0,80 gây hiểu lầm khi lớp 1 chiếm 20%; chọn F1/Recall của lớp 1",
+      "source": "W26",
+      "sources": [
+        "W26",
+        "S01"
+      ],
+      "weeks": [
+        3
+      ],
+      "answer_type": "tự luận ngắn trong ô Markdown"
+    },
+    {
+      "id": "C3",
+      "part": 1,
+      "clo": "CLO1",
+      "bloom": 2,
+      "points": 1.0,
+      "minutes": 6,
+      "topic": "Nguyên nhân và cách khắc phục gắn với cấu hình (alpha của Logistic Regression; max_depth/min_samples_leaf của cây)",
+      "source": "W29",
+      "sources": [
+        "W29",
+        "W164",
+        "S01"
+      ],
+      "weeks": [
+        3
+      ],
+      "answer_type": "tự luận ngắn trong ô Markdown"
+    },
+    {
+      "id": "C4",
+      "part": 2,
+      "clo": "CLO2",
+      "bloom": 3,
+      "points": 1.0,
+      "minutes": 10,
+      "topic": "Làm sạch: đếm giá trị khuyết, đổi giá trị không hợp lệ thành NaN, chia train/test có stratify, điền trung vị tính trên train",
+      "source": "W20",
+      "sources": [
+        "W20",
+        "W27",
+        "S01"
+      ],
+      "weeks": [
+        2,
+        3
+      ],
+      "answer_type": "mã trong notebook + kết quả in"
+    },
+    {
+      "id": "C5",
+      "part": 2,
+      "clo": "CLO2",
+      "bloom": 3,
+      "points": 0.75,
+      "minutes": 7,
+      "topic": "Tạo 2 đặc trưng (tỉ lệ không chia cho 0; nhị phân từ cột phân loại), bỏ cột chuỗi, nêu lý do nghiệp vụ",
+      "source": "S01",
+      "sources": [
+        "S01"
+      ],
+      "weeks": [
+        2
+      ],
+      "answer_type": "mã + một câu lý do mỗi đặc trưng"
+    },
+    {
+      "id": "C6",
+      "part": 2,
+      "clo": "CLO2",
+      "bloom": 3,
+      "points": 1.25,
+      "minutes": 13,
+      "topic": "So sánh Logistic Regression (Pipeline có StandardScaler) và Decision Tree max_depth=4 bằng StratifiedKFold 5 fold chỉ trên train; 4 chỉ số trung bình ± sd",
+      "source": "W27",
+      "sources": [
+        "W27",
+        "W24",
+        "W26",
+        "S01"
+      ],
+      "weeks": [
+        3
+      ],
+      "answer_type": "mã + bảng kết quả in"
+    },
+    {
+      "id": "C7",
+      "part": 2,
+      "clo": "CLO2",
+      "bloom": 3,
+      "points": 1.0,
+      "minutes": 10,
+      "topic": "Chọn chỉ số phù hợp (F1 lớp 1) theo tỉ lệ lớp và chi phí nghiệp vụ, chọn mô hình theo quy tắc chênh lệch so với sd, huấn luyện lại và đánh giá một lần trên test",
+      "source": "W64",
+      "sources": [
+        "W64",
+        "W27",
+        "W26",
+        "S01"
+      ],
+      "weeks": [
+        3,
+        8
+      ],
+      "answer_type": "mã + kết luận trong ô Markdown"
+    },
+    {
+      "id": "C8",
+      "part": 3,
+      "clo": "CLO3",
+      "bloom": 3,
+      "points": 1.75,
+      "minutes": 20,
+      "topic": "Chuỗi 2 prompt (trích ý -> xuất JSON) với mock_llm cục bộ: prompt 4 thành phần, kiểm tra 3 tầng, vòng phản hồi tối đa 3 lần, chuyển người xử lý",
+      "source": "S01",
+      "sources": [
+        "S01",
+        "W43",
+        "W45",
+        "W51",
+        "W52",
+        "W53"
+      ],
+      "weeks": [
+        6
+      ],
+      "answer_type": "mã (4 hàm) + bảng kết quả + giải thích"
+    },
+    {
+      "id": "C9",
+      "part": 3,
+      "clo": "CLO3",
+      "bloom": 3,
+      "points": 1.25,
+      "minutes": 10,
+      "topic": "Áp dụng 2 cấu hình giải mã (temperature, top-k) trên bảng logits mẫu bằng NumPy: phân phối, lấy mẫu có seed, Greedy, mô tả khác biệt",
+      "source": "S01",
+      "sources": [
+        "S01",
+        "W59",
+        "W60",
+        "W63",
+        "W55"
+      ],
+      "weeks": [
+        7
+      ],
+      "answer_type": "mã + bảng xác suất + nhận xét"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+== kiem_tra trên 10 chuỗi soạn sẵn (tầng mong đợi -> tầng của bài nộp)
+  ĐÚNG  mong đợi 1, nhận 1  | '```json\n{"ma_don": "DH0001", "loai_yeu_cau": "doi_hang", "so'
+  ĐÚNG  mong đợi 1, nhận 1  | '{"ma_don": "DH0001", "loai_yeu_cau": "doi_hang", "so_tien": '
+  ĐÚNG  mong đợi 2, nhận 2  | '{"ma_don": "DH0001", "loai_yeu_cau": "doi_hang", "so_tien": '
+  ĐÚNG  mong đợi 2, nhận 2  | '{"ma_don": "DH0001", "loai_yeu_cau": "doi_hang", "so_tien": '
+  ĐÚNG  mong đợi 2, nhận 2  | '{"ma_don": "DH0001", "loai_yeu_cau": "doi", "so_tien": 1000,'
+  ĐÚNG  mong đợi 2, nhận 2  | '{"ma_don": "DH0001", "loai_yeu_cau": "khac", "so_tien": 0, "'
+  ĐÚNG  mong đợi 3, nhận 3  | '{"ma_don": "DH12", "loai_yeu_cau": "tra_hang", "so_tien": 10'
+  ĐÚNG  mong đợi 3, nhận 3  | '{"ma_don": "DH0002", "loai_yeu_cau": "tra_hang", "so_tien": '
+  ĐÚNG  mong đợi 3, nhận 3  | '{"ma_don": "DH0003", "loai_yeu_cau": "tra_hang", "so_tien": '
+  ĐÚNG  mong đợi None, nhận None  | '{"ma_don": "DH0004", "loai_yeu_cau": "huy_don", "so_tien": 2'
+  => 10/10
+== chay_chuoi trên 3 dữ liệu ẩn (hop_le, so_lan_buoc2, tang_loi_lan_1, chuyen_nguoi)
+  ĐÚNG  mong đợi (True, 2, 1, False), nhận (True, 2, 1, False)  | Gấp nhé, đơn DH0890 bị vỡ ly, tôi muốn trả hàng, hoàn 320k.
+  ĐÚNG  mong đợi (False, 3, 3, True), nhận (False, 3, 3, True)  | Đơn DH0912 giao thiếu, tôi có dùng voucher 30k, xin hoàn 90k.
+  ĐÚNG  mong đợi (True, 2, 2, False), nhận (True, 2, 2, False)  | Cho tôi hỏi đơn DH0950 bao giờ tới vậy?
+  => 3/3

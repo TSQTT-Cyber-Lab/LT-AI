@@ -1477,5 +1477,14 @@
     "md": null,
     "accessed": "2026-12-18",
     "note": "LAB-13; mở trang qua WebFetch 2026-12-18 (đọc 100000/105465 ký tự đầu): ModelCallLimitMiddleware 'Limit the number of model calls to prevent infinite loops or excessive costs'; import from langchain.agents.middleware; thread_limit, run_limit (mặc định không giới hạn), exit_behavior 'end' (graceful termination) hoặc 'error'; 'Preventing runaway agents from making too many API calls'"
+  },
+  {
+    "id": "W164",
+    "type": "web",
+    "title": "scikit-learn - sklearn.linear_model.LogisticRegression (API, tham số alpha/C, max_iter)",
+    "url": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html",
+    "md": null,
+    "accessed": "2026-12-20",
+    "note": "Đã mở trang gốc 2026-12-20 qua WebFetch (trang scikit-learn 1.10.0; công cụ báo bản lưu đệm 2026-12-19). C: 'Inverse of regularization strength ... smaller values specify stronger regularization'; C deprecated từ 1.10, dùng alpha, 'alpha is equivalent to C=1/alpha'; max_iter mặc định 100. Dùng cho A2 Phần 1."
   }
 ]

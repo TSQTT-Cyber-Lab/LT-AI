@@ -1,0 +1,368 @@
+{
+  "component": "A3",
+  "name": "Đánh giá cuối kỳ",
+  "weight_percent": 50,
+  "form": "Đồ án nhóm 2–3 sinh viên: trợ lý AI doanh nghiệp (RAG có trích dẫn + Agent/MCP + Guardrails + FastAPI/Docker + Evals ≥20 câu) kèm báo cáo đánh đổi API/local/fine-tune; giao tuần 9, mốc phản hồi tuần 11 và 13, nộp và bảo vệ vấn đáp tuần 15 (hoặc theo lịch thi của trường); không thi viết",
+  "duration_minutes": null,
+  "defense_minutes_per_group": 15,
+  "defense_note": "15 phút mỗi nhóm theo bài giảng tuần 15, mục 9 (demo 5 phút, vấn đáp cá nhân 8 phút, ghi điểm 2 phút), là đề xuất cho lớp khoảng 6 nhóm; lớp đông hơn kéo sang lịch thi (đề cương mục 5.1).",
+  "total_points": 10,
+  "individual_scoring": {
+    "status": "đề xuất, giảng viên quyết định (đề cương mục 7.3 và mục 10, điểm xác nhận 2)",
+    "formula": "A3_i = k_i × (T1a + T1b + T2 + T3 + T4 + T5 + T6.1) + T6.2_i; phần trong ngoặc chấm chung cho nhóm (tối đa 9,5), T6.2 chấm cá nhân (tối đa 0,5), k_i ∈ {1,0; 0,9; 0,75; 0,5; 0} theo vấn đáp và nhật ký commit",
+    "alternative": "Phương án B: bỏ hệ số k_i (k_i = 1 cho mọi thành viên), chỉ T6.2 khác nhau giữa các thành viên"
+  },
+  "items": [
+    {
+      "id": "T1a",
+      "clo": "CLO6",
+      "bloom": 6,
+      "points": 1.5,
+      "weight_percent_of_course": 7.5,
+      "scope": "nhóm",
+      "topic": "RAG tri thức nội bộ: pipeline nạp, chia đoạn, embedding, vector store, truy xuất; trả lời đúng có trích dẫn đúng đoạn nguồn; từ chối khi ngoài phạm vi",
+      "subitems": [
+        {
+          "id": "T1a.1",
+          "points": 0.5,
+          "topic": "Pipeline RAG chạy được, các tham số (chia đoạn, k, ngưỡng, embedding) có lý giải bằng thí nghiệm"
+        },
+        {
+          "id": "T1a.2",
+          "points": 0.5,
+          "topic": "Câu trong phạm vi: trả lời đúng, trích dẫn trỏ đúng đoạn đã truy xuất (đo trên bộ Evals)"
+        },
+        {
+          "id": "T1a.3",
+          "points": 0.5,
+          "topic": "Câu ngoài phạm vi hoặc thiếu căn cứ: từ chối, không bịa (đo trên bộ Evals)"
+        }
+      ],
+      "weeks": [
+        11,
+        12
+      ],
+      "source": "S01",
+      "sources": [
+        "S01",
+        "W97",
+        "W104",
+        "W105",
+        "W162"
+      ]
+    },
+    {
+      "id": "T1b",
+      "clo": "CLO3",
+      "bloom": 3,
+      "points": 0.5,
+      "weight_percent_of_course": 2.5,
+      "scope": "nhóm",
+      "topic": "Đầu ra có cấu trúc (JSON hợp lệ theo schema, kiểm trong mã), prompt chain và cấu hình giải mã có lý giải",
+      "subitems": [
+        {
+          "id": "T1b.1",
+          "points": 0.25,
+          "topic": "Đầu ra JSON theo lược đồ Pydantic, kiểm ba tầng, xử lý khi không hợp lệ"
+        },
+        {
+          "id": "T1b.2",
+          "points": 0.25,
+          "topic": "Prompt chain ≥2 bước có mục đích; temperature/top-p/max tokens chọn theo tác vụ và có lý giải"
+        }
+      ],
+      "weeks": [
+        6,
+        7
+      ],
+      "source": "S01",
+      "sources": [
+        "S01",
+        "W43",
+        "W51",
+        "W52",
+        "W54",
+        "W55"
+      ]
+    },
+    {
+      "id": "T2",
+      "clo": "CLO6",
+      "bloom": 6,
+      "points": 2.0,
+      "weight_percent_of_course": 10,
+      "scope": "nhóm",
+      "topic": "Agent: lập kế hoạch nhiều bước, ≥2 tool (≥1 tool ghi; đề xuất ≥1 tool qua MCP server), handoff theo ngưỡng tin cậy, xác nhận trước tool có hệ quả, đánh giá quỹ đạo",
+      "subitems": [
+        {
+          "id": "T2.1",
+          "points": 0.5,
+          "topic": "≥2 tool mô tả theo mẫu 5 phần, ≥1 tool ghi; ≥1 tool qua MCP server (mức Giỏi)"
+        },
+        {
+          "id": "T2.2",
+          "points": 0.5,
+          "topic": "Lập kế hoạch nhiều bước đúng thứ tự nghiệp vụ, xử lý lỗi tool"
+        },
+        {
+          "id": "T2.3",
+          "points": 0.5,
+          "topic": "Handoff khi c < τ có căn cứ chọn τ; xác nhận trước tool ghi"
+        },
+        {
+          "id": "T2.4",
+          "points": 0.5,
+          "topic": "≥5 ca kiểm thử quỹ đạo với chế độ khớp chọn theo nghiệp vụ"
+        }
+      ],
+      "weeks": [
+        13
+      ],
+      "source": "S01",
+      "sources": [
+        "S01",
+        "W10",
+        "W120",
+        "W121",
+        "W127",
+        "W102"
+      ]
+    },
+    {
+      "id": "T3",
+      "clo": "CLO5",
+      "bloom": 5,
+      "points": 2.5,
+      "weight_percent_of_course": 12.5,
+      "scope": "nhóm",
+      "topic": "Guardrails xếp lớp, bộ Evals ≥20 câu chạy tự động, báo cáo đánh giá và cải tiến có số liệu trước/sau, bảng đối chiếu OWASP Top 10 for LLM Applications 2026",
+      "subitems": [
+        {
+          "id": "T3.1",
+          "points": 0.75,
+          "topic": "Guardrail đầu vào, đầu ra, chính sách tool; xử lý prompt injection trực tiếp và gián tiếp, PII"
+        },
+        {
+          "id": "T3.2",
+          "points": 0.75,
+          "topic": "Bộ Evals ≥20 câu (trong/ngoài phạm vi, nhiều lượt, agent, ≥5 ca an toàn), chạy một lệnh, đủ chỉ số"
+        },
+        {
+          "id": "T3.3",
+          "points": 0.5,
+          "topic": "Phân tích lỗi, ≥1 vòng cải tiến một yếu tố có số trước/sau, kiểm LLM judge nếu dùng"
+        },
+        {
+          "id": "T3.4",
+          "points": 0.5,
+          "topic": "Bảng đối chiếu 10 mục OWASP 2026: áp dụng/không áp dụng, biện pháp, bằng chứng"
+        }
+      ],
+      "weeks": [
+        12,
+        13,
+        14
+      ],
+      "source": "W12",
+      "sources": [
+        "S01",
+        "W12",
+        "W129",
+        "W130",
+        "W131",
+        "W132",
+        "W133",
+        "W134",
+        "W144",
+        "W116",
+        "W117",
+        "W23",
+        "W26",
+        "W114",
+        "W162"
+      ]
+    },
+    {
+      "id": "T4",
+      "clo": "CLO6",
+      "bloom": 3,
+      "points": 1.0,
+      "weight_percent_of_course": 5,
+      "scope": "nhóm",
+      "topic": "Đóng gói FastAPI/Docker chạy bằng một lệnh, tổ chức mã nguồn, UX cho sản phẩm AI",
+      "subitems": [
+        {
+          "id": "T4.1",
+          "points": 0.4,
+          "topic": "docker compose up --build chạy được một lệnh; healthcheck; không chạy root; khoá qua env_file; .dockerignore"
+        },
+        {
+          "id": "T4.2",
+          "points": 0.3,
+          "topic": "Dịch vụ FastAPI: lược đồ Pydantic vào/ra, mã lỗi rõ, chọn backend qua cấu hình, có kiểm thử"
+        },
+        {
+          "id": "T4.3",
+          "points": 0.3,
+          "topic": "Mã nguồn có cấu trúc, README tái lập được; UX: trích dẫn, trạng thái chờ, xác nhận tool, báo đang dùng AI"
+        }
+      ],
+      "bloom_note": "Bloom 3 (vận dụng): đóng gói và dựng dịch vụ theo quy trình đã học; phần thiết kế (Bloom 6) của CLO6 nằm ở T1a và T2.",
+      "weeks": [
+        10,
+        14
+      ],
+      "source": "S01",
+      "sources": [
+        "S01",
+        "W88",
+        "W89",
+        "W90",
+        "W91",
+        "W92",
+        "W136",
+        "W138",
+        "W139",
+        "W140",
+        "W141",
+        "W142",
+        "W143"
+      ]
+    },
+    {
+      "id": "T5",
+      "clo": "CLO4",
+      "bloom": 4,
+      "points": 1.5,
+      "weight_percent_of_course": 7.5,
+      "scope": "nhóm",
+      "topic": "Báo cáo phân tích đánh đổi API thương mại – LLM cục bộ – tinh chỉnh (LoRA/QLoRA) theo bốn trục chi phí, bảo mật, độ trễ, chất lượng cho đề tài của nhóm",
+      "subitems": [
+        {
+          "id": "T5.1",
+          "points": 0.25,
+          "topic": "Xác định ràng buộc cứng trước, loại phương án vi phạm"
+        },
+        {
+          "id": "T5.2",
+          "points": 0.5,
+          "topic": "Bảng bốn trục cho 3 phương án, mỗi ô có căn cứ (số đo hoặc nguồn)"
+        },
+        {
+          "id": "T5.3",
+          "points": 0.5,
+          "topic": "Chi phí theo token và điểm hoà vốn với giả định ghi rõ; độ trễ và chất lượng đo được"
+        },
+        {
+          "id": "T5.4",
+          "points": 0.25,
+          "topic": "Kết luận có điều kiện, nêu điều kiện làm đổi kết luận, khớp kiến trúc đã dựng"
+        }
+      ],
+      "weeks": [
+        9,
+        10
+      ],
+      "source": "S01",
+      "sources": [
+        "S01",
+        "W95",
+        "W65",
+        "W66",
+        "W75",
+        "W87"
+      ]
+    },
+    {
+      "id": "T6",
+      "clo": "CLO6",
+      "bloom": 5,
+      "points": 1.0,
+      "weight_percent_of_course": 5,
+      "scope": "T6.1 nhóm, T6.2 cá nhân",
+      "topic": "Bảo vệ, đạo đức và tuân thủ quy định: phần Đạo đức và tuân thủ trong báo cáo kèm danh mục tự kiểm 7 mục (nhóm); trả lời vấn đáp về đạo đức, tuân thủ (cá nhân)",
+      "subitems": [
+        {
+          "id": "T6.1",
+          "points": 0.5,
+          "topic": "Phần Đạo đức và tuân thủ trong báo cáo + danh mục tự kiểm 7 mục có bằng chứng (chấm nhóm)"
+        },
+        {
+          "id": "T6.2",
+          "points": 0.5,
+          "topic": "Câu vấn đáp về đạo đức, tuân thủ (chấm cá nhân, phiếu vấn đáp nhóm câu VT6)"
+        }
+      ],
+      "bloom_note": "Bài giảng tuần 15 ghi mục tiêu bảo vệ đồ án ở Bloom 5–6; T6 lấy mức 5 (lập luận, đánh giá về tuân thủ).",
+      "weeks": [
+        15
+      ],
+      "source": "W148",
+      "sources": [
+        "S01",
+        "W148",
+        "W150",
+        "W152",
+        "W131",
+        "W155",
+        "W156"
+      ]
+    }
+  ],
+  "clo_totals": {
+    "CLO3": {
+      "points": 0.5,
+      "percent_of_course": 2.5
+    },
+    "CLO4": {
+      "points": 1.5,
+      "percent_of_course": 7.5
+    },
+    "CLO5": {
+      "points": 2.5,
+      "percent_of_course": 12.5
+    },
+    "CLO6": {
+      "points": 5.5,
+      "percent_of_course": 27.5
+    }
+  },
+  "milestones": [
+    {
+      "week": 9,
+      "deliverable": "Đăng ký nhóm và đề tài (phiếu đăng ký); bộ 20 mẫu chỉ dẫn của lab tuần 9 dùng làm nguyên liệu T5",
+      "graded": false
+    },
+    {
+      "week": 10,
+      "deliverable": "Báo cáo đánh đổi 1 trang (bài về nhà tuần 10), nguyên liệu cho T5",
+      "graded": false
+    },
+    {
+      "week": 11,
+      "deliverable": "Mốc 1: đề xuất kiến trúc RAG ≤1 trang theo mẫu 9 mục",
+      "graded": false
+    },
+    {
+      "week": 12,
+      "deliverable": "Bộ Evals nháp ≥10 câu, peer review trong lab tuần 12",
+      "graded": false
+    },
+    {
+      "week": 13,
+      "deliverable": "Mốc 2: video demo RAG + Agent 3 phút, nộp ngoài giờ",
+      "graded": false
+    },
+    {
+      "week": 14,
+      "deliverable": "Guardrails, Evals ≥20 câu, Dockerfile/compose hoàn thiện (bản tự kiểm, không nộp)",
+      "graded": false
+    },
+    {
+      "week": 15,
+      "deliverable": "Nộp cuối: mã nguồn, báo cáo, video demo, danh mục T6; bảo vệ vấn đáp",
+      "graded": true
+    }
+  ],
+  "source_note": "Trọng số T1a…T6 lấy đúng đề cương mục 7.3 và clo.json → assessments.A3 (thang 50% × 10 điểm). Điểm thành phần (T1a.1 …) do người biên soạn đề xuất, tổng mỗi tiêu chí giữ đúng đề cương."
+}
