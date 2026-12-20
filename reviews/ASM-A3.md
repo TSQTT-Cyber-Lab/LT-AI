@@ -77,3 +77,8 @@ Lượt sửa 2 (maker `assessment-designer`). Trọng số, tỉ lệ CLO và v
 8. `de-bai.md` mục 5: mốc 1 "không điểm" dẫn đề cương mục 5 (bảng kế hoạch, tuần 11) và bài giảng tuần 11; mốc 2 không tính điểm ghi là cách hiểu của hồ sơ (đề cương mục 6, 9 chỉ gọi là mốc phản hồi; bài giảng tuần 13 mục 3.9).
 
 `python scripts/verify.py ASM-A3`: PASS, 0 lỗi, 0 cảnh báo.
+
+Lượt sửa 3 (maker `assessment-designer`), chỉ sửa `rubric.md`; trọng số, CLO, Bloom, `spec.json`, `dap-an.md` không đổi (dòng T3.2, T6.1 và Phần IV của `dap-an.md` vẫn khớp).
+- **Blocking T6.1:** cột Khá viết theo kiểu loại trừ: "$m = 7$ và không thuộc mức Giỏi (mục (5) thiếu ít nhất một trong ba yếu tố: lập luận đối chiếu tiêu chí, kết luận có điều kiện, nêu giới hạn còn lại); hoặc $m$ = 5–6".
+- **Non-blocking 1–3:** thêm "Quy ước xếp mức chung" ở đầu mục 2: thoả bất kỳ điều kiện nào ở cột Chưa đạt thì xếp Chưa đạt (ưu tiên hơn mọi cột); nếu không, xếp mức cao nhất thoả đủ điều kiện. T3.2: Khá/Đạt viết theo $d$ = số thứ còn thiếu so với Giỏi (mỗi loại câu, mỗi nhóm chỉ số, ghi kênh/OWASP, xuất bảng kết quả, chạy bằng một lệnh), thêm đoạn "Cách tính T3.2"; phân biệt "chạy tự động bằng vài lệnh" ($d$ +1) với "bán thủ công" (chặn ở Đạt).
+- Kiểm bằng script tạm (đã xoá): T6.1 72 tổ hợp, T1a.2 64 tổ hợp, T3.2 9.216 tổ hợp, mỗi tổ hợp rơi vào đúng một mức. `python scripts/verify.py ASM-A3`: PASS, 0 lỗi, 0 cảnh báo.
