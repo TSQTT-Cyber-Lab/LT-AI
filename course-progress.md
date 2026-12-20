@@ -787,3 +787,13 @@ Nguyên tắc chung: giữ nguyên clo.json và đề cương (văn bản đã d
 - Nguồn mới: không.
 - Vấn đề: 12 câu hỏi giảng viên trong A3/README.md (nhóm 2–3, hệ số k, MCP, kappa, hạn và kênh nộp, Docker, khoá API...).
 - Gợi ý cho phiên sau: checker.
+
+## 2026-12-20 12:54 — ASM-A2 → needs_revision
+- Đã làm: checker lượt 1 chạy lại notebook lời giải A/B (khớp từng ký tự), sinh lại dữ liệu từ seed, xác nhận khẳng định sklearn 1.10 (C deprecated, alpha = 1/C) là đúng; VERDICT REVISE (5/5/4/3/4).
+- Vấn đề: blocking: mã A không có dòng so_lan_mua_truoc = 0 nên ý C5 "không chia cho 0" không tương đương mã B (B có 9 dòng bằng 0, chia trực tiếp làm LogisticRegression lỗi). 5 góp ý.
+- Gợi ý cho phiên sau: maker lượt 2.
+
+## 2026-12-20 12:54 — ASM-A3 → needs_revision
+- Đã làm: checker lượt 1 tính lại trọng số, tỉ lệ CLO, công thức k_i, đáp án mẫu, mốc tuần 9–15: đều khớp; VERDICT REVISE (5/5/4/3/4).
+- Vấn đề: blocking: (1) rubric T1a.3 các mức chồng nhau; (2) rubric T6.1 có khoảng trống và mâu thuẫn dap-an Phần IV. 8 góp ý.
+- Gợi ý cho phiên sau: maker lượt 2.

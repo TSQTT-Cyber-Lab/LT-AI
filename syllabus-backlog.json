@@ -901,11 +901,11 @@
       "LEC-07"
     ],
     "output": "curriculum/03-assessments/A2/",
-    "status": "review",
+    "status": "needs_revision",
     "verified": false,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-20 05:30] Maker lượt 1; phạm vi Phần 2 không CNN theo đề cương 7.3\n[2026-12-20 05:50] Maker lượt 1 xong, verify PASS"
+    "notes": "[2026-12-20 05:30] Maker lượt 1; phạm vi Phần 2 không CNN theo đề cương 7.3\n[2026-12-20 05:50] Maker lượt 1 xong, verify PASS\n[2026-12-20 05:54] Checker REVISE: 2 mã đề không tương đương ở C5 chia cho 0"
   },
   {
     "id": "ASM-A3",
@@ -936,11 +936,11 @@
       "LEC-15"
     ],
     "output": "curriculum/03-assessments/A3/",
-    "status": "review",
+    "status": "needs_revision",
     "verified": false,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-20 05:30] Maker lượt 1\n[2026-12-20 05:50] Maker lượt 1 xong, verify PASS"
+    "notes": "[2026-12-20 05:30] Maker lượt 1\n[2026-12-20 05:50] Maker lượt 1 xong, verify PASS\n[2026-12-20 05:54] Checker REVISE: rubric T1a.3 chồng mức, T6.1 khoảng trống"
   },
   {
     "id": "FIN-01",
