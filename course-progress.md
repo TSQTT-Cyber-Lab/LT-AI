@@ -811,3 +811,8 @@ Nguyên tắc chung: giữ nguyên clo.json và đề cương (văn bản đã d
 - Nguồn mới: không (W164 đã thêm ở lượt maker 1).
 - Vấn đề: câu hỏi giảng viên trong A2/README.md (phát mock_llm.py dạng mã nguồn, tài liệu giấy, kênh nộp, phiên bản sklearn máy thi, ngưỡng đạt CLO, đổi tên "Pipeline ML/DL" trong clo.json); 7 chỗ [Cần bổ sung] về quy chế trường. LEC-08 §3.1 bỏ câu "cần giảng viên xác nhận" trong FIN-01.
 - Gợi ý cho phiên sau: ASM-A3 lượt sửa 3.
+
+## 2026-12-20 13:04 — ASM-A3 → needs_revision
+- Đã làm: checker lượt 2: T1a.3 đạt (544 tổ hợp), dap-an Phần IV khớp, 8 góp ý đúng; VERDICT REVISE (5/5/5/3/5).
+- Vấn đề: blocking: T6.1 cột Khá hở khi m = 7 mà mục (5) có lập luận nhưng thiếu kết luận có điều kiện hoặc giới hạn (3/72 tổ hợp); đề xuất Khá = "m = 7 và không thuộc mức Giỏi; hoặc m = 5–6". Non-blocking: T1a.2, T3.2 chồng với Chưa đạt; T3.2 hở khi chỉ thiếu "xuất bảng kết quả"; gợi ý quy ước "điều kiện ở cột Chưa đạt được ưu tiên".
+- Gợi ý cho phiên sau: maker lượt 3 (lượt cuối).
