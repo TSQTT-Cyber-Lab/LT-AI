@@ -936,11 +936,11 @@
       "LEC-15"
     ],
     "output": "curriculum/03-assessments/A3/",
-    "status": "review",
-    "verified": false,
+    "status": "done",
+    "verified": true,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-20 05:30] Maker lượt 1\n[2026-12-20 05:50] Maker lượt 1 xong, verify PASS\n[2026-12-20 05:54] Checker REVISE: rubric T1a.3 chồng mức, T6.1 khoảng trống\n[2026-12-20 06:01] Maker lượt 2 sửa T1a.3, T6.1, verify PASS\n[2026-12-20 06:04] Checker lượt 2 REVISE: T6.1 cột Khá hở khi m = 7\n[2026-12-20 06:06] Maker lượt 3 sửa T6.1, quy ước xếp mức chung, T3.2; verify PASS"
+    "notes": "[2026-12-20 05:30] Maker lượt 1\n[2026-12-20 05:50] Maker lượt 1 xong, verify PASS\n[2026-12-20 05:54] Checker REVISE: rubric T1a.3 chồng mức, T6.1 khoảng trống\n[2026-12-20 06:01] Maker lượt 2 sửa T1a.3, T6.1, verify PASS\n[2026-12-20 06:04] Checker lượt 2 REVISE: T6.1 cột Khá hở khi m = 7\n[2026-12-20 06:06] Maker lượt 3 sửa T6.1, quy ước xếp mức chung, T3.2; verify PASS\n[2026-12-20 06:07] Checker PASS"
   },
   {
     "id": "FIN-01",

@@ -1,5 +1,29 @@
+# Phản biện ASM-A3 — lần 3
+VERDICT: PASS
+Điểm: chính xác 5/5 · căn chỉnh 5/5 · sư phạm 5/5 · đánh giá 5/5 · hình thức 5/5
+
+Phạm vi lượt 3: chỉ phần đã sửa. `diff -r` so với bản lượt 2: chỉ `rubric.md` đổi (thêm "Quy ước xếp mức chung" đầu mục 2; viết lại ô Khá/Đạt T3.2 và thêm đoạn "Cách tính T3.2"; viết lại ô Khá T6.1). `dap-an.md`, `spec.json`, `de-bai.md`, `phieu-van-dap.md`, `ma-tran-clo.md` không đổi. Kiểm bằng script độc lập của người phản biện (chép riêng chữ trong từng ô, không dùng script của maker). `python scripts/verify.py ASM-A3`: PASS, 0 lỗi, 0 cảnh báo.
+
+### Đã kiểm và đạt
+- **Blocking T6.1 (lượt 2) — đã xử lý.** Ô Khá viết theo kiểu loại trừ ("$m = 7$ và không thuộc mức Giỏi … ; hoặc $m$ = 5–6"). Liệt kê 64 tổ hợp ($m$ = 0–7 × ba yếu tố của mục (5)): mọi tổ hợp thuộc **đúng một** mức ngay theo chữ trong ô, không cần quy ước chung; ba tổ hợp hở ở lượt 2 nay rơi vào Khá.
+- **Quy ước xếp mức chung — hợp lý.** Hai bước (Chưa đạt ưu tiên; nếu không thì mức cao nhất thoả đủ ô) là cách phân xử chuẩn, nêu rõ chỉ dùng khi chữ trong ô còn cho hai mức. Với T1a.2: 64 tổ hợp (tỷ lệ đúng 4 khoảng × có trích dẫn × chặn trong mã × mở được đoạn gốc × trích dẫn bịa), 20 tổ hợp chồng theo chữ ô (đều do "trích dẫn bịa" hoặc "không có trích dẫn" ở Chưa đạt), sau quy ước còn 0 chồng, 0 hở — giải quyết non-blocking 1 lượt 2.
+- **T3.2 viết theo $d$ — đúng và kín.** Liệt kê 9.216 tổ hợp (≥20 câu × chạy được × tái lập × tự động/bán thủ công × một lệnh × 0–5 loại câu thiếu × 0–5 nhóm chỉ số thiếu × ghi kênh/OWASP × xuất bảng × ≥5 ca an toàn): 0 chồng, 0 hở, kể cả trước khi áp quy ước (Đạt đã đòi "chạy được, kết quả tái lập"). Hai ví dụ trong đoạn "Cách tính T3.2" cho đúng $d$ = 1 → Khá, $d$ = 2 → Đạt. Hai lỗ hổng ở non-blocking 2 lượt 2 (chỉ thiếu xuất bảng; chạy bằng vài lệnh nhưng tự động) nay thuộc Khá; "bán thủ công" chặn ở Đạt, phân biệt rõ với "chạy tự động bằng vài lệnh".
+- **`dap-an.md` vẫn khớp rubric:** dòng T1a.2, T3.2 (bằng chứng và cách chấm), T6.1 ("đếm $m$ … Cách tính T6.1") và Phần IV (mục (7) giảm $m$ rồi xếp lại; 7 → 6 → Khá, 5 → 4 → Đạt) thống nhất với bảng mới; ví dụ tính điểm Phần III không đổi (T6.1 = K).
+- Trọng số, CLO, Bloom không đổi; điểm chỉ báo T3.2 (0,75), T6.1 (0,5), T1a.2 (0,5) giữ nguyên.
+
+## Vấn đề bắt buộc sửa (blocking)
+Không có.
+
+## Góp ý nên sửa (non-blocking)
+1. [rubric mục 2, Quy ước xếp mức chung, Bước 2] Chưa nói cách xếp khi bài không thoả cột Chưa đạt nhưng cũng không thoả đủ ô nào ở Giỏi/Khá/Đạt (với các chỉ báo chưa viết theo kiểu loại trừ, ví dụ T2.3, T5.2). Có thể thêm một câu: "nếu không thoả đủ ô nào, xếp mức Chưa đạt 25% và ghi lý do vào phiếu" (hoặc Đạt, tuỳ giảng viên).
+2. [rubric T1a.2, Giỏi/Khá] Không ghi tường minh "có trích dẫn" như ở Đạt; nhờ quy ước chung ("không có trích dẫn" ở Chưa đạt được ưu tiên) nên không sai, chỉ để dễ đọc.
+
+## Câu hỏi cho giảng viên (cần con người quyết)
+1. Vẫn như lượt 1–2: chốt phương án điểm cá nhân ($k_i$ hay phương án B; chia T6 = T6.1 0,5 + T6.2 0,5; giữ một hay hai căn cứ cho mức 0,75) và 12 câu hỏi trong `README.md` trước khi công bố đề tuần 9.
+
+---
+
 # Phản biện ASM-A3 — lần 2
-VERDICT: REVISE
 Điểm: chính xác 5/5 · căn chỉnh 5/5 · sư phạm 5/5 · đánh giá 3/5 · hình thức 5/5
 
 Phạm vi lượt 2: chỉ phần đã sửa (`diff -r` so với bản trước sửa: `rubric.md`, `dap-an.md`, `de-bai.md`, `phieu-van-dap.md`, `ma-tran-clo.md`); `spec.json` không đổi (so khớp từng byte). Kiểm bằng script độc lập của người phản biện (chép riêng chữ trong từng ô rubric, không dùng script của maker). `python scripts/verify.py ASM-A3`: PASS, 0 lỗi, 0 cảnh báo.

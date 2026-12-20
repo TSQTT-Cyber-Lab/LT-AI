@@ -816,3 +816,9 @@ Nguyên tắc chung: giữ nguyên clo.json và đề cương (văn bản đã d
 - Đã làm: checker lượt 2: T1a.3 đạt (544 tổ hợp), dap-an Phần IV khớp, 8 góp ý đúng; VERDICT REVISE (5/5/5/3/5).
 - Vấn đề: blocking: T6.1 cột Khá hở khi m = 7 mà mục (5) có lập luận nhưng thiếu kết luận có điều kiện hoặc giới hạn (3/72 tổ hợp); đề xuất Khá = "m = 7 và không thuộc mức Giỏi; hoặc m = 5–6". Non-blocking: T1a.2, T3.2 chồng với Chưa đạt; T3.2 hở khi chỉ thiếu "xuất bảng kết quả"; gợi ý quy ước "điều kiện ở cột Chưa đạt được ưu tiên".
 - Gợi ý cho phiên sau: maker lượt 3 (lượt cuối).
+
+## 2026-12-20 13:07 — ASM-A3 → done
+- Đã làm: maker lượt 3 sửa T6.1 cột Khá, thêm quy ước xếp mức chung (điều kiện Chưa đạt ưu tiên), viết lại T3.2 theo số thứ còn thiếu; checker lượt 3 liệt kê tổ hợp độc lập (T6.1 64, T1a.2 64, T3.2 9.216) đều rơi đúng một mức; VERDICT PASS (5/5/5/5/5).
+- Nguồn mới: không.
+- Vấn đề: góp ý: bước 2 của quy ước chưa nói mức khi không thoả ô nào; Giỏi/Khá T1a.2 chưa ghi "có trích dẫn". 12 câu hỏi giảng viên trong A3/README.md (nhóm 2–3, hệ số k hay phương án B, MCP, kappa, hạn và kênh nộp, Docker, khoá API, danh sách đề tài...).
+- Gợi ý cho phiên sau: FIN-01 (ma-tran-tong-hop.md, verify.py all, xuất DOCX, sửa các góp ý dồn lại: LEC-05 mục 9, LEC-07, LEC-08 §3.1, LEC-14 Ví dụ 3, LEC-15 luật, ghi chú W25, các assert đề xuất ở LAB-11/12/13/14). LAB-04 giảng viên tự chạy verify trên PC.
