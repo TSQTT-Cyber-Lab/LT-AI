@@ -969,10 +969,10 @@
       "ASM-A3"
     ],
     "output": "exports/",
-    "status": "review",
-    "verified": false,
+    "status": "done",
+    "verified": true,
     "attempts": 1,
     "artifact_url": null,
-    "notes": "[2026-12-20 06:09] GV chọn làm luôn: sửa góp ý dồn, ma trận tổng hợp, xuất DOCX\n[2026-12-20 06:34] Sửa đáp án câu 6 tuần 15, chuyển ma trận vào 00-syllabus, xuất 4 DOCX; verify PASS"
+    "notes": "[2026-12-20 06:09] GV chọn làm luôn: sửa góp ý dồn, ma trận tổng hợp, xuất DOCX\n[2026-12-20 06:34] Sửa đáp án câu 6 tuần 15, chuyển ma trận vào 00-syllabus, xuất 4 DOCX; verify PASS\n[2026-12-20 06:38] Checker PASS"
   }
 ]

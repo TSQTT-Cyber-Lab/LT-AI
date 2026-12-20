@@ -828,3 +828,9 @@ Nguyên tắc chung: giữ nguyên clo.json và đề cương (văn bản đã d
 - Nguồn mới: không.
 - Vấn đề: skill doc-format không có trong phiên nên DOCX dùng định dạng mặc định của pandoc, chưa theo mẫu trường; sơ đồ Mermaid hiện dưới dạng khối mã. verify all còn 15 FAIL ở SLD-01…15 (thiếu link Canva, có từ trước, ngoài phạm vi). LAB-04 chờ giảng viên chạy test trên máy có PyTorch. 50 câu hỏi mở cho giảng viên ở mục 5 ma trận tổng hợp.
 - Gợi ý cho phiên sau: checker lượt 2 cho FIN-01.
+
+## 2026-12-20 13:38 — FIN-01 → done
+- Đã làm: checker lượt 3 xác nhận 4 DOCX trong exports/ (đề cương, bài giảng 15 tuần, ngân hàng đánh giá A1–A3 có đáp án và header MẬT, ma trận tổng hợp) đúng tiêu đề tiếng Việt, không lỗi mã hoá, danh sách và mục lục đúng; VERDICT PASS. Sửa thêm tuan-10.md chỗ công thức thô.
+- Nguồn mới: không.
+- Vấn đề: DOCX theo định dạng mặc định của pandoc (phiên không có skill doc-format), chưa theo mẫu trường; sơ đồ Mermaid để dạng khối mã. Góp ý nhỏ còn mở ở tuần 14 và lab-14 (xem reviews/FIN-01.md lượt 1). LAB-04 chờ giảng viên chạy test trên máy có PyTorch. SLD-01…15 thiếu link Canva (ngoài phạm vi). 50 câu hỏi mở cho giảng viên ở mục 5 curriculum/00-syllabus/ma-tran-tong-hop.md.
+- Gợi ý cho phiên sau: giảng viên trả lời câu hỏi mở; định dạng lại DOCX theo mẫu trường nếu có tệp mẫu; tạo PR từ nhánh claude/hoc-lieu-lt-ai vào main khi giảng viên đồng ý.

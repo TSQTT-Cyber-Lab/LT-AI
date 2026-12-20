@@ -1,5 +1,30 @@
+# Phản biện FIN-01 — lần 3
+VERDICT: PASS
+Điểm: chính xác 5/5 · căn chỉnh 5/5 · sư phạm 4/5 · đánh giá 4/5 · hình thức 4/5
+
+Phạm vi: phần sửa sau lượt 2 (`git diff 09dd40b 9ab7db4`: `tuan-10.md` 1 dòng, 4 tệp `exports/*.docx`), kiểm bằng python-docx và đọc thô `word/document.xml`.
+
+## Vấn đề bắt buộc sửa (blocking)
+Không có.
+
+## Góp ý nên sửa (non-blocking)
+1. Giữ ghi chú 5 lượt 2: DOCX vẫn dùng định dạng mặc định của pandoc (chưa theo mẫu trình bày của trường), sơ đồ Mermaid vẫn là khối mã. Giảng viên cần biết khi dùng bản xuất.
+2. Góp ý 3–5 lượt 1 (tuần 14, lab-14) vẫn chưa xử lý, không chặn.
+
+## Kết quả kiểm tra
+- Blocking 1 lượt 2 (tiêu đề hỏng mã hoá): **đã xử lý**. Đoạn Title và `core_properties.title` của 4 tệp: "Bài giảng học phần Lập trình AI (tuần 1–15)", "Đề cương chi tiết học phần Lập trình AI", "Ma trận tổng hợp CLO học phần Lập trình AI", "MẬT: Ngân hàng đánh giá A1, A2, A3 (có đáp án)". Không còn U+FFFD ở đoạn văn, ô bảng, header/footer (python-docx) và không còn byte `EF BF BD` trong mọi phần `.xml` của cả 4 gói.
+- Góp ý 1 lượt 2 (danh sách đáp án dồn đoạn): **đã xử lý**. Không còn đoạn thường nào chứa "- Câu n: … - Câu m:" hay mẫu "…: - x … - y"; 4 đoạn dài nhất (2.520–3.664 ký tự) đều là kiểu Source Code. Bài giảng đủ 15 Heading 1 "Tuần 1" … "Tuần 15".
+- Góp ý 2 lượt 2 (`$= $` ở `tuan-10.md`): **đã xử lý**. Dòng 98 nay "$d_{head}$ là số chiều mỗi head (thường bằng `hidden_size` chia cho số head Q)", đúng nghĩa (head_dim = hidden_size / num_attention_heads). Ký tự `$` duy nhất còn trong văn bản bài giảng nằm trong khối mã Dockerfile, hợp lệ.
+- Góp ý 3 lượt 2 (MẬT ở header): **đã xử lý**. Ngân hàng đánh giá có 1 section, header "MẬT: chỉ dành cho giảng viên", không bật trang đầu khác hay chẵn/lẻ khác, nên áp cho mọi trang.
+- Góp ý 4 lượt 2 (mục lục): **đã xử lý**. Đoạn kiểu TOCHeading ở bài giảng và đề cương là "Mục lục" (chuỗi "Table of Contents" còn lại chỉ là thuộc tính `docPartGallery`, không hiển thị); ma trận tổng hợp không có mục lục.
+- `python scripts/verify.py FIN-01`: PASS (2 ✓, 0 lỗi, 0 cảnh báo).
+
+## Câu hỏi cho giảng viên (cần con người quyết)
+- Như lượt 2: có cần bản DOCX theo mẫu trình bày của trường (font, lề, quốc hiệu) trước khi dùng chính thức không.
+
+---
+
 # Phản biện FIN-01 — lần 2
-VERDICT: REVISE
 Điểm: chính xác 5/5 · căn chỉnh 5/5 · sư phạm 4/5 · đánh giá 4/5 · hình thức 3/5
 
 Phạm vi: chỉ phần sửa sau lượt 1 (`git diff fb78b10 HEAD`: `tuan-15.md`, `curriculum/00-syllabus/ma-tran-tong-hop.md`, 4 tệp `exports/*.docx`), không xét `syllabus-backlog.json`, `course-progress.md`.
