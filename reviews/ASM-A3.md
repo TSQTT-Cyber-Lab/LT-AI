@@ -1,5 +1,29 @@
-# Phản biện ASM-A3 — lần 1
+# Phản biện ASM-A3 — lần 2
 VERDICT: REVISE
+Điểm: chính xác 5/5 · căn chỉnh 5/5 · sư phạm 5/5 · đánh giá 3/5 · hình thức 5/5
+
+Phạm vi lượt 2: chỉ phần đã sửa (`diff -r` so với bản trước sửa: `rubric.md`, `dap-an.md`, `de-bai.md`, `phieu-van-dap.md`, `ma-tran-clo.md`); `spec.json` không đổi (so khớp từng byte). Kiểm bằng script độc lập của người phản biện (chép riêng chữ trong từng ô rubric, không dùng script của maker). `python scripts/verify.py ASM-A3`: PASS, 0 lỗi, 0 cảnh báo.
+
+### Đã kiểm và đạt
+- **Blocking 1 (T1a.3) — đã xử lý.** Liệt kê 544 tổ hợp (0–15 câu ngoài phạm vi trong Evals × số câu từ chối × câu demo được/không × cơ chế trong mã/chỉ prompt): mọi tổ hợp rơi vào **đúng một** mức theo chữ trong ô rubric; khớp 100% quy tắc "lấy mức thấp hơn, chặn trên" ở đoạn "Cách tính T1a.3"; 6 ví dụ trong đoạn đó cho đúng mức đã ghi. `dap-an.md` dòng T1a.3 thống nhất với rubric.
+- **dap-an Phần IV ↔ T6.1:** "mục (7) tính là không có bằng chứng ($m$ giảm 1), rồi xếp lại mức" và hai ví dụ (7 → 6 → Khá; 5 → 4 → Đạt) khớp bảng T6.1 mới; mâu thuẫn "hạ một mức" ở lượt 1 đã hết. Ví dụ tính điểm Phần III (T6.1 = K) vẫn hợp lệ.
+- **Trọng số, CLO, Bloom không đổi:** `spec.json` giữ nguyên; tỉ lệ ≥4 theo tiêu chí T1a 1,5 + T2 2,0 + T3 2,5 + T5 1,5 + T6 1,0 = 8,5 → 85% đúng; VT6.1–VT6.6 nay đều Bloom 5 ≤ CLO6 (6) trong `clo.json` và bằng Bloom T6 trong `spec.json`; dòng VT6 ở `ma-tran-clo.md` đổi thành 5 cho khớp.
+- **Các sửa non-blocking khác đúng:** T1a.2 bỏ cụm tự mâu thuẫn, "kiểm" = chặn ở đầu ra; trích nguồn mục 9 chỉ cho phần cấm trợ lý AI, phần "không đọc tài liệu khác, không tra mạng" ghi là đề xuất; mốc 1 "không điểm" dẫn đúng đề cương mục 5 (bảng kế hoạch, dòng tuần 11), mốc 2 ghi là cách hiểu của hồ sơ; thứ tự ưu tiên khi thiếu giờ vấn đáp (V0 + VT6 ≈ 7,5 phút, không hạ $k_i$ chỉ dựa trên V0) và lý do các bậc $k_i$ (khoảng trừ 0,95/1,425/2,375 đúng với phần chung 9,5) hợp lý, không mâu thuẫn rubric mục 3.
+
+## Vấn đề bắt buộc sửa (blocking)
+1. **[rubric T6.1, cột Khá] Còn khoảng trống khi $m = 7$.** Giỏi đòi mục (5) có đủ ba yếu tố: lập luận đối chiếu tiêu chí, kết luận có điều kiện, nêu giới hạn còn lại. Khá chỉ bắt trường hợp "$m = 7$ nhưng mục (5) chỉ nêu kết luận, không lập luận". Ba tổ hợp không thuộc mức nào: $m = 7$, mục (5) **có lập luận** nhưng (a) kết luận không có điều kiện, (b) không nêu giới hạn, hoặc (c) thiếu cả hai — script độc lập: 72 tổ hợp, 3 tổ hợp rơi vào 0 mức. Đây đúng là loại lỗi của blocking 2 lượt 1 (khoảng trống giữa các mức). — Đề xuất: viết Khá theo kiểu loại trừ như T1a.3: "$m = 7$ và không thuộc mức Giỏi (mục (5) thiếu ít nhất một trong ba yếu tố: lập luận, kết luận có điều kiện, giới hạn còn lại); hoặc $m$ = 5–6".
+
+## Góp ý nên sửa (non-blocking)
+1. [rubric T1a.2] Vẫn chồng mức với Chưa đạt: "người chấm phát hiện trích dẫn bịa" nằm ở Chưa đạt bằng "hoặc", nhưng Giỏi/Khá/Đạt không loại trừ điều kiện này, nên nhóm có tỷ lệ đúng ≥40% và có một trích dẫn bịa đồng thời thuộc Đạt (hoặc Khá/Giỏi) và Chưa đạt (script: 12 tổ hợp). Thêm "và không phát hiện trích dẫn bịa" vào ba mức trên, hoặc ghi quy tắc "điều kiện ở Chưa đạt được ưu tiên".
+2. [rubric T3.2] Chữ trong ô còn chồng và hở: (a) "kết quả không tái lập" (Chưa đạt) không bị loại trừ ở Khá/Đạt; (b) bộ Evals chỉ thiếu "xuất bảng kết quả", hoặc chạy bằng vài lệnh nhưng không phải "bán thủ công", không thuộc mức nào (Khá chỉ đếm loại câu, nhóm chỉ số, ghi kênh/OWASP). Nên thêm "xuất bảng kết quả" vào danh sách "thứ" ở Khá và một câu quy tắc ưu tiên cho Chưa đạt. Cả hai lỗi đã có từ lượt 1 (không phải lỗi mới).
+3. Có thể thêm vào đầu mục 2 rubric một quy ước chung: "nếu thoả điều kiện ở cột Chưa đạt thì xếp Chưa đạt; nếu không, chọn mức cao nhất thoả đủ điều kiện" — giải quyết luôn các chồng mức kiểu (1), (2) cho mọi chỉ báo.
+
+## Câu hỏi cho giảng viên (cần con người quyết)
+1. Vẫn như lượt 1: chốt phương án điểm cá nhân ($k_i$ hay phương án B; chia T6 = T6.1 0,5 + T6.2 0,5; giữ một hay hai căn cứ cho mức 0,75) và 12 câu hỏi trong `README.md` trước khi công bố đề tuần 9.
+
+---
+
+# Phản biện ASM-A3 — lần 1
 Điểm: chính xác 5/5 · căn chỉnh 5/5 · sư phạm 4/5 · đánh giá 3/5 · hình thức 4/5
 
 Phạm vi đã kiểm: README, de-bai, rubric, dap-an, phieu-van-dap, ma-tran-clo, spec.json của `curriculum/03-assessments/A3/`; đối chiếu `clo.json` (CLO và `assessments.A3`), đề cương mục 4, 5, 5.1, 6, 7.1–7.3, 9, 10; bài giảng tuần 9 (mục 9), 10, 11 (mốc 1), 12, 13 (mục 3.4, 3.7, 3.9, Ví dụ 5), 14 (mục 3.3, 3.4, 3.6), 15 (mục 3.9, kế hoạch TH); S01 Chương 4 (đề và rubric đồ án); `reviews/ASM-A1.md`. Script kiểm độc lập của người phản biện: `/tmp/revA3/check.py`. `python scripts/verify.py ASM-A3`: PASS, 0 lỗi, 0 cảnh báo.

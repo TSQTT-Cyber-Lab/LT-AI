@@ -1,5 +1,41 @@
-# Phản biện ASM-A2 — lần 1
-VERDICT: REVISE
+# Phản biện ASM-A2 — lần 2
+VERDICT: PASS
+Điểm: chính xác 5/5 · căn chỉnh 5/5 · sư phạm 4/5 · đánh giá 5/5 · hình thức 5/5
+
+Phạm vi lượt 2: chỉ phần đã sửa (`diff -r /tmp/A2.bak curriculum/03-assessments/A2`: 19 tệp), đối chiếu với vấn đề blocking và 5 góp ý của lượt 1. Mọi lệnh chạy trong thư mục tạm, đã xoá; `__pycache__` phát sinh khi chạy kiểm cũng đã xoá.
+
+### Kết quả tự chạy lại
+- **Dữ liệu mã A:** `sinh_du_lieu.py` thêm 9 dòng khách mới chọn bằng `default_rng(seed + 1)`, seed chính 20260801 giữ nguyên. Sinh lại trong bộ nhớ: `don_hang.csv` SHA-256 `59a0c691…1d02`, `may_bom.csv` `3308180b…a799`; trùng tệp phát, `spec.json` dòng 51–52 và `coi-thi/kiem_tra_may.py` dòng 20–21. Có đúng 9 dòng `so_lan_mua_truoc = 0`, cả 9 đều `so_don_hoan_truoc = 0`; với `random_state=2026` có 5 dòng ở train, 4 ở test (khớp dap-an 2.2).
+- **Chia trực tiếp ở mã A:** `so_don_hoan_truoc / so_lan_mua_truoc` sinh `NaN` (0/0), `make_pipeline(StandardScaler(), LogisticRegression())` báo `ValueError: Input X contains NaN` — cùng hành vi với mã B. Hai mã nay tương đương ở yêu cầu này.
+- **Notebook lời giải:** `chay_notebook.py` trên A và B: 0 ô lỗi, đầu ra trùng từng byte với `ket-qua-loi-giai-A.txt` và `ket-qua-loi-giai-B.txt`. Đã đối chiếu từng số mới của mã A trong `dap-an.md`: C4 (0,2344/0,2333; trung vị 340,0 và 30,0; 72/60/48 khuyết; 14+18 ô không hợp lệ), C6 (LogReg 0,8385 ± 0,0144 · 0,7240 ± 0,0539 · 0,5067 ± 0,0382 · F1 0,5951 ± 0,0366; cây 0,8115 · 0,6509 · 0,4400 · F1 0,5211 ± 0,0262), C7 (chênh 0,0739 > 0,0366; `[[171, 13], [25, 31]]`; 0,8417/0,7045/0,5536/F1 0,6200), C8 (4/5, 15 lần gọi, tầng lỗi —/1/2/2/3), C9 (659/301, Greedy `giao`). Tất cả khớp; mã B không đổi.
+- **`bien_the.py`:** chạy lại, đầu ra trùng từng byte với `ket-qua-bien-the.txt`; khoảng chấp nhận A (LogReg [0,5918; 0,5990], cây [0,4886; 0,5211]; F1 test LogReg 0,6200, cây [0,4773; 0,5208]) và S2/S3 (0,6275; 0,5201) khớp dap-an 2.3–2.5. Chênh lệch F1 nhỏ nhất trong biến thể hợp lệ ở A là 0,0739 (V1 0,1032, V3 0,0994), lớn hơn sd LogReg ở mọi biến thể → nhận xét "kết luận không phụ thuộc lựa chọn hợp lệ" vẫn đúng.
+- **`kiem_tra_an.py`:** 3/3 ở cả A và B.
+- Không còn số cũ của mã A (0,6009 · 0,6186 · 0,2365 · `[[173` · mã băm `02621e3d`) trong thư mục A2.
+
+### Đối chiếu từng ý lượt 1
+- **Blocking 1 (C5 chia cho 0) — đã xử lý.** Dữ liệu sửa như trên; `dap-an.md` 2.2 dòng 73 và `rubric.md` C5 mức 0,35 ghi rõ ý "không chia cho 0" chấm bằng **đọc mã ở cả hai mã đề**, dù số liệu in ra có `inf`/`NaN` hay không; lỗi kéo sang C6–C7 xử lý theo mục 0, không trừ hai lần. `ma-tran-clo.md` mục 3 cập nhật tỉ lệ lớp 23,4%, F1 0,595/0,521 và tình huống mẫu số 0 ở cả hai mã.
+- **Góp ý 1 (`mock_llm`) — đã xử lý.** Cả hai `mock_llm.py`: `_la_thu_lai` chỉ nhận dòng bắt đầu bằng `LOI_TRUOC:` có nội dung; `_khoi` bỏ cặp thẻ chỉ chứa `...`/`…`; docstring cập nhật; vẫn chỉ import `json`, `re`. Đã thử lời giải có thêm câu "Nếu prompt có dòng LOI_TRUOC: thì sửa…" và thẻ mẫu `<tin_nhan>...</tin_nhan>`/`<phieu>...</phieu>`/`<ghi_chu>…</ghi_chu>` ở cả hai bước: kết quả vẫn 4/5, 15 lần gọi, tầng lỗi —/1/2/2/3 ở cả A và B. `dap-an.md` 3.1 dòng 144 nêu hai tình huống và cách chấm trường hợp còn lại.
+- **Góp ý 2 (ddof) — đã xử lý.** Đề C6 (cả hai mã, notebook khung) ghi sd là `np.std` ddof = 0; dap-an 2.3 và rubric C6 chấp nhận ddof = 1. Tính lại từ các fold: F1 LogReg ddof = 1 là 0,0410 (A), 0,0527 (B); cây 0,0293, 0,0183 — khớp dap-an.
+- **Góp ý 3 (P của M0) — đã xử lý.** Chú thích dưới bảng Phần 1 ở cả hai mã và trong notebook khung; dap-an Phần 1 dòng 23 chấp nhận "không xác định"/"0/0".
+- **Góp ý 4 (thời lượng) — đã xử lý.** 15/40/35 phút nhất quán giữa `de-bai.md` (bảng cấu trúc), hai notebook khung, `spec.json` (parts 15/40/35; câu C1–C3 = 6+5+4, C4–C7 = 10+7+13+10, C8–C9 = 23+12) và `huong-dan-coi-thi.md` (nhắc giờ phút 20, 60, 85). Đề C8 thêm "không bắt buộc Pydantic; `json`, `isinstance`, `re.fullmatch` là đủ". Phương án cho mang mã LAB-06/07 đưa vào câu hỏi giảng viên số 2 (README).
+- **Góp ý 5 (`alpha = 1/C`) — đã xử lý.** Chú thích ngay dưới bảng Phần 1 ở cả hai mã, dẫn [W164], đúng chiều ("`alpha` càng lớn thì điều chuẩn càng mạnh").
+- **Notebook khung:** 0 output lưu sẵn ở cả hai mã; phần thay đổi chỉ là dòng thời lượng, chú thích bảng, câu ddof và câu Pydantic. Không có `median()`, `fillna`, `confusion_matrix(`, `np.where` hay số đáp án → không lộ lời giải.
+- `python scripts/verify.py ASM-A2`: PASS (0 lỗi, 0 cảnh báo).
+
+## Vấn đề bắt buộc sửa (blocking)
+Không còn.
+
+## Góp ý nên sửa (non-blocking)
+1. [`mock_llm.py` · dap-an 3.1] Một dòng mẫu cố định kiểu `LOI_TRUOC: <thông báo lỗi nếu có>` luôn có trong prompt vẫn bị coi là thử lại. Dap-an dòng 144 đã xếp trường hợp này vào "lỗi đặc tả prompt" (trái yêu cầu "chỉ thêm khi `loi_truoc` khác rỗng"), nên chấp nhận được; chỉ lưu ý người chấm khi gặp kết quả 13 lần gọi.
+2. [Sư phạm · Phần 3] Phần 3 vẫn là phần sát giờ nhất (C8 ~23 phút cho 4 hàm + 2 ý giải thích). Mức điểm sư phạm 4/5 phản ánh điểm này; quyết định cho mang mã LAB-06/07 đang chờ giảng viên (README câu 2).
+
+## Câu hỏi cho giảng viên (cần con người quyết)
+1. Các câu 1–8 trong `A2/README.md` vẫn chờ giảng viên quyết (giữ nguyên từ lượt 1); câu 2 nay có thêm phương án cho sinh viên chép sẵn mã LAB-06/LAB-07 của chính mình để giảm áp lực thời gian ở Phần 3.
+2. Rủi ro sinh viên đọc `mock_llm.py` dạng mã nguồn (lượt 1, câu 2) vẫn còn; thầy quyết định phát mã nguồn hay `.pyc`.
+
+---
+
+## Lượt 1 (lưu lại)
 Điểm: chính xác 5/5 · căn chỉnh 5/5 · sư phạm 4/5 · đánh giá 3/5 · hình thức 4/5
 
 Phạm vi đã kiểm: README, de-bai, dap-an, rubric, ma-tran-clo, spec.json, huong-dan-coi-thi, `coi-thi/kiem_tra_may.py` (đọc mã), `giang-vien/*.py`, hai notebook khung, hai `mock_llm.py`, hai tệp CSV; đối chiếu `clo.json → assessments.A2`, đề cương mục 7.2–7.3, quyết định phạm vi A2 không CNN (`course-progress.md`, 2026-12-20 12:30), bài giảng tuần 3, 6, 7, 8, LAB-03/06/07, `reviews/ASM-A1.md`.

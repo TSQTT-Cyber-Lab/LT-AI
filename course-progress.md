@@ -805,3 +805,9 @@ Nguyên tắc chung: giữ nguyên clo.json và đề cương (văn bản đã d
 ## 2026-12-20 13:01 — ASM-A3 → review
 - Đã làm: maker lượt 2: T1a.3 chấm hai trục có ngưỡng và quy tắc lấy mức thấp hơn; T6.1 theo số mục có bằng chứng; thống nhất dap-an Phần IV; 8 góp ý; script kiểm 544 và 7.292 tổ hợp đều rơi vào đúng một mức; verify PASS.
 - Gợi ý cho phiên sau: checker lượt 2.
+
+## 2026-12-20 13:04 — ASM-A2 → done
+- Đã làm: checker lượt 2 sinh lại dữ liệu từ seed đúng mã băm, chạy lại notebook lời giải A/B trùng từng byte, xác nhận C5 tương đương giữa hai mã và 5 góp ý đã sửa; VERDICT PASS (5/5/4/5/5).
+- Nguồn mới: không (W164 đã thêm ở lượt maker 1).
+- Vấn đề: câu hỏi giảng viên trong A2/README.md (phát mock_llm.py dạng mã nguồn, tài liệu giấy, kênh nộp, phiên bản sklearn máy thi, ngưỡng đạt CLO, đổi tên "Pipeline ML/DL" trong clo.json); 7 chỗ [Cần bổ sung] về quy chế trường. LEC-08 §3.1 bỏ câu "cần giảng viên xác nhận" trong FIN-01.
+- Gợi ý cho phiên sau: ASM-A3 lượt sửa 3.
