@@ -71,7 +71,7 @@ Bài dùng định dạng **prompt-completion hội thoại** của `SFTTrainer`
 
   **Quy tắc xét** (test so khớp đúng tập mã của từng bản ghi, nên phải theo đúng quy tắc này). Nguyên tắc chung: *một kiểm tra chỉ chạy khi giá trị nó đọc có mặt và đúng kiểu*. Nếu giá trị đó thiếu hoặc sai kiểu thì chỉ ghi `THIEU_KHOA` hoặc `SAI_KIEU`, các kiểm tra phụ thuộc vào giá trị đó bị bỏ qua; các kiểm tra không phụ thuộc vẫn chạy đủ (không dừng ở lỗi đầu tiên, trừ bước 1).
   1. Bản ghi không phải dict → trả đúng `["SAI_KIEU"]`, dừng.
-  2. `prompt`: thiếu khoá → `THIEU_KHOA`; không phải list → `SAI_KIEU`. Trong hai trường hợp này **không** xét `CUOI_PROMPT` và không xét tin nhắn nào của `prompt`. Là list rỗng → `CUOI_PROMPT`. Là list không rỗng: (b) xét từng tin nhắn theo bước 4; (c) tin nhắn từ vị trí thứ 2 trở đi có `role` là `system` → `VAI_TRO`; (d) tin nhắn cuối là dict có khoá `role` và `role` khác `user` → `CUOI_PROMPT`. Tin nhắn cuối không phải dict hoặc thiếu `role` thì bỏ qua (d).
+  2. `prompt`: thiếu khoá → `THIEU_KHOA`; không phải list → `SAI_KIEU`. Trong hai trường hợp này **không** xét `CUOI_PROMPT` và không xét tin nhắn nào của `prompt`. (a) Là list rỗng → `CUOI_PROMPT`. Là list không rỗng: (b) xét từng tin nhắn theo bước 4; (c) tin nhắn từ vị trí thứ 2 trở đi có `role` là `system` → `VAI_TRO`; (d) tin nhắn cuối là dict có khoá `role` và `role` khác `user` → `CUOI_PROMPT`. Tin nhắn cuối không phải dict hoặc thiếu `role` thì bỏ qua (d).
   3. `completion`: thiếu khoá → `THIEU_KHOA`; không phải list → `SAI_KIEU`. Trong hai trường hợp này **không** xét `COMPLETION`. Là list: (a) xét từng tin nhắn theo bước 4; (b) số tin nhắn khác 1, kể cả list rỗng → `COMPLETION`; (c) đúng 1 tin nhắn, là dict có khoá `role` và `role` khác `assistant` → `COMPLETION`. Tin nhắn duy nhất không phải dict hoặc thiếu `role` thì bỏ qua (c).
   4. Một tin nhắn: không phải dict → `SAI_KIEU`, không xét gì thêm ở tin nhắn đó. Là dict: thiếu `role` và/hoặc `content` → `THIEU_KHOA`; khoá nào có mặt vẫn được xét: `role` có mặt mà ngoài 3 giá trị hợp lệ → `VAI_TRO`; `content` có mặt mà không phải chuỗi → `SAI_KIEU`; `content` là chuỗi rỗng hoặc chỉ khoảng trắng → `NOI_DUNG_RONG`.
 
@@ -130,7 +130,7 @@ Buổi thực hành 100 phút theo kế hoạch mục 9 của bài giảng tuầ
 
 | Thời gian (phút) | Hoạt động | Mốc cần đạt |
 |---|---|---|
-| 0–10 | Kiểm tra môi trường (`numpy`, `pytest`); chạy `LAB_TARGET=starter python -m pytest tests/test_lab09.py -q`; nhận đầu ra notebook demo (nếu có) | Thấy 33 test FAIL do `NotImplementedError` |
+| 0–10 | Kiểm tra môi trường (`numpy`, `pytest`); chạy `LAB_TARGET=starter python -m pytest tests/test_lab09.py -q`; nhận đầu ra notebook demo (nếu có) | Thấy 33 test FAIL (32 do `NotImplementedError`, 1 do bộ 20 mẫu chưa đủ: `AssertionError`) |
 | 10–35 | Giảng viên chiếu đầu ra notebook demo; sinh viên làm nhiệm vụ 1 (cải biên hàm của Ví dụ 2) và câu 1 phiếu | Các test nhiệm vụ 1 đạt; có bảng câu 1(a) |
 | 35–50 | `kiem_tra_mau`, `doc_jsonl` (cải biên hàm của Ví dụ 5); chạy trên `du_lieu/chinh_sach_tour.jsonl`; câu 4(a) | Có danh sách 11 dòng lỗi |
 | 50–85 | Viết bộ 20 mẫu cho đề tài đồ án; kiểm tra bằng `doc_jsonl`; `thong_ke`, `chia_train_val` | `test_bo_20_mau_cua_sinh_vien_hop_le` đạt |

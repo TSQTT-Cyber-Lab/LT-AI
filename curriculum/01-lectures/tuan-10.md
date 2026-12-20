@@ -4,7 +4,7 @@ week: 10
 title: "Bài giảng tuần 10: LLM cục bộ, đánh đổi API - local - fine-tune và dịch vụ FastAPI"
 clos: [CLO4, CLO6]
 duration: "LT 2 giờ (100 phút) + TH 2 giờ (100 phút), quy ước 1 giờ = 1 tiết 50 phút"
-sources: [S01, W52, W65, W71, W72, W73, W74, W75, W76, W77, W78, W79, W80, W81, W82, W83, W84, W85, W86, W87, W88, W89, W90, W91, W92, W93, W94, W95, W96]
+sources: [S01, W52, W65, W71, W72, W73, W74, W75, W76, W77, W78, W79, W80, W81, W82, W83, W84, W85, W86, W87, W88, W89, W90, W91, W92, W93, W94, W95, W96, W150]
 ---
 
 # Tuần 10 — LLM cục bộ, đánh đổi API – cục bộ – fine-tune và dịch vụ FastAPI
@@ -204,7 +204,7 @@ flowchart TD
   A --> T["Tính chi phí theo token, điểm hoà vốn, đo độ trễ, so điểm có trọng số"]
 ```
 
-[Cần bổ sung tài liệu: văn bản pháp lý Việt Nam về bảo vệ dữ liệu cá nhân và chuyển dữ liệu khách hàng ra nước ngoài áp dụng cho tình huống tổ chức tài chính; bài giảng chưa có nguồn đã kiểm để nêu điều khoản cụ thể.]
+Căn cứ pháp lý cho nút "Dữ liệu có được phép rời hạ tầng nội bộ?" được trình bày ở Tuần 15, mục 3.3: theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, dùng nền tảng ở nước ngoài để xử lý dữ liệu cá nhân thu thập tại Việt Nam là chuyển dữ liệu cá nhân xuyên biên giới, phải lập hồ sơ đánh giá tác động (Điều 20) [W150, tr.24–25]. Vì vậy, với phương án (A) gửi dữ liệu khách hàng tới API ở nước ngoài, phải xét Điều 20 trước khi so chi phí. Quy định riêng của ngành tài chính chưa được trình bày trong học phần.
 
 ### 3.6 FastAPI cơ bản: endpoint, Pydantic, phản hồi và lỗi
 Giáo trình đặt kiến trúc dịch vụ ở Module 4.3: xây dựng RESTful API hiệu năng cao với FastAPI hoặc Flask, rồi container hoá bằng Docker [S01, Chương 4, Module 4.3]; đồ án tốt nghiệp yêu cầu đóng gói backend bằng FastAPI và Docker [S01, Chương 4, Đề bài Đồ án Tốt nghiệp]. Tuần này học phần FastAPI; Docker ở Tuần 14.
@@ -690,6 +690,7 @@ print(v, o, v*0.25 + o*1.5, v*1.5 + o*9, 5000*300/40/3600)
 - [W94] Pydantic Docs (bản Dev), API `pydantic.fields.Field`. https://pydantic.dev/docs/validation/dev/api/pydantic/fields/ (truy cập 2026-12-18).
 - [W95] Google, Gemini API, "Pricing". https://ai.google.dev/gemini-api/docs/pricing (truy cập 2026-12-18; công cụ trả bản lưu đệm không rõ ngày, trang không ghi ngày cập nhật — kiểm lại giá trước khi dùng).
 - [W96] Hugging Face, Transformers v4.36.1, "Optimizing LLMs for Speed and Memory". https://huggingface.co/docs/transformers/v4.36.1/llm_tutorial_optimization (truy cập 2026-12-18).
+- [W150] Công báo số 971+972 ngày 24-7-2025, Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (PDF toàn văn), Điều 20 (tr.24–25). https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/6/45578/57730-1-2025971-97291-2025-qh15.pdf (truy cập 2026-12-18; xem Tuần 15).
 - Xem Tuần 5 cho multi-head attention; Tuần 6 cho Pydantic và `google-genai`; Tuần 7 cho Qwen2.5-0.5B-Instruct và tham số sinh; Tuần 9 cho LoRA/QLoRA và bộ nhớ 4-bit; Tuần 11 cho RAG; Tuần 12 cho bộ Evals; Tuần 14 cho Docker, Guardrails và giám sát.
 
 ## 9. Kế hoạch lên lớp

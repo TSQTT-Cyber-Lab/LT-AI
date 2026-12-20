@@ -173,6 +173,20 @@ Buổi thực hành 100 phút. Lịch dưới đây là dự kiến, **chưa đo
 
 Nếu đến phút 60 chưa xong `chay_bo_evals`, dùng tạm hàm `chay` của `evals_rag.py` (Ví dụ 6 bài giảng) để có bảng cho peer review. **Phần làm ở nhà** (trước hạn nộp): `cohen_kappa_nhi_phan`, nhiệm vụ 3, 4, đủ 45/45 test bắt buộc, báo cáo câu 1–5; nhiệm vụ 5 và câu 6 nếu muốn.
 
+Ước lượng thời gian làm ở nhà (ước lượng của người biên soạn, **chưa đo** trên sinh viên; không tính nhiệm vụ 5 và câu 6):
+
+| Việc | Ước lượng |
+|---|---|
+| Hoàn thiện nhiệm vụ 1–2 nếu chưa xong trên lớp | 30–60 phút |
+| `cohen_kappa_nhi_phan` | 15–20 phút |
+| Nhiệm vụ 3 (chat memory, 10 test) | 60–90 phút |
+| Nhiệm vụ 4 (yêu cầu đa phương thức, 9 test) | 60–90 phút |
+| Chấm tay ≥10 câu trả lời của cấu hình A (câu 4) | 20–30 phút |
+| Báo cáo câu 1–5 | 60–90 phút |
+| **Tổng** | **khoảng 4–6,5 giờ** |
+
+Đề cương dự kiến 90 giờ tự học cho 15 tuần, khoảng 6 giờ mỗi tuần (bảng Thông tin chung của đề cương), đã gồm cả đồ án. Khối lượng trên chiếm phần lớn ngân sách một tuần; giảng viên cân nhắc khi đặt hạn nộp.
+
 ### 4.2 Các bước
 1. **Lấy khung mã.** Làm việc trong `starter/`. Không thêm thư viện ngoài danh sách ở mục 2.
 2. **Nhiệm vụ 1.** Viết `hang_dau_tien` trước rồi dùng lại. Tự tính tay Ví dụ 3 trước khi chạy test.

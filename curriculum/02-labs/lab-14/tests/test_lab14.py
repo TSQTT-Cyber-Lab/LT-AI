@@ -475,6 +475,8 @@ def test_chi_so_van_hanh_tu_nhat_ky():
     assert (kq["tok_vao"], kq["tok_ra"]) == (120, 30)
     assert kq["chi_phi_usd"] == approx((120 * 1.5 + 30 * 9.0) / 1e6)
     assert d.chi_so_van_hanh(nk, gia_vao=1.0, gia_ra=2.0)["chi_phi_usd"] == approx(180 / 1e6)
+    nk_3xx = nk + [{"ms": 1000.0, "status": 304, "tok_vao": 0, "tok_ra": 0, "guard": "cho_qua"}]
+    assert d.chi_so_van_hanh(nk_3xx)["p95_thanh_cong_ms"] == approx(280.0)   # 3xx không tính là thành công
     loi = d.chi_so_van_hanh([{"ms": 9.0, "status": 500, "tok_vao": 0, "tok_ra": 0, "guard": "cho_qua"}])
     assert loi["p95_thanh_cong_ms"] is None and loi["ty_le_5xx"] == 1.0
     with pytest.raises(ValueError):
@@ -560,6 +562,7 @@ def test_quy_tac_from_workdir_cache():
     assert k.kiem_dockerfile(_df(TOT[0], TOT[1], TOT[2], TOT[4], TOT[3], *TOT[5:])) == ["CACHE_SAI_THU_TU"]
     assert k.kiem_dockerfile(_df(TOT[0], TOT[1], TOT[3], TOT[4], *TOT[5:])) == ["CACHE_SAI_THU_TU"]  # không chép req
     assert k.kiem_dockerfile(thay(2, "COPY requirements-prod.txt requirements.txt ./")) == []
+    assert k.kiem_dockerfile(_df(TOT[0], TOT[1], "RUN pip install --upgrade pip", *TOT[2:])) == []  # chỉ xét pip install -r
     assert k.kiem_dockerfile(_df(TOT[0], TOT[1], "COPY . .", "RUN pip install -r requirements.txt", *TOT[5:]),
                              "**/.env\n") == ["CACHE_SAI_THU_TU"]
 
@@ -643,7 +646,8 @@ def test_dockerfile_dockerignore_requirements_cua_ban():
     assert cmd and json.loads(cmd[-1])[:3] == ["fastapi", "run", "app/main.py"]
     assert not any(t in ("COPY", "ADD") and ".env" in ds.split() for t, ds in lenh)
     assert not any(t == "ENV" and re.search(r"KEY|TOKEN|SECRET|PASSWORD", ds, re.I) for t, ds in lenh)
-    i_pip = next(i for i, (t, ds) in enumerate(lenh) if t == "RUN" and "pip install" in ds)
+    i_pip = next(i for i, (t, ds) in enumerate(lenh)
+                 if t == "RUN" and "pip install" in ds and re.search(r"(?:^|\s)(?:-r|--requirement)(?:\s|=|$)", ds))
     assert all("requirements" in ds for t, ds in lenh[:i_pip] if t == "COPY")
     assert any(t == "COPY" and "requirements" in ds for t, ds in lenh[:i_pip])
     req = [d.strip() for d in (TARGET_DIR / "requirements.txt").read_text(encoding="utf-8").splitlines()

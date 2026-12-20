@@ -315,8 +315,10 @@ def test_chay_agent_luong_co_ban():
     assert [type(m) for m in kq["messages"]] == [SystemMessage, HumanMessage, AIMessage, ToolMessage, AIMessage]
     assert kq["messages"][1].content == "Hỏi A"
     assert kq["messages"][3].content == "trạng thái A" and kq["messages"][3].tool_call_id == "c1"
+    assert kq["messages"][3].name == "doc"
     assert dem == {"doc": 1, "ghi": 0}
     assert mh.tool_da_gan and set(mh.tool_da_gan[0]) == {"doc", "ghi", "hong"}
+    assert len(mh.tool_da_gan) == 1                                       # bind_tools đúng một lần cho 2 lượt
     kq2 = chay(lab13.chay_agent(MoHinhKichBan(responses=[AIMessage(content="Chào")]),
                                 _tools_cuc_bo(dem), "Xin chào"))
     assert [type(m) for m in kq2["messages"]] == [HumanMessage, AIMessage]
@@ -377,6 +379,7 @@ def test_chay_agent_xac_nhan_truoc_tool_ghi():
     assert dem == {"doc": 1, "ghi": 0}
     assert da_hoi == [("ghi", {"ma": "A"})]                            # chỉ hỏi tool ghi
     assert tms[1].content.startswith("TỪ CHỐI") and tms[1].tool_call_id == "c2"
+    assert tms[1].status == "error"
     dem = {"doc": 0, "ghi": 0}
     chay(lab13.chay_agent(MoHinhKichBan(responses=kich_ban), _tools_cuc_bo(dem), "?",
                           can_xac_nhan={"ghi"}, xac_nhan=lambda ten, args: True))
@@ -498,10 +501,10 @@ def test_chon_nguong_vi_du_5_va_rang_buoc_so_lan_chuyen():
 
 
 def test_chon_nguong_hoa_trung_gia_tri_bien_va_dau_vao_sai():
-    c = [0.97, 0.93, 0.90, 0.86, 0.81, 0.78, 0.74, 0.69, 0.63, 0.58, 0.51, 0.40]
-    d = [1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0]
-    r = lab13.chon_nguong(c, d, 1, 2)                                     # 3 khoảng hoà CP = 8
-    assert (r["khoang"], r["cp"]) == ((0.51, 0.58), 8)
+    c = [0.95, 0.88, 0.80, 0.72, 0.65, 0.55, 0.45, 0.30]                 # bộ riêng của test, khác du_lieu/
+    d = [1, 1, 0, 1, 0, 1, 0, 0]
+    r = lab13.chon_nguong(c, d, 1, 2)                                     # 3 khoảng hoà CP = 6, không phải dòng đầu
+    assert (r["khoang"], r["cp"]) == ((0.45, 0.55), 6)
     b = lab13.bang_nguong([0.0, 0.5, 0.5, 1.0], [0, 1, 1, 1], c_h=1, c_e=5)   # trùng giá trị, có 0 và 1
     assert [(r["khoang"], r["n_h"], r["n_e"]) for r in b] == [((0.0, 0.0), 0, 1), ((0.0, 0.5), 1, 0),
                                                              ((0.5, 1.0), 3, 0)]

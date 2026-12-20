@@ -3,7 +3,7 @@
 Mỗi mã lỗi ứng với một thực hành tốt trong bài giảng tuần 14 (mục 3.8 và Ví dụ 6):
   FROM_KHONG_GHIM   ảnh nền thiếu tag hoặc dùng `latest`, không có digest        [W139][W138]
   THIEU_WORKDIR     không có WORKDIR trước lệnh COPY/ADD đầu tiên                [W139][W136]
-  CACHE_SAI_THU_TU  trước `RUN ... pip install` đầu tiên không chỉ chép tệp requirements*.txt  [W136]
+  CACHE_SAI_THU_TU  trước `RUN ... pip install -r` đầu tiên không chỉ chép tệp requirements*.txt  [W136]
   LO_BI_MAT_ENV     ENV đặt biến có tên giống bí mật (KEY, TOKEN, SECRET, PASSWORD, PASSWD) [W138][W139]
   CHEP_ENV          COPY/ADD chép `.env`, hoặc chép cả ngữ cảnh mà .dockerignore không loại `.env` [W140]
   CHAY_ROOT         không có USER, hoặc USER cuối là root/0                       [W138][W140]

@@ -43,3 +43,5 @@ def test_center_columns_single_row_gives_zeros():
 def test_center_columns_rejects_1d():
     with pytest.raises(ValueError):
         L.center_columns([1, 2, 3])
+    with pytest.raises(ValueError):        # ma trận 0 hàng cũng không hợp lệ
+        L.center_columns(np.zeros((0, 3)))

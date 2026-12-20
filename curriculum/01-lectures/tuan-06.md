@@ -406,7 +406,7 @@ Buổi lý thuyết (100 phút). Trên lớp dạy mục 3.1–3.6 và Ví dụ 
 | 93–97 | Tóm tắt mục 6; giao câu hỏi 2 và 6 làm trước buổi thực hành | Ghi câu hỏi cần hỏi khi làm lab | CLO3 |
 | 97–100 | Hỏi đáp | Ghi câu hỏi còn lại | CLO3 |
 
-Buổi thực hành (100 phút), theo đề cương tuần 6: thực hành theo cặp, thiết kế chuỗi 3 prompt trích xuất JSON. Đề bài chi tiết thuộc LAB-06 (dự kiến, chưa biên soạn; do `lab-designer` biên soạn). Lớp không có khoá API vẫn làm được toàn bộ bằng `mock_llm`; có khoá thì chạy thêm với mô hình thật. [Cần bổ sung tài liệu: khoá API Gemini cho lớp và cấu hình phòng máy, đề cương mục 10, điểm cần xác nhận số 4]
+Buổi thực hành (100 phút), theo đề cương tuần 6: thực hành theo cặp, thiết kế chuỗi 3 prompt trích xuất JSON. Đề bài chi tiết theo LAB-06 (`curriculum/02-labs/lab-06/`). Lớp không có khoá API vẫn làm được toàn bộ bằng `mock_llm`; có khoá thì chạy thêm với mô hình thật. [Cần bổ sung tài liệu: khoá API Gemini cho lớp và cấu hình phòng máy, đề cương mục 10, điểm cần xác nhận số 4]
 
 | Thời gian (phút) | Hoạt động giảng viên | Hoạt động sinh viên | CLO |
 |---|---|---|---|

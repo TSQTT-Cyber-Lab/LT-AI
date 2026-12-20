@@ -363,6 +363,7 @@ def test_kiem_trich_dan_vi_du_5_va_bien():
     assert f("Nhân viên được nghỉ 12 ngày.", 2) == {"so_trich_dan": [], "hop_le": False}
     assert f("Ý một [2], ý hai [1][2].", 2) == {"so_trich_dan": [1, 2], "hop_le": True}
     assert f("Sai chỉ số [0].", 2)["hop_le"] is False
+    assert f("Ý [1] và [12].", 2) == {"so_trich_dan": [1, 12], "hop_le": False}   # số hai chữ số
 
 
 def test_tra_loi_rag_prompt_tai_lap_vi_du_5(kho_do_choi):
@@ -411,3 +412,7 @@ def test_tra_loi_rag_nguon_theo_doan_duoc_trich(kho_do_choi):
     kq = lab11.tra_loi_rag(vs, q, lambda p: "Tối đa 1.000.000 đồng mỗi đêm [1]; xem thêm [3] và [2].", k=3)
     assert kq["trich_dan"] == [1, 2, 3]
     assert kq["nguon"] == ["cong-tac-phi.md", "nghi-phep.md"]              # theo thứ tự số đoạn, không trùng
+    # trích [3] trước [1]: nguồn vẫn theo thứ tự số đoạn, không theo thứ tự xuất hiện
+    kq2 = lab11.tra_loi_rag(vs, q, lambda p: "Xem [3]; tối đa 1.000.000 đồng mỗi đêm [1].", k=3)
+    assert kq2["trich_dan"] == [1, 3]
+    assert kq2["nguon"] == ["cong-tac-phi.md", "nghi-phep.md"]

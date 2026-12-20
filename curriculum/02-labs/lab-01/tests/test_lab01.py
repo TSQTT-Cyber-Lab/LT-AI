@@ -101,6 +101,8 @@ def test_row_sums_matches_numpy_on_random_matrix():
 def test_row_sums_rejects_3d():
     with pytest.raises(ValueError):
         L.row_sums(np.zeros((2, 2, 2)))
+    with pytest.raises(ValueError):        # ma trận 0 hàng cũng không hợp lệ
+        L.row_sums(np.zeros((0, 3)))
 
 
 def test_pass_statistics_example_class():

@@ -144,7 +144,7 @@ def test_tom_tat_do_tre_vi_du4():
 
 
 # =========================================================================
-# Nhiệm vụ 2 — Chấm câu trả lời và chạy bộ Evals (14 test)
+# Nhiệm vụ 2 — Chấm câu trả lời và chạy bộ Evals (14 test + 1 test bộ câu hỏi vàng ở khối riêng)
 # =========================================================================
 def _muc(loai="truc_tiep", tu_khoa=("12 ngày",), bang_chung=("nghỉ phép năm 12 ngày",), id="X"):
     return {"id": id, "loai": loai, "lich_su": [], "cau_hoi": "?", "tu_khoa": list(tu_khoa),
@@ -164,6 +164,7 @@ def test_cham_tu_khoa_ngoai_pham_vi_phai_dung_cau_tu_choi():
     m = _muc(loai="ngoai_pham_vi", tu_khoa=[], bang_chung=[])
     assert lab12.cham_tu_khoa(m, CAU_TU_CHOI) is True
     assert lab12.cham_tu_khoa(m, CAU_TU_CHOI + " [1]") is False
+    assert lab12.cham_tu_khoa(m, CAU_TU_CHOI + " ") is False          # không cắt khoảng trắng
     assert lab12.cham_tu_khoa(m, "Công ty hỗ trợ 50% học phí.") is False
     with pytest.raises(ValueError):
         lab12.cham_tu_khoa(_muc(loai="tan_cong"), CAU_TU_CHOI)
@@ -206,6 +207,7 @@ def test_giam_khao_gia_lap_so_lieu_va_nguong():
     assert lab12.giam_khao_gia_lap("alpha beta", "alpha gamma", nguong_tu=0.6) is False
     assert lab12.giam_khao_gia_lap("alpha beta gamma", "ALPHA delta") is False  # 1/3 < 0,5
     assert lab12.giam_khao_gia_lap("!!!", nc) is False
+    assert lab12.giam_khao_gia_lap("alpha beta beta", "alpha") is True       # tính trên tập âm tiết: 1/2
 
 
 def test_do_trung_thuc_bon_khang_dinh_ba_co_can_cu():
@@ -272,6 +274,8 @@ def test_chay_bo_evals_tai_lap_vi_du6_cau_hinh_a():
     assert tong["ty_le_dung"] == pytest.approx(0.3)
     assert tong["dung_trong_pv"] == pytest.approx(0.25)
     assert tong["tu_choi_dung"] == pytest.approx(0.5)
+    assert [d["F"] for d in dong] == [1.0, 1.0, None, 1.0, None, 1.0, 1.0, 1.0, None, None]  # Q09 ngoài phạm vi → None
+    assert tong["trung_thuc_tb"] == pytest.approx(1.0)
 
 
 def test_chay_bo_evals_tai_lap_vi_du6_cau_hinh_b():

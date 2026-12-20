@@ -33,7 +33,7 @@ Về mức Bloom: trong `clo.json`, CLO5 ở mức 5 và CLO6 ở mức 6. Phầ
 Mọi dữ liệu là giả lập, do người biên soạn lab đặt ra; mô hình giả lập **không đọc câu hỏi**, nên các test kiểm chứng **cơ chế** của server và vòng lặp agent, không đo chất lượng của một LLM thật (bài giảng, Ví dụ 4).
 
 ## 3. Đề bài
-Bạn hoàn thiện tool mới trong `starter/server_cskh.py` và 10 hàm/lớp có `TODO` trong `starter/lab13.py` (nhiệm vụ 1–3), rồi viết báo cáo. Giữ nguyên tên, chữ ký, hằng số và hai tool cho sẵn. Được cải biên mã bài giảng nhưng phải ghi chú phần cải biên.
+Bạn hoàn thiện tool mới trong `starter/server_cskh.py` và 11 mục có `TODO` trong `starter/lab13.py` (nhiệm vụ 1–3: lớp `ThamSoDoiTra` và 10 hàm), rồi viết báo cáo. Giữ nguyên tên, chữ ký, hằng số và hai tool cho sẵn. Được cải biên mã bài giảng nhưng phải ghi chú phần cải biên.
 
 | Phần | Nội dung | Test | Tính điểm |
 |---|---|---|---|
@@ -115,6 +115,18 @@ Buổi thực hành 100 phút. Lịch dưới đây là dự kiến, **chưa đo
 | 92–100 | Giảng viên nhận xét 2–3 nhóm; chốt tool đưa vào đồ án | — |
 
 **Phần làm ở nhà** (trước hạn nộp): đủ 33/33 test bắt buộc (`danh_gia_bo_ca`, `bang_nguong`, `chon_nguong`, `quyet_dinh_chuyen_giao`, các nhánh lỗi của `chay_agent`), báo cáo câu 1–5; nhiệm vụ 4 và câu 6 nếu muốn.
+
+Ước lượng thời gian làm ở nhà (ước lượng của người biên soạn, **chưa đo** trên sinh viên; không tính nhiệm vụ 4 và câu 6):
+
+| Việc | Ước lượng |
+|---|---|
+| Hoàn thiện nhiệm vụ 1–2 nếu chưa xong trên lớp, gồm các nhánh lỗi của `chay_agent` | 45–90 phút |
+| `danh_gia_bo_ca` | 20–30 phút |
+| `bang_nguong`, `chon_nguong`, `quyet_dinh_chuyen_giao` (tính tay Ví dụ 5 trước) | 45–60 phút |
+| Báo cáo câu 1–5 | 60–90 phút |
+| **Tổng** | **khoảng 3–4,5 giờ** |
+
+Đề cương dự kiến 90 giờ tự học cho 15 tuần, khoảng 6 giờ mỗi tuần (bảng Thông tin chung của đề cương), đã gồm cả đồ án.
 
 ### 4.2 Các bước
 1. **Chạy server mẫu.** Trong `starter/`: `python thu_server.py`. Phần (a) dùng `Client(server)` trong bộ nhớ, phần (b) dùng stdio — client khởi chạy server làm tiến trình con [W122]. Có MCP Inspector thì thử `mcp dev server_cskh.py` [W123].

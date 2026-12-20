@@ -30,7 +30,12 @@ def kiem_tra_dich_vu():
 
 
 def do_toc_do(so_lan=6):
-    """(2) Đo 6 lần (lần 0 là khởi động) qua /api/v0/chat/completions, báo trung vị."""
+    """(2) Đo 6 lần (lần 0 là khởi động) qua /api/v0/chat/completions, báo trung vị.
+
+    so_lan=1: chỉ có một lần đo nên không bỏ lần khởi động (kết quả gồm cả thời gian nạp ban đầu)."""
+    if not isinstance(so_lan, int) or so_lan < 1:
+        raise ValueError("so_lan phải là số nguyên >= 1")
+    bo_lan_dau = so_lan > 1                                   # còn ít nhất một lần sau khi bỏ lần khởi động
     body = {"model": MODEL, "messages": [{"role": "user", "content": PROMPT}],
             "temperature": 0.2, "max_tokens": 200, "stream": False}
     cac_lan = []
@@ -47,10 +52,12 @@ def do_toc_do(so_lan=6):
             print(f"lần {lan}: n_out={d['usage']['completion_tokens']} ttft={cs['ttft']:.3f}s "
                   f"sinh={cs['toc_do_sinh']:.1f} tok/s (LM Studio báo {cs['tps_bao_cao']:.1f}, khớp={cs['khop_tps']}) "
                   f"đầu–cuối={dau_cuoi:.3f}s")
-    print("Trung vị (bỏ lần khởi động):", trung_vi_lan_do(cac_lan))
+    ghi_chu = "bỏ lần khởi động" if bo_lan_dau else "chỉ 1 lần, không bỏ lần khởi động"
+    print(f"Trung vị ({ghi_chu}):", trung_vi_lan_do(cac_lan, bo_lan_dau=bo_lan_dau))
     tl = [chi_so_toc_do(x["completion_tokens"], x["time_to_first_token"], x["generation_time"],
-                        dau_cuoi_s=x["dau_cuoi_s"])["thong_luong_dau_cuoi"] for x in cac_lan[1:]]
-    print(f"Thông lượng đầu–cuối trung vị (bỏ lần khởi động): {statistics.median(tl):.2f} token/s")
+                        dau_cuoi_s=x["dau_cuoi_s"])["thong_luong_dau_cuoi"]
+          for x in (cac_lan[1:] if bo_lan_dau else cac_lan)]
+    print(f"Thông lượng đầu–cuối trung vị ({ghi_chu}): {statistics.median(tl):.2f} token/s")
 
 
 if __name__ == "__main__":

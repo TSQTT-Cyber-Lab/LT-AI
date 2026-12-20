@@ -4,7 +4,7 @@ week: 8
 title: "Bài giảng tuần 8: Ôn tập CLO1–CLO3 và tổ chức đánh giá giữa kỳ A2"
 clos: [CLO1, CLO2, CLO3]
 duration: "LT 2 giờ (100 phút, ôn tập) + TH 2 giờ (100 phút, bài giữa kỳ A2), quy ước 1 giờ = 1 tiết 50 phút"
-sources: [S01, W24, W26, W27, W28, W29, W33, W34, W40, W41, W43, W45, W51, W52, W53, W54, W55, W56, W57, W58, W59, W63, W64]
+sources: [S01, W24, W26, W27, W29, W33, W34, W40, W41, W43, W45, W51, W52, W53, W54, W55, W56, W57, W58, W59, W63, W64, W164]
 ---
 
 # Tuần 8 — Ôn tập CLO1–CLO3 và tổ chức đánh giá giữa kỳ A2
@@ -75,7 +75,7 @@ Bảng tóm lược những gì sinh viên phải nói lại được (cột 2) 
 | 7 | Vòng lặp tự hồi quy; Greedy/Beam/Sampling; T, top-k, top-p chỉ tác dụng khi `do_sample=True` | $P_T \propto \exp(z_l/T)$; tập nhân top-p; penalty chia logit dương, nhân logit âm; thứ tự penalty → T → top-k → top-p | CLO3 | [S01, Chương 3, Module 3.1][W55][W58][W59][W63] |
 
 Ba quy tắc "xương sống" thường bị hỏi lại dưới nhiều hình thức:
-1. **Chẩn đoán từ điểm train và điểm kiểm định.** Trang scikit-learn viết: nếu điểm train và điểm validation đều thấp thì mô hình underfitting; nếu điểm train cao và điểm validation thấp thì mô hình overfitting; điểm train thấp mà validation cao thường không xảy ra [W64, mục 3.5]. Quy tắc này khớp với cách giáo trình đặt vấn đề cân bằng độ phức tạp mô hình [S01, Module 1.3].
+1. **Chẩn đoán từ điểm train và điểm kiểm định.** Trang scikit-learn viết: nếu điểm train và điểm validation đều thấp thì mô hình underfitting; nếu điểm train cao và điểm validation thấp thì mô hình overfitting; điểm train thấp mà validation cao thường không xảy ra [W64, mục 3.5.1]. Quy tắc này khớp với cách giáo trình đặt vấn đề cân bằng độ phức tạp mô hình [S01, Module 1.3].
 2. **Mọi thứ được "học" phải học trên train.** Tiền xử lý như chuẩn hoá phải được học từ tập train rồi áp dụng cho dữ liệu giữ lại; đóng gói trong `Pipeline` để việc này diễn ra đúng trong từng fold [W27, mục 3.1.1]. Chọn siêu tham số theo điểm validation làm điểm đó bị lệch lạc quan, nên ước lượng khả năng tổng quát phải tính trên một tập test khác [W64, mục 3.5.1].
 3. **Kiểm tra đầu ra LLM bằng mã, không tin bằng mắt.** Structured output bảo đảm JSON đúng cú pháp theo schema nhưng không bảo đảm giá trị đúng ngữ nghĩa, nên luôn kiểm tra trong mã ứng dụng [W43].
 
@@ -86,9 +86,9 @@ $$
 \Delta = s_{\text{train}} - s_{\text{val}}
 $$
 
-Trong đó: $s_{\text{train}}$ là điểm (ví dụ F1 hoặc Accuracy) trên tập train; $s_{\text{val}}$ là điểm trên tập kiểm định hoặc trung bình các fold CV. $\Delta$ lớn kèm $s_{\text{train}}$ cao là dấu hiệu overfitting; $\Delta$ nhỏ nhưng cả hai điểm cùng thấp là dấu hiệu underfitting [W64, mục 3.5]. "Cao" và "thấp" luôn là so sánh tương đối giữa các cấu hình hoặc so với yêu cầu bài toán; nguồn không đưa ngưỡng tuyệt đối.
+Trong đó: $s_{\text{train}}$ là điểm (ví dụ F1 hoặc Accuracy) trên tập train; $s_{\text{val}}$ là điểm trên tập kiểm định hoặc trung bình các fold CV. $\Delta$ lớn kèm $s_{\text{train}}$ cao là dấu hiệu overfitting; $\Delta$ nhỏ nhưng cả hai điểm cùng thấp là dấu hiệu underfitting [W64, mục 3.5.1]. "Cao" và "thấp" luôn là so sánh tương đối giữa các cấu hình hoặc so với yêu cầu bài toán; nguồn không đưa ngưỡng tuyệt đối.
 
-Với CV $k$ fold, báo cáo trung bình và độ lệch chuẩn của $k$ điểm [W27, mục 3.1]:
+Với CV $k$ fold, báo cáo trung bình và độ lệch chuẩn của $k$ điểm [W27, mục 3.1.1]:
 
 $$
 \bar{s} = \frac{1}{k}\sum_{j=1}^{k} s_j, \qquad \text{sd} = \sqrt{\frac{1}{k}\sum_{j=1}^{k}(s_j-\bar{s})^2}
@@ -179,7 +179,7 @@ Năm ví dụ dưới đây ôn đủ ba CLO. Chúng cố ý khác dạng với 
 
 **Lời giải:**
 - Bước 1: tính $\Delta = s_{\text{train}} - s_{\text{CV}}$ (mục 3.3): 0,02; 0,02; 0,03; 0,17; 0,29.
-- Bước 2: độ sâu 1–2 có $\Delta$ nhỏ nhưng cả hai điểm đều thấp nhất bảng, nên là vùng underfitting. Độ sâu 8–16 có điểm train cao (0,95; 1,00) và điểm CV giảm, $\Delta$ tăng mạnh (0,17; 0,29), nên là vùng overfitting [W64, mục 3.5]. Độ sâu càng lớn, cây càng phức tạp; đây đúng là vấn đề cân bằng độ phức tạp mô hình [S01, Module 1.3].
+- Bước 2: độ sâu 1–2 có $\Delta$ nhỏ nhưng cả hai điểm đều thấp nhất bảng, nên là vùng underfitting. Độ sâu 8–16 có điểm train cao (0,95; 1,00) và điểm CV giảm, $\Delta$ tăng mạnh (0,17; 0,29), nên là vùng overfitting [W64, mục 3.5.1]. Độ sâu càng lớn, cây càng phức tạp; đây đúng là vấn đề cân bằng độ phức tạp mô hình [S01, Module 1.3].
 - Bước 3: chọn `max_depth = 4` vì có F1 CV cao nhất (0,80) và $\Delta$ nhỏ. So với độ sâu 8: $0{,}80 - 0{,}78 = 0{,}02$, nhỏ hơn sd của độ sâu 8 (0,04), nên hai cấu hình chưa khác biệt rõ về điểm CV; khi đó ưu tiên cây nông hơn vì $\Delta$ nhỏ hơn nhiều (đây là quy tắc thực hành, không phải định lý).
 - Bước 4: không. Vì `max_depth` được chọn dựa trên điểm CV, điểm này bị lệch lạc quan; phải huấn luyện lại trên toàn tập train và đánh giá **một lần** trên tập test đã giữ riêng [W64, mục 3.5.1][W27, mục 3.1].
 
@@ -356,7 +356,7 @@ print(np.round(np.where(keep, P, 0) / P[keep].sum(), 4))
 ## 5. Lỗi thường gặp và hiểu lầm
 | Hiểu lầm | Thực tế | Cách nhận biết (nguồn) |
 |---|---|---|
-| Điểm train cao là mô hình tốt | Phải so với điểm kiểm định; train cao, kiểm định thấp là overfitting | $\Delta$ lớn trên bảng điểm ([W64, mục 3.5]; Ví dụ 1) |
+| Điểm train cao là mô hình tốt | Phải so với điểm kiểm định; train cao, kiểm định thấp là overfitting | $\Delta$ lớn trên bảng điểm ([W64, mục 3.5.1]; Ví dụ 1) |
 | Điểm CV của cấu hình đã chọn là điểm báo cáo cuối | Chọn theo điểm validation làm điểm đó lệch; cần tập test riêng, dùng một lần | Báo cáo chỉ có điểm CV sau khi dò nhiều siêu tham số ([W64, mục 3.5.1]; [W27, mục 3.1]) |
 | Chuẩn hoá toàn bộ dữ liệu rồi mới chia là vô hại | Rò rỉ thông tin của tập test/fold kiểm định | `fit_transform(X)` đứng trước `train_test_split` ([W24]; [W27, mục 3.1.1]; Ví dụ 3) |
 | Accuracy cao nghĩa là mô hình tốt | Accuracy có thể che lỗi ở lớp hiếm; xem Precision, Recall, F1 | FN lớn dù Accuracy cao ([W26, mục 3.4.4.2, 3.4.4.9]; Tuần 3, Ví dụ 2) |
@@ -367,7 +367,7 @@ print(np.round(np.where(keep, P, 0) / P[keep].sum(), 4))
 
 ## 6. Tóm tắt
 - Ba CLO trước giữa kỳ đi theo một đường: dữ liệu → mô hình ML → mạng nơ-ron và Transformer → điều khiển LLM bằng prompt và giải mã [S01, Chương 1–3].
-- Underfitting: điểm train và kiểm định cùng thấp; overfitting: train cao, kiểm định thấp; so sánh nhiều cấu hình kèm độ lệch chuẩn CV [W64, mục 3.5][W27, mục 3.1].
+- Underfitting: điểm train và kiểm định cùng thấp; overfitting: train cao, kiểm định thấp; so sánh nhiều cấu hình kèm độ lệch chuẩn CV [W64, mục 3.5.1][W27, mục 3.1.1].
 - Mọi bước "học" (scaler, mô hình, chọn siêu tham số) chỉ dùng tập train; đóng gói bằng `Pipeline`; test dùng một lần [W27, mục 3.1.1][W64, mục 3.5.1].
 - Kích thước tensor: công thức $H_{out}$ cho Conv/Pool [W33][W34]; Embedding $(\text{batch}, L) \to (\text{batch}, L, H)$ [W41]; $QK^T$ có kích thước $L\times L$ mỗi câu [W40].
 - Đầu ra LLM kiểm tra ba tầng; vòng phản hồi sửa được lỗi định dạng nhưng không sửa lỗi ngữ nghĩa của bước trước [W43][W51][W52][W53].
@@ -376,7 +376,7 @@ print(np.round(np.where(keep, P, 0) / P[keep].sum(), 4))
 
 ## 7. Câu hỏi ôn tập
 1. Vì sao tập test chỉ được dùng một lần? Điều gì xảy ra với độ tin cậy của điểm nếu nhóm dò 30 cấu hình siêu tham số và báo cáo điểm validation cao nhất? *(CLO1 · Bloom 2)* [W27][W64]
-2. Logistic Regression có điều chuẩn với hệ số $\alpha$ (giả lập): $\alpha = 10$: train 0,64 / CV 0,63; $\alpha = 1$: 0,74 / 0,72; $\alpha = 0{,}1$: 0,82 / 0,80; $\alpha = 0{,}01$: 0,90 / 0,76; $\alpha = 0{,}001$: 0,97 / 0,70. Chỉ ra vùng underfitting, overfitting, chọn $\alpha$ và giải thích theo vai trò của số hạng phạt. *(CLO1 · Bloom 2)* [W28][W64]
+2. Logistic Regression có điều chuẩn với hệ số $\alpha$ (tham số `alpha` của `LogisticRegression` trong scikit-learn 1.10; `C` bị deprecated từ bản 1.10 và `alpha` tương đương `C = 1/alpha`, nên $\alpha$ lớn ứng với `C` nhỏ, tức điều chuẩn mạnh hơn [W164]) (giả lập): $\alpha = 10$: train 0,64 / CV 0,63; $\alpha = 1$: 0,74 / 0,72; $\alpha = 0{,}1$: 0,82 / 0,80; $\alpha = 0{,}01$: 0,90 / 0,76; $\alpha = 0{,}001$: 0,97 / 0,70. Chỉ ra vùng underfitting, overfitting, chọn $\alpha$ và giải thích theo vai trò của số hạng phạt. *(CLO1 · Bloom 2)* [W164][W64]
 3. Mô hình phát hiện giao dịch gian lận trên 200 giao dịch, trong đó 10 giao dịch gian lận; mô hình gắn cờ 8 giao dịch, 5 đúng là gian lận. Tính Accuracy, Precision, Recall, F1. So sánh với mô hình "không bao giờ gắn cờ". *(CLO1 · Bloom 3)* [W26]
 4. Giải thích vai trò của phép chia $\sqrt{d_k}$ và của positional encoding trong Transformer. *(CLO1 · Bloom 2)* [W40]
 5. Ảnh 1×64×64 đi qua `Conv2d(1, 4, 5, padding=2)` → `MaxPool2d(2)` → `Conv2d(4, 8, 3, stride=2, padding=1)` → `MaxPool2d(2)` → `Flatten`. Tính kích thước sau từng lớp và `in_features` của lớp `Linear`. *(CLO2 · Bloom 3)* [W33][W34]
@@ -388,7 +388,7 @@ print(np.round(np.where(keep, P, 0) / P[keep].sum(), 4))
 
 **Đáp án gợi ý (dành cho giảng viên):**
 - Câu 1: test là ước lượng độc lập chỉ khi không tham gia quyết định nào [W27, mục 3.1]; chọn cấu hình theo điểm validation làm điểm đó lệch lạc quan, cần một tập test khác để ước lượng khả năng tổng quát [W64, mục 3.5.1]. Dò càng nhiều cấu hình, khả năng chọn trúng cấu hình "may mắn" trên validation càng cao (suy luận).
-- Câu 2: $\alpha = 10$ và $1$: cả hai điểm thấp, underfitting; $\alpha = 0{,}01$ và $0{,}001$: train cao, CV giảm ($\Delta$ = 0,14; 0,27), overfitting; chọn $\alpha = 0{,}1$ (CV cao nhất 0,80, $\Delta$ = 0,02). $\alpha$ lớn phạt tham số mạnh hơn, mô hình đơn giản hơn [W28, mục 1.5.8.1] (Tuần 3, mục 3.4); chẩn đoán theo [W64, mục 3.5].
+- Câu 2: $\alpha = 10$ và $1$: cả hai điểm thấp, underfitting; $\alpha = 0{,}01$ và $0{,}001$: train cao, CV giảm ($\Delta$ = 0,14; 0,27), overfitting; chọn $\alpha = 0{,}1$ (CV cao nhất 0,80, $\Delta$ = 0,02). $\alpha$ lớn (tương đương `C` nhỏ) phạt tham số mạnh hơn, mô hình đơn giản hơn [W164] (Tuần 3, mục 3.4); chẩn đoán theo [W64, mục 3.5.1].
 - Câu 3: $TP = 5$, $FP = 3$, $FN = 5$, $TN = 187$. Accuracy $= 192/200 = 0{,}96$; Precision $= 5/8 = 0{,}625$; Recall $= 5/10 = 0{,}50$; F1 $= 10/18 \approx 0{,}5556$ [W26]. Mô hình không gắn cờ: Accuracy $= 190/200 = 0{,}95$ nhưng Recall $= 0$; Accuracy gần bằng nhau trong khi một mô hình vô dụng cho mục tiêu phát hiện gian lận.
 - Câu 4: tích vô hướng lớn đẩy softmax vào vùng gradient rất nhỏ, chia $\sqrt{d_k}$ để tránh [W40, mục 3.2.1]; attention không có recurrence/convolution nên cần cộng positional encoding để biết thứ tự [W40, mục 3.5].
 - Câu 5: Conv1 $\lfloor(64+4-4-1)/1+1\rfloor = 64$ → $4\times 64\times 64$; Pool → $4\times 32\times 32$; Conv2 $\lfloor(32+2-2-1)/2+1\rfloor = \lfloor 16{,}5\rfloor = 16$ → $8\times 16\times 16$; Pool → $8\times 8\times 8$; `in_features` $= 512$ (đã kiểm bằng hàm `h_out` ở Ví dụ 2).
@@ -403,7 +403,6 @@ print(np.round(np.where(keep, P, 0) / P[keep].sum(), 4))
 - [W24] scikit-learn, `StandardScaler`. https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html (truy cập 2026-12-17).
 - [W26] scikit-learn, "Model evaluation: quantifying the quality of predictions", mục 3.4.4.2, 3.4.4.6, 3.4.4.9. https://scikit-learn.org/stable/modules/model_evaluation.html (truy cập 2026-12-17).
 - [W27] scikit-learn, "Cross-validation: evaluating estimator performance", mục 3.1, 3.1.1. https://scikit-learn.org/stable/modules/cross_validation.html (truy cập 2026-12-17).
-- [W28] scikit-learn, "Stochastic Gradient Descent", mục 1.5.8.1. https://scikit-learn.org/stable/modules/sgd.html (truy cập 2026-12-17).
 - [W29] scikit-learn, "Decision Trees", mục 1.10. https://scikit-learn.org/stable/modules/tree.html (truy cập 2026-12-17).
 - [W33] PyTorch 2.15, `torch.nn.Conv2d`. https://docs.pytorch.org/docs/2.15/generated/torch.nn.Conv2d.html (truy cập 2026-12-17).
 - [W34] PyTorch 2.15, `torch.nn.MaxPool2d`. https://docs.pytorch.org/docs/2.15/generated/torch.nn.MaxPool2d.html (truy cập 2026-12-17).
@@ -422,6 +421,7 @@ print(np.round(np.where(keep, P, 0) / P[keep].sum(), 4))
 - [W59] A. Holtzman và cộng sự, "The Curious Case of Neural Text Degeneration", mục 3.1–3.3. https://ar5iv.labs.arxiv.org/html/1904.09751 (truy cập 2026-12-18).
 - [W63] Hugging Face, mã nguồn `transformers` v5.27.1, `generation/utils.py`, `_get_logits_processor`. https://github.com/huggingface/transformers/blob/v5.27.1/src/transformers/generation/utils.py (truy cập 2026-12-18).
 - [W64] scikit-learn, "Validation curves: plotting scores to evaluate models", mục 3.5, 3.5.1, 3.5.2 (trang hiển thị bản 1.10.0). https://scikit-learn.org/stable/modules/learning_curve.html (truy cập 2026-12-18).
+- [W164] scikit-learn, `sklearn.linear_model.LogisticRegression` (trang bản 1.10.0: tham số `alpha`; `C` deprecated từ 1.10, `alpha` tương đương `C=1/alpha`). https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html (truy cập 2026-12-20).
 - Xem lại Tuần 1–7 cho phần trình bày đầy đủ; đề cương chi tiết mục 7.2–7.3 và mục 9 cho quy định A2.
 
 ## 9. Kế hoạch lên lớp

@@ -254,10 +254,10 @@ Buổi thực hành (100 phút):
 | Thời gian (phút) | Hoạt động giảng viên | Hoạt động sinh viên | CLO |
 |---|---|---|---|
 | 0–10 | Coi Quiz 1 (A1, 10 phút, làm cá nhân, không dùng tài liệu) | Làm quiz | CLO1 |
-| 10–25 | Hướng dẫn notebook khung: đọc `student-mat.csv`, định nghĩa nhãn nhị phân, chia train/test có `stratify` | Chạy các ô đầu, kiểm tra kích thước hai tập | CLO2 |
-| 25–50 | Hướng dẫn huấn luyện Logistic Regression và Decision Tree; in điểm train và test để quan sát overfitting | Huấn luyện hai mô hình, ghi bảng train/test | CLO2 |
+| 10–25 | Hướng dẫn notebook khung: đọc `student-mat.csv`, định nghĩa nhãn nhị phân, chọn `X` là các cột số và bỏ `G1`, `G2`, `G3` (tránh rò rỉ nhãn), chia train/test có `stratify` | Chạy các ô đầu, ghi một câu lý do bỏ `G1`, `G2`, kiểm tra kích thước hai tập | CLO2 |
+| 25–50 | Hướng dẫn huấn luyện Logistic Regression và Decision Tree; in F1 train và test để quan sát overfitting (dữ liệu lệch lớp nên dùng F1, xem Ví dụ 3) | Huấn luyện hai mô hình, ghi bảng F1 train/test | CLO2 |
 | 50–75 | Hướng dẫn `cross_val_score` với `Pipeline` 5-fold; nhắc không dùng tập test | Tính CV F1 cho hai mô hình, ghi trung bình và độ lệch chuẩn | CLO2 |
 | 75–90 | Hướng dẫn `confusion_matrix` và 4 chỉ số trên tập test; yêu cầu mô tả các mẫu bị dự đoán sai | Tính chỉ số, viết 5–8 dòng mô tả lỗi cuối notebook | CLO2 |
-| 90–100 | Kiểm tra tự động (nếu có), thu nộp notebook | Nộp notebook đã chạy từ đầu đến cuối | CLO2 |
+| 90–100 | Thu bản lớp của notebook (bản lớp không có kiểm tra tự động); nhắc phần làm về nhà | Chạy Restart & Run All, nộp bản lớp (các bước 1–7) | CLO2 |
 
-Ghi chú tổng: 100 phút lý thuyết + 100 phút thực hành = 2 giờ + 2 giờ, khớp đề cương tuần 3 [đề cương mục 5]. Phần đề bài thực hành và tiêu chí cụ thể do `lab-designer` biên soạn trong hạng mục LAB-03.
+Ghi chú tổng: 100 phút lý thuyết + 100 phút thực hành = 2 giờ + 2 giờ, khớp đề cương tuần 3 [đề cương mục 5]. Đề bài thực hành và tiêu chí chấm theo LAB-03 (`curriculum/02-labs/lab-03/`): trong buổi chỉ làm bản lớp bằng `sklearn` trực tiếp; các hàm tự viết, `diagnose_fit` và báo cáo làm ở nhà trong bản hoàn chỉnh.

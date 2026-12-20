@@ -25,7 +25,7 @@ Sau buổi học, sinh viên có thể:
 - Chọn cấu hình giải mã phù hợp cho một tác vụ cụ thể (trích xuất, tóm tắt, sáng tác) và lý giải lựa chọn [S01, Chương 3, Module 3.1][W55][W59] — *CLO3, Bloom 3*
 
 ## 2. Kiến thức tiên quyết
-- Hàm softmax đưa một vector số thực về phân phối xác suất có tổng bằng 1 (xem Tuần 4 và Tuần 5, mục 3.2).
+- Hàm softmax đưa một vector số thực về phân phối xác suất có tổng bằng 1 (xem Tuần 4, mục 3.1: hàm kích hoạt; Tuần 5, mục 3.3: softmax trong attention).
 - Token và tokenizer: văn bản được tách thành token và ánh xạ sang chỉ số trong từ điển (xem Tuần 5, mục 3.1) [S01, Chương 2, Module 2.2].
 - Prompt, chat và vai trò (system/user) (xem Tuần 6).
 - NumPy: mảng, `np.exp`, `np.argsort`, `np.cumsum`, `rng.choice` (xem Tuần 1).
@@ -160,7 +160,7 @@ Bảng dưới tổng hợp từ các nguồn đã dẫn; "gợi ý" là điểm
 Mọi kết luận về chất lượng phải kiểm chứng trên chính mô hình và tác vụ của mình (buổi thực hành).
 
 ### 3.7 Gọi `generate()` trên mô hình mã nguồn mở nhỏ (mã minh hoạ)
-Bài thực hành Chương 3 của giáo trình yêu cầu dùng `transformers` và `generate()` trên một mô hình mã nguồn mở bản nhỏ (ví dụ Qwen hoặc Llama), thực nghiệm cùng một prompt với 3 cấu hình (Greedy, Beam Search, Sampling với `temperature=0.8`, `top_p=0.9`) và xử lý lặp từ bằng `repetition_penalty` [S01, Chương 3, Bài thực hành Chương 3]. Đoạn mã sau dựng theo các mẫu trong tài liệu Hugging Face [W54][W55]; tên mô hình `Qwen/Qwen2.5-0.5B-Instruct` là mô hình nhỏ xuất hiện trong các trang tài liệu đó [W54][W55]. Vì `generation_config.json` của mô hình này bật sẵn lấy mẫu với `top_k` 20, `top_p` 0,8 và `repetition_penalty` 1,1 [W62] (mục 3.5), mọi cấu hình dưới đây đều đặt tường minh `do_sample`, `top_k` và `repetition_penalty`; nếu không, cấu hình "Sampling của S01" thực chất sẽ là `temperature=0.8` + `top_p=0.9` + `top_k=20`, và cấu hình "không phạt" vẫn bị phạt 1,1.
+Bài thực hành Chương 3 của giáo trình yêu cầu dùng `transformers` và `generate()` trên một mô hình mã nguồn mở bản nhỏ (ví dụ Qwen hoặc Llama), thực nghiệm cùng một prompt với 3 cấu hình (Greedy, Beam Search, Sampling với `temperature=0.8`, `top_p=0.9`) và xử lý lặp từ bằng `repetition_penalty` [S01, Chương 3, Bài thực hành Chương 3]. Đoạn mã sau dựng theo các mẫu trong tài liệu Hugging Face [W54][W55]; tên mô hình `Qwen/Qwen2.5-0.5B-Instruct` là mô hình nhỏ dùng trong ví dụ mã của [W54]. Vì `generation_config.json` của mô hình này bật sẵn lấy mẫu với `top_k` 20, `top_p` 0,8 và `repetition_penalty` 1,1 [W62] (mục 3.5), mọi cấu hình dưới đây đều đặt tường minh `do_sample` và `repetition_penalty`, còn cấu hình Sampling đặt thêm `top_k=0` (Greedy và Beam không cần `top_k` vì khi `do_sample=False` các bước Temperature, Top-k, Top-p không được thêm [W63], xem mục 3.3); nếu không, cấu hình "Sampling của S01" thực chất sẽ là `temperature=0.8` + `top_p=0.9` + `top_k=20`, và cấu hình "không phạt" vẫn bị phạt 1,1.
 
 **Mã minh hoạ, chưa chạy trong phiên biên soạn** (máy biên soạn không có PyTorch; cần chạy trên Colab hoặc máy có `torch`):
 

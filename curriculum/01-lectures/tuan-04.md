@@ -15,7 +15,7 @@ Quy ước trích dẫn: `[S01, Chương 2, Module 2.1]` trỏ tới giáo trìn
 
 ## 1. Mục tiêu bài học
 Sau buổi học, sinh viên có thể:
-- Mô tả cấu trúc một nút perceptron (đầu vào, trọng số, bias, hàm kích hoạt) và mô tả cách đầu ra được tạo ra từ một bộ số cho trước [S01, Chương 2, Module 2.1][W28] — *CLO1, Bloom 2*
+- Mô tả cấu trúc một nút perceptron (đầu vào, trọng số, bias, hàm kích hoạt) và mô tả cách đầu ra được tạo ra từ một bộ số cho trước [S01, Chương 2, Module 2.1] — *CLO1, Bloom 2*
 - Giải thích vai trò của hàm kích hoạt phi tuyến ReLU và Sigmoid, và mô tả giá trị của chúng tại các điểm cho trước [S01, Chương 2, Module 2.1][W36][W37] — *CLO1, Bloom 2*
 - Giải thích luồng forward (lan truyền xuôi), backward (lan truyền ngược) và cập nhật trọng số trong một bước huấn luyện mạng nơ-ron [S01, Chương 2, Module 2.1][W31][W32] — *CLO1, Bloom 2*
 - Nhận diện overfitting và underfitting khi mạng nơ-ron huấn luyện, qua đường cong loss và accuracy trên tập train và tập kiểm định [S01, Chương 1, Module 1.3] — *CLO1, Bloom 2*
@@ -129,7 +129,7 @@ Giáo trình giới thiệu RNN/LSTM cho dữ liệu chuỗi thông qua trạng 
 
 ## 4. Ví dụ minh hoạ
 
-### Ví dụ 1 — Tính đầu ra một perceptron và hai hàm kích hoạt [S01, Chương 2, Module 2.1][W28][W36][W37] (CLO1 · Bloom 2)
+### Ví dụ 1 — Tính đầu ra một perceptron và hai hàm kích hoạt [S01, Chương 2, Module 2.1][W36][W37] (CLO1 · Bloom 2)
 **Đề (giả lập):** Nút có hai đầu vào $x=(2,\,-1)$, trọng số $w=(0{,}5,\,1{,}5)$, bias $b=0{,}5$. Tính $z$ và đầu ra $a$ khi dùng ReLU, rồi khi dùng Sigmoid.
 
 **Lời giải:**
@@ -195,7 +195,7 @@ print(w)                                     # tensor(0.6000, requires_grad=True
 | Autograd tự tính đạo hàm nên không cần hiểu | Người học vẫn phải hiểu gradient để chẩn đoán lỗi như không cập nhật hoặc loss không giảm | Chỉ chạy được mã nhưng không giải thích được kết quả ([S01, Chương 2, Module 2.1]) |
 
 ## 6. Tóm tắt
-- Perceptron tính $z=w^Tx+b$ rồi đưa qua hàm kích hoạt phi tuyến; ReLU là $\max(0,x)$, Sigmoid là $1/(1+e^{-x})$ [S01, Chương 2, Module 2.1][W28][W36][W37].
+- Perceptron tính $z=w^Tx+b$ rồi đưa qua hàm kích hoạt phi tuyến; ReLU là $\max(0,x)$, Sigmoid là $1/(1+e^{-x})$ [S01, Chương 2, Module 2.1][W36][W37].
 - Mỗi bước huấn luyện gồm forward, loss, `backward()`, `optimizer.step()` và `zero_grad()`; cập nhật $w \leftarrow w-\eta\,\partial L/\partial w$ [W31][W32].
 - PyTorch cung cấp Tensor và autograd: `requires_grad=True`, `.backward()`, `.grad` [W30].
 - Kích thước đầu ra của `Conv2d` và `MaxPool2d` tính theo cùng một công thức với padding, dilation, kernel_size và stride [W33][W34].
@@ -204,7 +204,7 @@ print(w)                                     # tensor(0.6000, requires_grad=True
 - RNN/LSTM, GAN và Diffusion chỉ giới thiệu khái niệm; Transformer ở Tuần 5 [S01, Chương 2, Module 2.1].
 
 ## 7. Câu hỏi ôn tập
-1. Nêu bốn thành phần của một nút perceptron và giải thích vai trò của bias $b$ trong $z=w^Tx+b$. *(CLO1 · Bloom 2)* [S01, Chương 2, Module 2.1][W28]
+1. Nêu bốn thành phần của một nút perceptron và giải thích vai trò của bias $b$ trong $z=w^Tx+b$. *(CLO1 · Bloom 2)* [S01, Chương 2, Module 2.1]
 2. Tính $\text{ReLU}(-2)$, $\text{ReLU}(3)$ và $\sigma(0)$ theo công thức. Từ đạo hàm $\text{ReLU}'(x)=1$ khi $x>0$ và $\sigma'(x)=\sigma(x)(1-\sigma(x))$ (đạo hàm là suy luận từ công thức, không có trong [W36][W37]), giải thích vì sao ReLU không bão hòa như Sigmoid khi đầu vào dương lớn. *(CLO1 · Bloom 2)* [W36][W37]
 3. Mô tả vai trò của forward, `loss.backward()`, `optimizer.step()` trong một bước huấn luyện. Vì sao phải gọi `optimizer.zero_grad()`? *(CLO1 · Bloom 2)* [W31][W32]
 4. Trong quá trình huấn luyện, loss train giảm đều nhưng loss kiểm định tăng từ epoch thứ 8. Nêu tên hiện tượng [S01, Chương 1, Module 1.3] và hai dấu hiệu để nhận diện [Cần bổ sung tài liệu: nguồn đường cong loss], không dùng tập kiểm thử để kết luận. *(CLO1 · Bloom 2)*
@@ -213,7 +213,7 @@ print(w)                                     # tensor(0.6000, requires_grad=True
 7. Thiết kế một thí nghiệm CNN trên Fashion-MNIST: nêu cách chia dữ liệu, các đại lượng cần ghi qua từng epoch, và cách trình bày kết quả trên tập kiểm thử để đạt tiêu chí accuracy tối thiểu 75%. *(CLO2 · Bloom 3)* [S01, Chương 2, Bài thực hành][W35]
 
 **Đáp án mẫu (dành cho giảng viên):**
-- Câu 1: Bốn thành phần là đầu vào $x$, trọng số $w$, bias $b$ và hàm kích hoạt $f$ [S01, Chương 2, Module 2.1][W28]. Bias $b$ là hệ số chặn: dịch điểm quyết định của nút, vì $z=w^Tx+b$ cộng thêm $b$ vào tích vô hướng (công thức ở mục 3.1).
+- Câu 1: Bốn thành phần là đầu vào $x$, trọng số $w$, bias $b$ và hàm kích hoạt $f$ [S01, Chương 2, Module 2.1]. Bias $b$ là hệ số chặn: dịch điểm quyết định của nút, vì $z=w^Tx+b$ cộng thêm $b$ vào tích vô hướng (công thức ở mục 3.1).
 - Câu 2: $\text{ReLU}(-2)=0$, $\text{ReLU}(3)=3$, $\sigma(0)=0{,}5$ [W36][W37]. Với $x>0$ lớn, $\text{ReLU}'(x)=1$ không đổi, còn $\sigma'(x)=\sigma(x)(1-\sigma(x))$ tiến về 0 khi $x$ lớn (suy luận từ công thức đạo hàm, không có trong [W36][W37]), nên gradient của Sigmoid bị "bão hòa" còn ReLU thì không.
 - Câu 3: Forward tạo dự đoán; `loss.backward()` tính gradient của loss theo các tham số; `optimizer.step()` cập nhật tham số theo gradient; `optimizer.zero_grad()` xóa gradient cũ vì gradient được cộng dồn qua các lần `backward()` [W31][W32].
 - Câu 5: Conv2d(1, 8, 3): $28-3+1=26$, đầu ra $8\times 26\times 26$ [W33]. MaxPool2d(2): $\lfloor(26-1-1)/2\rfloor+1=13$, đầu ra $8\times 13\times 13$ [W34]. Sau Flatten: $8\cdot 13\cdot 13=1352$ đặc trưng (phép tính từ công thức).
@@ -256,8 +256,8 @@ Buổi thực hành (100 phút):
 |---|---|---|---|
 | 0–15 | Hướng dẫn môi trường (Colab hoặc máy có PyTorch), tạo tensor, kiểm tra `requires_grad` | Chạy các ô đầu của notebook khung | CLO2 |
 | 15–35 | Hướng dẫn autograd và chạy lại bước gradient của Ví dụ 2 trên mô hình nhỏ | Hoàn thành ô autograd, so với tính tay | CLO2 |
-| 35–60 | Hướng dẫn vòng lặp huấn luyện trên Fashion-MNIST với mạng khung | Viết và chạy vòng lặp, ghi loss train qua epoch | CLO2 |
-| 60–85 | Hướng dẫn xây CNN với Conv2d và MaxPool2d; yêu cầu in kích thước từng lớp; vẽ loss và accuracy train/kiểm định | Hoàn thiện CNN, vẽ đồ thị, ghi accuracy trên tập kiểm thử | CLO2 |
-| 85–100 | Nhắc tiêu chí: ≥75% trên tập kiểm thử; thu nộp notebook | Viết 5–8 dòng báo cáo kết quả và nhận xét overfitting nếu có; nộp notebook | CLO1, CLO2 |
+| 35–60 | Hướng dẫn Softmax, cross-entropy và xây CNN với Conv2d, MaxPool2d trên Fashion-MNIST; yêu cầu in kích thước từng lớp (theo LAB-04) | Hoàn thiện các hàm Softmax, cross-entropy và CNN; in shape từng lớp | CLO2 |
+| 60–85 | Hướng dẫn hàm huấn luyện và đánh giá một epoch; chạy notebook Phần D đúng **1 epoch** để kiểm tra vòng lặp (theo LAB-04) | Hoàn thiện `train_one_epoch`, `evaluate`, kiểm tra loss train giảm sau 1 epoch; chưa đánh giá tập kiểm thử | CLO2 |
+| 85–100 | Nhắc tiêu chí: ≥75% trên tập kiểm thử, đánh giá một lần sau khi chốt số epoch trên tập kiểm định; thu bản tiến độ (không chấm riêng) | Nộp bản tiến độ (`lab04.py` và notebook đến hết Phần D); ghi việc còn lại cho phần làm về nhà | CLO1, CLO2 |
 
-Ghi chú tổng: 100 phút lý thuyết + 100 phút thực hành = 2 giờ + 2 giờ, khớp đề cương tuần 4 [đề cương mục 5]. Đề bài và notebook khung của bài thực hành do `lab-designer` biên soạn trong hạng mục LAB-04. Nội dung Softmax trong mục 3.6 cần LAB-04 đảm bảo có phần áp dụng; nếu không, chuyển sang bài giảng.
+Ghi chú tổng: 100 phút lý thuyết + 100 phút thực hành = 2 giờ + 2 giờ, khớp đề cương tuần 4 [đề cương mục 5]. Đề bài và notebook khung theo LAB-04 (`curriculum/02-labs/lab-04/`). Phần còn lại là bài làm về nhà có thu, tính điểm: chạy đủ số epoch, vẽ đường cong loss/accuracy train và kiểm định, chốt số epoch trên tập kiểm định rồi mới đánh giá tập kiểm thử đúng một lần (Phần F) và viết báo cáo 5–8 dòng; tập kiểm thử chỉ dùng cho đánh giá cuối cùng [W27, mục 3.1]. Nội dung Softmax trong mục 3.6 cần LAB-04 đảm bảo có phần áp dụng; nếu không, chuyển sang bài giảng.

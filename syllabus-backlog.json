@@ -969,10 +969,10 @@
       "ASM-A3"
     ],
     "output": "exports/",
-    "status": "todo",
+    "status": "in_progress",
     "verified": false,
-    "attempts": 0,
+    "attempts": 1,
     "artifact_url": null,
-    "notes": ""
+    "notes": "[2026-12-20 06:09] GV chọn làm luôn: sửa góp ý dồn, ma trận tổng hợp, xuất DOCX"
   }
 ]
