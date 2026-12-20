@@ -31,14 +31,14 @@ Hai mã đề tương đương: **A** (đơn hàng thương mại điện tử b
 | `giang-vien/bien_the.py` | Giảng viên | Tính khoảng chấp nhận Phần 2 theo các lựa chọn hợp lệ/sai |
 | `giang-vien/kiem_tra_an.py` | Giảng viên | Hỗ trợ chấm C8: 10 chuỗi kiểm `kiem_tra`, 3 dữ liệu ẩn kiểm `chay_chuoi` |
 
-**Lượt sửa 2 (theo `reviews/ASM-A2.md` lần 1):** dữ liệu mã A thêm 9 dòng `so_lan_mua_truoc = 0` (tương đương 9 dòng mẫu số 0 của mã B ở C5), sinh lại CSV và mọi số mã A; `mock_llm` chỉ coi là thử lại khi có dòng bắt đầu bằng `LOI_TRUOC:` và bỏ qua thẻ mẫu `...`; đề thêm chú thích `alpha = 1/C`, P của M0 = 0/0, ddof của sd; thời lượng gợi ý 15/40/35 phút.
+**Lượt sửa 2 (theo `reviews/ASM-A2.md` lần 1):** dữ liệu mã A thêm 9 dòng `so_lan_mua_truoc = 0` (tương đương 9 dòng mẫu số 0 của mã B ở C5), sinh lại CSV và mọi số mã A; `mock_llm` chỉ coi là thử lại khi có dòng bắt đầu bằng `LOI_TRUOC:` và bỏ qua thẻ mẫu `...`; đề thêm chú thích `alpha = 1/C`, P của M0 = 0/0, ddof của sd; thời lượng gợi ý 15/40/35 phút (FIN-01 đã chỉnh về 20/40/30 phút cho khớp đề cương 7.3).
 
 Lời giải đã chạy trên máy biên soạn (Python 3.13.18, numpy 2.5.3, pandas 3.0.5, scikit-learn 1.10.0): hai notebook lời giải 0 ô lỗi; kiểm tra ẩn 10/10 và 3/3 ở cả hai mã; hai lần sinh dữ liệu cho cùng mã băm. Notebook khung: mọi ô [CHO SẴN] chạy được, chỉ ô chạy chuỗi của Phần 3 báo `NotImplementedError` khi chưa làm bài (đúng thiết kế).
 
 ## Câu hỏi cho giảng viên
 Người biên soạn không tự quyết các điểm dưới đây; bộ hồ sơ đang dùng phương án trong ngoặc.
 1. **Phạm vi Phần 2 không có CNN/PyTorch** (theo quyết định 2026-12-20). `clo.json` vẫn đặt tên thành phần con là "Phần 2 - Pipeline ML/DL (CLO2)"; có sửa tên thành "Pipeline ML" cho khớp không? *(Đang giữ nguyên `clo.json`, ASM-A2 không được sửa tệp này.)*
-2. **Tài liệu giấy trong phòng thi:** được mở hay không? *(Đề ghi `[Cần bổ sung]`; đề xuất cho mang 1 tờ A4 ghi chú tay.)* Phần 3 sát giờ nhất (C8 ~23 phút, C9 ~12 phút sau lượt sửa 2); nếu thầy cho phép, sinh viên chép sẵn mã LAB-06/LAB-07 của chính mình vào máy thi sẽ giảm áp lực thời gian mà không đổi nội dung đánh giá.
+2. **Tài liệu giấy trong phòng thi:** được mở hay không? *(Đề ghi `[Cần bổ sung]`; đề xuất cho mang 1 tờ A4 ghi chú tay.)* Phần 3 sát giờ nhất (C8 ~20 phút, C9 ~10 phút theo đề cương 7.3: Phần 3 = 30 phút); nếu thầy cho phép, sinh viên chép sẵn mã LAB-06/LAB-07 của chính mình vào máy thi sẽ giảm áp lực thời gian mà không đổi nội dung đánh giá.
 3. **Kênh nộp bài** trong phòng máy ngoại tuyến (thư mục mạng nội bộ, LMS nội bộ, hay thu bằng USB của giảng viên)? *(Đang để `[Cần bổ sung]`.)*
 4. **Có phát `mock_llm.py` dạng mã nguồn đọc được không?** Sinh viên đọc mã có thể thấy điều kiện sinh lỗi; rủi ro được giảm bằng 3 dữ liệu ẩn khi chấm (`kiem_tra_an.py`). Nếu muốn chặt hơn, có thể phát bản `.pyc`. *(Đang phát mã nguồn, đề cho phép đọc phần mô tả đầu tệp.)*
 5. **Hai mã đề hay nhiều hơn?** Sơ đồ xen kẽ A/B đủ cho phòng máy xếp hàng; nếu phòng xếp vòng tròn, có thể sinh mã C bằng cách thêm một mục vào `noi_dung.py` và đổi seed. *(Đang 2 mã.)*

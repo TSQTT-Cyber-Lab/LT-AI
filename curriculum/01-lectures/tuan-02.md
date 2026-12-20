@@ -234,7 +234,7 @@ Hãy tạo hai đặc trưng: `khieu_nai_moi_thang = so_khieu_nai / so_thang` v�
 4. Trong Ví dụ 2, viết `fillna` theo dict để điền đồng thời `diem_toan` bằng 6,5 và `gio_hoc` bằng trung bình của cột. Kết quả có còn giá trị thiếu không? *(CLO2 · Bloom 3)*
 5. Một cột có 10 000 dòng, trong đó 3 000 dòng là `NaN`. Bạn sẽ chọn `dropna()` hay `fillna()`? Nêu hai lý do dựa trên tỉ lệ dữ liệu bị mất và ý nghĩa của cột. *(CLO2 · Bloom 3)*
 6. Viết đoạn code tạo đặc trưng `khieu_nai_moi_thang` cho bảng `churn` ở Ví dụ 3, xử lý trường hợp `so_thang = 0` bằng cách loại dòng hoặc thay bằng một giá trị. Giải thích lựa chọn của bạn. *(CLO2 · Bloom 3)*
-7. Trong Ví dụ 4, nếu thay giá trị 2 bằng 6 thì cột `diem` còn giá trị ngoại lai nào theo quy tắc IQR không? Dùng khoảng $[Q_1-1{,}5\cdot\text{IQR};\ Q_3+1{,}5\cdot\text{IQR}]$ để giải thích. *(CLO2 · Bloom 4)*
+7. Trong Ví dụ 4, thay giá trị 2 bằng 6 rồi áp dụng quy tắc IQR: tính lại $Q_1$, $Q_3$, IQR (bằng tay hoặc bằng `quantile`) và khoảng $[Q_1-1{,}5\cdot\text{IQR};\ Q_3+1{,}5\cdot\text{IQR}]$, sau đó cho biết cột `diem` còn giá trị ngoại lai nào không. *(CLO2 · Bloom 3)*
 
 Xem Tuần 3 cho câu hỏi về rò rỉ dữ liệu khi điền khuyết trước khi chia tập train/test.
 

@@ -12,9 +12,9 @@ Sinh viên ngồi cạnh nhau nhận mã đề khác nhau. Mỗi mã đề phát
 
 | Phần | Câu | CLO | Bloom | Điểm | Thời gian gợi ý |
 |---|---|---|---|---|---|
-| 1. Chẩn đoán overfitting/underfitting | C1, C2, C3 | CLO1 | 2 | 1,0 + 1,0 + 1,0 = 3,0 | 15 phút |
+| 1. Chẩn đoán overfitting/underfitting | C1, C2, C3 | CLO1 | 2 | 1,0 + 1,0 + 1,0 = 3,0 | 20 phút |
 | 2. Pipeline ML có cross-validation | C4, C5, C6, C7 | CLO2 | 3 | 1,0 + 0,75 + 1,25 + 1,0 = 4,0 | 40 phút |
-| 3. Chuỗi prompt JSON và giải mã | C8, C9 | CLO3 | 3 | 1,75 + 1,25 = 3,0 | 35 phút |
+| 3. Chuỗi prompt JSON và giải mã | C8, C9 | CLO3 | 3 | 1,75 + 1,25 = 3,0 | 30 phút |
 
 **Hướng dẫn thí sinh:** ghi họ tên, MSSV, số máy ở ô đầu notebook; đổi tên tệp thành `A2_<MSSV>.ipynb`; không sửa ô
 [CHO SẴN], `mock_llm.py` và tệp dữ liệu; trước khi nộp chọn *Restart & Run All* và lưu. Bài nộp không chạy được từ đầu

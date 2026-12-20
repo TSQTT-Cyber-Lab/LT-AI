@@ -9,17 +9,17 @@ Quy ước: `CLOx·n` = CLO x ở mức Bloom n; mức Bloom của CLO theo `clo
 | Tuần | CLO (đề cương 5.2) | Bài giảng: mục tiêu | Câu ôn tập | Lab (CLO·Bloom; số test) | Đánh giá trong tuần |
 |---|---|---|---|---|---|
 | 1 | CLO1, CLO2 | CLO1·2, CLO2·3 | 7 câu; CLO1·1–2, CLO2·3 | LAB-01: CLO1·2, CLO2·3; 21 bắt buộc + 6 tuỳ chọn | A1: L01 |
-| 2 | CLO2 | CLO2·2–3 | 7 câu; CLO2·2–4 | LAB-02: CLO2·3; 19 + 6 | A1: L02 |
+| 2 | CLO2 | CLO2·2–3 | 7 câu; CLO2·2–3 | LAB-02: CLO2·3; 19 + 6 | A1: L02 |
 | 3 | CLO1, CLO2 | CLO1·2, CLO2·3 | 7 câu; CLO1·2, CLO2·3 | LAB-03: CLO1·2, CLO2·3; 23 + 7 | A1: L03, Quiz 1 (CLO1·1–2) |
 | 4 | CLO1, CLO2 | CLO1·2, CLO2·3 | 7 câu; CLO1·2, CLO2·3 | LAB-04: CLO1·2, CLO2·3; 26 + 4 (blocked) | A1: L04 |
 | 5 | CLO1 | CLO1·2 | 8 câu; CLO1·2 | LAB-05: CLO1·2; 25 + 32 (NV5 tuỳ chọn Bloom 3) | A1: L05, Quiz 2 (CLO1·2) |
 | 6 | CLO3 | CLO3·2–3 | 9 câu; CLO3·2–3 | LAB-06: CLO3·3; 32 + 7 | A1: L06 |
 | 7 | CLO3 | CLO3·2–3 | 9 câu; CLO3·2–3 | LAB-07: CLO3·3; 33 + 7 | A1: L07, Quiz 3 (CLO3·2–3) |
-| 8 | CLO1, CLO2, CLO3 | CLO1·2, CLO2·3, CLO3·3 | 10 câu; CLO1·2–3, CLO2·3, CLO3·3 | — (giờ TH dùng cho A2) | A2: P1 CLO1·2 (3,0 đ), P2 CLO2·3 (4,0), P3 CLO3·3 (3,0) |
+| 8 | CLO1, CLO2, CLO3 | CLO1·2, CLO2·3, CLO3·3 | 10 câu; CLO1·2, CLO2·3, CLO3·3 | — (giờ TH dùng cho A2) | A2: P1 CLO1·2 (3,0 đ), P2 CLO2·3 (4,0), P3 CLO3·3 (3,0) |
 | 9 | CLO4 | CLO4·2–4 | 10 câu; CLO4·2–4 | LAB-09: CLO4·3–4; 33 + 7 | A1: L09; A3 giao đề, đăng ký nhóm (không điểm) |
 | 10 | CLO4, CLO6 | CLO4·2–4, CLO6·3–6 | 10 câu; CLO4·2–4, CLO6·2–6 | LAB-10: CLO4·3–4, CLO6·3; 37 + 8 | A1: L10, Quiz 4 (CLO4·2–4); A3 báo cáo đánh đổi 1 trang (không điểm) |
 | 11 | CLO6 | CLO6·2–6 | 10 câu; CLO6·2–6 | LAB-11: CLO6·3–6; 35 + 4 | A1: L11; A3 mốc 1 đề xuất kiến trúc (không điểm) |
-| 12 | CLO5, CLO6 | CLO5·3–5, CLO6·2–3 | 10 câu; CLO5·3–6, CLO6·2–3 | LAB-12: CLO5·3–5, CLO6·3–6; 45 + 4 | A1: L12; A3 Evals nháp ≥10 câu, peer review |
+| 12 | CLO5, CLO6 | CLO5·3–5, CLO6·2–3 | 10 câu; CLO5·3–5, CLO6·2–3 | LAB-12: CLO5·3–5, CLO6·3–6; 45 + 4 | A1: L12; A3 Evals nháp ≥10 câu, peer review |
 | 13 | CLO5, CLO6 | CLO5·5, CLO6·2–3 | 10 câu; CLO5·4–5, CLO6·2–6 | LAB-13: CLO5·3–5, CLO6·3–6; 33 + 4 | A1: L13, Quiz 5 (CLO5·3–5, CLO6·2); A3 mốc 2 video 3 phút |
 | 14 | CLO5, CLO6 | CLO5·2–5, CLO6·3–6 | 10 câu; CLO5·2–3, CLO6·3–6 | LAB-14: CLO5·3–5, CLO6·3–6; 34 + 3 | A1: L14; A3 bản tự kiểm (không nộp) |
 | 15 | CLO5, CLO6 | CLO5·5, CLO6·2–6 | 8 câu; CLO5·3–5, CLO6·2–6 | — (giờ TH dùng bảo vệ A3) | A3: nộp cuối, bảo vệ vấn đáp (T1a–T6) |
@@ -66,40 +66,40 @@ Tổng: A1 20% (2/12/6 khớp `clo.json` và đề cương 7.1), A2 30%, A3 50%.
 
 | CLO (mức) | Hoạt động dạy (tuần) | Công cụ đánh giá | Bloom cao nhất được dạy (mục tiêu / câu ôn tập) | Bloom cao nhất được đánh giá | Kết quả |
 |---|---|---|---|---|---|
-| CLO1 (2) | 1, 3, 4, 5, 8 | Q1, Q2, L05, L01/L03/L04 (phụ), A2 P1 | 2 / **3** (tuần 8) | 2 | Có dạy, có đánh giá; 1 câu ôn tập vượt trần |
-| CLO2 (3) | 1, 2, 3, 4, 8 | L01–L04, A2 P2 | 3 / **4** (tuần 2) | 3 | Có dạy, có đánh giá; 1 câu ôn tập vượt trần |
+| CLO1 (2) | 1, 3, 4, 5, 8 | Q1, Q2, L05, L01/L03/L04 (phụ), A2 P1 | 2 / 2 | 2 | Đạt (câu 3 tuần 8 đã hạ về Bloom 2 trong FIN-01) |
+| CLO2 (3) | 1, 2, 3, 4, 8 | L01–L04, A2 P2 | 3 / 3 | 3 | Đạt (câu 7 tuần 2 đã hạ về Bloom 3 trong FIN-01) |
 | CLO3 (3) | 6, 7, 8 | L06, L07, Q3, A2 P3, A3 T1b | 3 / 3 | 3 | Đạt |
 | CLO4 (4) | 9, 10 | L09, L10, Q4, A3 T5 | 4 / 4 | 4 | Đạt |
-| CLO5 (5) | 12, 13, 14, 15 | L12, L13/L14 (phụ), Q5, A3 T3 | 5 / **6** (tuần 12) | 5 | Có dạy, có đánh giá; 1 câu ôn tập vượt trần |
+| CLO5 (5) | 12, 13, 14, 15 | L12, L13/L14 (phụ), Q5, A3 T3 | 5 / 5 | 5 | Đạt (câu 10 tuần 12 đã hạ về Bloom 5 trong FIN-01) |
 | CLO6 (6) | 10, 11, 12, 13, 14, 15 | L10 (phụ), L11–L14, Q5 câu 5, A3 T1a, T2, T4, T6 | 6 / 6 | 6 | Đạt |
 
-Mỗi CLO có ít nhất một hoạt động dạy và một công cụ đánh giá. Không công cụ đánh giá nào vượt mức Bloom của CLO. Hai điểm phủ mỏng (không phải lệch văn bản):
+Mỗi CLO có ít nhất một hoạt động dạy và một công cụ đánh giá. Không công cụ đánh giá nào vượt mức Bloom của CLO; sau FIN-01 không còn câu ôn tập nào vượt trần (còn nhiệm vụ 5 tuỳ chọn của LAB-05, mục 3.2 số 7). Hai điểm phủ mỏng (không phải lệch văn bản):
 - Phần "mạng CNN cơ bản (PyTorch)" của CLO2 chỉ được đo ở LAB-04 (≈0,92% điểm học phần), lab này đang blocked; A2 không có CNN theo quyết định 20/12.
 - Phần "nguyên lý mạng nơ-ron và Transformer" của CLO1 chỉ được đo ở Q2, L05 và phần CLO1 của L04; A2 Phần 1 chỉ đo overfitting và chỉ số (nội dung tuần 3).
 
-Lịch 100 phút: cả 30 buổi trong mục 9 của 15 bài giảng (15 LT + 15 TH) kết thúc đúng phút 100; A2 = 90 phút làm bài + 10 phút phát/nộp, khớp đề cương. Số test bắt buộc/tuỳ chọn khai trong README khớp số test thu được ở cả 13 lab (LAB-04: 22 hàm + 1 parametrize × 4 = 26).
+Lịch 100 phút: cả 30 buổi trong mục 9 của 15 bài giảng (15 LT + 15 TH) kết thúc đúng phút 100; A2 = 90 phút làm bài + 10 phút phát/nộp, khớp đề cương; thời lượng gợi ý từng phần 20/40/30 phút thống nhất ở mọi tệp A2 sau FIN-01. Số test bắt buộc/tuỳ chọn khai trong README khớp số test thu được ở cả 13 lab (LAB-04: 22 hàm + 1 parametrize × 4 = 26).
 
-### 3.2 Các chỗ lệch tìm thấy (15 chỗ còn mở)
+### 3.2 Các chỗ lệch tìm thấy (15 chỗ; sau FIN-01 còn mở 10, trong đó số 2 và phần còn lại của số 3 là lệch có chủ đích)
 
-| # | Loại | Chỗ lệch | Nơi xuất hiện |
-|---|---|---|---|
-| 1 | Lịch A2 | Thời lượng gợi ý từng phần: 15/40/35 phút (spec theo câu: C1–C3 6/5/4; C8, C9 23/12) so với 20/40/30 phút (C1–C3 7/7/6; C8, C9 20/10). Lệch Phần 1 −5 phút, Phần 3 +5 phút. README A2 tự mâu thuẫn (bảng đầu 20/40/30, đoạn "lượt sửa 2" 15/40/35) | 15/40/35: `A2/spec.json`, `A2/de-bai.md`, `A2/huong-dan-coi-thi.md` (nhắc giờ phút 20, 60). 20/40/30: đề cương 7.3, `tuan-08.md` mục 9, `A2/ma-tran-clo.md` mục 1, bảng đầu `A2/README.md` |
-| 2 | Tên endpoint | Cùng dịch vụ hỏi đáp mang hai tên: `/v1/hoi`, `/v1/tom-tat` (bài giảng tuần 10, câu ôn 6–7, mục 9; bài giảng và LAB-14) và `/chat`, `/tom-tat` (LAB-10, có ghi chú đổi tên) | `tuan-10.md`, `lab-10/README.md` (mục 3, 4.1), `tuan-14.md`, `lab-14/README.md` |
-| 3 | Mã nguồn bài giảng ↔ lab | Bài giảng tuần 14 Ví dụ 3 còn `from guard import` (3 khối) trong khi Ví dụ 6 và LAB-14 dùng `from .guard` / `from app.guard`; cổng phát hành trả mã thoát 1 (bài giảng) so với 2 (LAB-14) | `tuan-14.md` (Ví dụ 3, mục giải thích Ví dụ 6), `lab-14/README.md` dòng 6 |
-| 4 | Bloom vượt CLO | Câu ôn tập 7 gắn CLO2·Bloom 4 (CLO2 mức 3) | `tuan-02.md` mục 7 |
-| 5 | Bloom vượt CLO | Câu ôn tập 3 gắn CLO1·Bloom 3 (CLO1 mức 2) | `tuan-08.md` mục 7 |
-| 6 | Bloom vượt CLO | Câu ôn tập 10 gắn CLO5·Bloom 6 (CLO5 mức 5) | `tuan-12.md` mục 7 |
-| 7 | Bloom vượt CLO | Nhiệm vụ 5 Bloom 3 trên CLO1 (mức 2); tuỳ chọn, không tính điểm, README tự ghi "vượt CLO1" | `lab-05/README.md` |
-| 8 | CLO đánh giá ↔ đề cương | Quiz 5 có 1/5 câu CLO6 (Bloom 2); đề cương 7.2 chỉ gắn quiz tuần 13 với CLO5 (kế hoạch tuần 13 ghi CLO5, CLO6) | `A1/spec.json` Q5, đề cương 7.2, `tuan-13.md` mục 9 |
-| 9 | Danh mục công cụ ↔ đề cương | Đề cương 7.2 ghi CLO1 ở A1 chỉ qua "quiz tuần 3, 5"; spec còn đo CLO1 ở L05 (CLO chính) và L01, L03, L04 | đề cương 7.2, `A1/spec.json`, `A1/ma-tran-clo.md` mục 1 |
-| 10 | Trạng thái cũ | Trường `ref` ghi L01, L03 "backlog blocked", L05 "needs_revision"; ma trận A1 và README A1 câu 2 ghi "bốn lab L01, L03, L04, L05 đang chờ" — hiện chỉ LAB-04 blocked | `A1/spec.json`, `A1/ma-tran-clo.md` mục 2, `A1/README.md` câu 2 |
-| 11 | Tên thành phần | `clo.json` gọi A2 Phần 2 là "Pipeline ML/DL (CLO2)" trong khi A2 không có DL/CNN | `clo.json → assessments.A2`, `A2/README.md` câu 1 |
-| 12 | Tuần áp dụng | A1 áp dụng tuần 1–7, 9–14 (đề cương 7.1, `clo.json`); item chuyên cần trong spec tính tuần 1–15 | `A1/spec.json` item CC |
-| 13 | Nguồn quiz ↔ đề cương | Đề cương 7.3 ghi quiz "cải biên từ trắc nghiệm S01, xáo trộn vị trí đáp án"; bộ quiz dùng câu mới hoàn toàn (không dùng lại câu S01) | đề cương 7.3, `A1/ma-tran-clo.md` mục 4, `A1/README.md` câu 11 |
-| 14 | Lịch lab ↔ mục 9 bài giảng | 6 lab sắp lại buổi TH khác kế hoạch mục 9 của bài giảng (có ghi chú trong README; lịch lab "chưa đo trên lớp"): LAB-06 (lớp Pydantic lên phút 10–25), LAB-07, LAB-09, LAB-10 (`/tom-tat` thành tuỳ chọn), LAB-11 (kho mẫu thay tài liệu nhóm), LAB-12 (kho mẫu, RAG giả lập) | README mục 4.1 của các lab trên |
-| 15 | Việc dồn chưa rõ | `course-progress.md` (19/12 10:03) ghi "tuan-03.md mục 9 sửa trong FIN-01", nội dung cần sửa chưa xác định | `course-progress.md` |
+| # | Loại | Chỗ lệch (lúc lập) | Nơi xuất hiện | Trạng thái (kiểm lại 2026-12-20) |
+|---|---|---|---|---|
+| 1 | Lịch A2 | Thời lượng gợi ý từng phần: 15/40/35 phút (spec theo câu: C1–C3 6/5/4; C8, C9 23/12) so với 20/40/30 phút (C1–C3 7/7/6; C8, C9 20/10). Lệch Phần 1 −5 phút, Phần 3 +5 phút. README A2 tự mâu thuẫn (bảng đầu 20/40/30, đoạn "lượt sửa 2" 15/40/35) | 15/40/35: `A2/spec.json`, `A2/de-bai.md`, `A2/huong-dan-coi-thi.md` (nhắc giờ phút 20, 60). 20/40/30: đề cương 7.3, `tuan-08.md` mục 9, `A2/ma-tran-clo.md` mục 1, bảng đầu `A2/README.md` | **Đã xử lý (FIN-01)**: theo đề cương 7.3, mọi nơi nay 20/40/30 phút: `spec.json` (phần 20/40/30; C1–C3 8/7/5, C8–C9 20/10), `de-bai.md`, `giang-vien/tao_notebook.py`, hai notebook khung và hai notebook lời giải (dòng hướng dẫn), `huong-dan-coi-thi.md` (nhắc giờ phút 25, 65, 85), README A2 (đoạn lượt sửa 2 ghi chú đã chỉnh, câu hỏi mở 2: C8 ~20, C9 ~10). Nội dung câu hỏi không đổi; `verify.py ASM-A2` PASS |
+| 2 | Tên endpoint | Cùng dịch vụ hỏi đáp mang hai tên: `/v1/hoi`, `/v1/tom-tat` (bài giảng tuần 10, câu ôn 6–7, mục 9; bài giảng và LAB-14) và `/chat`, `/tom-tat` (LAB-10, có ghi chú đổi tên) | `tuan-10.md`, `lab-10/README.md` (mục 3, 4.1), `tuan-14.md`, `lab-14/README.md` | **Còn mở, lệch có chủ đích**: LAB-10 ghi rõ đổi `/v1/hoi` (bài giảng) thành `/chat`, lược đồ giữ nguyên (`lab-10/README.md` mục 3); tuần 14 và LAB-14 vẫn dùng `/v1/hoi`. Chờ giảng viên chọn giữ hay thống nhất (mục 5, câu 50) |
+| 3 | Mã nguồn bài giảng ↔ lab | Bài giảng tuần 14 Ví dụ 3 còn `from guard import` (3 khối) trong khi Ví dụ 6 và LAB-14 dùng `from .guard` / `from app.guard`; cổng phát hành trả mã thoát 1 (bài giảng) so với 2 (LAB-14) | `tuan-14.md` (Ví dụ 3, mục giải thích Ví dụ 6), `lab-14/README.md` dòng 6 | **Đã xử lý một phần (FIN-01)**: Ví dụ 3 nay `from app.guard import kiem_dau_vao`, khớp bố cục Ví dụ 6 và LAB-14 (hai khối `from guard import` còn lại thuộc Ví dụ 1, 2, chạy độc lập cạnh `guard.py`, không lệch). **Còn mở, có chủ đích**: mã thoát cổng phát hành 1 (bài giảng) so với 2 (LAB-14, ghi rõ lý do). Ghi chú ở `lab-14/README.md` dòng 6 "khối Ví dụ 3 của bài giảng còn ghi `from guard import`" nay đã cũ, cần bỏ câu đó |
+| 4 | Bloom vượt CLO | Câu ôn tập 7 gắn CLO2·Bloom 4 (CLO2 mức 3) | `tuan-02.md` mục 7 | **Đã xử lý (FIN-01)**: câu 7 nay yêu cầu áp dụng quy tắc IQR (tính lại Q1, Q3, IQR, khoảng, kết luận), CLO2·Bloom 3; `verify.py LEC-02` PASS |
+| 5 | Bloom vượt CLO | Câu ôn tập 3 gắn CLO1·Bloom 3 (CLO1 mức 2) | `tuan-08.md` mục 7 | **Đã xử lý (FIN-01)**: câu 3 cho sẵn Accuracy, Precision, Recall, yêu cầu giải thích ý nghĩa và chọn chỉ số, CLO1·Bloom 2; đáp án gợi ý sửa theo; `verify.py LEC-08` PASS |
+| 6 | Bloom vượt CLO | Câu ôn tập 10 gắn CLO5·Bloom 6 (CLO5 mức 5) | `tuan-12.md` mục 7 | **Đã xử lý (FIN-01)**: câu 10 đổi từ "thiết kế" sang "đánh giá bộ Evals hiện có theo tiêu chí và đề xuất cải tiến có căn cứ", CLO5·Bloom 5 (khớp T3 A3); đáp án gợi ý sửa theo; `verify.py LEC-12` PASS |
+| 7 | Bloom vượt CLO | Nhiệm vụ 5 Bloom 3 trên CLO1 (mức 2); tuỳ chọn, không tính điểm, README tự ghi "vượt CLO1" | `lab-05/README.md` | Còn mở |
+| 8 | CLO đánh giá ↔ đề cương | Quiz 5 có 1/5 câu CLO6 (Bloom 2); đề cương 7.2 chỉ gắn quiz tuần 13 với CLO5 (kế hoạch tuần 13 ghi CLO5, CLO6) | `A1/spec.json` Q5, đề cương 7.2, `tuan-13.md` mục 9 | Còn mở |
+| 9 | Danh mục công cụ ↔ đề cương | Đề cương 7.2 ghi CLO1 ở A1 chỉ qua "quiz tuần 3, 5"; spec còn đo CLO1 ở L05 (CLO chính) và L01, L03, L04 | đề cương 7.2, `A1/spec.json`, `A1/ma-tran-clo.md` mục 1 | Còn mở |
+| 10 | Trạng thái cũ | Trường `ref` ghi L01, L03 "backlog blocked", L05 "needs_revision"; ma trận A1 và README A1 câu 2 ghi "bốn lab L01, L03, L04, L05 đang chờ" — hiện chỉ LAB-04 blocked | `A1/spec.json`, `A1/ma-tran-clo.md` mục 2, `A1/README.md` câu 2 | Còn mở |
+| 11 | Tên thành phần | `clo.json` gọi A2 Phần 2 là "Pipeline ML/DL (CLO2)" trong khi A2 không có DL/CNN | `clo.json → assessments.A2`, `A2/README.md` câu 1 | Còn mở |
+| 12 | Tuần áp dụng | A1 áp dụng tuần 1–7, 9–14 (đề cương 7.1, `clo.json`); item chuyên cần trong spec tính tuần 1–15 | `A1/spec.json` item CC | Còn mở |
+| 13 | Nguồn quiz ↔ đề cương | Đề cương 7.3 ghi quiz "cải biên từ trắc nghiệm S01, xáo trộn vị trí đáp án"; bộ quiz dùng câu mới hoàn toàn (không dùng lại câu S01) | đề cương 7.3, `A1/ma-tran-clo.md` mục 4, `A1/README.md` câu 11 | Còn mở |
+| 14 | Lịch lab ↔ mục 9 bài giảng | 6 lab sắp lại buổi TH khác kế hoạch mục 9 của bài giảng (có ghi chú trong README; lịch lab "chưa đo trên lớp"): LAB-06 (lớp Pydantic lên phút 10–25), LAB-07, LAB-09, LAB-10 (`/tom-tat` thành tuỳ chọn), LAB-11 (kho mẫu thay tài liệu nhóm), LAB-12 (kho mẫu, RAG giả lập) | README mục 4.1 của các lab trên | **Còn mở**: các lab vẫn sắp lại buổi TH và có ghi chú trong README. Phía bài giảng, FIN-01 đã đồng bộ mục 9 tuần 3–5 với LAB-03, LAB-04, LAB-05 và bỏ "dự kiến, chưa biên soạn" ở tuần 6 (trỏ LAB-06); thứ tự phút trong mục 9 tuần 6, 7, 9–12 chưa đổi theo lab |
+| 15 | Việc dồn chưa rõ | `course-progress.md` (19/12 10:03) ghi "tuan-03.md mục 9 sửa trong FIN-01", nội dung cần sửa chưa xác định | `course-progress.md` | **Đã xử lý (FIN-01)**: `tuan-03.md` mục 9 đã đồng bộ LAB-03 (bỏ `G1`, `G2`, `G3` khỏi `X`; in F1 train/test; nộp bản lớp không kiểm tự động; ghi chú tổng trỏ LAB-03) |
 
-Đã đồng bộ (không tính vào 15 chỗ trên): `tuan-04.md` mục 9 khớp LAB-04 (đánh giá tập kiểm thử ở nhà, thu bản tiến độ); `tuan-05.md` mục 9 khớp LAB-05 (không còn ghi "chưa biên soạn", cosine là kiến thức toán nền); `tuan-08.md` không còn câu "cần giảng viên xác nhận" về CNN.
+Đã đồng bộ từ trước (không tính vào 15 chỗ trên): `tuan-04.md` mục 9 khớp LAB-04 (đánh giá tập kiểm thử ở nhà, thu bản tiến độ); `tuan-05.md` mục 9 khớp LAB-05 (không còn ghi "chưa biên soạn", cosine là kiến thức toán nền); `tuan-08.md` không còn câu "cần giảng viên xác nhận" về CNN.
 
 ## 4. Tình trạng backlog
 
@@ -160,7 +160,7 @@ Viết tắt nơi xuất hiện: CP = `course-progress.md` (ngày giờ khối),
 32. Trọng số phiếu phân tích LAB-09 (câu 5 là minh chứng Bloom 4 duy nhất của CLO4 trong lab) — CP 18/12 13:55; `lab-09/README.md` mục 8.
 
 **5.6 Tổ chức và chấm A2**
-33. Chốt thời lượng gợi ý từng phần: 15/40/35 hay 20/40/30 phút (mục 3.2, số 1) — phát hiện ở FIN-01.
+33. ~~Chốt thời lượng gợi ý từng phần A2~~ — đã thống nhất 20/40/30 phút theo đề cương 7.3 trong FIN-01.
 34. Phát `mock_llm.py` dạng mã nguồn hay `.pyc` — A2 câu 4.
 35. Hai mã đề hay nhiều hơn (tuỳ sơ đồ phòng máy) — A2 câu 5.
 36. Đổi tên thành phần "Pipeline ML/DL" trong `clo.json` thành "Pipeline ML" — A2 câu 1.
