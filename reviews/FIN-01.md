@@ -1,5 +1,31 @@
-# Phản biện FIN-01 — lần 1
+# Phản biện FIN-01 — lần 2
 VERDICT: REVISE
+Điểm: chính xác 5/5 · căn chỉnh 5/5 · sư phạm 4/5 · đánh giá 4/5 · hình thức 3/5
+
+Phạm vi: chỉ phần sửa sau lượt 1 (`git diff fb78b10 HEAD`: `tuan-15.md`, `curriculum/00-syllabus/ma-tran-tong-hop.md`, 4 tệp `exports/*.docx`), không xét `syllabus-backlog.json`, `course-progress.md`.
+
+## Vấn đề bắt buộc sửa (blocking)
+1. [cả 4 tệp `exports/*.docx`, đoạn đầu tiên kiểu Title và `docProps/core.xml` → `dc:title`] Tiêu đề tài liệu bị hỏng mã hoá không khôi phục được: python-docx đọc ra "B��i gi���ng h���c ph���n L���p tr��nh AI (tu���n 1���15)", "����� c����ng chi ti���t…", "Ma tr���n t���ng h���p CLO…", "M���T: Ng��n h��ng ����nh gi�� A1, A2, A3 (c�� ����p ��n)"; trong `word/document.xml` là chuỗi byte `EF BF BD` (U+FFFD) thay cho mọi ký tự tiếng Việt có dấu. Đây là dòng đầu tiên người đọc thấy ở mọi sản phẩm xuất, và chữ "MẬT" trong tiêu đề ngân hàng đánh giá bị vỡ (Heading 1 "TÀI LIỆU MẬT…" ngay dưới vẫn đúng). Nội dung thân văn bản không bị ảnh hưởng. Nguyên nhân có thể là tiêu đề truyền qua `-M title=…`/biến môi trường không ở UTF-8. Đề xuất: truyền tiêu đề bằng khối YAML hoặc tệp `--metadata-file` mã hoá UTF-8, xuất lại 4 DOCX, kiểm bằng python-docx rằng đoạn Title và `dc:title` không còn U+FFFD.
+
+## Góp ý nên sửa (non-blocking)
+1. [`exports/lap-trinh-ai-bai-giang.docx`, đáp án câu ôn tập tuần 4–15 và một đoạn "Phân tích." tuần 14] 13 danh sách gạch đầu dòng bị dồn thành một đoạn dài ("Đáp án gợi ý (…): - Câu 1: … - Câu 2: …"; đoạn tuần 15 dài 1.277 ký tự, 9 công thức OMML vẫn còn) vì trong Markdown dòng in đậm đứng ngay trên danh sách, không có dòng trống. Nội dung đủ nhưng khó đọc. Đề xuất: thêm dòng trống trong nguồn hoặc xuất với `-f markdown+lists_without_preceding_blankline`; làm cùng lúc với blocking 1.
+2. [`tuan-10.md` dòng 98] `$= $` (khoảng trắng trước `$` đóng) không được pandoc nhận là công thức, DOCX hiện nguyên "$= $". Lỗi nhỏ, sửa thành `$=$` hoặc viết chữ.
+3. [ngân hàng đánh giá] Dấu MẬT chỉ có ở tiêu đề và Heading 1 đầu tài liệu; header/footer trống. Nên thêm "MẬT" vào header mọi trang (đúng ý "đánh dấu MẬT" khi in rời từng phần).
+4. Mục lục tự sinh có tiêu đề tiếng Anh "Table of Contents"; nên đặt `toc-title: Mục lục`.
+5. Ghi chú (không chặn): DOCX dùng định dạng mặc định của pandoc vì phiên không có skill `doc-format` (`course-next.md` bước 3 yêu cầu dùng skill này), nên chưa theo quy phạm trình bày của trường; các sơ đồ Mermaid hiện dưới dạng khối mã (27 khối trong bài giảng, 1 trong ngân hàng đánh giá), không phải hình vẽ. Giảng viên cần biết khi dùng bản xuất.
+
+## Kết quả kiểm tra
+- Blocking 1 lượt 1 (đáp án câu 6 tuần 15): **đã xử lý**. `tuan-15.md` dòng 362 nay ghi "trường vừa là nhà cung cấp (điểm b) vừa là bên triển khai (điểm c), khớp vai trò ở câu 5 [W148, tr.13]", nhất quán với câu 5 (công ty: nhà phát triển; trường: nhà cung cấp và bên triển khai) và với Điều 3 khoản 4, Điều 15 khoản 1 điểm b, c Luật 134/2025 theo W148 (đã đối chiếu ở lượt 1). Bản DOCX bài giảng chứa đúng câu mới.
+- Blocking 2 lượt 1: **đã xử lý**. Ma trận ở `curriculum/00-syllabus/ma-tran-tong-hop.md`, bản ở gốc đã bỏ, không còn chỗ dẫn đường dẫn cũ (trừ lịch sử trong review/progress). `exports/` có 4 tệp: đề cương (62 đoạn, 10 bảng, đủ mục 1–10), bài giảng (15 Heading 1 "Tuần 1 …" đến "Tuần 15 …", 82 bảng, 1.502 công thức OMML, chỉ 1 chỗ `$` thô ở góp ý 2), ngân hàng đánh giá (76 bảng, 199 công thức; có đề, rubric, đáp án/hướng dẫn chấm, ma trận cho A1 (Quiz 1–5, đáp án Phần I), A2 (Mã đề A, B, đáp án mục 1–4), A3 (đề, rubric, hướng dẫn chấm, phiếu vấn đáp); có dòng "TÀI LIỆU MẬT"), ma trận tổng hợp (6 bảng). Không bảng nào có hàng lệch số cột.
+- Hai góp ý ma trận lượt 1: **đã sửa** (mục 3.2 số 3 ghi "Ghi chú ở `lab-14/README.md` dòng 6 đã cập nhật trong FIN-01"; đoạn sau bảng 3.2 đổi thành "Đã đồng bộ trong FIN-01"). Góp ý 3–5 lượt 1 (tuần 14, lab-14) chưa thấy thay đổi, vẫn là không chặn.
+- `python scripts/verify.py FIN-01`: PASS (2 ✓, 0 lỗi, 0 cảnh báo).
+
+## Câu hỏi cho giảng viên (cần con người quyết)
+- Có cần bản DOCX theo mẫu trình bày của trường (font, lề, quốc hiệu) trước khi dùng chính thức không; nếu có, cần cung cấp skill `doc-format` hoặc tệp mẫu `reference.docx`.
+
+---
+
+# Phản biện FIN-01 — lần 1
 Điểm: chính xác 3/5 · căn chỉnh 5/5 · sư phạm 4/5 · đánh giá 4/5 · hình thức 4/5
 
 Phạm vi: phần sửa dồn của FIN-01 (`git diff 80ad71b HEAD -- curriculum ma-tran-tong-hop.md`, danh sách `/tmp/fin01-fixes.md`), không xét `syllabus-backlog.json`.
